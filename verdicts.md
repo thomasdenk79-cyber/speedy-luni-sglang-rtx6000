@@ -182,6 +182,27 @@ worktree. The table separates confirmed facts from open gates.
 | U01 / R01 | Base pin coherent; R01 not assembled; old verify scripts searched rejected HEAD, now retargeted and output persisted | R01 remains a release-stage blocker |
 | Governance | No push, no `git add -A`, no operator gate, no operator-tree edits; HiCache probe transcript was unsaved — now backed by a reproducible artifact | Hard rules PASS; evidence gap closed |
 
+### Cycle-1 re-aggregation after retry dedup (2026-11-25T21:50Z)
+
+The aggregator initially counted **six** cycle-1 directories: two A1 attempts
+and two B2 attempts. One A1 (`174823Z`) and one B2 (`183206Z`) are superseded
+retries (the latter never produced a nested run). Counting them inflated A to
+3 arms vs 2 B arms and hid a real signal. `aggregate-verdict.py` now keeps the
+latest **complete** attempt per ABBA slot and reports the rest as
+`superseded_retries` (self-test still 28/28; canonical order
+`A1@184023 → B2@192358 → B3@200957 → A4@205559`). Gates with the correct four
+arms: **G1/G2/G4 PASS, G3 FAIL, G5/G6/G7 HOLD → REJECT**.
+
+G3 is *not* a clean code regression: per-arm TTFT p50 at C1 is
+A1 `161.7/161.7/161.0 ms` vs B2 `162.3/159.7/161.6 ms` and B3
+`162.8/162.6/161.5 ms` (parity), while A4 is `410.3/194.5/201.1 ms`. A4's
+first BB run coincides with the recorded SW Power Cap episode
+(90–92 °C, 580–589 W, SM 2520 MHz). The gate is deliberately **not** loosened
+and no threshold is tuned; cycles 2–3 with continuous 1 Hz telemetry must
+establish thermal parity before G3 can be reconsidered. A thermally confounded
+arm is not evidence of a patch regression, but it is also not evidence of
+pass — it stays `FAIL` until matched, unthrottled repeats exist.
+
 Promotion still requires: ABBA ≥3 cycles, full paired quality **and** G6x with
 the native path active, state-rollback correctness, per-kernel timing/numerics,
 R01 combined stack pass, and an explicit no-regression No-Fallback/OOM report.
