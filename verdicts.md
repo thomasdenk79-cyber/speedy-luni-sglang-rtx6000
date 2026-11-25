@@ -113,10 +113,24 @@ Earlier "parity" readings compared against the dense-fixed control
 | Cold prefill 8/16/32/64K | 15164/15270/15838/15889 | ~14884/15029/15385/15460 | +1.9/+1.6/+2.9/+2.8 % |
 | BB aggregate C1–C8 | 354/520/623/691/701/745/780/817 | ~324/476/570/646/655/701/735/777 | **+5.2…+9.5 %** |
 | E2E `wall_s` C1–C8 | 56.6/38.1/31.8/29.0/28.7/26.8/25.3/24.4 s | ~62.0/42.1/35.3/30.9/30.6/28.7/27.2/25.7 s | −5…−10 % |
-| BB decode median C1–C8 | 456/306/250/205/169/147/131/119 | ~405/284/229/194/154/138/126/115 | +3.5…+12.7 % |
-| TTFT median C1/C8 | 161.7/196.6 ms | ~162.1/200.2 ms | neutral |
-| KV slots | 932288 | 866496 | +7.6 % |
-| Acc 250-screen | 242 GSM8K / 219 MMLU | ~244 / 215.5 | paired net +3 / 0 — noise |
+| BB decode median C1–C8 | 456/306/250/205/169/147/131/119 | ~405/284/229/194/154/138/126/115 | +3.9…+12.7 % (exact pooled C8 = +3.93 %) |
+| TTFT median C1/C8 | 161.7/196.6 ms | ~162.1/200.2 ms | neutral (all C1–C8 within −2.5 %) |
+| KV slots | 932288 | 866496 | +7.593 % capacity/density, not a speed win |
+| Acc 250-screen | 242 GSM8K / 219 MMLU | ~244 / 215.5 | item-level net A−B: +3 vs B2, 0 vs B3 (per task −1/+4, −3/+3) — noise |
+
+Independent re-computation from raw evidence confirmed every cell of the
+table (commit `9b1ebab`): all three arms `fail=0`, correct `engine_sha` and
+`engine.cwd`, same tool sha `38992a77`, same corpus/levels hashes, greedy BB
+so different `random_seed` values are immaterial. A1's **minimum** run beats
+the **maximum** run of both B arms at every C1–C8 level — the effect exceeds
+run-to-run noise. Caveats: (1) single `nvidia_smi` snapshots show A1 at
+2827 MHz/454 W vs B2 2775 MHz/450 W and B3 2745 MHz/492 W, so ~2–3 % of the
+magnitude may be clock/thermal, not patch; no continuous telemetry exists.
+(2) `plan.json` is a stale template (memfrac 0.96, 3 steps, 4 draft tokens)
+vs authoritative runtime (0.8868, 15, 16, 8) — symmetric across arms, no A/B
+bias. (3) A1 sits exactly on the G5 KV threshold (≥932288) with no headroom.
+The failed first B2 attempt (`0248b5a`, 509760) contributed no artifacts and
+its process was killed before A1 launched — no contamination.
 
 All frozen gates G1–G5 pass directionally in this first cycle. G6 (full
 GSM8K 1319 + MMLU 1000, predefined margin) and G7 (R01 combined stack) are
