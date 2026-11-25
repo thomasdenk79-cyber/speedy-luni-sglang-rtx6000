@@ -36,6 +36,7 @@ reviewed patch is at `/tmp/opencode/betterbench-audit/proposed.patch`
 | `/tmp/opencode/run-quality-native-exposed.sh` | G6x paired quality with native path active; per-item neutral prefix, token-length oracle, unchanged frozen gate | `bash -n`, `check`, `selftest` 4/4, `prepare` 2319 items / 0 id-gold mismatches; `run` gate-off exit 2 |
 | `/tmp/opencode/r01-assemble.sh` | Assemble G-DENSE/G-KV/G-MOE diffs into `r01-combined` at pin `0fde0356`; `--check` default, `--apply` needs `R01_ASSEMBLE_OK=1` | `bash -n`, `--help`, `--check` correctly refuses before group commits exist |
 | `/tmp/opencode/r01-verify.py` | Mechanical scan of group worktrees: pin ancestry, forbidden #50156/FP8 content, provider shadow, `gpu_validated`, per-group symbol presence | `py_compile`, initial run all 3 worktrees PASS (0 commits) |
+| `/tmp/opencode/r01-fi/assemble-cake-payload.sh` | FI Cake payload assembler: `--check` read-only, `--apply` needs `FI_CAKE_OK=1` + explicit dest; refuses site-packages and the live `SGLANG_QSA_CAKE_PATH` | `--check` PASS 12 verified files, `--self-test` PASS, live-path guard smoke refused |
 
 ## 3. Post-campaign backlog (blocking promotion, ordered)
 
@@ -50,11 +51,16 @@ reviewed patch is at `/tmp/opencode/betterbench-audit/proposed.patch`
 4. Close release-package gaps: single-commit gate isolation, static/dynamic
    native-MMA route for the exact `cd706a1` binary, peak/unique VRAM, queued
    requests and Mamba slots, explicit `FUSED_FINALIZE=0` in both arms.
-5. Assemble and qualify R01 on U01 pin `0fde0356`: build fresh isolated
-   checkout/venv, add `sm_120a`, retargeted verification output already saved
-   under `/tmp/opencode/u01-verify/results-*`, selective ports G-DENSE/G-KV/
-   G-MOE/G-FI per the atomic group plans. Do **not** duplicate the 11 G-KV
-   members already present, do not reapply #50156/`108c00266f`.
+5. Assemble and qualify R01 on U01 pin `0fde0356`: isolated worktrees at the
+   pin exist for G-DENSE/G-KV/G-MOE; add `sm_120a`; retargeted verification
+   output saved under `/tmp/opencode/u01-verify/results-*`. **G-FI decision
+   (PREPARED): stay on FI 0.7.4** and assemble only the Cake NVFP4 QSA payload
+   from the matching 0.7.4 source (`/tmp/opencode/r01-fi/DECISION.md`);
+   `cake_qsa_nvfp4` is byte-identical between 0.7.4 and 0.7.5.post1, so an
+   upgrade buys no G-KV change but forces an AOT/ABI rebuild. Do **not**
+   duplicate the 11 G-KV members already present, do not reapply
+   #50156/`108c00266f`, never apply the FI payload into the live
+   `SGLANG_QSA_CAKE_PATH`.
 6. Only then a gated HiCache file-backend screen (`HICACHE_ARM_OK=1`), one arm
    on `:8001`, ≤2 GiB host pool, separate RSS/NVMe/hit-rate reporting.
 7. After the campaign: apply the parked BetterBench hardening patch in a
