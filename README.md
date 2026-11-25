@@ -16,7 +16,9 @@ running benchmark or pushes a branch.
 - `patch-groups.md` — atomic patch families: what belongs together and must be tested as a unit
 - `verdicts.md` — arm labels and benchmark values (native ON vs switches-off control)
 - `phase-a-report.md` — M-sweep crossover, backend choice, native SM120 MMA SASS proof
-- `execution-plan.md` — serial GPU queue, C1–C8 focus, switches-off control, Phase A, stretch goal >1000 t/s at C8
+- `execution-plan.md` — serial GPU queue, C1–C8 focus, switches-off control, Phase A, frozen qualification gates, stretch goal >1000 t/s at C8
+- `kernel-status.md` — per-kernel PROFILED / TESTED / BUILT / OPEN matrix and profiling plan
+- `hicache-readiness.md` — file-vs-NIXL decision, host-RAM constraint, PREPARED (not activated) GPU screen plan
 
 ## Restore LKG source (does not touch port 8001)
 
