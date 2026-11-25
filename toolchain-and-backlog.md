@@ -73,8 +73,16 @@ reviewed patch is at `/tmp/opencode/betterbench-audit/proposed.patch`
    `SGLANG_QSA_CAKE_PATH`.
 6. Only then a gated HiCache file-backend screen (`HICACHE_ARM_OK=1`), one arm
    on `:8001`, ≤2 GiB host pool, separate RSS/NVMe/hit-rate reporting.
-7. After the campaign: apply the parked BetterBench hardening patch in a
-   separate commit and re-verify with the repository test suite.
+7. BetterBench hardening is **PREPARED but NOT ACTIVE**: applied as local commit
+   `eac8ca3` in the isolated worktree `/srv/community-repos/BetterBench-wt-v060`;
+   the benchmark tool used by the campaign stays at `d00ad5e`. Patch source is
+   `/tmp/opencode/betterbench-audit/proposed.patch`; its behavioural harness
+   `/tmp/opencode/betterbench-audit/verify.py` passes **15/15** on the patched
+   scratch copy (`VALIDATED-patched.log`), `compileall` and `git diff --check`
+   pass. No pytest is installed in any local venv, so the repo's pytest suite
+   was not run; do not claim it was. Activate only after the ABBA/quality
+   campaign has produced its final comparable evidence, then re-run all
+   benchmark-facing checks.
 
 ## 4. Governance boundary
 
