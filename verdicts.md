@@ -47,16 +47,17 @@ present", never campaign qualification.
 - KV **947392**
 - BB medians aggregate 354.1/520.2/621.4/688.9/699.8/740.0/776.6/816.8;
   E2E `wall_s` 56.5/38.4/32.3/29.1/28.4/27.0/25.5/24.6 s
-- Cold-prefill-only control run `nvfp4-dense-native-control-cold` is
-  **pending** at time of writing; closes the last same-binary comparison gap.
+- Cold-prefill-only control `nvfp4-dense-native-control-cold` (`fail=0`,
+  5 artifacts): medians 8/16/32/64K = **11892 / 12059 / 12832 / 12808 tok/s**.
 
 ## Comparison and verdict
 
 | Metric | native ON | native OFF | reading |
 |---|---:|---:|---|
+| Cold-prefill 8/16/32/64K | 15213/15063/15564/15715 | 11892/12059/12832/12808 | native gains +28/+25/+21/+23 % |
 | `acc` wall | 15m11s | 2m04s | native flag causes 7x slowdown |
 | accuracy | 240/222 | 241/218 | neutral |
-| C1–C8 aggregate/wall | parity | parity | no throughput gain |
+| C1–C8 aggregate/wall | parity | parity | no gain in the BB workload |
 | KV | 932288 | 947392 | native loses 1.6 % vs its own control |
 
 Earlier "+7.6 % KV" was vs the FP8 baseline (866496), not vs the direct

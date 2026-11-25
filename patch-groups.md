@@ -9,6 +9,26 @@ group plus its switches and runtime conditions shows whether it works.
 on other members or influences them, the remaining members must be built in
 and the assembled stack tested together before any verdict is meaningful.
 
+### Why single patches are still tested
+
+Two complementary test types, never confused:
+
+1. **Isolation (single variable)** answers *what causes an effect*. Without
+   it, a failing group only says "something is wrong", not which member to
+   fix. The native ON/OFF control on the same binary did exactly this:
+   OFF → 2 min `acc`, ON → 15 min, so the cause is attributable and fixable.
+2. **Group test** answers *whether the assembled stack works and is worth
+   promoting*. A group can fail even when each member is individually sound
+   (interaction), and a member can help solo but hurt in the group.
+
+Therefore: isolate first, then assemble the minimal required group and test
+it; if the group fails, decompose, replace the offending member, and retest
+both the solo variant and the group. A negative group verdict never
+automatically rejects every member, and a positive solo result never
+automatically promotes it. This is why P0.2c is `HOLD-NOT-PROMOTABLE`, not a
+final rejection: a fixed variant (backend / MIN-M) may still win solo or in
+the group.
+
 ## Contents
 - [G-DENSE — dense NVFP4 prefill](#g-dense--dense-nvfp4-prefill)
 - [G-KV — NVFP4 KV, Cake, QSA, GDN state](#g-kv--nvfp4-kv-cake-qsa-gdn-state)
