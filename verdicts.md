@@ -92,8 +92,13 @@ present", never campaign qualification.
   - Accuracy (250 screen): clean 240/250 GSM8K + 219/250 MMLU vs candidate
     243/220; paired item-level discordance 8 vs 12 of 500, McNemar two-sided
     p ≈ 0.5 — noise, not a difference.
-  Conclusion: the rejected P0.2/P0.2b patches are **inert** in the active arm;
-  the release chain can drop them. `cd706a1` becomes the A arm for ABBA.
+  Conclusion: **P0.2b is physically absent; P0.2 is unreachable in the
+  measured arms** (`FP8_PREFILL_ENV` off, native branch returns early).
+  Source audit (independent reviewer) found that the base `c7d5a51` still
+  carries the original P0.2 switch and that clean reverted the P0.2 ABI /
+  graph hardening — so do not enable `FP8_PREFILL_ENV` on this variant.
+  Both rejected patches are dropped from the release chain. `cd706a1`
+  becomes the A arm for ABBA.
 
 ### ABBA cycle 1, interim (A1 vs B2/B3, A4 still running)
 

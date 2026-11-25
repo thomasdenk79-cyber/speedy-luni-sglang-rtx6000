@@ -209,8 +209,13 @@ Run worktree `/tmp/opencode/sglang-donor-nvfp4-clean-run` and screen script
 now run (`donor-nvfp4-dense-gdense-clean-20261125T170139Z`, `fail=0`,
 `engine_sha=cd706a1`). It **matches** the `38169a7` candidate: cold-prefill
 within 0.6 %, BB C1–C8 within 1 %, accuracy discordance within noise
-(McNemar p≈0.5). The rejected P0.2/P0.2b patches are inert and are dropped
-from the release chain. The frozen qualification protocol now names `cd706a1`
+(McNemar p≈0.5). The rejected P0.2b patch is physically absent; the original
+P0.2 switch remains in the base `c7d5a51` but is unreachable in the measured
+arms because `FP8_PREFILL_ENV` is off and the native branch returns early.
+Note: clean reverted the P0.2 hardening commits, so enabling
+`FP8_PREFILL_ENV` on the clean variant would reintroduce the old ABI form —
+keep that flag off. Both rejected patches are dropped from the release chain.
+The frozen qualification protocol now names `cd706a1`
 as candidate A.
 
 **Baseline correction (2026-11-25):** the original qualified baseline is
