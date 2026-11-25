@@ -95,6 +95,29 @@ present", never campaign qualification.
   Conclusion: the rejected P0.2/P0.2b patches are **inert** in the active arm;
   the release chain can drop them. `cd706a1` becomes the A arm for ABBA.
 
+### ABBA cycle 1, interim (A1 vs B2/B3, A4 still running)
+
+First matched comparison against the **original qualified baseline**, not a
+regressed intermediate. A1 = `cd706a1` (KV 932288), B2/B3 = LKG `f9bf31a`
+(KV 866496, identity verified as `f9bf31ad…`); both `fail=0`, 17 artifacts.
+Earlier "parity" readings compared against the dense-fixed control
+(KV 947392, prefill 11864…12734), which the work order forbids as comparator.
+
+| Metric | A (candidate) | B (qualified baseline) | delta |
+|---|---:|---:|---:|
+| Cold prefill 8/16/32/64K | 15164/15270/15838/15889 | ~14884/15029/15385/15460 | +1.9/+1.6/+2.9/+2.8 % |
+| BB aggregate C1–C8 | 354/520/623/691/701/745/780/817 | ~324/476/570/646/655/701/735/777 | **+5.2…+9.5 %** |
+| E2E `wall_s` C1–C8 | 56.6/38.1/31.8/29.0/28.7/26.8/25.3/24.4 s | ~62.0/42.1/35.3/30.9/30.6/28.7/27.2/25.7 s | −5…−10 % |
+| BB decode median C1–C8 | 456/306/250/205/169/147/131/119 | ~405/284/229/194/154/138/126/115 | +3.5…+12.7 % |
+| TTFT median C1/C8 | 161.7/196.6 ms | ~162.1/200.2 ms | neutral |
+| KV slots | 932288 | 866496 | +7.6 % |
+| Acc 250-screen | 242 GSM8K / 219 MMLU | ~244 / 215.5 | paired net +3 / 0 — noise |
+
+All frozen gates G1–G5 pass directionally in this first cycle. G6 (full
+GSM8K 1319 + MMLU 1000, predefined margin) and G7 (R01 combined stack) are
+still outstanding; this is **not** a campaign qualification yet. A4 and
+cycles 2–3 must confirm before any verdict.
+
 ## Comparison and verdict
 
 | Metric | native ON | native OFF | reading |
