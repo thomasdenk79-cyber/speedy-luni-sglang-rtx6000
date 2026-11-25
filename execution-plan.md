@@ -78,10 +78,14 @@ The remaining advantages are:
    persistent FP8/BF16 copies, switch off by default. It is the enabling
    step for Phase A, MIN-M, native MoE and the upstream ports.
 
-Verdict: P0.2c remains a **candidate and prerequisite, not a promoted
-baseline**. If only agent throughput counts and KV capacity is irrelevant,
-there is currently no reason to promote it. The unexplained 15 min `acc`
-phase and the switches-off control still have to confirm that assessment.
+Owner-confirmed reading (2026-11-25): **+7.6 % KV at performance parity and
+unchanged quality is an advantage**, and because P0.2c is the necessary base
+for the further native work it is the preferred direction, not a dead end.
+It is still a **candidate and prerequisite, not a promoted release baseline**:
+the unexplained 15 min `acc` phase and the switches-off control must first
+confirm that no other axis is silently regressed. Under the binding
+weighting (speed and quality co-equal, VRAM/KV third) this qualifies as a
+KV gain without throughput loss — not as a raw throughput win.
 
 ### Owner metric decision (2026-11-25)
 
