@@ -112,7 +112,16 @@ Thus the +6–10 % TTFT p50 penalty does **not** become an E2E penalty at the
 agent sweet spot: C1–C3 are slightly faster, C4 is +1.7 % (noise). TTFT/ITL
 are reported separately and weighted by use case — low weight for agent
 qualification, high weight for interactive-chat qualification — rather than
-being ignored or treated as the sole gate. The 15 min `acc` phase remains a separate throughput anomaly
+being ignored or treated as the sole gate.
+
+The 15 min `acc` phase is **not** a measured benchmark metric for the agent
+workload (BetterBench C1–C8, ramp, agent, telemetry) and must not gate agent
+qualification. It is the wall-clock cost of the separate 500-question quality
+suite (912 s vs ~125 s, roughly +13 min per campaign) and a diagnostic hint
+about sequential short/medium requests. Notably BB C1 does **not** reproduce
+it (wall 56.3 s vs 57.8 s for FP8), so the two workloads are not comparable.
+Owners decision: treat it as diagnostic + benchmark runtime cost, not as a
+performance regression gate; still explain it via the switches-off control. The 15 min `acc` phase remains a separate throughput anomaly
 on a sequential short-request workload and is still explained via the
 switches-off control and Phase A.
 
