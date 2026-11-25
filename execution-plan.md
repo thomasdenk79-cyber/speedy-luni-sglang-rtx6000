@@ -253,6 +253,44 @@ variable diagnostics, not group tests.
 - Port by `patch-groups.md`, presence check per symbol/content, no duplicates.
 - Task cards update-in-place per `/tmp/opencode/handover/task-mapping-20261125.md`.
 
+## G-DENSE qualification protocol — FROZEN 2026-11-25 (before ABBA results)
+
+The work order requires the paired noninferiority margin to be **predefined**.
+These gates are frozen here before any full ABBA comparison is run, so they
+cannot be tuned after seeing numbers. The owner may tighten but not loosen
+them retroactively.
+
+- **Candidate (A):** assembled G-DENSE clean variant `cd706a1` — native NVFP4
+  GEMM, canonical flag + handover alias, explicit backend `b12x`, MIN-M gate
+  `1024`; P0.2/P0.2b removed (inactive in the previous candidate anyway).
+- **Comparator (B):** original qualified FP8 donor baseline `0248b5a`
+  (`donor-fifo8-20261124T164833Z`), never a regressed intermediate.
+- **Design:** ABBA ≥3 cycles (ABBA, BAAB, ABBA), warmup 3, same prompts,
+  seed, model, real thermal/power of one t15 GPU, single candidate on :8001.
+  Report median **and** spread per mode; never compare BB-weighted C1 with
+  aggregate.
+- **Reported separately:** TTFT, ITL, decode tok/s, E2E `wall_s`, aggregate,
+  KV slots, quality. E2E/aggregate carry primary weight for the agent load;
+  TTFT is real but context-dependent (low weight for agents, high for
+  interactive chat).
+
+Gates (all must pass; speed within noise is parity, not a win):
+
+| Gate | Frozen criterion |
+|---|---|
+| G1 cold-prefill | median ≥ baseline median × 0.98 at 8/16/32/64K (2% noise band; screens show +21–28% headroom) |
+| G2 E2E/aggregate | C1–C8 aggregate and `wall_s` not worse than baseline by >2%; C4 sweet spot reported separately |
+| G3 TTFT/ITL | at C1–C4 no regression >5% |
+| G4 decode | neutral within 3% |
+| G5 KV/robustness | KV slots ≥ 932288; no OOM, NaN, corruption, wrong graph or hidden FP8/BF16 fallback (verify native MMA route via trace/SASS) |
+| G6 quality | paired item-level, full GSM8K (1319) + full MMLU: margin δ = **1.0 pp absolute** per benchmark (candidate − baseline ≥ −1.0 pp), McNemar two-sided p ≥ 0.05 for harmful direction, bootstrap 95% CI lower bound ≥ −1.5 pp; coding/JSON/tool suites no regression >1 pp; long retrieval/state rollback no corruption |
+| G7 combined | R01 (G-DENSE + G-KV + G-MOE + G-FI on U01 pin `0fde0356`) passes same gates |
+
+Verdict: **QUALIFIED** only if G1–G7 all pass. Unrecoverable metric regression →
+**REJECT**; missing/ambiguous data → **HOLD**; "faster on one axis" alone is
+never sufficient. The 250-item screen (243/250 GSM8K, 220/250 MMLU) is
+directional only and not equivalence evidence.
+
 ## Governance
 
 No push main/dev, no queue activation, no `git add -A`, no shared-tree
