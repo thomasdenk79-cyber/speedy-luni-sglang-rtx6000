@@ -304,7 +304,7 @@ Gates (all must pass; speed within noise is parity, not a win):
 | G1 cold-prefill | median ≥ baseline median × 0.98 at 8/16/32/64K (2% noise band). The old "+21–28% headroom" rationale compared against the regressed dense-fixed control and is void; against the qualified comparator the screen delta is ~+2%, just above the band |
 | G2 E2E/aggregate | C1–C8 aggregate and `wall_s` not worse than baseline by >2%; C4 sweet spot reported separately |
 | G3 TTFT/ITL | at C1–C4 no regression >5%. Only TTFT is measurable from BB concurrency artifacts; ITL/`update_gaps_ms` exists only in `single_stream`. Missing ITL = HOLD for the ITL part, not a silent pass |
-| G4 decode | neutral within 3% |
+| G4 decode | no regression worse than −3 % vs baseline; **gains are not failures** (the work order rejects unrecoverable *regressions*, and "speed within noise is parity"). Clarified before campaign completion; the aggregate tool's symmetric ±3 % reading would falsely REJECT a +12 % gain |
 | G5 KV/robustness | KV slots ≥ 932288; no OOM, NaN, corruption, wrong graph or hidden FP8/BF16 fallback (verify native MMA route via trace/SASS) |
 | G6 quality | paired item-level, full GSM8K (1319) + MMLU 1000 (fixed-seed stratified subset, seed 20261118): margin δ = **1.0 pp absolute** per benchmark (candidate − baseline ≥ −1.0 pp), McNemar two-sided p ≥ 0.05 for harmful direction, bootstrap 95% CI lower bound ≥ −1.5 pp; coding/JSON/tool suites no regression >1 pp; long retrieval/state rollback no corruption |
 | G7 combined | R01 (G-DENSE + G-KV + G-MOE + G-FI on U01 pin `0fde0356`) passes G1–G6 on the same comparators; G7 is a release-stage gate and never a substitute for a missing G1–G6 measurement |
