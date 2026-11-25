@@ -161,3 +161,28 @@ and Phase-A MIN-M gate must be tested inside the assembled G-DENSE group.
 - `000810f` (P0.2b) — `REJECTED`, FP8 cache Pareto-dominated (KV 763392).
 - U01 local upstream HEAD `108c00266f` — `HOLD`, reapplies rejected #50156;
   use pinned `0fde0356` only.
+
+## Review integration before final verdict (2026-11-25)
+
+Status: **HOLD for promotion; G-DENSE A arm remains the only candidate**.
+Every independent reviewer was CPU-only/read-only; none touched `:8001` or a
+worktree. The table separates confirmed facts from open gates.
+
+| Area | Reviewer result | Effect on verdict |
+|---|---|---|
+| ABBA cycle-1 arithmetic | All cells reproduced from raw evidence; A1 min beats both B arms' max at C1–C8; identity/tool hashes match | Direction confirmed, interim only |
+| Clean variant semantics | Native helpers byte-identical; P0.2b absent; P0.2 present but unreachable while `FP8_PREFILL_ENV` off (fall-through cases documented) | Docs corrected; keep flag off |
+| Frozen comparator | `f9bf31a` (KV 866496) correct; failed `0248b5a` arm contributed no artifacts | Comparator legitimate, no contamination |
+| G6 statistics | Three implementation bugs found and fixed **before** any real result; thresholds unchanged, script hash frozen | Gate now trustworthy; do not edit post-result |
+| G6x / numerics | `MIN_M=1024` means the accuracy suite never exercises the native path (2m03s vs 15m11s ungated); equal totals hide 8/500 flips; `finite` passed a 500× alpha error | New G6x gate required; plain G6 is vacuous for the path |
+| Long context / state | No fork/compact/evict vs no-cache oracle for frozen arms; `HOLD` | State-rollback harness built, still needs GPU run |
+| Thermal | 9 pre-run snapshots only for 3 arms; no continuous trace in cycle 1. 1 Hz capture now running for cycles 2–3; `0x400` = Reliability, not throttling | Magnitude unconstrained in cycle 1, direction survives |
+| SASS profile | Hashes/OMMA counts reproduce; old `instructions` 3× too high and `dense_fp4_gemm` false MISSING — both fixed; all 10 routes now OK | Native FP4 MMA presence proven statically, not dynamically |
+| MIN-M threshold | Only `1024` ever tested; it removes the 7.35× `acc` regression and keeps ~+23–27 % cold-prefill; lowering has no supporting workload | Keep 1024; SCREENED, not production-qualified |
+| U01 / R01 | Base pin coherent; R01 not assembled; old verify scripts searched rejected HEAD, now retargeted and output persisted | R01 remains a release-stage blocker |
+| Governance | No push, no `git add -A`, no operator gate, no operator-tree edits; HiCache probe transcript was unsaved — now backed by a reproducible artifact | Hard rules PASS; evidence gap closed |
+
+Promotion still requires: ABBA ≥3 cycles, full paired quality **and** G6x with
+the native path active, state-rollback correctness, per-kernel timing/numerics,
+R01 combined stack pass, and an explicit no-regression No-Fallback/OOM report.
+Missing or ambiguous data stays `HOLD`; a true regression is `REJECT`.
