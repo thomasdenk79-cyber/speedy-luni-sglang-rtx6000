@@ -1,0 +1,4 @@
+# Large, content-addressed engine artifacts are kept on disk and verified via
+# artifacts.sha256; they are not duplicated into this documentation repo.
+lkg-active-20261125.bundle
+sglang-donor-engine.git/
