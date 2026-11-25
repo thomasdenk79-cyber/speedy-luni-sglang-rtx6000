@@ -37,6 +37,7 @@ reviewed patch is at `/tmp/opencode/betterbench-audit/proposed.patch`
 | `/tmp/opencode/r01-assemble.sh` | Assemble G-DENSE/G-KV/G-MOE diffs into `r01-combined` at pin `0fde0356`; `--check` default, `--apply` needs `R01_ASSEMBLE_OK=1` | `bash -n`, `--help`, `--check` correctly refuses before group commits exist |
 | `/tmp/opencode/r01-verify.py` | Mechanical scan of group worktrees: pin ancestry, forbidden #50156/FP8 content, provider shadow, `gpu_validated`, per-group symbol presence | `py_compile`, initial run all 3 worktrees PASS (0 commits) |
 | `/tmp/opencode/r01-fi/assemble-cake-payload.sh` | FI Cake payload assembler: `--check` read-only, `--apply` needs `FI_CAKE_OK=1` + explicit dest; refuses site-packages and the live `SGLANG_QSA_CAKE_PATH` | `--check` PASS 12 verified files, `--self-test` PASS, live-path guard smoke refused |
+| `/tmp/opencode/r01-kernel-smoke.py` | Gated per-kernel GPU numerics smoke for the combined stack: dense native FP4 GEMM (b12x, M=1024) + NVFP4 KV gather vs PyTorch reference | `py_compile` OK, `--check` PLAN refuses (ABBA/quality incomplete, :8001 busy, wrong interpreter) |
 
 ## 3. Post-campaign backlog (blocking promotion, ordered)
 
@@ -53,7 +54,15 @@ reviewed patch is at `/tmp/opencode/betterbench-audit/proposed.patch`
    requests and Mamba slots, explicit `FUSED_FINALIZE=0` in both arms.
 5. Assemble and qualify R01 on U01 pin `0fde0356`: isolated worktrees at the
    pin exist for G-DENSE/G-KV/G-MOE; add `sm_120a`; retargeted verification
-   output saved under `/tmp/opencode/u01-verify/results-*`. **G-FI decision
+   output saved under `/tmp/opencode/u01-verify/results-*`.
+   **CPU assembly DONE**: `r01-verify.py` passes all three groups (7/4/5
+   scoped commits) and the combined tree `r01-combined` at `f2acac622156`
+   (py_compile 5544 files / 0 failures, all three group symbols present).
+   The assembler excludes the colliding per-group `PORT_NOTES.md`; U01 venv
+   imports the combined tree cleanly via `PYTHONPATH` (torch 2.14.1+cu130 /
+   FI 0.7.4 / cutlass-dsl 4.8.0 / sgl-kernel 0.4.11). Gated GPU smoke is
+   prepared as `/tmp/opencode/r01-kernel-smoke.py` (`--check` refuses until
+   ABBA+quality complete and :8001/:8002/:30000 are free). **G-FI decision
    (PREPARED): stay on FI 0.7.4** and assemble only the Cake NVFP4 QSA payload
    from the matching 0.7.4 source (`/tmp/opencode/r01-fi/DECISION.md`);
    `cake_qsa_nvfp4` is byte-identical between 0.7.4 and 0.7.5.post1, so an
