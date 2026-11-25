@@ -1,0 +1,75 @@
+# Verdict labels and benchmark values — 2026-11-25
+
+One source of truth for the status of each arm. Values are reported per
+metric; a tool-status `qualified` means only "all modes rc=0 and BetterBench
+present", never campaign qualification.
+
+## Contents
+- [Labels](#labels)
+- [P0.2c screen (native ON)](#p02c-screen-native-on)
+- [Switches-off control (native OFF)](#switches-off-control-native-off)
+- [Comparison and verdict](#comparison-and-verdict)
+- [Other arms](#other-arms)
+
+## Labels
+
+| Label | Meaning |
+|---|---|
+| `LKG` | qualified, rollbackable donor source `f9bf31a` (tag `lkg-sm120-f9bf31a`) |
+| `CONTROL` | single-variable comparison on the same binary |
+| `SCREENED` | short diagnostic run, not qualification |
+| `MEASURED` | benchmark suite complete, no campaign verdict |
+| `HOLD-NOT-PROMOTABLE` | current form fails the regression gate, but direction is a prerequisite and not finally rejected |
+| `REJECTED` | final negative, do not port (reserved for P0.2/P0.2b, rejected upstream bundles) |
+| `HOLD` | blocked pending isolated build or evidence |
+
+## P0.2c screen (native ON)
+
+- Evidence: `donor-nvfp4-dense-native-fp4-20261125T112203Z`
+- Engine `e5d63e647fbc8b97f9821c8ac7ca20492a39d303`, tool `38992a77`, flag
+  `SGLANG_NVFP4_DENSE_PREFILL_NATIVE_FP4=1` (canonical alias `..._NATIVE` at `c3a7545`)
+- Tool status `unqualified`, `fail=0`, 10 artifacts — **SCREENED**
+- Cold-prefill medians 8/16/32/64K: 15213 / 15063 / 15564 / 15715 tok/s
+- `acc`: 15m11s, GSM8K 240/250, MMLU 222/250
+- KV 932288
+- C1–C8/mixed suite (`donor-nvfp4-dense-native-fp4-20261125T112203Z/nvfp4-dense-native-fp4-c1c8-mixed`):
+  `fail=0`, 33 artifacts, tool status `qualified` — **MEASURED**, not campaign-qualified.
+  BB medians aggregate 354.1/518.0/614.8/689.4/693.4/736.2/778.1/805.0;
+  E2E `wall_s` 56.3/38.3/32.6/28.7/28.8/27.2/25.6/24.9 s;
+  ramp C1–C4 `queue_max=0`, `vram_max=92736 MiB`, no OOM.
+
+## Switches-off control (native OFF)
+
+- Evidence: `donor-nvfp4-dense-native-control-20261125T130135Z`
+- Same binary/worktree `e5d63e6`, same flags except native absent
+- `fail=0`, 14 artifacts — **CONTROL**
+- `acc`: **2m04s**, GSM8K 241/250, MMLU 218/250
+- KV **947392**
+- BB medians aggregate 354.1/520.2/621.4/688.9/699.8/740.0/776.6/816.8;
+  E2E `wall_s` 56.5/38.4/32.3/29.1/28.4/27.0/25.5/24.6 s
+- Cold-prefill-only control run `nvfp4-dense-native-control-cold` is
+  **pending** at time of writing; closes the last same-binary comparison gap.
+
+## Comparison and verdict
+
+| Metric | native ON | native OFF | reading |
+|---|---:|---:|---|
+| `acc` wall | 15m11s | 2m04s | native flag causes 7x slowdown |
+| accuracy | 240/222 | 241/218 | neutral |
+| C1–C8 aggregate/wall | parity | parity | no throughput gain |
+| KV | 932288 | 947392 | native loses 1.6 % vs its own control |
+
+Earlier "+7.6 % KV" was vs the FP8 baseline (866496), not vs the direct
+control. Current form is not promotable. Owner correction: label is
+**HOLD-NOT-PROMOTABLE**, not a final rejection, because this patch may be a
+necessary base for further native work. A fixed variant with explicit backend
+and Phase-A MIN-M gate must be tested inside the assembled G-DENSE group.
+
+## Other arms
+
+- `f9bf31a` — `LKG`, donor NVFP4 KV + Cake + SM120 SwiGLU + MTP + FIFO.
+- `64e0fbe` / `4fd47b8` — qualified dense-fix arm, prefill regressed; control only.
+- `282bbc6` (P0.2) — `REJECTED`, runtime FP8 3–5 % slower.
+- `000810f` (P0.2b) — `REJECTED`, FP8 cache Pareto-dominated (KV 763392).
+- U01 local upstream HEAD `108c00266f` — `HOLD`, reapplies rejected #50156;
+  use pinned `0fde0356` only.
