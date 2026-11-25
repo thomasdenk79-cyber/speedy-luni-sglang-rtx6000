@@ -124,6 +124,15 @@ Rollback: `FLASH_NEXT_HICACHE_GB=0` and remove the storage dir; switches-off
 is byte-identical to the release lane. Never enable HiCache in the promoted
 baseline without this screen and owner approval.
 
-Open: (a) choose direct-launch vs `serve-fast.sh` change; (b) add the missing
-`nixl` meta wheel only if NIXL is later preferred; (c) confirm `dcp_size=1`;
-(d) add continuous RSS/temperature capture to the screen.
+Open: (a) choose direct-launch vs `serve-fast.sh` change (screen already uses
+the direct-launch path); (b) add the missing `nixl` meta wheel only if NIXL is
+later preferred; (c) confirm `dcp_size=1`.
+
+Closed: (d) `/tmp/opencode/hicache-screen.sh` now starts a read-only 1 Hz
+sampler after the startup smoke and stops it after the bench. It writes
+`<evidence>/hicache-continuous.csv` with `ts_utc, pid_rss_kib,
+mem_available_kib, storage_dir_bytes, storage_file_count, gpu_temp_c,
+gpu_power_w, sm_mhz, throttle_active`; the EXIT trap always kills it. Field
+name is `clocks_throttle_reasons.active` (this driver rejects
+`throttle_reasons.raw`/`throttle_reasons`). `bash -n`, `check` mode and a 3 s
+live sampler smoke all pass; ungated run still refuses with rc=2.
