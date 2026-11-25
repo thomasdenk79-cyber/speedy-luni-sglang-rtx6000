@@ -87,6 +87,27 @@ confirm that no other axis is silently regressed. Under the binding
 weighting (speed and quality co-equal, VRAM/KV third) this qualifies as a
 KV gain without throughput loss — not as a raw throughput win.
 
+### Switches-off control — decisive result (2026-11-25)
+
+`donor-nvfp4-dense-native-control-20261125T130135Z`: same worktree/binary
+`e5d63e6`, all flags identical except native OFF. KV 947392.
+
+| Metric | native ON | control OFF | reading |
+|---|---:|---:|---|
+| `acc` phase | 15m11s | **2m04s** | native flag causes the 7x slowdown |
+| accuracy | 240/222 | 241/218 | neutral |
+| C1–C8 aggregate | 354.1…805.0 | 354.1…816.8 | parity (within noise) |
+| C1–C8 wall | 56.3…24.9 s | 56.5…24.6 s | parity (within noise) |
+| KV slots | 932288 | **947392** | native costs −1.6 % vs its own control |
+
+The +7.6 % KV advantage was against the FP8 baseline; against the *direct*
+control the native path actually loses 1.6 % KV (extra swizzled scale copy).
+Combined with no throughput gain and the 7x deterministic-suite slowdown,
+**P0.2c in its current form is Pareto-worse than its own switches-off
+control**. Verdict: REJECT current form / HOLD for a fix (explicit backend
+and Phase-A MIN-M gate), no promotion. A cold-prefill-only measurement on the
+same control binary is running to close the last comparison gap.
+
 ### Owner metric decision (2026-11-25)
 
 TTFT is a real metric like any other, with **context-dependent weight**: low
