@@ -190,6 +190,22 @@ over baseline and cannot come from the dense P0.2c path alone. It likely
 needs the later MoE/SwiGLU, GDN/state and combined-release work
 (M01–M04, G01/G02, R01). Record as stretch, **not** as a P0.2c gate.
 
+## G-DENSE assembled-group screen — status (2026-11-25)
+
+The last screen `donor-nvfp4-dense-gdense-mingate-20261125T151935Z` ran the
+**assembled G-DENSE group** at feature HEAD `38169a7`: P0.2c native GEMM,
+canonical flag + alias, explicit `b12x` backend, the shared packed-weight /
+swizzled-scale ABI and the Phase-A MIN-M gate in one binary. P0.2 and P0.2b
+are present but OFF by design (not group members in the active arm).
+
+It is a **group screen, not a group qualification**. Still required before any
+promotion: ABBA ≥3 vs the original qualified baseline, paired quality with a
+predefined noninferiority margin, full GSM8K/MMLU/coding/JSON/tool suite,
+graph/concurrency/no-fallback/OOM stress, and the R01 combined stack with
+G-KV/G-MOE/G-FI on the official U01 base. Earlier runs (ungated native,
+switches-off control, first MIN-M attempt, Phase A) were isolation/single
+variable diagnostics, not group tests.
+
 ## Phase A + MIN-M gate (in progress, 2026-11-25)
 
 - Same-binary control server stopped cleanly after all acc/BB/cold-prefill
