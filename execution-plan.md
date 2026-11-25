@@ -120,8 +120,14 @@ qualification. It is the wall-clock cost of the separate 500-question quality
 suite (912 s vs ~125 s, roughly +13 min per campaign) and a diagnostic hint
 about sequential short/medium requests. Notably BB C1 does **not** reproduce
 it (wall 56.3 s vs 57.8 s for FP8), so the two workloads are not comparable.
-Owners decision: treat it as diagnostic + benchmark runtime cost, not as a
-performance regression gate; still explain it via the switches-off control. The 15 min `acc` phase remains a separate throughput anomaly
+Owner correction (2026-11-25): a deterministic suite that becomes ~7x slower
+is a **real negative finding for this task**, even though it is not an
+agent-throughput metric. It is not an agent-performance gate, but it **is** a
+regression gate for the existing quality suite. Full qualification of P0.2c
+stays on HOLD until the switches-off control on the same binary explains it:
+if native OFF also takes ~15 min, the cause is outside the native patch; if
+native OFF takes ~2 min, the native path regresses this workload and must be
+fixed (backend / MIN-M gate) before qualification. The 15 min `acc` phase remains a separate throughput anomaly
 on a sequential short-request workload and is still explained via the
 switches-off control and Phase A.
 
