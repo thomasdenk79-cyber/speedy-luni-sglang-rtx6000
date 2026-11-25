@@ -38,6 +38,7 @@ reviewed patch is at `/tmp/opencode/betterbench-audit/proposed.patch`
 | `/tmp/opencode/r01-verify.py` | Mechanical scan of group worktrees: pin ancestry, forbidden #50156/FP8 content, provider shadow, `gpu_validated`, per-group symbol presence | `py_compile`, initial run all 3 worktrees PASS (0 commits) |
 | `/tmp/opencode/r01-fi/assemble-cake-payload.sh` | FI Cake payload assembler: `--check` read-only, `--apply` needs `FI_CAKE_OK=1` + explicit dest; refuses site-packages and the live `SGLANG_QSA_CAKE_PATH` | `--check` PASS 12 verified files, `--self-test` PASS, live-path guard smoke refused |
 | `/tmp/opencode/r01-kernel-smoke.py` | Gated per-kernel GPU numerics smoke for the combined stack: dense native FP4 GEMM (b12x, M=1024) + NVFP4 KV gather vs PyTorch reference | `py_compile` OK, `--check` PLAN refuses (ABBA/quality incomplete, :8001 busy, wrong interpreter) |
+| `/tmp/opencode/thermal-parity.py` | Maps 1 Hz telemetry to ABBA arm intervals (local CET logs → UTC) and reports per-arm temp/p95/power-cap/SM plus A/B per-cycle parity | Cycle 1: A4 1356 samples, 92.89 °C max, 22 power-cap samples, SM min 2520; A1/B2/B3 predate capture → `A_THERMALLY_CONFOUNDED` |
 
 ## 3. Post-campaign backlog (blocking promotion, ordered)
 
