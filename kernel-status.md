@@ -33,9 +33,10 @@ All remaining profiles are single-candidate, switch-gated and run only when
 validated with `--help`, `--list`, `--self-test`-equivalent import smoke) uses
 CUDA events + `torch.profiler` per kernel, plus `cuobjdump -sass` for route
 proof, and writes into `/srv/llm-cache/qwen38-flashnext/kernel-profiles/`.
-No `ncu` dependency. Fix the profile script's SASS search roots to include
-`~/.cache/flashinfer/.../cached_ops/` so `dense_fp4_gemm` is not falsely
-reported MISSING before rerunning.
+No `ncu` dependency. `/tmp/opencode/sass-profile.sh` was corrected (FlashInfer
+cache roots added, instruction metric fixed) and rerun: all 10 families now
+report `OK`, including `dense_fp4_gemm` (4736 OMMA, 212304 instruction lines);
+the old `MISSING` entry and the 3× inflated instruction counts are gone.
 
 Order: MoE SwiGLU/finalize → QSA Cake → GDN state replay → KV traffic → MTP
 draft. A kernel is **PROFILED** only when its timing, route **and** numerics
