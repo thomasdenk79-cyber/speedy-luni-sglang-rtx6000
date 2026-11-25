@@ -104,8 +104,11 @@ The +7.6 % KV advantage was against the FP8 baseline; against the *direct*
 control the native path actually loses 1.6 % KV (extra swizzled scale copy).
 Combined with no throughput gain and the 7x deterministic-suite slowdown,
 **P0.2c in its current form is Pareto-worse than its own switches-off
-control**. Verdict: REJECT current form / HOLD for a fix (explicit backend
-and Phase-A MIN-M gate), no promotion. A cold-prefill-only measurement on the
+control and is not promotable**. This is **HOLD, not a final rejection**:
+the owner explicitly cautions that this patch may be required as the base
+for further native work, so no final verdict about the direction may be made
+until a fixed variant (explicit backend + Phase-A MIN-M gate) has been
+tested inside the assembled group. A cold-prefill-only measurement on the
 same control binary is running to close the last comparison gap.
 
 ### Owner metric decision (2026-11-25)
