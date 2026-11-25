@@ -44,6 +44,11 @@ act on the same mechanism/metric with enough headroom. Only abort when the
 answer to (2) is no. An incomplete member whose fixable partners are not yet
 built is case (1), not a decisive breakage.
 
+**Default to measuring when uncertain.** Extra wall time is cheaper than
+discarding a good patch early and then living with a degraded fork. A sound
+SGLang fork is the foundation of good agent work; bias toward another test
+over a premature rejection.
+
 **P0.2c does not meet that precondition.** Its evidence is mixed, not
 decisively bad: cold-prefill gains +21–28 % vs its own control (11892→15213
 at 8K, 12808→15715 at 64K), the 7x `acc` slowdown is plausibly caused by the
