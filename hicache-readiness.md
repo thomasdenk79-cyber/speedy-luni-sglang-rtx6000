@@ -49,8 +49,12 @@ PYTHONPATH=<clean-run>/python .venv/bin/python
   from sglang.srt.mem_cache.storage.backend_factory import StorageBackendFactory
   b = StorageBackendFactory.create_backend('file', cfg, None)
 ```
-Result: `HiCacheFile` at `/srv/llm-cache/kv-ssd/nvfp4-hicache-probe`, directory
-created, probe removed. `backend_factory.py` registers `file → HiCacheFile`.
+Result: `HiCacheFile` at `/srv/llm-cache/kv-ssd/nvfp4-hicache-probe-evidence`,
+directory created, `PROBE: PASS`. Reproducible script
+`/tmp/opencode/hicache-probe-evidence.py`; saved transcript
+`evidence/hicache-file-probe-20261125.txt` in this repo. An independent
+governance audit found the earlier unsaved transcript unverifiable; this file
+is the backing artifact. `backend_factory.py` registers `file → HiCacheFile`.
 `MAX_SIZE=200G` parses via `lru_file_evictor.py:39-50`. Storage path
 `/srv/llm-cache/kv-ssd` is canonical (`luni-base/config/storage/layout.yaml:11`),
 exists (750, z000g9hu), 364 GiB free on `/dev/nvme0n1p2`. A 200G cap would

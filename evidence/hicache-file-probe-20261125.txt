@@ -1,0 +1,3 @@
+backend_class: HiCacheFile
+storage_dir: /srv/llm-cache/kv-ssd/nvfp4-hicache-probe-evidence exists: True is_dir: True
+PROBE: PASS
