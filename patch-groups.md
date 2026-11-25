@@ -29,12 +29,20 @@ automatically promotes it. This is why P0.2c is `HOLD-NOT-PROMOTABLE`, not a
 final rejection: a fixed variant (backend / MIN-M) may still win solo or in
 the group.
 
-**When the chain test can be skipped:** a chain does *not* always need to be
-fully assembled. If an earlier member is decisively broken and has no
-plausible fix, that alone proves the chain cannot deliver, so building the
-rest is wasted work — short-circuit the verdict there. The precondition is
-*decisive*: the member is wrong in itself, not merely incomplete because its
-required partners are missing.
+**When the chain test can be skipped:** always a judgment call, never a
+blanket rule — it depends on whether later members can recover the deficit on
+the *same axis*:
+
+- A member that is 20 % slower is **not** grounds to abort if later members
+  each recover 40 % on the same metric; the sum can still be a net win.
+- A member that wrecks a metric no later member touches **is** grounds to
+  abort: what follows cannot fix that axis (e.g. prefill destroyed while the
+  remaining patches only affect decode).
+
+So assess (1) the size of the deficit and (2) whether the remaining members
+act on the same mechanism/metric with enough headroom. Only abort when the
+answer to (2) is no. An incomplete member whose fixable partners are not yet
+built is case (1), not a decisive breakage.
 
 **P0.2c does not meet that precondition.** Its evidence is mixed, not
 decisively bad: cold-prefill gains +21–28 % vs its own control (11892→15213
