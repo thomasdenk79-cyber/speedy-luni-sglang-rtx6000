@@ -51,7 +51,9 @@ engine actually makes per prefill chunk.
    missing the weight global scale `gs≈0.0021`), producing ~500x inflated
    outputs. With the engine convention `alpha=(1/gs_act)*gs`, M=128 relative
    L2 error is 0.134 (cosine 0.991) vs FP8 0.038 (cosine 0.9993). The corrected
-   rerun writes fresh evidence. The accuracy suite (240/222 vs 241/218) remains
+   rerun (`results-20261125-corrected.json`) confirms finite outputs and the
+   same SASS result; its `mean_rel` column is dominated by near-zero reference
+   elements and must NOT be read as an accuracy verdict. The accuracy suite (240/222 vs 241/218) remains
    the quality gate, not this synthetic-random probe.
 
 ## Gate decision for the next candidate
