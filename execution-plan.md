@@ -211,7 +211,17 @@ now run (`donor-nvfp4-dense-gdense-clean-20261125T170139Z`, `fail=0`,
 within 0.6 %, BB C1–C8 within 1 %, accuracy discordance within noise
 (McNemar p≈0.5). The rejected P0.2/P0.2b patches are inert and are dropped
 from the release chain. The frozen qualification protocol now names `cd706a1`
-as candidate A; ABBA against the original FP8 baseline `0248b5a` is next.
+as candidate A.
+
+**Baseline correction (2026-11-25):** the original qualified baseline is
+**LKG `f9bf31a`** with `LAB_KV_DTYPE=nvfp4` and KV **866496**
+(`donor-cl-base-20261125T050612Z`, `donor-st-base-*`), *not* `0248b5a`.
+`0248b5a` is an older arm with hardcoded FP8 KV and 509760 tokens. The first
+ABBA cycle therefore aborted at arm B2's startup smoke
+(`--kv-cache-dtype fp8_e4m3`, assertion failed, `donor-abba-c1-B2-…`); no
+benchmark ran, no fallback was used, the wrong server was stopped explicitly.
+A clean LKG worktree `/tmp/opencode/sglang-donor-lkg-base` at `f9bf31a` was
+created and the ABBA driver corrected. ABBA against `f9bf31a` is next.
 
 ## G-DENSE assembled-group screen — status (2026-11-25)
 
@@ -267,8 +277,12 @@ them retroactively.
 - **Candidate (A):** assembled G-DENSE clean variant `cd706a1` — native NVFP4
   GEMM, canonical flag + handover alias, explicit backend `b12x`, MIN-M gate
   `1024`; P0.2/P0.2b removed (inactive in the previous candidate anyway).
-- **Comparator (B):** original qualified FP8 donor baseline `0248b5a`
-  (`donor-fifo8-20261124T164833Z`), never a regressed intermediate.
+- **Comparator (B):** original qualified FP8 donor baseline **LKG `f9bf31a`**
+  with NVFP4 KV, KV 866496 (e.g. `donor-cl-base-20261125T050612Z`), never a
+  regressed intermediate. Correction 2026-11-25: an earlier draft named
+  `0248b5a`, but that arm uses hardcoded FP8 KV (509760 tokens) and is not
+  the qualified baseline. This is a comparator-identity fix only — the frozen
+  thresholds are unchanged.
 - **Design:** ABBA ≥3 cycles (ABBA, BAAB, ABBA), warmup 3, same prompts,
   seed, model, real thermal/power of one t15 GPU, single candidate on :8001.
   Report median **and** spread per mode; never compare BB-weighted C1 with
