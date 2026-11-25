@@ -190,11 +190,29 @@ over baseline and cannot come from the dense P0.2c path alone. It likely
 needs the later MoE/SwiGLU, GDN/state and combined-release work
 (M01–M04, G01/G02, R01). Record as stretch, **not** as a P0.2c gate.
 
+## Phase A + MIN-M gate (in progress, 2026-11-25)
+
+- Same-binary control server stopped cleanly after all acc/BB/cold-prefill
+  evidence was captured (`hb-checkpoint stop`, GPU freed for Phase A).
+- `bench_nvfp4_phase_a.py` M-sweep 1…8192, explicit `b12x`/`cutlass`/`cudnn`,
+  timing + profiler + graph replay + `cuobjdump -sass`, running on t15.
+  Two harness defects fixed before the run: `fp8_scaled_mm` needs a
+  column-major `mat_b` and float32 `scales_b`; the feature import path must
+  be `.../sglang-donor-nvfp4kv/python`.
+- Feature worktree `38169a7` adds `SGLANG_NVFP4_DENSE_PREFILL_NATIVE_MIN_M`
+  (default 0 = current behaviour, invalid values fail open to 0), CPU-tested.
+  Candidate worktree `/tmp/opencode/sglang-donor-nvfp4-feat` prepared at that
+  commit; screen script `/tmp/opencode/run-gdense-mingate-screen.sh` takes the
+  Phase-A backend/threshold as parameters.
+- Gate: no full benchmark until Phase A closes the crossover and the
+  MIN-M screen shows whether the 7x `acc` slowdown is removed.
+
 ## Parallel CPU-only work
 
-- U01 isolated stack: pinned `0fde0356` + torch 2.14.1 / FI 0.7.4 /
-  cutlass-dsl 4.8.0 / kernel 0.4.11; never in-place, HOLD local
-  `108c00266f` (reapplies rejected #50156).
+- U01 isolated stack: worktree `/tmp/opencode/u01-stack` at pinned
+  `0fde0356`, venv `/tmp/opencode/u01-stack-venv` building the exact
+  torch 2.14.1 / FI 0.7.4 / cutlass-dsl 4.8.0 / kernel 0.4.11 tuple;
+  never in-place, HOLD local `108c00266f` (reapplies rejected #50156).
 - Port by `patch-groups.md`, presence check per symbol/content, no duplicates.
 - Task cards update-in-place per `/tmp/opencode/handover/task-mapping-20261125.md`.
 
