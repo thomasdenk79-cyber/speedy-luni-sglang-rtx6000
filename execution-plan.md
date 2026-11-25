@@ -301,15 +301,44 @@ Gates (all must pass; speed within noise is parity, not a win):
 
 | Gate | Frozen criterion |
 |---|---|
-| G1 cold-prefill | median ≥ baseline median × 0.98 at 8/16/32/64K (2% noise band; screens show +21–28% headroom) |
+| G1 cold-prefill | median ≥ baseline median × 0.98 at 8/16/32/64K (2% noise band). The old "+21–28% headroom" rationale compared against the regressed dense-fixed control and is void; against the qualified comparator the screen delta is ~+2%, just above the band |
 | G2 E2E/aggregate | C1–C8 aggregate and `wall_s` not worse than baseline by >2%; C4 sweet spot reported separately |
-| G3 TTFT/ITL | at C1–C4 no regression >5% |
+| G3 TTFT/ITL | at C1–C4 no regression >5%. Only TTFT is measurable from BB concurrency artifacts; ITL/`update_gaps_ms` exists only in `single_stream`. Missing ITL = HOLD for the ITL part, not a silent pass |
 | G4 decode | neutral within 3% |
 | G5 KV/robustness | KV slots ≥ 932288; no OOM, NaN, corruption, wrong graph or hidden FP8/BF16 fallback (verify native MMA route via trace/SASS) |
-| G6 quality | paired item-level, full GSM8K (1319) + full MMLU: margin δ = **1.0 pp absolute** per benchmark (candidate − baseline ≥ −1.0 pp), McNemar two-sided p ≥ 0.05 for harmful direction, bootstrap 95% CI lower bound ≥ −1.5 pp; coding/JSON/tool suites no regression >1 pp; long retrieval/state rollback no corruption |
-| G7 combined | R01 (G-DENSE + G-KV + G-MOE + G-FI on U01 pin `0fde0356`) passes same gates |
+| G6 quality | paired item-level, full GSM8K (1319) + MMLU 1000 (fixed-seed stratified subset, seed 20261118): margin δ = **1.0 pp absolute** per benchmark (candidate − baseline ≥ −1.0 pp), McNemar two-sided p ≥ 0.05 for harmful direction, bootstrap 95% CI lower bound ≥ −1.5 pp; coding/JSON/tool suites no regression >1 pp; long retrieval/state rollback no corruption |
+| G7 combined | R01 (G-DENSE + G-KV + G-MOE + G-FI on U01 pin `0fde0356`) passes G1–G6 on the same comparators; G7 is a release-stage gate and never a substitute for a missing G1–G6 measurement |
 
-Verdict: **QUALIFIED** only if G1–G7 all pass. Unrecoverable metric regression →
+### G6 implementation freeze (recorded before any G6 result)
+
+`/tmp/opencode/quality_gate.py` sha256 prefix `b5c7e463a5ba4c1627158656`,
+parameters BOOT=10000, SEED=20261125, per-task reseed `SEED:task`, CI index
+250. Thresholds are unchanged. An independent audit found and this freeze
+fixes three implementation defects, not criteria: (1) McNemar is applied only
+when `delta < 0` — the frozen wording "for harmful direction" otherwise
+rejected large *beneficial* differences; (2) both arms must contain identical
+item-key sets in the required counts; duplicates and missing items now FAIL
+instead of being silently dropped; (3) bootstrap is deterministic per task.
+MMLU wording: the frozen phrase "full MMLU" is operationally the predefined
+1000-item fixed-seed subset; the item count is now enforced by the gate.
+The synthetic cases from the audit pass/fail as intended (`better40` PASS,
+`worse40` FAIL, `boundary` FAIL via the −1.5 pp CI bound, partial coverage
+FAIL). Do not edit the gate after the first real G6 result.
+
+### G6x addendum — native path must actually be exercised
+
+The accuracy screens do **not** exercise the native prefill path: with
+`MIN_M=1024` and short GSM8K/MMLU prompts, A1 `acc` took 2m03s, identical to
+the control, while ungated native took 15m11s on the same 250 items. A G6 PASS
+under these flags would be control-vs-control and is **vacuous for the path
+under review**. Therefore, in addition to the frozen G6, a paired G6x arm is
+required before promotion: same 1319+1000 prompts on both arms with a neutral
+long prefix so each item produces an `M>=1024` prefill chunk (or a dedicated
+`MIN_M=0` measurement arm), native route proven in the server log, identical
+item keys, same paired gate script. G6x is an additional gate, not a change to
+G6 thresholds. Without it the candidate stays **HOLD**.
+
+Verdict: **QUALIFIED** only if G1–G7 all pass plus G6x. Unrecoverable metric regression →
 **REJECT**; missing/ambiguous data → **HOLD**; "faster on one axis" alone is
 never sufficient. The 250-item screen (243/250 GSM8K, 220/250 MMLU) is
 directional only and not equivalence evidence.
