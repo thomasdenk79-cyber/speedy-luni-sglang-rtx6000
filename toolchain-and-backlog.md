@@ -39,6 +39,7 @@ reviewed patch is at `/tmp/opencode/betterbench-audit/proposed.patch`
 | `/tmp/opencode/r01-fi/assemble-cake-payload.sh` | FI Cake payload assembler: `--check` read-only, `--apply` needs `FI_CAKE_OK=1` + explicit dest; refuses site-packages and the live `SGLANG_QSA_CAKE_PATH` | `--check` PASS 12 verified files, `--self-test` PASS, live-path guard smoke refused |
 | `/tmp/opencode/r01-kernel-smoke.py` | Gated per-kernel GPU numerics smoke for the combined stack: dense native FP4 GEMM (b12x, M=1024) + NVFP4 KV gather vs PyTorch reference | `py_compile` OK, `--check` PLAN refuses (ABBA/quality incomplete, :8001 busy, wrong interpreter) |
 | `/tmp/opencode/thermal-parity.py` | Maps 1 Hz telemetry to ABBA arm intervals (local CET logs → UTC) and reports per-arm temp/p95/power-cap/SM plus A/B per-cycle parity | Cycle 1: A4 1356 samples, 92.89 °C max, 22 power-cap samples, SM min 2520; A1/B2/B3 predate capture → `A_THERMALLY_CONFOUNDED` |
+| `/tmp/opencode/r01-arm.sh` | Gated single U01 qualification arm: U01 python + assembled combined tree, isolated caches, NO_FALLBACK, matched bench modes | `bash -n` OK, `check` prints plan, ungated run rc=2; launch plan CPU-verified via `hb-checkpoint plan` |
 
 ## 3. Post-campaign backlog (blocking promotion, ordered)
 
@@ -63,7 +64,16 @@ reviewed patch is at `/tmp/opencode/betterbench-audit/proposed.patch`
    imports the combined tree cleanly via `PYTHONPATH` (torch 2.14.1+cu130 /
    FI 0.7.4 / cutlass-dsl 4.8.0 / sgl-kernel 0.4.11). Gated GPU smoke is
    prepared as `/tmp/opencode/r01-kernel-smoke.py` (`--check` refuses until
-   ABBA+quality complete and :8001/:8002/:30000 are free). **G-FI decision
+   ABBA+quality complete and :8001/:8002/:30000 are free).
+   **U01 launch path prepared**: `/tmp/opencode/r01-run` is a worktree at the
+   combined HEAD with donor launcher shims (`server.py`, `serve-fast.sh`,
+   `serve-local.sh`, `tr_compat.py`, FI tree symlinks, `.venv` → U01 venv). A
+   private registry sets U01 python, `PYTHONPATH` (patched 0.7.4 FI tree +
+   combined source), isolated caches and `TORCH_CUDA_ARCH_LIST=12.0;12.0a`
+   (the copied `serve-local.sh` now honours an explicit override).
+   `hb-checkpoint plan nvidia` was verified CPU-only: correct argv/env, no
+   GPU start. `/tmp/opencode/r01-arm.sh` is the `R01_ARM_OK=1`-gated single
+   U01 arm; `check` prints the plan, ungated run refuses with rc=2. **G-FI decision
    (PREPARED): stay on FI 0.7.4** and assemble only the Cake NVFP4 QSA payload
    from the matching 0.7.4 source (`/tmp/opencode/r01-fi/DECISION.md`);
    `cake_qsa_nvfp4` is byte-identical between 0.7.4 and 0.7.5.post1, so an
