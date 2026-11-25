@@ -29,6 +29,24 @@ automatically promotes it. This is why P0.2c is `HOLD-NOT-PROMOTABLE`, not a
 final rejection: a fixed variant (backend / MIN-M) may still win solo or in
 the group.
 
+**When the chain test can be skipped:** a chain does *not* always need to be
+fully assembled. If an earlier member is decisively broken and has no
+plausible fix, that alone proves the chain cannot deliver, so building the
+rest is wasted work — short-circuit the verdict there. The precondition is
+*decisive*: the member is wrong in itself, not merely incomplete because its
+required partners are missing.
+
+**P0.2c does not meet that precondition.** Its evidence is mixed, not
+decisively bad: cold-prefill gains +21–28 % vs its own control (11892→15213
+at 8K, 12808→15715 at 64K), the 7x `acc` slowdown is plausibly caused by the
+missing G-DENSE members (explicit backend, Phase-A MIN-M gate) rather than an
+inherent flaw, and C1–C8 are at parity. Since the fixable partners are not yet
+built, we cannot yet attribute the slowdown to the patch as it will actually
+ship. Therefore no short-circuit: assemble the minimal G-DENSE group and test
+it before any verdict. Owner rule (2026-11-25): reject the chain early only
+when a member is provably unsalvageable; otherwise build and measure the
+group.
+
 ## Contents
 - [G-DENSE — dense NVFP4 prefill](#g-dense--dense-nvfp4-prefill)
 - [G-KV — NVFP4 KV, Cake, QSA, GDN state](#g-kv--nvfp4-kv-cake-qsa-gdn-state)
