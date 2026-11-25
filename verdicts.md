@@ -49,6 +49,14 @@ present", never campaign qualification.
   E2E `wall_s` 56.5/38.4/32.3/29.1/28.4/27.0/25.5/24.6 s
 - Cold-prefill-only control `nvfp4-dense-native-control-cold` (`fail=0`,
   5 artifacts): medians 8/16/32/64K = **11892 / 12059 / 12832 / 12808 tok/s**.
+- First MIN-M screen attempt `donor-nvfp4-dense-gdense-mingate-20261125T143123Z`
+  is **CONTROL, not a candidate**: `donor-arm-test.sh` hard-overrode
+  `SGLANG_DIR` to the old worktree `e5d63e6`, so the canonical
+  `..._NATIVE` flag was not recognised and native stayed OFF. Evidence:
+  `acc` 2m06s, cold-prefill 11996/12112/12811/12889, BB 353…812 — all at
+  control level; benchmark identity `engine.cwd` = the old worktree. Harness
+  fixed (`SGLANG_DIR` override honoured); a genuine `38169a7` candidate is
+  running. Do not use this run for any verdict.
 
 ## Comparison and verdict
 
