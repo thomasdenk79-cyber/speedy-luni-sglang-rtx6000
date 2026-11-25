@@ -31,8 +31,9 @@ reviewed patch is at `/tmp/opencode/betterbench-audit/proposed.patch`
 | `/tmp/opencode/tools/aggregate-verdict.py` | ABBA aggregation + G1–G5, G6/G7 attestation | `--self-test` 28/28; real smoke HOLD (G5/G6/G7 unproven) |
 | `/tmp/opencode/hicache-screen.sh` | Gated file-backend screen via direct launch | `bash -n`, 5 embedded Python blocks compile, `check` plan |
 | `/tmp/opencode/telemetry-capture.sh` | Independent 1 Hz GPU telemetry, started for cycles 2–3 | CSV written under `ab-night/telemetry-continuous.csv` |
+| `/tmp/opencode/telemetry-summary.py` | Per-arm telemetry parity report with decoded throttle reasons | Partial CSV run found A4 SW Power Cap (14 samples, 92.1 C / 589 W, SM 2520 MHz) |
 | `/tmp/opencode/state-rollback-test.py` | G6 long-context/state oracle: greedy paired prefix vs no-cache continuation, first-divergence + corruption checks, Mamba/KV telemetry, default-off | `py_compile`, `--help`, `--self-test` 24/24, gate-off exit 2 |
-| `/tmp/opencode/run-quality-native-exposed.sh` | G6x paired quality with native path active (in progress) | CPU validation pending |
+| `/tmp/opencode/run-quality-native-exposed.sh` | G6x paired quality with native path active; per-item neutral prefix, token-length oracle, unchanged frozen gate | `bash -n`, `check`, `selftest` 4/4, `prepare` 2319 items / 0 id-gold mismatches; `run` gate-off exit 2 |
 
 ## 3. Post-campaign backlog (blocking promotion, ordered)
 
