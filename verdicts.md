@@ -68,6 +68,16 @@ present", never campaign qualification.
   56.8/38.8/32.4/29.0/28.5/27.1/25.7/24.7 s — parity. Verdict upgraded from
   `HOLD-NOT-PROMOTABLE` to `MEASURED-CANDIDATE`; promotion still requires full
   G-DENSE qualification (ABBA ≥3, paired quality, graph/concurrency/no-fallback).
+- Mixed workload `nvfp4-dense-gdense-mingate-c1c8-mixed` on the same candidate
+  server `38169a7` (`probe bb ramp agent telemetry`, no restart): `fail=0`,
+  33 artifacts, tool status `qualified` — workload screen only.
+  Ramp c1–c4 `queue_max` = 0/1/0/0, `vram_mib_max` 92754, no OOM.
+  Agent sim (46 tool / 32 refill / 13 compact): tool `ttft_s_med` 0.677,
+  `prefill_tok_s_med` 83365, `decode_tok_s_med` 408; refill `ttft_s_med`
+  3.448, `prefill_tok_s_med` 25029; compact `ttft_s_med` 0.911; gauges
+  `kv_used_max` 194368, `vram_mib_max` 93096, `queue_max` 1. No fallback,
+  corruption or OOM observed. Directionally robust; still not campaign
+  qualification (no matched baseline arm in this run).
 
 ## Comparison and verdict
 
