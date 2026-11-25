@@ -35,6 +35,7 @@ reviewed patch is at `/tmp/opencode/betterbench-audit/proposed.patch`
 | `/tmp/opencode/state-rollback-test.py` | G6 long-context/state oracle: greedy paired prefix vs no-cache continuation, first-divergence + corruption checks, Mamba/KV telemetry, default-off | `py_compile`, `--help`, `--self-test` 24/24, gate-off exit 2 |
 | `/tmp/opencode/run-quality-native-exposed.sh` | G6x paired quality with native path active; per-item neutral prefix, token-length oracle, unchanged frozen gate | `bash -n`, `check`, `selftest` 4/4, `prepare` 2319 items / 0 id-gold mismatches; `run` gate-off exit 2 |
 | `/tmp/opencode/r01-assemble.sh` | Assemble G-DENSE/G-KV/G-MOE diffs into `r01-combined` at pin `0fde0356`; `--check` default, `--apply` needs `R01_ASSEMBLE_OK=1` | `bash -n`, `--help`, `--check` correctly refuses before group commits exist |
+| `/tmp/opencode/r01-verify.py` | Mechanical scan of group worktrees: pin ancestry, forbidden #50156/FP8 content, provider shadow, `gpu_validated`, per-group symbol presence | `py_compile`, initial run all 3 worktrees PASS (0 commits) |
 
 ## 3. Post-campaign backlog (blocking promotion, ordered)
 
