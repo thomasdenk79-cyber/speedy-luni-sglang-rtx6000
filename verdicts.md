@@ -78,6 +78,22 @@ present", never campaign qualification.
   `kv_used_max` 194368, `vram_mib_max` 93096, `queue_max` 1. No fallback,
   corruption or OOM observed. Directionally robust; still not campaign
   qualification (no matched baseline arm in this run).
+- **Clean G-DENSE variant** `donor-nvfp4-dense-gdense-clean-20261125T170139Z`:
+  worktree `cd706a1` (identity `engine_sha=cd706a1…`, `engine.cwd`
+  `/tmp/opencode/sglang-donor-nvfp4-clean-run`), only the native ports from
+  `c7d5a51` — P0.2/P0.2b commits absent. `fail=0`, 17 artifacts, tool status
+  `qualified` — **MEASURED screen / matched diagnostic, not campaign-qualified**.
+  Matched against the `38169a7` candidate with identical flags, modes and
+  repeats:
+  - Cold-prefill 8/16/32/64K: clean 15094/15270/15718/15805 vs candidate
+    15189/15295/15712/15841 tok/s (Δ ≤ 0.6 %).
+  - BB aggregate C1–C8: clean 353/522/617/689/700/738/777/814 vs candidate
+    350/518/617/692/696/739/776/806 tok/s (all within ±1 %).
+  - Accuracy (250 screen): clean 240/250 GSM8K + 219/250 MMLU vs candidate
+    243/220; paired item-level discordance 8 vs 12 of 500, McNemar two-sided
+    p ≈ 0.5 — noise, not a difference.
+  Conclusion: the rejected P0.2/P0.2b patches are **inert** in the active arm;
+  the release chain can drop them. `cd706a1` becomes the A arm for ABBA.
 
 ## Comparison and verdict
 

@@ -205,9 +205,13 @@ Clean variant built at `cd706a1` in `/tmp/opencode/sglang-donor-nvfp4-clean`
 to keep only the native path). Verified: no `FP8_CACHE_ENV`/`nvfp4_fp8_w`,
 all native flags/backend/MIN-M present, syntax + CPU helper test OK.
 Run worktree `/tmp/opencode/sglang-donor-nvfp4-clean-run` and screen script
-`/tmp/opencode/run-gdense-clean-screen.sh` prepared. Screen pending GPU
-availability; it is not yet measured. If matched to the current candidate,
-the rejected patches are provably inert and can be dropped from release.
+`/tmp/opencode/run-gdense-clean-screen.sh` were prepared and the screen has
+now run (`donor-nvfp4-dense-gdense-clean-20261125T170139Z`, `fail=0`,
+`engine_sha=cd706a1`). It **matches** the `38169a7` candidate: cold-prefill
+within 0.6 %, BB C1–C8 within 1 %, accuracy discordance within noise
+(McNemar p≈0.5). The rejected P0.2/P0.2b patches are inert and are dropped
+from the release chain. The frozen qualification protocol now names `cd706a1`
+as candidate A; ABBA against the original FP8 baseline `0248b5a` is next.
 
 ## G-DENSE assembled-group screen — status (2026-11-25)
 
