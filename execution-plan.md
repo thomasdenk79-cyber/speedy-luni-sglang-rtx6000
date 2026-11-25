@@ -32,6 +32,35 @@ C4 is throughput-parity with the FP8 baseline (−0.6 % aggregate, +1.1 %
 decode) but TTFT p50 is ~10 % higher. Single run only — do not judge until
 the three-repeat medians exist.
 
+### Final three-repeat medians (C1–C8)
+
+BetterBench medians over run-1..3 (48 requests/level):
+
+| Level | native agg | FP8 agg | dense-fixed agg | native wall | FP8 wall | native decode |
+|--:|--:|--:|--:|--:|--:|--:|
+| C1 | 354.1 | 346.5 | 351.9 | 56.3 s | 57.8 s | 446.2 |
+| C2 | 518.0 | 508.1 | 515.7 | 38.3 s | 39.2 s | 319.1 |
+| C3 | 614.8 | 614.2 | 608.8 | 32.6 s | 32.7 s | 250.0 |
+| C4 | 689.4 | 694.2 | 688.5 | 28.7 s | 28.7 s | 208.3 |
+| C5 | 693.4 | 701.1 | 689.6 | 28.8 s | 28.6 s | 162.1 |
+| C6 | 736.2 | 743.0 | 733.9 | 27.2 s | 26.7 s | 147.8 |
+| C7 | 778.1 | 791.2 | 774.2 | 25.6 s | 25.3 s | 129.8 |
+| C8 | 805.0 | 824.8 | 803.1 | 24.9 s | 24.2 s | 120.1 |
+
+Corrected reading: the dense-fixed control is **not** regressed in the median
+(its run-1 dip was an outlier). Native ≈ dense-fixed across all levels;
+vs FP8 baseline native is +2.2/+1.9/+0.1/−0.7/−1.1/−0.9/−1.7/−2.4 % in
+aggregate and −2.5/−2.2/−0.3/0.0/+0.9/+1.8/+1.5/+3.1 % in batch wall.
+C1–C4 is parity to slight gain; C5–C8 is slightly behind FP8. No level is a
+clear win beyond noise; no >1000 t/s at C8.
+
+Ramp (agent mixed load, C1–C4, completed): tool prefill 61k–110k tok/s,
+refill 24k–34k, compact 171k–179k; decode tool 387–479 t/s; one c4-refill
+decode of 1541.7 t/s is **n=1** and not a reliable measurement.
+`kv_max` 141760, `vram_max` 92736 MiB, `queue_max` 0 in all levels —
+no OOM, no queue buildup. These ramp numbers are not comparable to cold
+prefill or BB aggregate.
+
 ### Owner metric decision (2026-11-25)
 
 TTFT is a real metric like any other, with **context-dependent weight**: low
