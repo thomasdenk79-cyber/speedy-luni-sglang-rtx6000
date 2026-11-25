@@ -1,0 +1,67 @@
+# Toolchain lock and post-campaign backlog (2026-11-25)
+
+## Contents
+1. Frozen tool versions
+2. CPU tools built this session
+3. Post-campaign backlog
+4. Governance boundary
+
+## 1. Frozen tool versions (do not change mid-campaign)
+
+| Tool | Pinned identity | Rule |
+|---|---|---|
+| BetterBench | `d00ad5e` (v0.6.0) | Frozen for all ABBA arms, full quality and G6x. Its evidence hashes and metric definitions must stay comparable. Do **not** apply the hardening patch until the campaign and all quality gates have produced their final artifacts. |
+| Frozen G6 gate | `/tmp/opencode/quality_gate.py`, sha256 prefix `b5c7e463a5ba4c1627158656` | Implementation fixed **before** any real G6 result; thresholds unchanged. No edits after first real G6 run. |
+| Frozen comparator | LKG `f9bf31a`, `LAB_KV_DTYPE=nvfp4`, KV 866496 | Never compare to regressed intermediates (`0248b5a`, dense-fixed control). |
+| SASS profiler | `/tmp/opencode/sass-profile.sh`, CUDA 13.5 `cuobjdump` | Corrected roots/metric; all 10 families `OK` in `sass-route-profile.json`. Static evidence only. |
+
+The BetterBench audit found four real defects (unvalidated config, fabricated
+throughput when `usage` is missing, single-shot concurrency aggregation with
+`wall_s` dropped from Markdown, and unconditional `--out` overwrite). The
+reviewed patch is at `/tmp/opencode/betterbench-audit/proposed.patch`
+(`git apply --check` clean, 15/15 scratch checks); it is **parked, not applied**.
+
+## 2. CPU tools built this session (all default-off, no GPU action taken)
+
+| Path | Purpose | Validation |
+|---|---|---|
+| `/tmp/opencode/profile-kernels.py` | Per-kernel CUDA events + `torch.profiler` + SASS for 5 families | `--help`, `--list`, import smoke, gate-off inert |
+| `/tmp/opencode/sass-profile.sh` | Static route/hash/instruction profile | rerun: 10/10 families OK, 4736 OMMA dense |
+| `/tmp/opencode/tools/verify-evidence.py` | Artifact SHA/identity/known-bad-arm verifier | `--self-test` 7/7 |
+| `/tmp/opencode/tools/aggregate-verdict.py` | ABBA aggregation + G1–G5, G6/G7 attestation | `--self-test` 28/28; real smoke HOLD (G5/G6/G7 unproven) |
+| `/tmp/opencode/hicache-screen.sh` | Gated file-backend screen via direct launch | `bash -n`, 5 embedded Python blocks compile, `check` plan |
+| `/tmp/opencode/telemetry-capture.sh` | Independent 1 Hz GPU telemetry, started for cycles 2–3 | CSV written under `ab-night/telemetry-continuous.csv` |
+| `/tmp/opencode/state-rollback-test.py` | G6 long-context/state oracle (in progress) | CPU validation pending |
+| `/tmp/opencode/run-quality-native-exposed.sh` | G6x paired quality with native path active (in progress) | CPU validation pending |
+
+## 3. Post-campaign backlog (blocking promotion, ordered)
+
+1. Finish ABBA ≥3 cycles (A4, then cycles 2–3) and the full GSM8K/MMLU quality
+   suite; apply the unchanged frozen gate. HOLD/REJECT per protocol, no tuning.
+2. Run G6x (native path actually exercised) and the state-rollback oracle.
+   Without both, G6 is vacuous for the path under review (HOLD).
+3. Per-kernel timing + numerics for MoE SwiGLU/finalize, QSA Cake, GDN state,
+   KV traffic and MTP draft; a runtime scale-convention canary (the old 500×
+   alpha error passed `finite:true`), independent per-backend numerics, and
+   real-activation outlier probes.
+4. Close release-package gaps: single-commit gate isolation, static/dynamic
+   native-MMA route for the exact `cd706a1` binary, peak/unique VRAM, queued
+   requests and Mamba slots, explicit `FUSED_FINALIZE=0` in both arms.
+5. Assemble and qualify R01 on U01 pin `0fde0356`: build fresh isolated
+   checkout/venv, add `sm_120a`, retargeted verification output already saved
+   under `/tmp/opencode/u01-verify/results-*`, selective ports G-DENSE/G-KV/
+   G-MOE/G-FI per the atomic group plans. Do **not** duplicate the 11 G-KV
+   members already present, do not reapply #50156/`108c00266f`.
+6. Only then a gated HiCache file-backend screen (`HICACHE_ARM_OK=1`), one arm
+   on `:8001`, ≤2 GiB host pool, separate RSS/NVMe/hit-rate reporting.
+7. After the campaign: apply the parked BetterBench hardening patch in a
+   separate commit and re-verify with the repository test suite.
+
+## 4. Governance boundary
+
+No push, no queue activation, no operator gate, no edits to the active ABBA
+scripts while they are running, no shared-tree clean/checkout, no
+`gpu_validated: true` without a real GPU run. Monitoring hardening was applied
+only as a local commit in `ora2pg-cachyos-infra-setup` (`4cc6047`) with the EDI
+knowledge concept committed locally in `edi-ai-coding` (`ab0899b`); nothing was
+deployed or pushed.
