@@ -61,6 +61,28 @@ decode of 1541.7 t/s is **n=1** and not a reliable measurement.
 no OOM, no queue buildup. These ramp numbers are not comparable to cold
 prefill or BB aggregate.
 
+### Advantage assessment (2026-11-25)
+
+Against the FP8 baseline P0.2c shows **no throughput win**: C1–C4 aggregate
+is +2.2/+1.9/+0.1/−0.7 %, E2E −2.5/−2.2/−0.3/0.0 %, C8 is −2.4 % and
+805 t/s (stretch >1000 not reached). Accuracy is neutral. TTFT p50 is worse.
+The remaining advantages are:
+
+1. **KV/VRAM**: 932288 tokens vs the FP8 baseline's 866496 (+7.6 %) at
+   unchanged quality — more context/concurrency headroom per GPU.
+2. **Regression closure**: cold-prefill recovered from the dense-fixed
+   control's 11864/12096/12750/12734 to 15213/15063/15564/15715 tok/s;
+   the broken dense-NVFP4 arm is usable again. This is recovery, not a net
+   win over the qualified baseline.
+3. **Architecture / prerequisite**: one canonical packed FP4 weight, no
+   persistent FP8/BF16 copies, switch off by default. It is the enabling
+   step for Phase A, MIN-M, native MoE and the upstream ports.
+
+Verdict: P0.2c remains a **candidate and prerequisite, not a promoted
+baseline**. If only agent throughput counts and KV capacity is irrelevant,
+there is currently no reason to promote it. The unexplained 15 min `acc`
+phase and the switches-off control still have to confirm that assessment.
+
 ### Owner metric decision (2026-11-25)
 
 TTFT is a real metric like any other, with **context-dependent weight**: low
