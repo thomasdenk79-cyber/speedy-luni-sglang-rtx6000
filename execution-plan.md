@@ -209,10 +209,12 @@ needs the later MoE/SwiGLU, GDN/state and combined-release work
 
 ## Parallel CPU-only work
 
-- U01 isolated stack: worktree `/tmp/opencode/u01-stack` at pinned
-  `0fde0356`, venv `/tmp/opencode/u01-stack-venv` building the exact
-  torch 2.14.1 / FI 0.7.4 / cutlass-dsl 4.8.0 / kernel 0.4.11 tuple;
-  never in-place, HOLD local `108c00266f` (reapplies rejected #50156).
+- U01 isolated stack **built and verified**: worktree `/tmp/opencode/u01-stack`
+  at pinned `0fde0356`, venv `/tmp/opencode/u01-stack-venv`. Exact tuple
+  torch 2.14.1+cu130 / FI 0.7.4 / cutlass-dsl 4.8.0 / kernel 0.4.11 /
+  tvm-ffi 0.1.11 / cuda-python 13.5; `uv pip check` clean, import smoke OK.
+  Private JIT caches via `/tmp/opencode/u01-env.sh`; never in-place, HOLD local
+  `108c00266f` (reapplies rejected #50156). No GPU run on U01 yet.
 - Port by `patch-groups.md`, presence check per symbol/content, no duplicates.
 - Task cards update-in-place per `/tmp/opencode/handover/task-mapping-20261125.md`.
 
