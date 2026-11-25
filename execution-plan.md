@@ -190,6 +190,25 @@ over baseline and cannot come from the dense P0.2c path alone. It likely
 needs the later MoE/SwiGLU, GDN/state and combined-release work
 (M01–M04, G01/G02, R01). Record as stretch, **not** as a P0.2c gate.
 
+## G-DENSE clean variant (rejected P0.2/P0.2b removed) — prepared
+
+Owner asked whether the questionable early patches can be taken out with the
+chain still working. Answer: functionally yes — the native branch in
+`_wide_m` returns before the FP8 branch, and at pack time the swizzled-scale
+(native) and FP8-cache branches are mutually exclusive (`if`/`elif`). Source
+level it is **not** a pure flag flip: cherry-picking `3d8cc98 7ba3f47 c3a7545
+38169a7` onto the pre-P0.2 base `c7d5a51` conflicts in `nvfp4_dense.py`
+(same `_wide_m`/pack region).
+
+Clean variant built at `cd706a1` in `/tmp/opencode/sglang-donor-nvfp4-clean`
+(cherry-picks `6a0b3cc`, `0c5c344`, `e8dfffc`, `cd706a1`, conflicts resolved
+to keep only the native path). Verified: no `FP8_CACHE_ENV`/`nvfp4_fp8_w`,
+all native flags/backend/MIN-M present, syntax + CPU helper test OK.
+Run worktree `/tmp/opencode/sglang-donor-nvfp4-clean-run` and screen script
+`/tmp/opencode/run-gdense-clean-screen.sh` prepared. Screen pending GPU
+availability; it is not yet measured. If matched to the current candidate,
+the rejected patches are provably inert and can be dropped from release.
+
 ## G-DENSE assembled-group screen — status (2026-11-25)
 
 The last screen `donor-nvfp4-dense-gdense-mingate-20261125T151935Z` ran the
