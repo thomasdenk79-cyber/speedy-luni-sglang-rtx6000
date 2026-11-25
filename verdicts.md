@@ -20,6 +20,7 @@ present", never campaign qualification.
 | `SCREENED` | short diagnostic run, not qualification |
 | `MEASURED` | benchmark suite complete, no campaign verdict |
 | `HOLD-NOT-PROMOTABLE` | current form fails the regression gate, but direction is a prerequisite and not finally rejected |
+| `MEASURED-CANDIDATE` | fixed variant screened clean, full group qualification still pending |
 | `REJECTED` | final negative, do not port (reserved for P0.2/P0.2b, rejected upstream bundles) |
 | `HOLD` | blocked pending isolated build or evidence |
 
@@ -55,8 +56,18 @@ present", never campaign qualification.
   `..._NATIVE` flag was not recognised and native stayed OFF. Evidence:
   `acc` 2m06s, cold-prefill 11996/12112/12811/12889, BB 353…812 — all at
   control level; benchmark identity `engine.cwd` = the old worktree. Harness
-  fixed (`SGLANG_DIR` override honoured); a genuine `38169a7` candidate is
-  running. Do not use this run for any verdict.
+  fixed (`SGLANG_DIR` override honoured). Do not use this run for any verdict.
+- Genuine MIN-M candidate `donor-nvfp4-dense-gdense-mingate-20261125T151935Z`:
+  worktree `38169a7` (identity `engine_sha=38169a7…`, `engine.cwd` verified),
+  canonical NATIVE flag, explicit `b12x`, `MIN_M=1024`. `fail=0`, 17 artifacts,
+  tool status `qualified` — **MEASURED screen, not campaign-qualified**.
+  `acc` **2m03s** (regression removed), accuracy 243/220, KV 932288.
+  Cold-prefill 8/16/32/64K = **15189/15295/15712/15841 tok/s**
+  (+28/+27/+22/+24 % vs its own control). BB medians aggregate
+  350.1/517.5/616.5/692.0/695.6/738.7/776.2/806.1, E2E
+  56.8/38.8/32.4/29.0/28.5/27.1/25.7/24.7 s — parity. Verdict upgraded from
+  `HOLD-NOT-PROMOTABLE` to `MEASURED-CANDIDATE`; promotion still requires full
+  G-DENSE qualification (ABBA ≥3, paired quality, graph/concurrency/no-fallback).
 
 ## Comparison and verdict
 
