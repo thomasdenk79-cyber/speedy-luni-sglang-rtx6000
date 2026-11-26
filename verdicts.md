@@ -678,3 +678,29 @@ Applied to canonical CPU tools (isolated patches, no measured result changed):
   regenerated: HOLD, G1–G4 PASS, G5/G7 HOLD, G6 PASS, 0 missing inputs, with
   explicit c1 telemetry caveat and the all-cycle REJECT caveat (reported, not
   applied — no frozen threshold touched).
+
+### G-KV/QSA-ring port applied in isolated worktree (2026-11-26T08:05Z)
+
+Per Opus decision, the donor pending-ring sizing fix was ported onto the U01
+R01 tree instead of forcing 4 draft tokens. Isolated worktree
+`/tmp/opencode/qsa-ring-worktree` (branch `g-kv-qsa-ring` off f2acac6), commit
+`84cb7ee8955fd7e0c1658913c39a9de911a25578`, 6 files / 29 exact edits:
+`qsa_kv_pool.py` (helper + ctor validation + ring_slots),
+`kv_cache_configurator.py` (compute ring from
+`max_speculative_num_draft_tokens()`), `qsa/metadata.py` (struct field + 2
+builders), `qsa/qsa_indexer.py` (2 pass-throughs), `qsa/graph_metadata.py`
+(RING constexpr incl. draft path), `qwen_sparse_attn_backend.py` (guard + 7
+metadata/slot sites). Canonical `/tmp/opencode/r01-combined` stays clean at
+f2acac6 so chain preconditions p03/p04/p05 still hold; the 6 patched files were
+copied into the launch tree `/tmp/opencode/r01-run/python` (HEAD unchanged,
+f2acac6, explicit dirty working copy) using the exact worktree bytes.
+
+CPU evidence: `/tmp/opencode/qsa-ring-selftest.py` 10/10 PASS both against the
+worktree and the launch tree (`/tmp/opencode/qsa-ring-selftest.json`); proves
+ring(4,16)=20, no aliasing for D=1..32, collision-free pending slots for all
+20 start positions at D=16, group read-back round-trip, guard accepts 16/17
+and rejects 18, negative control ring=4 aliases. All changed files
+`py_compile` clean. Launch plan rc=0, effective 15/16 draft tokens,
+mem_fraction=0.96, PYTHONPATH=r01-run/python. Gated R01 chain armed and
+running with the qualified 16-token config; G7 remains HOLD until its result
+is read from the real chain summary.
