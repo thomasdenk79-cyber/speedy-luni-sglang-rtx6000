@@ -759,3 +759,18 @@ Plan rc=0. No engine source, pin, gate or threshold change. If this still
 OOMs, stop tuning: the remaining gap is an engine memory-accounting
 incompatibility (U01 charges draft weights + Mamba reserve into the same
 static budget) and needs an owner decision, not another launch flag.
+
+### R01 combined arm stopped — real memory-accounting blocker (2026-11-26T09:30Z)
+
+Six gated attempts all passed 11/11 CPU preconditions and the per-kernel GPU
+smoke. After porting the QSA ring fix, the arm got past QSA but hit, in order:
+FI 0.7.4 autotune hang, CUDA-graph OOM at 0.96, pool-guard failure at 0.92,
+prefill-graph OOM at 0.95, and draft/decode-graph OOM at 0.95 with prefill cap.
+No launch-only mem fraction satisfies both U01's pool guard (needs >=~0.95
+because draft weights and ~10.4 GB Mamba reserve share the static budget) and
+CUDA-graph capture (needs several GB free). Decision: stop tuning, G7 HOLD.
+Owner must choose between porting donor memory accounting or accepting a
+separate non-comparable reduced-graph config with its own control run. Full
+evidence table: `/tmp/opencode/r01-final-blocker.md`. Final report regenerated:
+HOLD, G1–G4 PASS, G5 HOLD, G6 PASS, G7 HOLD, 0 missing inputs, G7 reading the
+real `chain=HOLD arm=FAIL`. GPU 18 MiB, all three ports free, NO_FALLBACK held.
