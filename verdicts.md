@@ -350,3 +350,24 @@ This is the 2319-item G6 suite, not the 250-item screen. The chain has
 switched to B (`f9bf31a`, evidence root `donor-quality-baseline-20261126T041033Z`)
 and will run the paired frozen gate plus the external coverage precondition.
 No verdict is issued until both arms and the paired audit exist.
+
+### Gated-chain review fixes applied (2026-11-26T04:20Z)
+
+Two independent reviews returned G6x `NEEDS_FIX` (integration gap only) and
+R01 `SAFE_TO_RUN_AFTER_GATES` (two non-blocking findings). Applied, all CPU-only:
+
+- `run-g6x-chain.sh`: after state-rollback step, copy the chain's
+  `sidecar-g6x.json` and `state-rollback-evidence-g6x-a.json` to the exact paths
+  the final-report generator consumes. `quality-gate-final.txt` is deliberately
+  **not** copied — it must come from the frozen G6 gate on the quality suite,
+  never from the G6x harness gate.
+- `run-r01-chain.sh`: (a) forbidden-item raw scans are now case-insensitive
+  (`git grep -i`, `grep -qiE`, `grep -rIniE`) so `108C00266F` / `gpu_validated = True`
+  cannot evade them; AST validator stays authoritative. (b) after the gated
+  kernel-smoke PASS, copy its JSON to `/tmp/opencode/review-kernels/final-run.json`
+  so the report's `kernel_run_json` input is real evidence, not fabricated.
+
+No threshold, frozen file, pin, live arm or gate was changed. Re-validation:
+`bash -n` rc=0 both; `check` rc=0, empty stderr, toplevel IDENTICAL both;
+ungated `run` rc=2 with the exact refusal messages. Both chains remain parked
+until `quality suite COMPLETE` and their own armed gates are set.
