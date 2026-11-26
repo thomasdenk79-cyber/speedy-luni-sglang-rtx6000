@@ -613,3 +613,17 @@ flashinfer 0.7.4. Both lines are now `export PYTHONPATH="$REPO/python"`
 (only in `/tmp/opencode/r01-run`; the OEA/vtoea branch is untouched and OEA is
 off). Verified `bash -n`, `hb-checkpoint plan nvidia` rc=0, plan PYTHONPATH
 `/tmp/opencode/r01-run/python`, no unsupported flags. NO_FALLBACK held.
+
+### R01 arm: U01 counts draft weights; display reserve removed (2026-11-26T06:45Z)
+
+Fifth gated attempt finally loaded the model and all shards, then failed in
+KV pool sizing: `Loaded weights leave no GPU memory for the KV cache under
+--mem-fraction-static=0.886778242678` (U01's configurator now charges draft
+weights and Mamba reservation against the same budget). The donor-derived
+effective fraction came from `0.96 - DISPLAY_RESERVE_GB(7)/95.6`. The GPU is
+headless/idle (18 MiB used), so the isolated launch registry now sets
+`DISPLAY_RESERVE_GB=0`, giving effective `--mem-fraction-static=0.96` in both
+argv positions. Verified via `hb-checkpoint plan nvidia` rc=0. NO_FALLBACK
+held. Caveat to record in the final report: R01 launch config differs from
+the A/B arms in mem_fraction, so R01 performance numbers are not directly
+comparable to the ABBA arms; correctness/kernel evidence still is.
