@@ -723,3 +723,16 @@ to `/tmp/opencode/r01-run/serve-local.sh` (supported by the pinned server help;
 no engine source, pin, gate or threshold change). This brings R01 closer to
 the A/B arms, whose autotune was effectively a no-op. Plan rc=0, 15/16 draft
 tokens, mem 0.96. Gated rerun armed; G7 still HOLD until a real PASS.
+
+### R01 arm: CUDA-graph OOM at mem_fraction 0.96 -> isolated 0.92 (2026-11-26T09:10Z)
+
+With autotune disabled the arm loaded weights, sized pools, passed QSA init and
+warmup, then OOMed during `init_cuda_graphs`:
+`Tried to allocate 840.00 MiB; 111.81 MiB free; process 94.80 GiB in use`
+(log `r01-qual-20261126T074944Z`). No process survived; GPU back to 18 MiB.
+Isolated registry now sets `WA_MEM_FRACTION=0.92` and `MEM_FRACTION=0.92` so
+both argv positions agree; `hb-checkpoint plan nvidia` rc=0. This is a launch
+config only: no engine source, pin, gate or threshold change. KV capacity is
+lower than the 0.96 arm, so any R01 performance number remains non-comparable
+to the A/B arms; correctness/kernel evidence is unaffected. G7 HOLD until a
+real chain PASS is read.
