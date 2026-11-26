@@ -172,3 +172,31 @@ in `/tmp/opencode/hicache-screen.sh` (still gated, still OFF by default):
 
 Read-only revalidation after the fixes: `bash -n` rc=0, `check` rc=0, ungated
 run rc=2 with the refusal message. No GPU, port, server or campaign was touched.
+
+## 7. Reload-under-pressure test (PREPARED design, not executed)
+
+Owner clarification (2026-11-26): plain radix-cache eviction is a tail case
+because the device pool is 932,288 tokens while agent sessions are typically
+100k-500k tokens and capacity is planned for the median. The meaningful
+eviction/reload test belongs here, to HiCache (device -> host -> file), where
+reload quality under pressure is the actual risk.
+
+Test scenario (design only, keep `HICACHE_ARM_OK=1` OFF until owner approval):
+- **Tail, not median:** concurrent sessions sized 100k-500k tokens (4-15 agents);
+  specifically two large architect sessions near the device limit at the same
+  time, so device capacity is genuinely exceeded and tiering must engage.
+- **Same prompts/seed/thermal** for candidate and FP8 comparator; ABBA >=3;
+  one arm at a time on :8001; NO_FALLBACK; no `:8002`/`:30000`.
+- **Signals to capture:** `/metrics` `sglang:cached_tokens_total{cache_source=...}`
+  per tier, `sglang:evicted_tokens_total`, `sglang:prefill_effective_tokens_total`
+  by mode, host-RSS and file-backend directory size, plus TTFT/ITL/decode/E2E
+  and exact text/token equality on reload probes.
+- **Fail-closed criteria:** reload must be observed (positive tier-hit signal),
+  outputs must match the cold reference, and no OOM/NaN/corruption/hidden
+  fallback is allowed. No threshold is invented here; existing frozen gates
+  and acceptance rules apply unchanged.
+- **Host-RAM limit still applies:** marginal fit at `FLASH_NEXT_HICACHE_GB=2`;
+  always watch RSS before running this design.
+
+This section does not activate HiCache, alter the direct-launch path, or issue
+any operator gate. It only records what the future gated screen must prove.
