@@ -747,3 +747,15 @@ capture headroom. Narrowed the launch-only fraction to 0.95 (slack ~4.75 GB,
 ~0.95 GB more free memory than 0.96); plan rc=0, both argv values 0.95.
 No engine source, pin, gate or threshold change. G7 remains HOLD pending the
 real chain summary.
+
+### R01 prefill CUDA-graph OOM at 0.95 -> cap prefill graph at 2048 (2026-11-26T09:25Z)
+
+0.95 passed pool sizing but OOMed in `capture_prefill_graph` (torch allocator
+internal assert, `cudaErrorMemoryAllocation`). The qualified A arm had ~7.6 GB
+free at capture, R01 has ~1-2 GB. Added launch-only
+`--cuda-graph-max-bs-prefill 2048` (supported by pinned help; error hint
+recommended the same), keeping mem 0.95, FI autotune off, 15/16 draft tokens.
+Plan rc=0. No engine source, pin, gate or threshold change. If this still
+OOMs, stop tuning: the remaining gap is an engine memory-accounting
+incompatibility (U01 charges draft weights + Mamba reserve into the same
+static budget) and needs an owner decision, not another launch flag.
