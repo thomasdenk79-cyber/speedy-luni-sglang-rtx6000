@@ -383,3 +383,18 @@ ABBA campaign. Live pin therefore stays `d00ad5e` through all GPU arms and is
 revisited only after the final report is generated. Frozen tool sha
 `38992a77017269b19026a1215edf139ab2b495bd` belongs to `luni-base/scripts/bench/bench.sh`,
 not to BetterBench; the pin change cannot retroactively alter it.
+
+### Final-sequence review fix (2026-11-26T04:30Z)
+
+Independent review of `/tmp/opencode/run-final-sequence.sh` + `stop-arm-safe.sh`
+returned NEEDS_FIX with one HIGH, fail-closed blocker: the orchestrator
+required `:8001` to be free before G6x, but the quality suite deliberately
+leaves arm B listening there and `run-g6x-chain.sh` G8 *requires* a live arm on
+`:8001` for evidence resolution. Both conditions could never hold together.
+Fixed: only `:8002`/`:30000` are checked at that stage; G6x owns `:8001`, and
+R01 is independently gated by the kernel-smoke port preflight after the
+explicit stop. Also applied the low-risk residuals: idle-stop busy-guard now
+covers the quality/report tools, zombie leaders count as exited, and the
+orchestrator refuses unless the post-quality log shows `rc=0` for the frozen
+gate, the coverage precondition and the paired audit. No script was armed;
+`bash -n`/check/ungated revalidation all green.
