@@ -305,3 +305,25 @@ Revalidation after fixes: `bash -n` rc=0 on both shell scripts, HiCache `check`
 rc=0 (modes include `acc`), ungated run rc=2, robustness scan rc=0 with explicit
 `cycles_seen`, precondition/scan `py_compile` clean. No arm or gate result was
 retroactively changed by these harness fixes.
+
+### ABBA campaign complete — final paired performance verdict (2026-11-26T03:59Z)
+
+All three ABBA cycles finished, every arm `fail=0` with 17 SHA-verified
+artifacts; final c3 arms B3/A4 re-verified PASS with the correct engine SHAs
+(`f9bf31a…` / `cd706a1…`) and cwd. `aggregate-verdict.py --cycles c2,c3`:
+
+| Cycles | G1 | G2 | G3 | G4 | G5 | G6 | G7 | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| c2+c3 (c1 excluded) | PASS | PASS | PASS | PASS | HOLD | HOLD | HOLD | **HOLD** |
+
+`cycles_seen=[c1,c2,c3]`, `cycles_excluded=[c1]`, `SUBSET-VERDICT` recorded in
+Markdown and JSON. Thermal parity: c1 `A_THERMALLY_CONFOUNDED` (A 22 cap /
+B 0), c2 `BOTH_CONSTRAINED` (94/180), c3 `BOTH_CONSTRAINED` (63/163). The
+exclusion is the protocol's "same thermal" precondition, not threshold tuning.
+Robustness scan over all 13 recorded arms: 0 OOM/NaN/corruption/hidden-fallback
+/assertion signatures, no forbidden identity tokens.
+
+HOLD is correct here: G5 native-MMA proof, G6 paired quality, G6x native-exposed
+quality, state rollback, per-kernel numerics and R01 combined GPU qualification
+are still outstanding. The full quality suite started automatically on A
+(pid 791004, `cd706a1…`) after the campaign marker; no GPU action by me.
