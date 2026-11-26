@@ -398,3 +398,19 @@ covers the quality/report tools, zombie leaders count as exited, and the
 orchestrator refuses unless the post-quality log shows `rc=0` for the frozen
 gate, the coverage precondition and the paired audit. No script was armed;
 `bash -n`/check/ungated revalidation all green.
+
+### Full G6 quality suite COMPLETE — PASS (2026-11-26T04:30Z)
+
+`full-quality-after-abba.sh` finished with `quality suite COMPLETE`. A =
+`cd706a1` GSM8K **1254/1319 = 95.07 %**, MMLU **864/1000 = 86.40 %**; B =
+`f9bf31a` GSM8K **1262/1319 = 95.68 %**, MMLU **855/1000 = 85.50 %**.
+Fail-closed coverage precondition PASS (both arms exactly 1319/1000, identical
+raw item keys, boolean `ok`). Unchanged frozen gate `b5c7e463a5ba4c16`:
+GSM8K delta −0.61 pp, McNemar 0.185, boot95 lo −1.36 pp → PASS; MMLU delta
++0.90 pp, McNemar 1.000 (harmful-direction 0.188), boot95 lo −0.30 pp → PASS;
+**G6 overall PASS**. No threshold was tuned. Independent paired audit
+(`paired-quality-audit.py`) mirrors the frozen statistics and additionally
+resolves the equal-ish totals into item flips: GSM8K 10 cand-only / 18
+base-only (net −8), MMLU 23 cand-only / 14 base-only (net +9), both PASS.
+Artifacts: `quality-gate-final.txt`, `quality-precondition-final.txt`,
+`paired-quality-audit-final.json`, `post-quality.log`.
