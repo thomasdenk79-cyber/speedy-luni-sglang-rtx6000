@@ -523,3 +523,21 @@ The genuine reload-under-pressure test is a **HiCache** concern (device -> host
 limit at once. It belongs in the HiCache PREPARED package and must stay
 gated by `HICACHE_ARM_OK=1` plus explicit owner approval. HiCache is NOT
 activated by this decision.
+
+### Stage order confirmed by owner (2026-11-26T06:08Z)
+
+1. **First:** qualify/harden the NVFP4 kernels, numerics and performance with
+   **no KV-cache pressure**, and derive a clean statement from that. Current
+   status: G1 PASS 4/4, G2 16/16, G3 8/8, G4 8/8, G6 full paired quality PASS
+   (c2+c3 subset; c1 thermally excluded); no OOM/NaN/corruption in 13 arms.
+   Remaining for this stage: gated per-kernel GPU smoke + R01 combined arm
+   (one at a time, NO_FALLBACK), then the final report.
+2. **Separate, later:** HiCache and NIXL are the KV-pressure tests — device ->
+   host -> storage reload under the tail load of several 100k-500k sessions.
+   They build on NVFP4 support but are independent tests. HiCache stays
+   PREPARED (`HICACHE_ARM_OK=1` OFF, no activation, no queue changes).
+
+No radix eviction stress rerun is armed. `make_text` in the rollback oracle
+was changed from O(n^2) re-summing to a running total with 3 byte-identical
+determinism fixtures (41/41 self-tests); this is a CPU-only speedup, no
+threshold/verdict change.
