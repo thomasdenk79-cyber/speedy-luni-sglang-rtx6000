@@ -371,3 +371,15 @@ No threshold, frozen file, pin, live arm or gate was changed. Re-validation:
 `bash -n` rc=0 both; `check` rc=0, empty stderr, toplevel IDENTICAL both;
 ungated `run` rc=2 with the exact refusal messages. Both chains remain parked
 until `quality suite COMPLETE` and their own armed gates are set.
+
+### BetterBench activation scope correction (2026-11-26T04:24Z)
+
+Independent audit confirmed `SAFE_TO_ACTIVATE_AFTER_EVIDENCE` for the isolated
+hardening commit `eac8ca3`, but "evidence final" now explicitly includes the
+**G6x and R01 qualification arms**, not only ABBA + full quality. Both chains
+still run `bench.sh` for their benchmark levels; switching the installed
+BetterBench tool earlier would make their numbers incomparable with the frozen
+ABBA campaign. Live pin therefore stays `d00ad5e` through all GPU arms and is
+revisited only after the final report is generated. Frozen tool sha
+`38992a77017269b19026a1215edf139ab2b495bd` belongs to `luni-base/scripts/bench/bench.sh`,
+not to BetterBench; the pin change cannot retroactively alter it.
