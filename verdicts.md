@@ -279,3 +279,29 @@ invented ratio threshold. `state-rollback-test.py` requires a positive
 eviction signal, records `cached_tokens` on rollback probes, and can enforce
 engine SHA / native flags (`--expect-engine-sha`, `--expect-native-flag`);
 self-test **33/33**. G6x check PLAN rc=0; frozen gate SHA `b5c7e463…` intact.
+
+### Final script audit — false PASS/FAIL removed (2026-11-26T03:21Z)
+
+A last CPU-only review found and I fixed four defects in the newly written
+scripts (thresholds/frozen files untouched):
+
+- `hicache-screen.sh`: `server_pid` was never assigned from `local_pid`, so the
+  EXIT trap's rollback was dead code (an armed failure could leave an
+  experimental server on :8001). Fixed; the trap now stops the `setsid`
+  process group on failure and leaves the server up only on success.
+- `hicache-screen.sh`: default `MODES` omitted `acc`, while the new acc-losslessness
+  check requires `acc.jsonl` → guaranteed false FAIL. `acc` added.
+- `robustness-scan.py`: an empty evidence root produced a vacuous
+  `NO_FAILURE_SIGNATURE` with rc=0, and `NO_FALLBACK=1` on a line suppressed a
+  real "fallback to fp8" finding. Fixed: all three cycles must be seen and hits
+  are never suppressed by a benign token. Re-scan: 12 arms, c1/c2/c3 seen,
+  0 failure signatures.
+- `full-quality-after-abba.sh`: now asserts the post-switch server cwd contains
+  `lkg-base` before scoring B, so B cannot be scored on the A engine.
+- `quality-precondition.py`: item IDs now use the raw key, matching the frozen
+  gate exactly (`"0"`≠`0`), instead of `int()` coercion.
+
+Revalidation after fixes: `bash -n` rc=0 on both shell scripts, HiCache `check`
+rc=0 (modes include `acc`), ungated run rc=2, robustness scan rc=0 with explicit
+`cycles_seen`, precondition/scan `py_compile` clean. No arm or gate result was
+retroactively changed by these harness fixes.
