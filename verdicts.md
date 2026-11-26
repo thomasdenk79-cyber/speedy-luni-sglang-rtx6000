@@ -575,3 +575,16 @@ now points at the exact source-locked absolute asset
 identical in all donor arms). `hb-checkpoint plan nvidia` re-verified rc=0 and
 the generated argv carries the absolute token map. No engine code, pin, gate
 or threshold changed.
+
+### R01 arm: launcher shims carried two donor-only flags (2026-11-26T06:20Z)
+
+Second gated attempt reached the engine launch but `server.py` refused
+`--gdn-mtp-cache-mode none` and `--qwen4_exp_dense_fp8 ...`. Static check:
+`U01 server.py serve --help` has neither flag (the R01 combined tree has no
+`gdn_mtp_cache_mode` / `qwen4_exp_dense_fp8` implementation); they exist only
+in the newer donor launcher tree. NO_FALLBACK held again. Minimal config fix,
+**only in the isolated launch tree** `/tmp/opencode/r01-run`: removed those two
+donor-only flags from `serve-local.sh:77` and `serve-fast.sh:384`; no engine
+source, pin, gate or threshold changed. Re-verified `bash -n` on both shims,
+`hb-checkpoint plan nvidia` rc=0, and all planned flags now resolve in
+`server.py serve --help` (`--tp` is an accepted prefix of `--tp-size`).
