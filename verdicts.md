@@ -250,3 +250,32 @@ Read-only robustness scan (`/tmp/opencode/robustness-scan.py`) over all 12
 recorded ABBA arm roots found 0 OOM/NaN/corruption/hidden-fallback/assertion
 signatures and 0 forbidden identity tokens (`NO_FAILURE_SIGNATURE`). This is a
 static log scan, not a numerical proof; it will be re-run after cycle 3 closes.
+
+### Frozen-gate implementation hardening complete (2026-11-26T03:15Z)
+
+Independent audit + coder fixes, all CPU-only, thresholds and directions
+untouched. `aggregate-verdict.py` self-test now **66/66** (was 32/32):
+
+- ABBA >=3 is enforced on cycles **seen** (not on the `--cycles` subset, so a
+  legitimate thermal exclusion of c1 cannot make qualification impossible);
+  every included cycle needs 4/4 A1/B2/B3/A4 slots; attestation cannot
+  override either. Missing cycles hard-HOLD with `INSUFFICIENT_ABBA`; genuine
+  gate failures still REJECT.
+- G5 robustness now includes incomplete/failed candidate arms (an OOM in A4
+  fails G5); `ok`/`requests` must be strict integers; G1 requires `cold_n>0`.
+- Markdown now shows `cycles_seen`, `cycles_excluded`, the raw `--cycles`
+  filter and a `SUBSET-VERDICT` marker; no silent cherry-picking.
+- Exact-boundary self-tests added for −2% cold, ±2% aggregate, +2% wall,
+  −3% decode and +5% TTFT/ITL.
+
+Real `--cycles c2` re-aggregation over c1/c2/c3 evidence: seen `c1,c2,c3`,
+excluded `c1,c3`, **G1/G2/G3/G4 PASS**, G5/G6/G7 HOLD → verdict HOLD. This is
+still a subset verdict; c3 will be re-aggregated after A4 completes.
+
+Also fixed: `run-quality-native-exposed.sh` now creates `/tmp/opencode/g6x-runs`
+before `mktemp` (armed runs previously died); G6x sidecar records A/B `acc`
+wall time, native packed-log counts and explicit `hold_reasons` with no
+invented ratio threshold. `state-rollback-test.py` requires a positive
+eviction signal, records `cached_tokens` on rollback probes, and can enforce
+engine SHA / native flags (`--expect-engine-sha`, `--expect-native-flag`);
+self-test **33/33**. G6x check PLAN rc=0; frozen gate SHA `b5c7e463…` intact.
