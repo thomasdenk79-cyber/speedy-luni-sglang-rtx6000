@@ -627,3 +627,20 @@ argv positions. Verified via `hb-checkpoint plan nvidia` rc=0. NO_FALLBACK
 held. Caveat to record in the final report: R01 launch config differs from
 the A/B arms in mem_fraction, so R01 performance numbers are not directly
 comparable to the ABBA arms; correctness/kernel evidence still is.
+
+### R01 arm: hard QSA/MTP architecture conflict — stop retrying (2026-11-26T07:00Z)
+
+Sixth gated attempt passed all preconditions and the kernel smoke, loaded all
+shards, passed memory sizing, then failed in warmup:
+`NotImplementedError: Qwen QSA requires speculative_num_draft_tokens <= the
+QSA compress ratio (4): ... got 16`
+(`qwen_sparse_attn_backend.py:481`). The qualified A/B arms use
+`--speculative-num-draft-tokens 16 --speculative-num-steps 15`; the U01 pin's
+QSA ring keys by `position % ratio` and cannot serve a 16-token verify window.
+There is no U01 server flag for the compress ratio (it comes from the model
+config, default 4). Forcing 4 draft tokens would change MTP depth and decode
+behaviour, making R01 non-comparable to A/B — that is not an honest
+qualification. **Decision: stop retrying.** G7 remains HOLD/UNPROVEN, not a
+FAIL of the NVFP4 kernels and not a REJECT of stage 1. Step (a) per-kernel GPU
+smoke is PASS and is the valid stage-1 kernel statement. The architecture
+conflict is escalated to the owner-directed Opus 5.5 master review.
