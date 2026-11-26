@@ -327,3 +327,17 @@ HOLD is correct here: G5 native-MMA proof, G6 paired quality, G6x native-exposed
 quality, state rollback, per-kernel numerics and R01 combined GPU qualification
 are still outstanding. The full quality suite started automatically on A
 (pid 791004, `cd706a1…`) after the campaign marker; no GPU action by me.
+
+### Frozen gate key-case gap — external precondition required (2026-11-26T04:05Z)
+
+`quality_gate.py` freezes `EXPECT_N = {"GSM8K": 1319, "MMLU": 1000}`, but
+`acc-kv.py` writes task names lowercase (`gsm8k`, `mmlu`). Its coverage check
+`t not in expect_n` is therefore always true and the frozen gate does **not**
+enforce item counts or task presence by itself. This is exactly the vacuous
+PASS risk flagged by the gate audit (H3/M3). Since the gate hash is frozen, the
+fix lives outside it: `/tmp/opencode/quality-precondition.py` enforces
+`{gsm8k:1319, mmlu:1000}`, identical raw item keys and boolean `ok` before the
+gate verdict is trusted. Additionally `/tmp/opencode/paired-quality-audit.py`
+(self-test PASS) independently mirrors the frozen statistics and reports paired
+flips, which equal totals can hide. Neither tool edits the frozen gate or any
+threshold.
