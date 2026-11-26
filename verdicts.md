@@ -458,3 +458,15 @@ saved evidence:
    the target prefix survived (`after_evict` device-hit delta 22656 = full
    hit) and the rollback path was genuinely not exercised. This remains HOLD
    and must not be reported as proven. No threshold or frozen text changed.
+
+### Final-report mapping correction for vacuous rollback (2026-11-26T05:45Z)
+
+`generate-final-report.py` mapped any `rollback.summary.verdict == FAIL` to a
+G7 FAIL and therefore a campaign REJECT. That conflates a genuine output
+mismatch with the oracle's fail-closed refusal on an unexercised cache path.
+The generator (not the frozen gate) now maps `FAIL` to HOLD when every
+comparison has `details.equal == true` and its only issues are
+`cached_path_not_exercised` / `rollback_path_not_exercised`, with an explicit
+"unproven, not a defect" note. Self-test 4/4 still PASS; the real-evidence
+report now reads verdict **HOLD** (G1–G4 PASS, G6 PASS, G5/G7 HOLD /
+MISSING-EVIDENCE), never a false REJECT and never a false QUALIFIED.
