@@ -487,3 +487,18 @@ frozen gate changed. **G5 remains HOLD** because F-2 is unresolved: the
 `evict_recompute` evictors never displace the cached prefix (cache still had
 ~705k free tokens) and `after_evict` was a ~99.7-99.9% hit. A separate CPU-only
 design review is in progress before any further GPU rerun.
+
+### Eviction probe design review — conditional one-shot rerun (2026-11-26T06:00Z)
+
+CPU-only design review (`/tmp/opencode/rollback-eviction-work/FINDINGS.md`) shows
+the KV pool is 932,288 tokens and the old `--evictors 3` added only 68k/136k/271k
+fresh tokens, far below the 910k/887k/842k needed to displace the cached prefix
+under LRU. The `L131072` comparison was a **vacuous PASS** (90,368/90,394 cached
+tokens); adding the metric fallback alone does not remove it because the exact
+full-hit guard misses by 17-53 tokens. A patched copy adds a 95% near-full guard
+and case-level evictor evidence (42/42 self-tests, CPU replay kills all three
+vacuous hits). G5 stays HOLD on existing evidence. Prepared
+`/tmp/opencode/rerun-rollback-eviction.sh` (gate `ROLLBACK_EVICT_OK=1`, one shot,
+`--evictors 6 --evictor-tokens 250000`, ~1.0M fresh tokens/case, 900 s timeout,
+no retry). If it does not yield all three cold recomputes plus 15/15 matches,
+stop tuning and proceed to R01 with G5 still HOLD.
