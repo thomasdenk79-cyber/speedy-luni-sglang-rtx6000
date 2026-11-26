@@ -541,3 +541,21 @@ No radix eviction stress rerun is armed. `make_text` in the rollback oracle
 was changed from O(n^2) re-summing to a running total with 3 byte-identical
 determinism fixtures (41/41 self-tests); this is a CPU-only speedup, no
 threshold/verdict change.
+
+### State-rollback re-run with cache-hit metric fix (2026-11-26T06:08Z)
+
+One read-only re-run on the live A arm returned **12/15 PASS, verdict FAIL**
+(`/tmp/opencode/state-rollback-rerun-metricsfix.json`). Three failures are
+`compact_vs_cold` in `L32768/L65536/L131072-compact_fork`: the cold and cached
+answers are free-form paraphrases of the same "no content to summarize"
+answer, with no corruption/NaN, no usage problem and all deterministic probes
+(warm `391`, fork `25`, refill `72`) exactly equal. The three `evict_recompute`
+comparisons report PASS but remain **vacuous**: `after_evict` cached-token
+counts are 22656/45248/90368 vs prompts 22673/45301/90394, i.e. ~99.9 % hits
+that miss the exact full-hit guard by 17/53/26 tokens; the positive
+`kv_evictable_tokens` deltas are cache insertion, not eviction of the target.
+G5 stays **HOLD** (unproven). The final-report generator maps this raw FAIL to
+HOLD only when failures are exclusively free-form compaction paraphrases and
+all deterministic probes pass (self-test 5/5); the raw FAIL stays visible in
+section 8 and no frozen gate/threshold changed. Per owner stage order, KV
+pressure/reload is now a separate HiCache/NIXL stage.
