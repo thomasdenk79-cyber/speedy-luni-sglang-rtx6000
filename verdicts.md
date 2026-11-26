@@ -222,7 +222,8 @@ After the fix:
 
 Cycle 1's G3 deltas are +7.1…+19.4 % and A4 had 22 SW Power Cap samples at
 92.9 °C with B arms unrecorded; cycle 2 had comparable caps in both arms
-(A 94 / B 91) and TTFT deltas of only +2.29/+1.75/+1.02/+0.07 %. This supports
+(A 94 / B 180 after a day-boundary fix in `thermal-parity.py`) and TTFT deltas
+of only +2.29/+1.75/+1.02/+0.07 %. This supports
 the thermal-confound interpretation, **not** a code regression, and also shows
 why cycle 1 must not silently set the final verdict. The protocol requires
 "same prompts/seed/thermal"; `aggregate-verdict.py --cycles c2,c3` now makes
