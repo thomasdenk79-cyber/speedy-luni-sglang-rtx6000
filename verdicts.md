@@ -559,3 +559,19 @@ HOLD only when failures are exclusively free-form compaction paraphrases and
 all deterministic probes pass (self-test 5/5); the raw FAIL stays visible in
 section 8 and no frozen gate/threshold changed. Per owner stage order, KV
 pressure/reload is now a separate HiCache/NIXL stage.
+
+### R01 chain step (a) PASS; step (b) blocked by missing tokenmap asset (2026-11-26T06:12Z)
+
+Gated R01 chain: all 11 CPU preconditions PASS, step (a) per-kernel GPU smoke
+**PASS** (`status=PASS, qualifying=true`, `dense_native_fp4`,
+`kv_gather_dequant`, `nvfp4_moe_swiglu` all ok). Step (b) combined arm FAILED
+before launch: `serve-fast.sh` rejected the relative asset
+`tokenmaps/public_49152.pt` because the isolated launch tree `/tmp/opencode/r01-run`
+has no `tokenmaps/` directory. NO_FALLBACK held: no restore, no debug relaunch.
+Minimal config-only fix: `/tmp/opencode/r01-run/registry.json` `launch.TOKEN_MAP`
+now points at the exact source-locked absolute asset
+`/tmp/opencode/sglang-donor-nvfp4-run/tokenmaps/public_49152.pt`
+(sha256 `48164e62467c0be4ff4ea3ef2c18685d3bff5af1fecc4809a8690f5d362dae5d`,
+identical in all donor arms). `hb-checkpoint plan nvidia` re-verified rc=0 and
+the generated argv carries the absolute token map. No engine code, pin, gate
+or threshold changed.
