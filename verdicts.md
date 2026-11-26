@@ -644,3 +644,37 @@ qualification. **Decision: stop retrying.** G7 remains HOLD/UNPROVEN, not a
 FAIL of the NVFP4 kernels and not a REJECT of stage 1. Step (a) per-kernel GPU
 smoke is PASS and is the valid stage-1 kernel statement. The architecture
 conflict is escalated to the owner-directed Opus 5.5 master review.
+
+### Owner-directed Opus 5.5 master mega review (2026-11-26T07:50Z)
+
+Artifacts: `/tmp/opencode/mega-review/FINDINGS.md`, `ARCHITECTURE.md`,
+`recheck-c23.json`, `recheck-all.json`, `fixes/*`. CPU-only, no helpers used,
+no GPU/server/port access, no push, no gate/threshold/pin change.
+
+Findings: F1 critical — c1 B arms and A1 have no telemetry; the old thermal tool
+treated missing values as 0 cap samples and labelled c1 `A_THERMALLY_CONFOUNDED`.
+F2 high — G3 PASS is valid only for c2+c3; recomputing all cycles gives REJECT
+(G3 FAIL, TTFT +11.9..+19.4 % vs 5 %). F3/F4 high — G7 previously relied on a
+static assembly check and never read the real R01 chain summary (chain=HOLD,
+arm=FAIL); G6x/rollback sidecars from cd706a1 were also counted for R01.
+F5–F7 medium — kernel smoke tolerance, KV exactly on threshold, native GEMM
+proof by construction only. F8 — G6 recounted from raw JSONL and confirmed:
+GSM8K A 1254 / B 1262 of 1319, MMLU A 864 / B 855 of 1000; G6x 1260/1253 and
+863/860.
+
+Architecture decision: port the donor QSA pending-ring sizing onto U01
+(`get_qsa_pending_ring_size`, ring = ratio*(ceil(D/r)+1) = 20 for D=16/r=4).
+Forcing D=4 is diagnostic only and non-comparable; permanent HOLD is not
+justified. G7 stays HOLD until the port is applied and checked in a released
+GPU window.
+
+Applied to canonical CPU tools (isolated patches, no measured result changed):
+- `thermal-parity.py`: new `TELEMETRY_INCOMPLETE` state for arms with no
+  samples; original reproduces `thermal-final.md` exactly; regenerated
+  `thermal-fixed.json/.md` now shows c1=`TELEMETRY_INCOMPLETE`.
+- `generate-final-report.py`: G7 now requires the real R01 combined-arm chain
+  summary (`chain=PASS` and `arm=PASS`); static assembly is labelled as such.
+  Self-test 5/5 after adding a synthetic all-PASS chain fixture. Final report
+  regenerated: HOLD, G1–G4 PASS, G5/G7 HOLD, G6 PASS, 0 missing inputs, with
+  explicit c1 telemetry caveat and the all-cycle REJECT caveat (reported, not
+  applied — no frozen threshold touched).
