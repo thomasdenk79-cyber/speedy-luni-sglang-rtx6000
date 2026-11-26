@@ -470,3 +470,20 @@ comparison has `details.equal == true` and its only issues are
 "unproven, not a defect" note. Self-test 4/4 still PASS; the real-evidence
 report now reads verdict **HOLD** (G1–G4 PASS, G6 PASS, G5/G7 HOLD /
 MISSING-EVIDENCE), never a false REJECT and never a false QUALIFIED.
+
+### Rollback oracle hardening + chain self-test count (2026-11-26T05:50Z)
+
+Independent review (`/tmp/opencode/review-rollback-fix/FINDINGS.md`) confirmed the
+metric fallback is clean, fail-closed and safe to re-run, but flagged two gaps:
+the new fixtures had no synthetic coverage and the prometheus hit was not fed
+into the eviction guard. Both are fixed in `state-rollback-test.py`: `bool`
+values and sub-1 deltas are rejected, `eviction_exercised()` accepts a resolved
+`cached_override` so a metric-derived full hit can never be labelled a cold
+recompute, and 5 new fixtures cover positive/zero/negative/usage-precedence/
+full-hit cases. Self-tests now **38/38** (was 33/33). `run-g6x-chain.sh` keeps
+the >=33 floor and zero-failed requirement but no longer pins the exact count,
+so added regression fixtures do not fail the chain gate; no threshold or
+frozen gate changed. **G5 remains HOLD** because F-2 is unresolved: the
+`evict_recompute` evictors never displace the cached prefix (cache still had
+~705k free tokens) and `after_evict` was a ~99.7-99.9% hit. A separate CPU-only
+design review is in progress before any further GPU rerun.
