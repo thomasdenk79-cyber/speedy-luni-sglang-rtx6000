@@ -588,3 +588,18 @@ donor-only flags from `serve-local.sh:77` and `serve-fast.sh:384`; no engine
 source, pin, gate or threshold changed. Re-verified `bash -n` on both shims,
 `hb-checkpoint plan nvidia` rc=0, and all planned flags now resolve in
 `server.py serve --help` (`--tp` is an accepted prefix of `--tp-size`).
+
+### R01 arm: stale flashinfer-vt shadowed U01 flashinfer 0.7.4 (2026-11-26T06:30Z)
+
+Third gated attempt loaded the model to 194/206 shards, then failed:
+`ImportError: cannot import name 'NVFP44Over6Config' from 'flashinfer'`.
+Root cause: `r01-run/registry.json` put the older donor
+`flashinfer-vt` directory first in PYTHONPATH; its `__init__.py` lacks
+`NVFP44Over6Config`, while the pinned U01 venv's installed flashinfer 0.7.4
+has it (along with `SfLayout`, `nvfp4_quantize` and all GDN modules).
+NO_FALLBACK held again. Minimal config-only fix in the isolated launch tree:
+`launch.PYTHONPATH` is now just `/tmp/opencode/r01-run/python`, so the pinned
+installed flashinfer is used. Verified the exact PYTHONPATH imports all three
+required symbols, `hb-checkpoint plan nvidia` rc=0, and no planned flag is
+unsupported by `server.py serve --help`. No engine code, pin, gate or
+threshold changed.
