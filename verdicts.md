@@ -502,3 +502,24 @@ vacuous hits). G5 stays HOLD on existing evidence. Prepared
 `--evictors 6 --evictor-tokens 250000`, ~1.0M fresh tokens/case, 900 s timeout,
 no retry). If it does not yield all three cold recomputes plus 15/15 matches,
 stop tuning and proceed to R01 with G5 still HOLD.
+
+### Scope correction: eviction/rollback pressure belongs to HiCache, not plain radix (2026-11-26T06:05Z)
+
+Owner clarification: in real agent operation 4-15 concurrent sessions of
+100k-500k tokens are normal; two large architect sessions can reach the device
+limit simultaneously. Capacity is planned for the median/average, so sustained
+radix eviction is the tail, not the steady state. Therefore the eviction stress
+rerun prepared in `rerun-rollback-eviction.sh` is **NOT armed and NOT run** —
+do not spend further GPU time proving an unrepresentative radix scenario. The
+existing 3-evictor rerun (already started, read-only) is allowed to finish and
+its evidence is recorded as-is.
+
+State-rollback on the plain radix cache remains **HOLD = unproven, not a
+defect**: all outputs were identical, the path was simply never exercised. No
+threshold, gate or verdict is weakened by this scope decision.
+
+The genuine reload-under-pressure test is a **HiCache** concern (device -> host
+-> storage), specifically the tail case of several large sessions at the device
+limit at once. It belongs in the HiCache PREPARED package and must stay
+gated by `HICACHE_ARM_OK=1` plus explicit owner approval. HiCache is NOT
+activated by this decision.
