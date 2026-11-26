@@ -603,3 +603,13 @@ installed flashinfer is used. Verified the exact PYTHONPATH imports all three
 required symbols, `hb-checkpoint plan nvidia` rc=0, and no planned flag is
 unsupported by `server.py serve --help`. No engine code, pin, gate or
 threshold changed.
+
+### R01 arm: serve-fast.sh re-injected flashinfer-vt (2026-11-26T06:35Z)
+
+Fourth attempt failed identically because `serve-fast.sh:273,296` in the
+isolated launch tree exported `PYTHONPATH="$REPO/flashinfer-vt:$REPO/python"`
+after the registry value, so the stale overlay still shadowed pinned
+flashinfer 0.7.4. Both lines are now `export PYTHONPATH="$REPO/python"`
+(only in `/tmp/opencode/r01-run`; the OEA/vtoea branch is untouched and OEA is
+off). Verified `bash -n`, `hb-checkpoint plan nvidia` rc=0, plan PYTHONPATH
+`/tmp/opencode/r01-run/python`, no unsupported flags. NO_FALLBACK held.
