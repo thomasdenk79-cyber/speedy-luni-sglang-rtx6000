@@ -436,3 +436,25 @@ PASS; **G6 overall PASS**. `hold_reasons=[]`, `gate_result=PASS`, `gate_rc=0`,
 chain steps 1/2/2b PASS. This closes the earlier G6x gap: the native route was
 actually exercised (not just the MIN_M=1024 control configuration). State
 rollback oracle is next; no promotion verdict until it and R01 are complete.
+
+### State-rollback oracle FAIL — vacuous probe, not an output mismatch (2026-11-26T05:40Z)
+
+The gated G6x chain reached step 3 and the oracle returned
+`1/15 comparisons passed, verdict FAIL`; the chain correctly went HOLD,
+skipped step 4, preserved NO_FALLBACK (no restore) and the final sequence
+stopped before R01. **All compared outputs were text- and token-identical** —
+the failures are `cached_path_not_exercised` / `rollback_path_not_exercised`,
+i.e. the oracle refused a vacuous PASS. Two causes were isolated from the
+saved evidence:
+1. `usage.prompt_tokens_details` is `null` on this engine, while
+   `/metrics` shows real hits (`prefill_device_hit` 0 -> 22592 and
+   `cache_hit_rate` 0.0 -> 0.994 on the cached probe). The oracle looked only
+   at the null usage field. Fixed with an explicitly-labelled fallback to a
+   strictly positive per-probe Prometheus device-hit delta; 0/absent stays
+   fail-closed. Original backed up as `state-rollback-test.py.pre-metrics-fix`
+   (sha `73e2329edf8012cb`), 33/33 self-tests still PASS, independent review
+   pending before any re-run.
+2. In `evict_recompute`, the three evictor probes used different filler, so
+   the target prefix survived (`after_evict` device-hit delta 22656 = full
+   hit) and the rollback path was genuinely not exercised. This remains HOLD
+   and must not be reported as proven. No threshold or frozen text changed.
