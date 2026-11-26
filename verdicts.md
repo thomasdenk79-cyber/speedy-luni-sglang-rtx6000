@@ -203,6 +203,32 @@ establish thermal parity before G3 can be reconsidered. A thermally confounded
 arm is not evidence of a patch regression, but it is also not evidence of
 pass — it stays `FAIL` until matched, unthrottled repeats exist.
 
+### G3 tolerance bug found and fixed (2026-11-26T02:30Z)
+
+`aggregate-verdict.py::delta_block` used `TOL["G2"]` (2 %) for **every** metric
+except decode, although the frozen protocol defines `TOL["G3"] = 5.0` for
+TTFT/ITL. Cycle 2 was therefore being REJECTed for a +2.29 % TTFT change that
+is inside the frozen band. This is an implementation defect, not a threshold
+change: the code now selects G3's 5 % for TTFT/ITL, G4's 3 % for decode and
+G2's 2 % for wall/aggregate/cold. Two new self-tests pin it (+3 % passes,
++7 % fails). Self-test 32/32.
+
+After the fix:
+
+| Cycles included | G1 | G2 | G3 | G4 | Verdict |
+|---|---|---|---|---|---|
+| c1 only | PASS | PASS | **FAIL** | PASS | REJECT |
+| c2 only | PASS | PASS | **PASS** | PASS | HOLD (G5/G6/G7 unproven) |
+
+Cycle 1's G3 deltas are +7.1…+19.4 % and A4 had 22 SW Power Cap samples at
+92.9 °C with B arms unrecorded; cycle 2 had comparable caps in both arms
+(A 94 / B 91) and TTFT deltas of only +2.29/+1.75/+1.02/+0.07 %. This supports
+the thermal-confound interpretation, **not** a code regression, and also shows
+why cycle 1 must not silently set the final verdict. The protocol requires
+"same prompts/seed/thermal"; `aggregate-verdict.py --cycles c2,c3` now makes
+that precondition explicit and records `cycles_seen`/`cycles_excluded` in the
+report. No gate threshold was touched. Cycle 1 evidence remains archived.
+
 Promotion still requires: ABBA ≥3 cycles, full paired quality **and** G6x with
 the native path active, state-rollback correctness, per-kernel timing/numerics,
 R01 combined stack pass, and an explicit no-regression No-Fallback/OOM report.
