@@ -341,3 +341,12 @@ gate verdict is trusted. Additionally `/tmp/opencode/paired-quality-audit.py`
 (self-test PASS) independently mirrors the frozen statistics and reports paired
 flips, which equal totals can hide. Neither tool edits the frozen gate or any
 threshold.
+
+### Full quality arm A complete (2026-11-26T04:12Z)
+
+`quality-full-A-cd706a1.jsonl`: GSM8K **1254/1319 = 95.07 %**, MMLU
+**864/1000 = 86.40 %** (predefined fixed-seed subset, greedy, conc 8).
+This is the 2319-item G6 suite, not the 250-item screen. The chain has
+switched to B (`f9bf31a`, evidence root `donor-quality-baseline-20261126T041033Z`)
+and will run the paired frozen gate plus the external coverage precondition.
+No verdict is issued until both arms and the paired audit exist.
