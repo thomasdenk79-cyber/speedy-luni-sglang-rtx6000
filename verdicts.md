@@ -414,3 +414,13 @@ resolves the equal-ish totals into item flips: GSM8K 10 cand-only / 18
 base-only (net −8), MMLU 23 cand-only / 14 base-only (net +9), both PASS.
 Artifacts: `quality-gate-final.txt`, `quality-precondition-final.txt`,
 `paired-quality-audit-final.json`, `post-quality.log`.
+
+### G6x arm A complete (2026-11-26T04:52Z)
+
+Gated G6x chain step 2 is running. A (`cd706a1`, native flags enforced) with
+long neutral prefixed items (M>=1024, 1319+1000, unique tags): GSM8K
+**1260/1319 = 95.53 %**, MMLU **863/1000 = 86.30 %**, `acc_wall_s=724`
+(observation only; no invented ratio threshold). Identity verified:
+`cd706a1`, cwd clean-run, KV nvfp4, `FUSED_FINALIZE=0`, 36 native packed log
+lines. Chain is switching to B (`f9bf31a`) for the paired G6x arm; no verdict
+until sidecar + frozen gate + state-rollback oracle exist.
