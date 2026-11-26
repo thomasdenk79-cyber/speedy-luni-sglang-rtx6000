@@ -704,3 +704,22 @@ and rejects 18, negative control ring=4 aliases. All changed files
 mem_fraction=0.96, PYTHONPATH=r01-run/python. Gated R01 chain armed and
 running with the qualified 16-token config; G7 remains HOLD until its result
 is read from the real chain summary.
+
+### R01 arm after QSA port: FlashInfer 0.7.4 autotune hang (2026-11-26T08:47Z)
+
+With the ring port the arm passed weight load, KV/Mamba pool sizing, QSA
+backend init and entered warmup; log last line was
+`FlashInfer autotune: dummy forward runs varied token ids in [0, 248320)`
+at 08:12:03Z. It made no progress until `hb-checkpoint: not ready after 2400s`.
+The qualified A/B arms used FlashInfer **0.6.17**, where autotune completes in
+<1 s; the U01 pin ships **0.7.4**, for which no autotune cache exists and the
+dummy forward stalls. Diagnostics: scheduler PID 1833663 in `anon_pipe_read`,
+parent 1832792 in `do_sys_poll`, :8001 bound but never listening, GPU 92 GB.
+The failed process group was terminated explicitly (TERM -1832792); GPU back
+to 18 MiB, ports free. NO_FALLBACK still held: no restore, no benchmark.
+
+Minimal isolated launch-config fix: `--disable-flashinfer-autotune` added once
+to `/tmp/opencode/r01-run/serve-local.sh` (supported by the pinned server help;
+no engine source, pin, gate or threshold change). This brings R01 closer to
+the A/B arms, whose autotune was effectively a no-op. Plan rc=0, 15/16 draft
+tokens, mem 0.96. Gated rerun armed; G7 still HOLD until a real PASS.
