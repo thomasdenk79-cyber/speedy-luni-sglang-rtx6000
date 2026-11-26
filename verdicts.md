@@ -424,3 +424,15 @@ long neutral prefixed items (M>=1024, 1319+1000, unique tags): GSM8K
 `cd706a1`, cwd clean-run, KV nvfp4, `FUSED_FINALIZE=0`, 36 native packed log
 lines. Chain is switching to B (`f9bf31a`) for the paired G6x arm; no verdict
 until sidecar + frozen gate + state-rollback oracle exist.
+
+### G6x paired gate PASS (2026-11-26T05:11Z)
+
+`/tmp/opencode/g6x-runs/g6x-run.cNy9HF/sidecar.json`: A (`cd706a1`, 36 native
+packed log lines, M>=1024 prefixed items) GSM8K 1260/1319 = 95.53 %, MMLU
+863/1000 = 86.30 %; B (`f9bf31a`, 0 native lines, same prefixed items) 1253/1319
+= 95.00 % / 860/1000 = 86.00 %. Unchanged frozen gate `b5c7e463a5ba4c16`:
+gsm8k +0.53 pp, boot95 lo −0.30 pp -> PASS; mmlu +0.30 pp, boot95 lo −1.00 pp ->
+PASS; **G6 overall PASS**. `hold_reasons=[]`, `gate_result=PASS`, `gate_rc=0`,
+chain steps 1/2/2b PASS. This closes the earlier G6x gap: the native route was
+actually exercised (not just the MIN_M=1024 control configuration). State
+rollback oracle is next; no promotion verdict until it and R01 are complete.
