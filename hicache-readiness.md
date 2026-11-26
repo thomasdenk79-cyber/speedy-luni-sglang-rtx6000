@@ -1,16 +1,17 @@
 # HiCache readiness — backend decision and gated plan (2026-11-25)
 
-Status: **PREPARED, not activated, screen plan is a draft**. The binding work
-order parks HiCache; an independent review found concrete launch blockers,
-which are recorded here instead of being hidden. No queue activation and no
-change to the `:8001` release lane.
+Status: **PREPARED, not activated**. The binding work order parks HiCache; an
+independent review found concrete launch blockers, which are recorded here
+instead of being hidden. The gated screen is implemented, not a draft, and was
+hardened after a second CPU-only safety review (2026-11-26). No queue
+activation and no change to the `:8001` release lane.
 
 ## Contents
 1. Backend decision
 2. Host-RAM constraint
 3. CPU validation already done
 4. Verified flag/launch constraints (blockers)
-5. Gated GPU screen — draft, still needs a direct-launch path
+5. Gated GPU screen — implemented direct-launch path
 6. Gates, rollback, open items
 
 ## 1. Backend decision: `file`, not `nixl` — with corrected rationale
@@ -72,7 +73,12 @@ proposed arm **would not start**:
 1. `serve-fast.sh:213-215` rejects every `--hicache-storage-*` /
    `--hicache-prefetch-*` flag with `conflicts with RAM-only HiCache` whenever
    edition=normal or `FLASH_NEXT_HICACHE_GB` is set. Since the arm sets it to
-   2, `--hicache-storage-backend file` is rejected outright.
+   2, `--hicache-storage-backend file` is rejected outright. **Path qualifier:**
+   this check is in the *deployed* `/srv/community-repos/sglang-rtxpro6000/
+   serve-fast.sh`; the thin `/srv/community-repos/hyperburst-rtxpro6000/launch/
+   serve-fast.sh` (146 lines) has no such check. The screen pins `SGLANG_DIR`
+   to the qualified engine tree so `hb-checkpoint plan` cannot silently fall
+   back to the deployed fork (whose `serve-local.sh:53` hardcodes FP8 KV).
 2. With `FLASH_NEXT_HICACHE_GB` set, `serve-fast.sh:201-212` forces
    `write_through`, `kernel`, `page_first`, `cache`, `--hicache-size=2`.
    `write_back` and the `buffer_only` fallback are both rejected.
@@ -82,21 +88,22 @@ proposed arm **would not start**:
    only**; there is no env default for `hicache_storage_backend`, so the
    normal `start` path cannot select the storage backend at all.
 4. `deploy/README.md:65-67` requires `gpu-handover.sh take` before any
-   hyperpro server (stops flash-next-v3 on `:8001`) — the screen needs this
-   staging step acknowledged.
+   hyperpro server (stops flash-next-v3 on **`:30000`**, per
+   `gpu-handover.sh:11` and `deploy/README.md:59`) — the screen needs this
+   staging step acknowledged. The HiCache candidate itself uses `:8001`.
 5. `server_args.py:8201-8208` rejects storage backends when `--dcp-size > 1`;
    confirm the baseline uses `dcp_size=1` before the screen.
 6. `NO_FALLBACK=1` is enforced by the harness wrapper (`abba-arm.sh` →
    `donor-arm-test.sh`), not by `serve-fast.sh` or the bench scripts.
 
-## 5. Gated GPU screen — draft, needs a direct-launch path
+## 5. Gated GPU screen — direct-launch path (implemented)
 
 Prerequisite: ABBA ≥3, full paired quality and R01 complete; one candidate on
-`:8001`, no other benchmark. Because of blocker 3, the arm needs a dedicated
-direct-launch script modelled on `configs/pennyroyal/serve-flash-next.sh`
-(explicit `.venv/bin/sglang` flags), **or** a minimal, owner-approved change to
-`serve-fast.sh` — not just flags in a registry. This is a code change and is
-out of scope until approved.
+`:8001`, no other benchmark. Because of blocker 3,
+`/tmp/opencode/hicache-screen.sh` obtains the exact qualified argv/env from
+`hb-checkpoint plan` (CPU only), asserts NVFP4 KV / hicache flags / `dcp_size=1`,
+appends only `--hicache-storage-backend file` plus a fresh admin key, and
+launches that argv directly. No `serve-fast.sh` change is needed.
 
 Flags once the launch path exists (all others matched to the qualified arm):
 `FLASH_NEXT_HICACHE_GB=2`, `--enable-hierarchical-cache` (auto-injected),
@@ -124,9 +131,9 @@ Rollback: `FLASH_NEXT_HICACHE_GB=0` and remove the storage dir; switches-off
 is byte-identical to the release lane. Never enable HiCache in the promoted
 baseline without this screen and owner approval.
 
-Open: (a) choose direct-launch vs `serve-fast.sh` change (screen already uses
-the direct-launch path); (b) add the missing `nixl` meta wheel only if NIXL is
-later preferred; (c) confirm `dcp_size=1`.
+Open: (a) owner decision to arm with `HICACHE_ARM_OK=1` after all gates pass;
+(b) add the missing `nixl` meta wheel only if NIXL is later preferred;
+(c) `dcp_size=1` is asserted from plan argv at screen runtime.
 
 Closed: (d) `/tmp/opencode/hicache-screen.sh` now starts a read-only 1 Hz
 sampler after the startup smoke and stops it after the bench. It writes
@@ -136,3 +143,32 @@ gpu_power_w, sm_mhz, throttle_active`; the EXIT trap always kills it. Field
 name is `clocks_throttle_reasons.active` (this driver rejects
 `throttle_reasons.raw`/`throttle_reasons`). `bash -n`, `check` mode and a 3 s
 live sampler smoke all pass; ungated run still refuses with rc=2.
+
+### Second CPU-only safety review (2026-11-26) — fixes applied
+
+An independent review rated the screen `NEEDS_FIX`. The following were fixed
+in `/tmp/opencode/hicache-screen.sh` (still gated, still OFF by default):
+
+- `hb-checkpoint plan` now runs with `SGLANG_DIR=$ENGINE_DIR`; the argv/env
+  helper asserts the python, server path and absence of `sglang-rtxpro6000`
+  (the deployed fork would force FP8 KV and fail the plan assert **after**
+  stopping the live arm).
+- Private `$root/state`, `$root/logs`, `$root/caches` and `$STORAGE_DIR` are
+  created before use; `$root/stopped-arm-current.json` preserves the stopped
+  arm's identity record that `hb-checkpoint stop` deletes.
+- On any failure the EXIT trap now stops the whole `setsid` process group of
+  the candidate, so `:8001` is left empty; `INT/TERM/HUP` route into the same
+  trap. Success (`arm_ok=1`) deliberately leaves the qualified candidate up.
+- The bench harness is copied privately into `$root/bench` with a
+  `hb-agent-sim.py → agent-sim.py` compatibility symlink: the luni-base
+  `prefill-stress.py` otherwise cannot import its helper and the prefix probe
+  can never report. Protected core and the running campaign are untouched.
+- The sampler disables `errexit`/`pipefail` internally and its output is
+  asserted (≥10 rows and a live pid RSS) after the bench, so it cannot die
+  silently on a missing storage dir or `nvidia-smi` hiccup.
+- The prefix verdict now asserts the hit counter field is present and compares
+  candidate vs baseline `acc.jsonl` item by item; a cache must be lossless.
+  A hardcoded PASS is no longer possible.
+
+Read-only revalidation after the fixes: `bash -n` rc=0, `check` rc=0, ungated
+run rc=2 with the refusal message. No GPU, port, server or campaign was touched.
