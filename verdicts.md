@@ -736,3 +736,14 @@ config only: no engine source, pin, gate or threshold change. KV capacity is
 lower than the 0.96 arm, so any R01 performance number remains non-comparable
 to the A/B arms; correctness/kernel evidence is unaffected. G7 HOLD until a
 real chain PASS is read.
+
+### R01 memory window analysis -> 0.95 (2026-11-26T09:15Z)
+
+0.92 failed the pool guard (`rest_memory <= 0` after Mamba reservation),
+0.96 passed the pool guard but OOMed during CUDA-graph capture. From both logs
+weights are identical (target 19.66 GB avail, draft 15.84 GB avail, Mamba
+~10.4 GB), so the static slack must be below ~4.5 GB while still leaving
+capture headroom. Narrowed the launch-only fraction to 0.95 (slack ~4.75 GB,
+~0.95 GB more free memory than 0.96); plan rc=0, both argv values 0.95.
+No engine source, pin, gate or threshold change. G7 remains HOLD pending the
+real chain summary.
