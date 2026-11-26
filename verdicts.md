@@ -234,3 +234,19 @@ Promotion still requires: ABBA ≥3 cycles, full paired quality **and** G6x with
 the native path active, state-rollback correctness, per-kernel timing/numerics,
 R01 combined stack pass, and an explicit no-regression No-Fallback/OOM report.
 Missing or ambiguous data stays `HOLD`; a true regression is `REJECT`.
+
+### Quality chain timeout and re-arm (2026-11-26T03:10Z)
+
+`full-quality-after-abba.sh` waited 360×60 s = 6 h for the campaign marker and
+exited `FATAL: ABBA campaign did not complete` while cycle 3 was still in B3
+(BB 3/3). No quality run happened and no gate was evaluated. The chain was
+re-armed with a 12 h wait and a fail-closed item-coverage precondition
+(`/tmp/opencode/quality-precondition.py`: GSM8K 1319 + MMLU 1000, identical item
+IDs, boolean `ok`); the frozen `quality_gate.py` (sha256 `b5c7e463…`) is still
+invoked unchanged afterwards. The re-armed chain waited again on
+`ABBA campaign (3 cycles) COMPLETE` before any GPU action.
+
+Read-only robustness scan (`/tmp/opencode/robustness-scan.py`) over all 12
+recorded ABBA arm roots found 0 OOM/NaN/corruption/hidden-fallback/assertion
+signatures and 0 forbidden identity tokens (`NO_FAILURE_SIGNATURE`). This is a
+static log scan, not a numerical proof; it will be re-run after cycle 3 closes.
