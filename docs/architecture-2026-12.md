@@ -38,7 +38,8 @@ NVFP4 KV cache, MTP, maximum C1-C4 speed for coding agents, later HiCache.
 | RAM / disk | 78 GB / LVM 1.8 TB, no ZFS, `/srv -> /home/z000g9hu/srv` |
 | Podman | 4.9.3 rootless; CDI via `nvidia-cdi-refresh` + drop-in `/etc/systemd/system/nvidia-cdi-refresh.service.d/podman49-compat.conf` (strips `additionalGids`) |
 | GPU in container | `podman run --device nvidia.com/gpu=GPU-780d3589-9811-40ec-db66-93a9146697f3 ...` (verified) |
-| Checkpoint | `/srv/llm-models/Qwen3.8-Flash-Next-NVFP4` = `nvidia/Qwen3.8-Flash-Next-NVFP4@fc694b54` (124 GB). Owner decision: **no RadixArk**. `FP4-Local` partial download kept, unused |
+| Checkpoint | `/srv/llm-models/Qwen3.8-Flash-Next-NVFP4` = `nvidia/Qwen3.8-Flash-Next-NVFP4@fc694b54` (124 GB, MTP head FP8 in `model-fp8-mtp-ple.safetensors`). Owner decision: **no RadixArk**. `FP4-Local` partial download kept, unused. H4 head: `/srv/llm-models/Qwen3.8-Flash-Next-MTP-H4@cbae682` (BF16) |
+| HF quirk | `hf download` gets 403 on `.py` files (proxy); fetch those via `GIT_LFS_SKIP_SMUDGE=1 git clone https://huggingface.co/<repo>` and verify `SHA256SUMS` |
 
 ## 3. Source architecture
 
@@ -66,8 +67,8 @@ thomasdenk79-cyber/sglang (origin)            /srv/community-repos/speedy-sglang
 
 | Layer | Decision |
 |---|---|
-| Image | `localhost/speedy-sglang:<engine-sha12>-<lock-sha8>`; recipe `container/Containerfile` in this repo; base `nvidia/cuda:13.x-devel-ubuntu24.04` (pick newest 13.x <= 13.5 tag that exists); Python 3.12 via uv; pins from `container/lock.txt` = donor stack (torch 2.13.0+cu130, flashinfer-python 0.6.17, sglang-kernel 0.4.6.post1 cu130, triton 3.7.1, nvidia-cutlass-dsl 4.6.2, apache-tvm-ffi 0.1.11, nixl-cu13 1.4.0) |
-| Engine source | **mounted read-only** from a worktree at `/opt/sglang` (`pip install -e` done at image build against the same path) -> code change needs no rebuild, pin change does |
+| Image | base image `localhost/speedy-sglang-base:<sha8>` (lock + engine dependency list); recipe `container/` in this repo; base `docker.io/nvidia/cuda:13.0.2-devel-ubuntu24.04`, Python 3.12.3 (uv), Rust 1.92.0; pins in `container/lock.txt` = donor stack (torch 2.13.0+cu130, flashinfer-python 0.6.17, sglang-kernel 0.4.6.post1+cu130, triton 3.7.1, nvidia-cutlass-dsl 4.6.2, apache-tvm-ffi 0.1.11, nixl-cu13 1.4.0) |
+| Engine source | worktree **mounted read-only** at `/opt/sglang`, imported via `PYTHONPATH=/opt/sglang/python` (no install); Rust extensions built in place once per worktree by `container/prebuild.sh` -> code change needs no rebuild |
 | Caches | host `/srv/llm-cache/speedy/<image-tag>/{jit,flashinfer,triton,torch-ext,cuda,cute,nvfp4,tmp}` mounted rw; prebuilt by `scripts/prebuild-jit.sh` **without model loaded**; `FLASHINFER_NINJA_JOBS=8`, `MAX_JOBS=8` |
 | Cake package | built once per engine sha by `scripts/cake_qsa/build_cake_qsa_sm120.py` into `/srv/llm-cache/speedy/<tag>/cake`; identity sha recorded |
 | Model | `/srv/llm-models/Qwen3.8-Flash-Next-NVFP4` mounted ro |
