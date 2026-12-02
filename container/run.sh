@@ -8,7 +8,7 @@ CACHE=/srv/llm-cache/speedy/$SHA
 MODEL=/srv/llm-models/Qwen3.8-Flash-Next-NVFP4
 NAME=speedy-8001
 podman rm -f "$NAME" >/dev/null 2>&1 || true
-mkdir -p "$CACHE"/{jit,flashinfer,triton,torch-ext,cuda,cute,nvfp4,tmp,cake,workspace,logs}
+mkdir -p "$CACHE"/{home,jit,flashinfer,triton,torch-ext,cuda,cute,nvfp4,tmp,cake,workspace,logs}
 export PYTHONPATH="$CACHE/flashinfer-vt:/opt/sglang/python"
 export TORCH_CUDA_ARCH_LIST=12.0
 export CUDA_HOME=/usr/local/cuda CUDACXX=/usr/local/cuda/bin/nvcc
@@ -22,12 +22,17 @@ export SGLANG_NVFP4_CACHE_DIR="$CACHE/nvfp4"
 export SGLANG_QSA_CAKE_PATH="$CACHE/cake"
 export TMPDIR="$CACHE/tmp" TEMP="$CACHE/tmp" TMP="$CACHE/tmp"
 export HF_HOME="$CACHE/huggingface" XDG_CACHE_HOME="$CACHE/xdg"
-export DISPLAY_RESERVE_GB=7 GPU_MEMORY_GB=95.6
+# never compile with full parallelism while the model is resident (oom lesson 2026-12-01)
+export MAX_JOBS=2 FLASHINFER_NINJA_JOBS=2 CMAKE_BUILD_PARALLEL_LEVEL=2
+export DISPLAY_RESERVE_GB=${DISPLAY_RESERVE_GB:-4.2} GPU_MEMORY_GB=95.6
 export FLASHINFER_GDN_WY_STRIDED_QKV=1 FLASHINFER_MOE_PACK_GROUPS=1
 export LAB_KV_DTYPE=nvfp4 LAB_DRAFT_KV_DTYPE=fp8_e4m3 MAMBA_SLOTS=48
 export SGLANG_ADAPTIVE_POLICY=confidence SGLANG_DRAFT_LOGITS_OUT=1
 export SGLANG_MTP_EMBED_TABLE=1 SGLANG_NVFP4_DENSE_PREFILL_NATIVE_FP4=1
 export SGLANG_ENABLE_METRICS=1
+# nvidia checkpoint: build the PLE table on meta and offload straight to pinned host (no 51 GB GPU detour)
+export SGLANG_RND_PLE_META=1
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True,pinned_max_round_threshold_mb:1024
 podman run --name "$NAME" -d --network host --security-opt label=disable \
   --device nvidia.com/gpu=GPU-780d3589-9811-40ec-db66-93a9146697f3 \
   -v "$ENGINE:/opt/sglang:ro" -v "$MODEL:$MODEL:ro" -v "$CACHE:/srv/llm-cache/speedy/$SHA:rw" \
@@ -35,13 +40,13 @@ podman run --name "$NAME" -d --network host --security-opt label=disable \
   -e FLASHINFER_WORKSPACE_BASE -e SGLANG_JIT_CACHE_DIR -e TRITON_CACHE_DIR \
   -e TORCH_EXTENSIONS_DIR -e CUDA_CACHE_PATH -e CUTE_DSL_CACHE_DIR \
   -e SGLANG_NVFP4_CACHE_DIR -e SGLANG_QSA_CAKE_PATH -e TMPDIR -e TEMP -e TMP \
-  -e HF_HOME -e XDG_CACHE_HOME -e DISPLAY_RESERVE_GB -e GPU_MEMORY_GB \
+  -e HF_HOME -e XDG_CACHE_HOME -e HOME=$CACHE/home -e MAX_JOBS -e FLASHINFER_NINJA_JOBS -e CMAKE_BUILD_PARALLEL_LEVEL -e DISPLAY_RESERVE_GB -e GPU_MEMORY_GB \
   -e FLASHINFER_GDN_WY_STRIDED_QKV -e FLASHINFER_MOE_PACK_GROUPS \
   -e LAB_KV_DTYPE -e LAB_DRAFT_KV_DTYPE -e MAMBA_SLOTS \
   -e SGLANG_ADAPTIVE_POLICY -e SGLANG_DRAFT_LOGITS_OUT -e SGLANG_MTP_EMBED_TABLE \
-  -e SGLANG_NVFP4_DENSE_PREFILL_NATIVE_FP4 -e SGLANG_ENABLE_METRICS \
+  -e SGLANG_NVFP4_DENSE_PREFILL_NATIVE_FP4 -e SGLANG_ENABLE_METRICS -e SGLANG_RND_PLE_META -e PYTORCH_CUDA_ALLOC_CONF \
   -e SPEEDY_ADMIN_KEY \
-  localhost/speedy-sglang-base:latest bash -lc '
+  -e SPEEDY_MEM_FRACTION=${SPEEDY_MEM_FRACTION:-0.92} -e SPEEDY_MAMBA_SLOTS=${SPEEDY_MAMBA_SLOTS:-48} localhost/speedy-sglang-base:latest bash -lc '
 exec python -P -B /opt/sglang/server.py serve \
   --model-path /srv/llm-models/Qwen3.8-Flash-Next-NVFP4 \
   --load-format safetensors --served-model-name flash-next --host 127.0.0.1 --port 8001 --tp 1 \
@@ -49,7 +54,7 @@ exec python -P -B /opt/sglang/server.py serve \
   --speculative-draft-kv-cache-dtype fp8_e4m3 --mem-fraction-static 0.96 \
   --context-length 262144 --page-size 64 --max-running-requests 8 --sleep-on-idle \
   --chunked-prefill-size 8192 --mamba-radix-cache-strategy extra_buffer \
-  --mamba-ssm-dtype bfloat16 --max-mamba-cache-size 48 --gdn-mtp-cache-mode none \
+  --mamba-ssm-dtype bfloat16 --max-mamba-cache-size $SPEEDY_MAMBA_SLOTS --gdn-mtp-cache-mode none \
   --linear-attn-decode-backend flashinfer --linear-attn-prefill-backend flashinfer \
   --ple-offload-embedding --chat-template /srv/llm-models/Qwen3.8-Flash-Next-NVFP4/chat_template.jinja \
   --reasoning-parser qwen3 --tool-call-parser qwen3_coder \
@@ -61,7 +66,9 @@ exec python -P -B /opt/sglang/server.py serve \
   --qwen4-exp-dense-fp8 shared_expert,attn,linear_attn,lm_head,mtp_dense \
   --enable-metrics --cuda-graph-bs-decode 1 2 3 4 5 6 7 8 \
   --chunked-prefill-size 8192 --speculative-use-rejection-sampling \
-  --mem-fraction-static 0.886778242678 --speculative-adaptive \
+  --speculative-num-steps 15 --speculative-num-draft-tokens 16 \
+  --mem-fraction-static $SPEEDY_MEM_FRACTION --speculative-adaptive \
+  --speculative-adaptive-config /opt/sglang/adaptive/w16_c4.json \
   --enable-request-time-stats-logging --decode-log-interval 10 \
   --admin-api-key="$SPEEDY_ADMIN_KEY"
 '
