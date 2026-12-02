@@ -1,5 +1,12 @@
 # AGENTS.md — speedy-luni-sglang-rtx6000 (shared-tree working rules)
 
+## LUNI bootstrap
+
+Read `~/work/luni-base/AGENTS.md` first for global rules. Continue with
+`~/work/luni-knowledge-as-code/AGENTS.md` and
+`~/work/luni-knowledge-as-code/docs/agent-start.md` for shared memory and knowledge
+navigation. Then return to this file for shared-tree rules.
+
 This fork is worked on by several concurrent agent runs in ONE shared
 worktree on ONE branch (`main`). Two consequences are binding for every run.
 
