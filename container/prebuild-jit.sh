@@ -26,8 +26,8 @@ set -euo pipefail
 python - <<"PY"
 import torch, flashinfer
 print("torch", torch.__version__, "device", torch.cuda.get_device_name())
-from flashinfer import trtllm_utils
-print("trtllm_utils ok")
+import flashinfer.tllm_utils as tllm_utils
+print("tllm_utils ok")
 PY
 python /opt/sglang/scripts/cake_qsa/build_cake_qsa_sm120.py --help >/dev/null 2>&1 || python /opt/sglang/scripts/cake_qsa/build_cake_qsa_sm120.py
 '
