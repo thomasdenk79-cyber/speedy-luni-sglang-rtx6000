@@ -97,6 +97,19 @@ in `speedy-sm120-engine-refs`).
 
 Order = execution order. `src` paths are relative to `~/orapg-lab-backup/srv/community-repos/`.
 
+### Wave A0 - donor refresh (found 2026-12-02, do FIRST)
+`donor/flash-next-fast` moved `8edd1fa` -> `7fc255d` (14 commits, 2026-11-27..12-01): NVFP4 GDN
+projection + H4 draft trims + width table v2 (`79bd3ed`), key-split QSA indexer prefill (`0a75869`),
+HiCache mamba H2D ordering (`800db27`), start-up path switches (`b3048f4`, `70818676`), GDN prefill
+warm-up + on-disk DSL cache (`9408911`, `7fc255d`), admin key out of argv (`b4dab6f`), `h4-trims/`
+patch set 01-05 (`27c312c`). Upstream claims: cold start 170 s -> 31.5 s, C1 392-395 tok/s stock head.
+| Id | Task |
+|---|---|
+| A0.1 | Rebase our 27 donor commits (`archive/donor/flash-next-fast..lkg-sm120-f9bf31a`) onto `donor/flash-next-fast@7fc255d` -> `feat/A0-donor-refresh`; conflicts resolved file by file, list in commit message |
+| A0.2 | Apply `h4-trims/patches/01-05` (their `apply.sh`), tested as one family |
+| A0.3 | **H4 MTP head** `/srv/llm-models/Qwen3.8-Flash-Next-MTP-H4` (`aiueo52/...@cbae682`, BF16, 31 tensors). Our checkpoint ships the MTP head as FP8 (`model-fp8-mtp-ple.safetensors`, 3101 `mtp.*` tensors) -> check `apply_head.py`/`USAGE.md` whether H4 can replace it (BF16 draft, `--speculative-draft-model-quantization unquant`). Claimed +13.7 % C1. |
+| A0.4 | Control = rebased tree without A0.2/A0.3; ABBA per section 5 |
+
 ### Wave A - restore A24 quality on P16 (base for everything)
 | Id | Patch | Source | Note |
 |---|---|---|---|
