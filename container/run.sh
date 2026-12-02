@@ -61,7 +61,6 @@ exec python -P -B /opt/sglang/server.py serve \
   --qwen4-exp-dense-fp8 shared_expert,attn,linear_attn,lm_head,mtp_dense \
   --enable-metrics --cuda-graph-bs-decode 1 2 3 4 5 6 7 8 \
   --chunked-prefill-size 8192 --speculative-use-rejection-sampling \
-  --speculative-num-steps 15 --speculative-num-draft-tokens 16 \
   --mem-fraction-static 0.886778242678 --speculative-adaptive \
   --enable-request-time-stats-logging --decode-log-interval 10 \
   --admin-api-key="$SPEEDY_ADMIN_KEY"
