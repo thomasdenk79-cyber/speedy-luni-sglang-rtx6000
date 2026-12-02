@@ -1,0 +1,17 @@
+ARG BASE=docker.io/nvidia/cuda:13.0.2-devel-ubuntu24.04
+FROM $BASE
+ENV DEBIAN_FRONTEND=noninteractive
+ENV CUDA_HOME=/usr/local/cuda CUDAARCHS=120 TORCH_CUDA_ARCH_LIST=12.0
+ENV CUDACXX=/usr/local/cuda/bin/nvcc CC=gcc CXX=g++ CUDAHOSTCXX=g++
+ENV MAX_JOBS=8 CMAKE_BUILD_PARALLEL_LEVEL=8 FLASHINFER_NINJA_JOBS=8
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl git build-essential ninja-build && rm -rf /var/lib/apt/lists/*
+COPY lock.txt /opt/speedy/lock.txt
+RUN curl -LsSf https://astral.sh/uv/0.13.12/install.sh | sh
+ENV PATH=/root/.local/bin:$PATH
+RUN uv python install 3.12.3 && uv venv --python 3.12.3 /opt/speedy/venv
+ENV VIRTUAL_ENV=/opt/speedy/venv PATH=/opt/speedy/venv/bin:$PATH
+RUN uv pip install --python /opt/speedy/venv/bin/python --index-url https://download.pytorch.org/whl/cu130 "torch==2.13.0+cu130" &&     uv pip install --python /opt/speedy/venv/bin/python --extra-index-url https://docs.sglang.ai/whl/cu130/ "flashinfer-python==0.6.17" "sglang-kernel==0.4.6.post1+cu130" "triton==3.7.1" "nvidia-cutlass-dsl[cu13]==4.6.2" "apache-tvm-ffi==0.1.11" "nixl-cu13==1.4.0"
+RUN mkdir -p /opt/sglang /opt/speedy/cache
+COPY entrypoint.sh /opt/speedy/entrypoint.sh
+RUN chmod 0755 /opt/speedy/entrypoint.sh
+ENTRYPOINT ["/opt/speedy/entrypoint.sh"]
