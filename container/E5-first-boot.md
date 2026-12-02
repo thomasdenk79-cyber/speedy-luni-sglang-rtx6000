@@ -32,3 +32,16 @@ quantized_layers". Image `localhost/speedy-sglang-base:3396b2da`. Checkpoint
 - GPU memory: find the +6.8 GB vs RadixArk (which layers stay BF16 in the 292 `exclude_modules`;
   does `--qwen4-exp-dense-fp8` apply under `modelopt_mixed`?).
 - Host RAM: 77/78 GB peak leaves no room for HiCache; page cache of the 124 GB checkpoint + 45 GB PLE.
+
+## Attempt 7 (donor arm flags, draft quant inherited)
+- Ready 2391 s (second autotune pass ~30 min for the new kernel shapes; cache persisted).
+- `SGLANG_QSA_NVFP4_DECODE=cake skipped: package not loadable` -> **E4 did not build Cake**: `<cache>/cake`
+  holds only `identity.sha256`. E4 "success" was false; rebuild with `scripts/cake_qsa/build_cake_qsa_sm120.py`.
+- MTP loads cleanly (`modelopt_mixed`, category `mtp_dense`, embed table bit-exact).
+- C1 decode still ~112 tok/s; accept len 1.7-2.1, accept rate 0.23-0.37. Step time ~16 ms is fine;
+  **draft acceptance is the bottleneck** (donor/RadixArk needed ~3x more accepted tokens per step).
+- Next A/B (one variable each, same smoke config): token map `public_32768` vs `public_49152` vs none;
+  adaptive `w16_c1.json` vs `w16_c4.json` vs fixed steps 3/4; H4 BF16 head (needs conversion of the
+  FP8 MTP slot); thinking on vs off prompts.
+- GPU lock note: `podman run -d` hands fd 9 to conmon, so the lock is held while the container runs.
+  Stop the container before taking the lock.

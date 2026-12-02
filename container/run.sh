@@ -32,6 +32,8 @@ export SGLANG_MTP_EMBED_TABLE=1 SGLANG_NVFP4_DENSE_PREFILL_NATIVE_FP4=1
 export SGLANG_ENABLE_METRICS=1
 # nvidia checkpoint: build the PLE table on meta and offload straight to pinned host (no 51 GB GPU detour)
 export SGLANG_RND_PLE_META=1
+# qualified donor arm (speedy-evidence-2026-11-27/q22-sidecar.json)
+export SGLANG_QSA_NVFP4_DECODE=cake SGLANG_QSA_NVFP4_SCRATCH=bf16 SGLANG_DONOR_SM120_SWIGLU=1 SGLANG_FLASHINFER_MOE_FUSED_FINALIZE=0 SGLANG_LINEAR_ATTN_NVFP4=1
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True,pinned_max_round_threshold_mb:1024
 podman run --name "$NAME" -d --network host --security-opt label=disable \
   --device nvidia.com/gpu=GPU-780d3589-9811-40ec-db66-93a9146697f3 \
@@ -44,9 +46,9 @@ podman run --name "$NAME" -d --network host --security-opt label=disable \
   -e FLASHINFER_GDN_WY_STRIDED_QKV -e FLASHINFER_MOE_PACK_GROUPS \
   -e LAB_KV_DTYPE -e LAB_DRAFT_KV_DTYPE -e MAMBA_SLOTS \
   -e SGLANG_ADAPTIVE_POLICY -e SGLANG_DRAFT_LOGITS_OUT -e SGLANG_MTP_EMBED_TABLE \
-  -e SGLANG_NVFP4_DENSE_PREFILL_NATIVE_FP4 -e SGLANG_ENABLE_METRICS -e SGLANG_RND_PLE_META -e PYTORCH_CUDA_ALLOC_CONF \
+  -e SGLANG_NVFP4_DENSE_PREFILL_NATIVE_FP4 -e SGLANG_ENABLE_METRICS -e SGLANG_RND_PLE_META -e SGLANG_QSA_NVFP4_DECODE -e SGLANG_QSA_NVFP4_SCRATCH -e SGLANG_DONOR_SM120_SWIGLU -e SGLANG_FLASHINFER_MOE_FUSED_FINALIZE -e SGLANG_LINEAR_ATTN_NVFP4 -e PYTORCH_CUDA_ALLOC_CONF \
   -e SPEEDY_ADMIN_KEY \
-  -e SPEEDY_MEM_FRACTION=${SPEEDY_MEM_FRACTION:-0.92} -e SPEEDY_MAMBA_SLOTS=${SPEEDY_MAMBA_SLOTS:-48} localhost/speedy-sglang-base:latest bash -lc '
+  -e SPEEDY_MEM_FRACTION=${SPEEDY_MEM_FRACTION:-0.92} -e SPEEDY_MAMBA_SLOTS=${SPEEDY_MAMBA_SLOTS:-48} -e SPEEDY_DRAFT_QUANT_ARGS="${SPEEDY_DRAFT_QUANT_ARGS-}" localhost/speedy-sglang-base:latest bash -lc '
 exec python -P -B /opt/sglang/server.py serve \
   --model-path /srv/llm-models/Qwen3.8-Flash-Next-NVFP4 \
   --load-format safetensors --served-model-name flash-next --host 127.0.0.1 --port 8001 --tp 1 \
@@ -60,8 +62,7 @@ exec python -P -B /opt/sglang/server.py serve \
   --reasoning-parser qwen3 --tool-call-parser qwen3_coder \
   --default-chat-template-kwargs '\''{"enable_thinking":true,"preserve_thinking":true,"reasoning_effort":"medium"}'\'' \
   --speculative-algorithm NEXTN --speculative-num-steps 3 --speculative-eagle-topk 1 \
-  --speculative-num-draft-tokens 4 --speculative-draft-model-quantization unquant \
-  --speculative-draft-model-quantization modelopt_fp4 --watchdog-timeout 1800 \
+  --speculative-num-draft-tokens 4 $SPEEDY_DRAFT_QUANT_ARGS --watchdog-timeout 1800 \
   --speculative-token-map /opt/sglang/tokenmaps/public_49152.pt \
   --qwen4-exp-dense-fp8 shared_expert,attn,linear_attn,lm_head,mtp_dense \
   --enable-metrics --cuda-graph-bs-decode 1 2 3 4 5 6 7 8 \
