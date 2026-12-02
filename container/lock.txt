@@ -1,5 +1,6 @@
 python=3.12.3
-base=nvidia/cuda:13.0.2-devel-ubuntu24.04
+base=docker.io/nvidia/cuda:13.0.2-devel-ubuntu24.04
+rust=1.92.0
 torch==2.13.0+cu130
 flashinfer-python==0.6.17
 sglang-kernel==0.4.6.post1+cu130
