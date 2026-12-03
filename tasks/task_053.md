@@ -1,0 +1,38 @@
+# T053 - F13 Pennyroyal selected patches (mamba ping-pong fix, adaptive MTP configs, QSA serving)
+
+| Field | Value |
+|---|---|
+| Phase | P4 |
+| Status | todo |
+| Model | github-copilot/mai-code-2-flash (reasoning: max) |
+| Reviewer | none |
+| Depends | T044 |
+| GPU | no |
+| Serves | - |
+| Tests | L0 |
+
+## Goal
+Epic.
+
+## Prerequisites
+- none
+
+## Steps
+1. (see goal)
+
+## Acceptance
+- none
+
+## Outputs
+- none
+
+## Escalation
+3 genuinely different attempts -> reviewer (cheap) -> opus -> astra/fable (alternating); never drop (W2)
+
+## Common rules
+- Read first: `/srv/luni-repos/luni-base/AGENTS.md`, `docs/concept/concept.md` (sections 1, 3, 7, 8).
+- Commit identity: `-c user.name="Thomas Denk" -c user.email="thomas.denk@siemens.com"`,
+  trailer `Co-authored-by: <your model>`. Push the same day. No `git add -A`, no force push.
+- GPU only under `flock /srv/llm-cache/speedy/gpu.lock`; stop `speedy-8001` before taking the lock.
+- Never edit `~/orapg-lab-backup/**`. Secrets from `~/.config/workstation-setup/credentials.env`, never printed.
+- Report to `tasks/reports/task_053.md` (format in `tasks/README.md`).

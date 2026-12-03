@@ -1,0 +1,40 @@
+# Tickets (task_NNN.md)
+
+Single source: [`plan.yaml`](plan.yaml). Generated files: `task_NNN.md` via
+`python3 tools/gen_tasks.py` (never edit generated files by hand; edit `plan.yaml`, regenerate).
+Concept and rules: [`docs/concept/concept.md`](../docs/concept/concept.md).
+
+## Ticket schema (`plan.yaml`)
+| Field | Meaning |
+|---|---|
+| `id` | `T001`... (file `task_001.md`) |
+| `title`, `phase` | short title; phase P0-P9 (concept section 4) |
+| `status` | `todo` / `work` / `done` / `hold-rework` / `blocked` |
+| `model` | executor model id (default `github-copilot/mai-code-2-flash`, reasoning max) |
+| `reviewer` | `none` / `cheap` (Sonnet, Terra or Sol) / `opus` / `astra-fable` |
+| `depends` | ticket ids that must be `done` |
+| `prereq` | facts that must hold before start (files, services, GPU free) |
+| `req` | requirement ids served (R1-R14, G1-G9) |
+| `goal` | one-paragraph outcome |
+| `steps` | exact steps; executor follows them literally |
+| `accept` | checkable acceptance criteria |
+| `tests` | test levels L0-L6 (concept section 7) |
+| `gpu` | `yes` if the GPU lock is needed |
+| `escalate` | what to do when stuck (default: 3 different attempts -> reviewer -> opus -> astra/fable) |
+| `outputs` | branches, files, evidence paths |
+
+## Lifecycle
+1. Dispatcher picks the lowest `todo` ticket whose `depends` are `done` and whose `prereq` hold.
+2. Executor sets `status: work`, does the steps, commits, pushes, writes `tasks/reports/task_NNN.md`.
+3. Reviewer (if set) writes `tasks/reports/task_NNN.review.md`; judge sets `done`/`hold-rework`.
+4. Never delete a ticket; superseded tickets get `status: hold-rework` with a note (concept W2).
+
+## Report format (`tasks/reports/task_NNN.md`)
+```
+TASK: T0NN  STATUS: DONE | BLOCKED | PARTIAL | HOLD-REWORK
+COMMITS: <repo> <branch> <sha> <paths>
+EVIDENCE: <paths>
+CHECKS: <command> -> <result>
+NUMBERS: <metrics with benchmark identity>
+OPEN / HYPOTHESIS: <what is left; for HOLD-REWORK: what is probably missing>
+```

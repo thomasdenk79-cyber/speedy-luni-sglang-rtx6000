@@ -1,0 +1,39 @@
+# T015 - Restore A24 wave on the donor (bundled)
+
+| Field | Value |
+|---|---|
+| Phase | P1 |
+| Status | todo |
+| Model | github-copilot/mai-code-2-flash (reasoning: max) |
+| Reviewer | cheap |
+| Depends | T010 |
+| GPU | True |
+| Serves | R3, W5 |
+| Tests | L0, L2 |
+
+## Goal
+Apply the surviving A24 pieces as one bundle - donor-A delta (21 lines nvfp4_dense.py), a16 0001/0002, opus-recheck 0007-0009, upstream 40723a52 and cc3e9dc0, 0003b warning to debug, Cake counter fix and QSA ring fallback if missing.
+
+## Prerequisites
+- none
+
+## Steps
+1. Sources listed in docs/architecture-2026-12.md section 6 Wave A and docs/repo-map.md "Lost".
+2. One commit per piece on feat/A0.7-a24 (from the newest T1 branch); skip pieces already present (line coverage).
+
+## Acceptance
+- commit list with present/applied/skipped; L0 clean; boots
+
+## Outputs
+- none
+
+## Escalation
+3 genuinely different attempts -> reviewer (cheap) -> opus -> astra/fable (alternating); never drop (W2)
+
+## Common rules
+- Read first: `/srv/luni-repos/luni-base/AGENTS.md`, `docs/concept/concept.md` (sections 1, 3, 7, 8).
+- Commit identity: `-c user.name="Thomas Denk" -c user.email="thomas.denk@siemens.com"`,
+  trailer `Co-authored-by: <your model>`. Push the same day. No `git add -A`, no force push.
+- GPU only under `flock /srv/llm-cache/speedy/gpu.lock`; stop `speedy-8001` before taking the lock.
+- Never edit `~/orapg-lab-backup/**`. Secrets from `~/.config/workstation-setup/credentials.env`, never printed.
+- Report to `tasks/reports/task_015.md` (format in `tasks/README.md`).

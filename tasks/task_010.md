@@ -1,0 +1,40 @@
+# T010 - Boot donor + FP4-Local (A0.5b)
+
+| Field | Value |
+|---|---|
+| Phase | P1 |
+| Status | work |
+| Model | github-copilot/mai-code-2-flash (reasoning: max) |
+| Reviewer | none |
+| Depends | none |
+| GPU | True |
+| Serves | R3, R5, R14 |
+| Tests | L0, L2 |
+
+## Goal
+feat/A0.5-fp4local boots with FP4-Local, answers correctly; KV, accept len, Cake line and host RAM reported.
+
+## Prerequisites
+- none
+
+## Steps
+1. see judge dispatch 2026-12-03 (task A0.5b)
+
+## Acceptance
+- server ready
+- 20/20 correct
+- numbers reported
+
+## Outputs
+- none
+
+## Escalation
+3 genuinely different attempts -> reviewer (cheap) -> opus -> astra/fable (alternating); never drop (W2)
+
+## Common rules
+- Read first: `/srv/luni-repos/luni-base/AGENTS.md`, `docs/concept/concept.md` (sections 1, 3, 7, 8).
+- Commit identity: `-c user.name="Thomas Denk" -c user.email="thomas.denk@siemens.com"`,
+  trailer `Co-authored-by: <your model>`. Push the same day. No `git add -A`, no force push.
+- GPU only under `flock /srv/llm-cache/speedy/gpu.lock`; stop `speedy-8001` before taking the lock.
+- Never edit `~/orapg-lab-backup/**`. Secrets from `~/.config/workstation-setup/credentials.env`, never printed.
+- Report to `tasks/reports/task_010.md` (format in `tasks/README.md`).

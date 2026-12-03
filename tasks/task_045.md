@@ -1,0 +1,38 @@
+# T045 - F05 self-learning draft token map
+
+| Field | Value |
+|---|---|
+| Phase | P4 |
+| Status | todo |
+| Model | github-copilot/mai-code-2-flash (reasoning: max) |
+| Reviewer | none |
+| Depends | T044 |
+| GPU | no |
+| Serves | - |
+| Tests | L0 |
+
+## Goal
+Epic - port the best variant per patch-watch 2026-12-03 section "Self-learning token map"; persist across restarts.
+
+## Prerequisites
+- none
+
+## Steps
+1. (see goal)
+
+## Acceptance
+- none
+
+## Outputs
+- none
+
+## Escalation
+3 genuinely different attempts -> reviewer (cheap) -> opus -> astra/fable (alternating); never drop (W2)
+
+## Common rules
+- Read first: `/srv/luni-repos/luni-base/AGENTS.md`, `docs/concept/concept.md` (sections 1, 3, 7, 8).
+- Commit identity: `-c user.name="Thomas Denk" -c user.email="thomas.denk@siemens.com"`,
+  trailer `Co-authored-by: <your model>`. Push the same day. No `git add -A`, no force push.
+- GPU only under `flock /srv/llm-cache/speedy/gpu.lock`; stop `speedy-8001` before taking the lock.
+- Never edit `~/orapg-lab-backup/**`. Secrets from `~/.config/workstation-setup/credentials.env`, never printed.
+- Report to `tasks/reports/task_045.md` (format in `tasks/README.md`).

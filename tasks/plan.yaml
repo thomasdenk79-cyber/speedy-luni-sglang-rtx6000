@@ -1,0 +1,379 @@
+# speedy-nightly ticket plan. Single source; render with: python3 tools/gen_tasks.py
+# Concept: docs/concept/concept.md. Models: default executor mai-code-2-flash (reasoning max).
+tasks:
+
+# ---------------- P0 infrastructure and hygiene ----------------
+- id: T001
+  title: Merge container recipe branch wip/p16/E into notes main
+  phase: P0
+  req: [R11, R13]
+  reviewer: cheap
+  goal: The container recipe (container/*) that boots the engine on P16 is on main, documented, without secrets.
+  steps:
+    - In /srv/community-repos/speedy-wt/recipe-E pull wip/p16/E; run bash -n on all container/*.sh.
+    - grep the branch diff for secrets (keys, tokens); there must be none.
+    - Update container/README.md so it describes run.sh variables SPEEDY_ENGINE, SPEEDY_MODEL, SPEEDY_MEM_FRACTION, SPEEDY_MAMBA_SLOTS, SPEEDY_DRAFT_QUANT_ARGS and the GPU lock rule.
+    - Merge wip/p16/E into main with a merge commit; push with LUNI_PUSH_GATE=1 and a LUNI_PUSH_REASON.
+  accept: [main contains container/, README lists all variables, no secret in diff]
+  outputs: [notes repo main]
+
+- id: T002
+  title: Benchmark harness on P16 (BetterBench d00ad5e, C1-C12, identity)
+  phase: P0
+  req: [W4, G3]
+  reviewer: cheap
+  goal: One command measures a running engine at C1,C2,C4,C6,C8,C10,C12 with 48 requests per level and writes benchmark-identity.json.
+  steps:
+    - Clone https://github.com/GGZ14/BetterBench to /srv/community-repos/BetterBench, checkout d00ad5ec8098c06584a88ec3468bacd37d5ed098 (detached).
+    - Read /srv/luni-repos/luni-base/scripts/bench/bench.sh and docs/benchmarks.md; adapt only via its documented options/env (no fork of the script). If a change is unavoidable, make it in luni-base on a branch wip/p16/bench and note it.
+    - Create bench/profiles/levels-c1-c12.env in the notes repo with the level list and request count.
+    - Create tools/bench-run.sh in the notes repo wrapping bench.sh for port 8001 and writing to bench/runs/<date>-<label>/ including benchmark-identity.json (engine sha, image tag, checkpoint path+.source, all SGLANG_* env, argv from podman inspect, cache state cold/warm).
+    - Dry-run against the mock (bench/mock_engine.py) to prove the pipeline without GPU.
+  accept: [mock run produces summary.md + benchmark-identity.json, levels C1..C12 present]
+  tests: [L0, L1]
+  outputs: [tools/bench-run.sh, bench/profiles/levels-c1-c12.env]
+
+- id: T003
+  title: Accuracy harness (gsm8k 250 + mmlu 250, fixed template)
+  phase: P0
+  req: [G8, W4]
+  goal: One command runs gsm8k 250 and mmlu 250 against port 8001 with thinking on and records scores with identity.
+  steps:
+    - Locate the accuracy scripts used in the t15 campaigns (grep -rn gsm8k in ~/orapg-lab-backup/srv/community-repos/speedy-evidence-2026-11-27 and the notes repo bench/); copy the method, not /tmp paths.
+    - Implement tools/acc-run.sh (fixed seed, same prompts, chat template of the checkpoint) writing bench/runs/<date>-<label>/acc.json.
+    - Document the reference band (+-4 items) in bench/ACCURACY.md.
+  accept: [script runs end to end against a live server; acc.json has both scores]
+  tests: [L0, L3]
+  gpu: yes
+  depends: [T010]
+
+- id: T004
+  title: Worktree and branch hygiene after the rebuild
+  phase: P0
+  req: [R11]
+  goal: Every worktree under /srv/community-repos/speedy-wt is either active (listed in tasks/plan.yaml) or removed after its branch is pushed; repo-durability-check has no findings for speedy repos.
+  steps:
+    - Run /srv/luni-repos/luni-base/scripts/repo-durability-check.sh /srv/community-repos.
+    - For each finding in speedy-sglang / speedy-luni-sglang-rtx6000 / speedy-wt/*: push branch or remove worktree (git worktree remove) only when clean and pushed.
+    - Commit the list of active worktrees into docs/repo-map.md.
+  accept: [no findings for speedy repos]
+
+- id: T005
+  title: Decide orchestrator (luni-ai-operator evaluation result)
+  phase: P0
+  req: [R13, R12]
+  reviewer: opus
+  goal: Decision recorded whether luni-ai-operator dispatches these tickets, and the minimal adapter to do it.
+  steps:
+    - Read the evaluation report (judge session, 2026-12-03) and implement only what the decision says.
+  accept: [decision in docs/concept/concept.md section 9]
+  status: work
+
+# ---------------- P1 T1 donor reference on P16 ----------------
+- id: T010
+  title: Boot donor + FP4-Local (A0.5b)
+  phase: P1
+  req: [R3, R5, R14]
+  gpu: yes
+  status: work
+  goal: feat/A0.5-fp4local boots with FP4-Local, answers correctly; KV, accept len, Cake line and host RAM reported.
+  steps: [see judge dispatch 2026-12-03 (task A0.5b)]
+  accept: [server ready, 20/20 correct, numbers reported]
+  tests: [L0, L2]
+
+- id: T011
+  title: VRAM budget on FP4-Local - reach >= 1.2 M KV with 48 Mamba slots
+  phase: P1
+  req: [G4, G6, R6, R7]
+  depends: [T010]
+  gpu: yes
+  reviewer: cheap
+  goal: Explain every GB of the 77.1 GB loaded weights vs 68 GiB on disk and reach >= 1.2 M NVFP4 KV tokens with 48 Mamba slots.
+  steps:
+    - From the boot log and torch.cuda.memory_stats after load, attribute memory to: expert packed weights, expert block scales (CSF expanded?), dense FP8/BF16, embed/lm_head, MTP (incl. MTP embed table copy 1.18 GB), PLE device parts, workspaces.
+    - Verify the CSF hypothesis - expanded scales ~7.5 GiB - by reading nvfp4_csf.decode path and measuring.
+    - Try in this order, one at a time, record KV tokens and free memory - DISPLAY_RESERVE_GB 4.2 -> 2.0 -> 1.0 (P16 GPU drives no display), SGLANG_MTP_EMBED_TABLE=0, mem fraction sweep 0.92-0.96 with prefill CUDA-graph cap, Mamba 48 vs 32.
+    - Write bench/VRAM-BUDGET-FP4LOCAL.md with a table (item, GB, removable?, how).
+  accept: [budget table complete, a config with >= 1.2 M KV and 48 slots or a written gap analysis]
+  tests: [L2]
+
+- id: T012
+  title: MTP acceptance diagnosis on FP4-Local
+  phase: P1
+  req: [R8, G1]
+  depends: [T010]
+  gpu: yes
+  reviewer: opus
+  goal: Find why accept len was 1.5-2.1 (NVFP4 test) and reach donor-level acceptance (~2.75+ mean on real agent traffic, higher at C1) on FP4-Local.
+  steps:
+    - Measure accept len / accept rate at C1 for 3 prompt types (code, prose, tool JSON), thinking on and off.
+    - A/B one variable at a time - token map public_49152 / public_32768 / none; adaptive config w16_c1 / w16_c4 / fixed steps 3,7; draft quant inherited vs explicit; SGLANG_MTP_EMBED_TABLE on/off.
+    - Check MTP weights are those of FP4-Local (mtp.* tensors, U8+BF16+F8 mix) and loaded without warnings.
+    - Record results in bench/MTP-ACCEPTANCE-FP4LOCAL.md with the best config.
+  accept: [table with every variant; best config documented; hypothesis for remaining gap]
+  tests: [L2]
+
+- id: T013
+  title: Port h4-trims 01-05 onto the donor branch
+  phase: P1
+  req: [R3, R8]
+  depends: [T010]
+  goal: The five H4 trims from donor/flash-next-fast:h4-trims/ apply to feat/A0.5-fp4local as separate commits.
+  steps:
+    - Read h4-trims/README.md, apply.sh, sources.json; the exact-source gate fails because our eagle_worker_v2.py differs - port each patch manually to the current file.
+    - L0 checks, commit each trim separately on feat/A0.6-h4trims (from feat/A0.5-fp4local).
+  accept: [5 commits, pyflakes clean, boots (L2)]
+  tests: [L0, L2]
+  gpu: yes
+
+- id: T014
+  title: Evaluate public H4 MTP head on FP4-Local
+  phase: P1
+  req: [R8]
+  depends: [T012]
+  gpu: yes
+  reviewer: cheap
+  goal: Decide whether the H4 head (/srv/llm-models/Qwen3.8-Flash-Next-MTP-H4, BF16, base Qwen3.8-Flash-Next) can replace the FP4-Local MTP head and what it gains.
+  steps:
+    - Read USAGE.md and apply_head.py; build an overlay checkpoint dir under /srv/llm-models/Qwen3.8-Flash-Next-FP4-Local-H4 using symlinks for unchanged files (no full copy).
+    - Check tensor names/dtypes/shapes vs FP4-Local mtp.*; adapt the loader only if needed (separate commit).
+    - Compare accept len and C1 tok/s vs T012 best config.
+  accept: [result table; keep as HOLD-REWORK if negative with hypothesis]
+  tests: [L2]
+
+- id: T015
+  title: Restore A24 wave on the donor (bundled)
+  phase: P1
+  req: [R3, W5]
+  depends: [T010]
+  reviewer: cheap
+  goal: Apply the surviving A24 pieces as one bundle - donor-A delta (21 lines nvfp4_dense.py), a16 0001/0002, opus-recheck 0007-0009, upstream 40723a52 and cc3e9dc0, 0003b warning to debug, Cake counter fix and QSA ring fallback if missing.
+  steps:
+    - Sources listed in docs/architecture-2026-12.md section 6 Wave A and docs/repo-map.md "Lost".
+    - One commit per piece on feat/A0.7-a24 (from the newest T1 branch); skip pieces already present (line coverage).
+  accept: [commit list with present/applied/skipped; L0 clean; boots]
+  tests: [L0, L2]
+  gpu: yes
+
+- id: T016
+  title: T1 reference measurement (speed + accuracy)
+  phase: P1
+  req: [G1, G2, G3, G8, W4]
+  depends: [T002, T003, T011, T012]
+  gpu: yes
+  reviewer: opus
+  goal: The T1 yardstick on P16 - C1..C12 ABBA-free baseline (3 repeats) + accuracy, best config from T011/T012.
+  steps:
+    - Warm start, run tools/bench-run.sh 3x, tools/acc-run.sh once.
+    - Write bench/T1-REFERENCE-P16.md; tag the engine commit t1-ref-p16-YYYYMMDD and push the tag.
+  accept: [medians per level, acc, identity; tag pushed]
+  tests: [L3, L4]
+
+# ---------------- P2 data-path audit (concept) ----------------
+- id: T020
+  title: NVFP4 data-path audit of the donor (every conversion)
+  phase: P2
+  req: [R6, R7, W1]
+  reviewer: opus
+  goal: A complete list of every place where NVFP4/FP8 data is converted, copied or expanded on load or at runtime in the donor engine with FP4-Local.
+  steps:
+    - Trace load path (loader, modelopt_quant, nvfp4_csf, qwen4_exp*, moe runners) and runtime path (QSA, Cake, GDN, MoE, GEMV, MTP, sampling).
+    - For each conversion - file:line, from->to format, when (load/step), size (GB) or time (us/step from Q20-style profile), required by hardware yes/no, removal idea and source (W2/W3 patch-watch).
+    - Write docs/concept/nvfp4-datapath-donor.md.
+  accept: [table complete with sizes; reviewed]
+
+- id: T021
+  title: NVFP4 data-path audit of upstream nightly
+  phase: P2
+  req: [R1, R6]
+  depends: [T030]
+  reviewer: opus
+  goal: Same audit as T020 for upstream/main with FP4-Local; diff against T020 shows what upstream already does natively.
+  steps: [same method as T020 on the T030 base worktree]
+  accept: [docs/concept/nvfp4-datapath-upstream.md with diff section]
+
+- id: T022
+  title: VRAM and host-RAM budget model
+  phase: P2
+  req: [R7, G4, G5, G6]
+  depends: [T011, T020]
+  goal: A small script computes VRAM/RAM budget from checkpoint headers + config + launch flags and predicts KV tokens; validated against T011 measurements within 2 %.
+  steps: [tools/budget.py reading safetensors headers, config.json, flags; docs/concept/budget.md]
+  accept: [prediction within 2 % of measured KV tokens]
+
+# ---------------- P3 T2 skeleton on upstream nightly ----------------
+- id: T030
+  title: T2 base worktree + container lock with newest torch/FlashInfer/Triton
+  phase: P3
+  req: [R1, R2]
+  reviewer: cheap
+  goal: Branch nightly/base-YYYYMMDD = upstream/main pin; a second base image speedy-nightly-base with the newest compatible torch cu13x, flashinfer-python (>= 0.7.6, sm120f JIT cache), triton (>= 3.9), sglang-kernel nightly.
+  steps:
+    - git fetch upstream; create nightly/base-<date> at upstream/main; push to origin.
+    - Read upstream python/pyproject.toml pins; create container/lock-nightly.txt; build image via container/build.sh variant (do not break the T1 image).
+    - prebuild.sh for the T2 worktree; GPU import smoke.
+  accept: [image builds; import smoke prints versions; lock committed]
+  tests: [L0, L1]
+  gpu: yes
+
+- id: T031
+  title: Upstream nightly stock boot with FP4-Local
+  phase: P3
+  req: [R1, R5]
+  depends: [T030]
+  gpu: yes
+  goal: Unmodified upstream nightly serves FP4-Local (NVFP4 KV if supported, else FP8 KV) with MTP; numbers recorded as "upstream stock".
+  steps:
+    - Use upstream's documented Qwen3.8 Flash-Next command for RTX PRO 6000 (cookbook/presets) adapted to port 8001.
+    - Record which of our needs are missing (NVFP4 KV, CSF, PLE NVFP4, language-model-only...).
+  accept: [boots or exact missing-feature list]
+  tests: [L2]
+
+- id: T032
+  title: Measure upstream stock C1-C12 + accuracy
+  phase: P3
+  depends: [T031, T002, T003]
+  gpu: yes
+  goal: Stock upstream numbers on the same harness as T016.
+  accept: [bench/T2-STOCK-P16.md]
+  tests: [L3, L4]
+
+# ---------------- P4 T2 families (port + gate per family) ----------------
+- id: T040
+  title: Family plan expansion for T2
+  phase: P4
+  depends: [T020, T031]
+  reviewer: opus
+  goal: Expand each family below into port tickets T1xx in plan.yaml (one ticket per coherent commit group) using hb-family-map.md, patch-watch 2026-12-03*.md and the data-path audits.
+  steps:
+    - For each family - list donor commits, upstream equivalents to take instead, external patches (W2/W3 top lists) and own patches; order by dependency.
+    - Add tickets with exact cherry-pick lists, conflict hints and acceptance; keep ids T100-T399.
+    - Regenerate tickets (python3 tools/gen_tasks.py); commit.
+  accept: [all families F01-F16 have port tickets; dependency graph acyclic]
+
+- id: T041
+  title: "F01 model-qwen4exp: upstream model + HB-only pieces"
+  phase: P4
+  depends: [T040]
+  goal: Epic - upstream qwen4_exp + 6 donor-only pieces (_ExpertMapIndex, _PendingHCCombine, ...) per hb-family-map; gate vs T1.
+  accept: [family gate ticket passed]
+- id: T042
+  title: "F02 loader/checkpoint: CSF (#46153), PLE NVFP4 (#41624), exact pin (#48249), language-model-only"
+  phase: P4
+  depends: [T040]
+  goal: Epic - FP4-Local loads natively on T2 with packed PLE and no vision tower.
+- id: T043
+  title: "F03 QSA attention + NVFP4 KV (Lesilva, Cake, #54021, 49b9657)"
+  phase: P4
+  depends: [T041, T042]
+  goal: Epic - native NVFP4 KV through QSA prefill/decode; Cake decode; verify scorer.
+- id: T044
+  title: "F04 MTP/spec decode + adaptive draft + h4 trims + 616acaa"
+  phase: P4
+  depends: [T041]
+  goal: Epic - donor-level acceptance and step time on T2.
+- id: T045
+  title: "F05 self-learning draft token map"
+  phase: P4
+  depends: [T044]
+  goal: Epic - port the best variant per patch-watch 2026-12-03 section "Self-learning token map"; persist across restarts.
+- id: T046
+  title: "F06 MoE kernels: upstream runner (#45520, 2814704), fused SwiGLU (#48262) + donor fixes, Lesilva c0036019"
+  phase: P4
+  depends: [T041]
+  goal: Epic - native SM120 FP4 MoE, no generic fallback (route trace proves fused).
+- id: T047
+  title: "F07 dense/GEMV: native NVFP4 dense vs HB W8A16 GEMV"
+  phase: P4
+  depends: [T041]
+  goal: Epic - keep one packed weight; choose fastest native kernel per shape.
+- id: T048
+  title: "F08 hyper-connections (HB fused kernels vs upstream _HCNorms/_MixStreams)"
+  phase: P4
+  depends: [T041]
+  goal: Epic.
+- id: T049
+  title: "F09 GDN linear attention (upstream + 75d24d4 + HB disk kernel cache)"
+  phase: P4
+  depends: [T041]
+  goal: Epic.
+- id: T050
+  title: "F10 FlashInfer current (>= 0.7.6) replacing donor overlays"
+  phase: P4
+  depends: [T043, T049]
+  goal: Epic - every overlay either upstreamed in FlashInfer or kept as a minimal patch with reason.
+- id: T051
+  title: "F11 CUDA graph + scheduler host overhead (vLLM MRV2 ideas, Q20 profile)"
+  phase: P4
+  depends: [T044]
+  goal: Epic - cut host run_batch time (15.7 ms/step on t15).
+- id: T052
+  title: "F12 startup: prebuild, autotune replay, bytecode cache, GDN kernel cache"
+  phase: P4
+  depends: [T041]
+  goal: Epic - warm start < 4 min.
+- id: T053
+  title: "F13 Pennyroyal selected patches (mamba ping-pong fix, adaptive MTP configs, QSA serving)"
+  phase: P4
+  depends: [T044]
+  goal: Epic.
+- id: T054
+  title: "F14 upstream open PRs batch (#54731 unified QSA+MTP memory, #54520, #54326, #54891)"
+  phase: P4
+  depends: [T043, T044]
+  goal: Epic - each PR as own ticket with scope guards.
+- id: T055
+  title: "F15 foreign ideas (TRT-LLM, vLLM, TokenSpeed, CUTLASS 79d) - prototypes"
+  phase: P4
+  depends: [T040]
+  goal: Epic - one prototype ticket per top-25 idea with code available.
+- id: T056
+  title: "F16 family gate runner"
+  phase: P4
+  depends: [T016, T032]
+  goal: Reusable gate procedure - ABBA vs T1 at C1-C12 + accuracy; verdict per concept W2 (accept / hold-rework).
+  steps: [tools/gate.sh <family-branch> using T002/T003 harness; writes bench/gates/<family>.md]
+  accept: [gate run on one family end to end]
+
+# ---------------- P5 release candidate 1 ----------------
+- id: T060
+  title: RC1 assembly and soak
+  phase: P5
+  depends: [T041, T042, T043, T044, T046, T049]
+  gpu: yes
+  goal: nightly/next tagged rc-nightly-1 after all P4 core families pass gates; 2 h soak, long-context tests.
+  tests: [L3, L4, L5, L6]
+- id: T061
+  title: RC1 review
+  phase: P5
+  depends: [T060]
+  model: Opus 5.5 (judge)
+  reviewer: cheap
+  goal: Opus reviews RC1 diff vs upstream, evidence and concept conformance; a cheap reviewer cross-checks findings.
+- id: T062
+  title: Switch production to RC1 (quadlet speedy.container on :30000)
+  phase: P5
+  depends: [T061]
+  goal: LiteLLM Luni/* routes to RC1; donor stays as fallback image.
+
+# ---------------- P6-P9 epics ----------------
+- id: T070
+  title: "P6 native NVFP4 removals (from T020/T021 lists) and own kernels"
+  phase: P6
+  depends: [T061]
+  goal: Epic - CSF-native scale reads, MTP embed dedupe, native NVFP4 KV prefill (#43471), dense native, kernel work from profiles; expand into tickets T400+.
+- id: T080
+  title: "P7 HiCache (file + scale sidecars + wait_complete / earliest_completion, NVMe tier)"
+  phase: P7
+  depends: [T062]
+  goal: Epic - expand into tickets T500+ from hicache-nvfp4-design.md and hicache-readiness.md.
+- id: T090
+  title: "P8 RC2 major release with cross-judge"
+  phase: P8
+  depends: [T070, T080]
+  model: Opus 5.5 + Astra 6.2 / Fable 5.2 (alternating)
+  goal: Major release review and architecture sign-off.
+- id: T095
+  title: "P9 continuous patch watch (every 2 days)"
+  phase: P9
+  goal: Automation that reruns the W2/W3 method for new items only and appends candidates to plan.yaml as todo tickets with status proposed.

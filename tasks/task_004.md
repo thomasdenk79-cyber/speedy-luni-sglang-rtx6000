@@ -1,0 +1,40 @@
+# T004 - Worktree and branch hygiene after the rebuild
+
+| Field | Value |
+|---|---|
+| Phase | P0 |
+| Status | todo |
+| Model | github-copilot/mai-code-2-flash (reasoning: max) |
+| Reviewer | none |
+| Depends | none |
+| GPU | no |
+| Serves | R11 |
+| Tests | L0 |
+
+## Goal
+Every worktree under /srv/community-repos/speedy-wt is either active (listed in tasks/plan.yaml) or removed after its branch is pushed; repo-durability-check has no findings for speedy repos.
+
+## Prerequisites
+- none
+
+## Steps
+1. Run /srv/luni-repos/luni-base/scripts/repo-durability-check.sh /srv/community-repos.
+2. {'For each finding in speedy-sglang / speedy-luni-sglang-rtx6000 / speedy-wt/*': 'push branch or remove worktree (git worktree remove) only when clean and pushed.'}
+3. Commit the list of active worktrees into docs/repo-map.md.
+
+## Acceptance
+- no findings for speedy repos
+
+## Outputs
+- none
+
+## Escalation
+3 genuinely different attempts -> reviewer (cheap) -> opus -> astra/fable (alternating); never drop (W2)
+
+## Common rules
+- Read first: `/srv/luni-repos/luni-base/AGENTS.md`, `docs/concept/concept.md` (sections 1, 3, 7, 8).
+- Commit identity: `-c user.name="Thomas Denk" -c user.email="thomas.denk@siemens.com"`,
+  trailer `Co-authored-by: <your model>`. Push the same day. No `git add -A`, no force push.
+- GPU only under `flock /srv/llm-cache/speedy/gpu.lock`; stop `speedy-8001` before taking the lock.
+- Never edit `~/orapg-lab-backup/**`. Secrets from `~/.config/workstation-setup/credentials.env`, never printed.
+- Report to `tasks/reports/task_004.md` (format in `tasks/README.md`).

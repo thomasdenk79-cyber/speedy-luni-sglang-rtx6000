@@ -1,0 +1,40 @@
+# T020 - NVFP4 data-path audit of the donor (every conversion)
+
+| Field | Value |
+|---|---|
+| Phase | P2 |
+| Status | todo |
+| Model | github-copilot/mai-code-2-flash (reasoning: max) |
+| Reviewer | opus |
+| Depends | none |
+| GPU | no |
+| Serves | R6, R7, W1 |
+| Tests | L0 |
+
+## Goal
+A complete list of every place where NVFP4/FP8 data is converted, copied or expanded on load or at runtime in the donor engine with FP4-Local.
+
+## Prerequisites
+- none
+
+## Steps
+1. Trace load path (loader, modelopt_quant, nvfp4_csf, qwen4_exp*, moe runners) and runtime path (QSA, Cake, GDN, MoE, GEMV, MTP, sampling).
+2. For each conversion - file:line, from->to format, when (load/step), size (GB) or time (us/step from Q20-style profile), required by hardware yes/no, removal idea and source (W2/W3 patch-watch).
+3. Write docs/concept/nvfp4-datapath-donor.md.
+
+## Acceptance
+- table complete with sizes; reviewed
+
+## Outputs
+- none
+
+## Escalation
+3 genuinely different attempts -> reviewer (cheap) -> opus -> astra/fable (alternating); never drop (W2)
+
+## Common rules
+- Read first: `/srv/luni-repos/luni-base/AGENTS.md`, `docs/concept/concept.md` (sections 1, 3, 7, 8).
+- Commit identity: `-c user.name="Thomas Denk" -c user.email="thomas.denk@siemens.com"`,
+  trailer `Co-authored-by: <your model>`. Push the same day. No `git add -A`, no force push.
+- GPU only under `flock /srv/llm-cache/speedy/gpu.lock`; stop `speedy-8001` before taking the lock.
+- Never edit `~/orapg-lab-backup/**`. Secrets from `~/.config/workstation-setup/credentials.env`, never printed.
+- Report to `tasks/reports/task_020.md` (format in `tasks/README.md`).

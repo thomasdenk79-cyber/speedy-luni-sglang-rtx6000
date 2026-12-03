@@ -1,0 +1,38 @@
+# T005 - Decide orchestrator (luni-ai-operator evaluation result)
+
+| Field | Value |
+|---|---|
+| Phase | P0 |
+| Status | work |
+| Model | github-copilot/mai-code-2-flash (reasoning: max) |
+| Reviewer | opus |
+| Depends | none |
+| GPU | no |
+| Serves | R13, R12 |
+| Tests | L0 |
+
+## Goal
+Decision recorded whether luni-ai-operator dispatches these tickets, and the minimal adapter to do it.
+
+## Prerequisites
+- none
+
+## Steps
+1. Read the evaluation report (judge session, 2026-12-03) and implement only what the decision says.
+
+## Acceptance
+- decision in docs/concept/concept.md section 9
+
+## Outputs
+- none
+
+## Escalation
+3 genuinely different attempts -> reviewer (cheap) -> opus -> astra/fable (alternating); never drop (W2)
+
+## Common rules
+- Read first: `/srv/luni-repos/luni-base/AGENTS.md`, `docs/concept/concept.md` (sections 1, 3, 7, 8).
+- Commit identity: `-c user.name="Thomas Denk" -c user.email="thomas.denk@siemens.com"`,
+  trailer `Co-authored-by: <your model>`. Push the same day. No `git add -A`, no force push.
+- GPU only under `flock /srv/llm-cache/speedy/gpu.lock`; stop `speedy-8001` before taking the lock.
+- Never edit `~/orapg-lab-backup/**`. Secrets from `~/.config/workstation-setup/credentials.env`, never printed.
+- Report to `tasks/reports/task_005.md` (format in `tasks/README.md`).
