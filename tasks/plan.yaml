@@ -71,7 +71,7 @@ tasks:
 
 - id: T006
   title: Thin ticket dispatcher tools/dispatch.py (opencode run per ticket)
-  status: work
+  status: done
   phase: P0
   req: [R13, R12, W6]
   reviewer: cheap
