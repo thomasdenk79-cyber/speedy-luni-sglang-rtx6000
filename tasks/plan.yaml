@@ -1107,9 +1107,9 @@ tasks:
   title: 'Patch watch proposal: [Fix] moe: Skip swap-AB tactics with a static 2-CTA
     GEMM1 (SGLANG_DISABLE_CUTEDSL_MOE_SWAPAB_STATIC_'
   phase: P9
-  status: todo
+  status: blocked
   proposed: true
-  candidate_status: proposed
+  candidate_status: hold-rework
   watch_key: git:f13577fb90816e20df2ce9b91fcae899a4ed9fe4
   watch_source: W2 git upstream/glm53-agentx/consolidated
   discovered: '2026-12-03'
