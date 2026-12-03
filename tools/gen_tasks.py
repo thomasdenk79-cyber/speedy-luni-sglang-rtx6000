@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Render tasks/task_NNN.md from tasks/plan.yaml (single source of truth)."""
+
 import sys
 from pathlib import Path
 
@@ -37,7 +38,11 @@ def bullet(items):
 
 
 def numbered(items):
-    return "\n".join(f"{n}. {i}" for n, i in enumerate(items, 1)) if items else "1. (see goal)"
+    return (
+        "\n".join(f"{n}. {i}" for n, i in enumerate(items, 1))
+        if items
+        else "1. (see goal)"
+    )
 
 
 def main():
@@ -49,41 +54,50 @@ def main():
             sys.exit(f"duplicate id {t['id']}")
         ids.add(t["id"])
         fname = f"task_{int(t['id'][1:]):03d}.md"
-        proposed_line = "| Proposed | true |\n" if t.get("candidate_status") == "proposed" or t.get("proposed") is True else ""
-        text = f"""# {t['id']} - {t['title']}
+        proposed_line = (
+            "| Proposed | true |\n"
+            if t.get("candidate_status") == "proposed" or t.get("proposed") is True
+            else ""
+        )
+        text = f"""# {t["id"]} - {t["title"]}
 
 | Field | Value |
 |---|---|
-| Phase | {t['phase']} |
-| Status | {t['status']} |
-{proposed_line}| Model | {t['model']} |
-| Reviewer | {t['reviewer']} |
-| Depends | {', '.join(t['depends']) or 'none'} |
-| GPU | {t['gpu']} |
-| Serves | {', '.join(t['req']) or '-'} |
-| Tests | {', '.join(t['tests'])} |
+| Phase | {t["phase"]} |
+| Status | {t["status"]} |
+{proposed_line}| Model | {t["model"]} |
+| Reviewer | {t["reviewer"]} |
+| Depends | {", ".join(t["depends"]) or "none"} |
+| GPU | {t["gpu"]} |
+| Serves | {", ".join(t["req"]) or "-"} |
+| Tests | {", ".join(t["tests"])} |
 
 ## Goal
-{t['goal'].strip()}
+{t["goal"].strip()}
 
 ## Prerequisites
-{bullet(t['prereq'])}
+{bullet(t["prereq"])}
 
 ## Steps
-{numbered(t.get('steps', []))}
+{numbered(t.get("steps", []))}
 
 ## Acceptance
-{bullet(t.get('accept', []))}
+{bullet(t.get("accept", []))}
 
 ## Outputs
-{bullet(t['outputs'])}
+{bullet(t["outputs"])}
 
 ## Escalation
-{t['escalate']}
+{t["escalate"]}
 
 {COMMON.format(fname=fname)}"""
         (ROOT / "tasks" / fname).write_text(text)
-    missing = [(t["id"], d) for t in plan["tasks"] for d in t.get("depends", []) if d not in ids]
+    missing = [
+        (t["id"], d)
+        for t in plan["tasks"]
+        for d in t.get("depends", [])
+        if d not in ids
+    ]
     if missing:
         sys.exit(f"unknown dependencies: {missing}")
     print(f"rendered {len(ids)} tickets")

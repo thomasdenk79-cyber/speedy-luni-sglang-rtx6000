@@ -1,0 +1,13 @@
+[Unit]
+Description=Run the Speedy patch watch every 2 days
+
+[Timer]
+OnBootSec=10min
+OnUnitActiveSec=48h
+AccuracySec=30min
+RandomizedDelaySec=30min
+Persistent=true
+Unit=speedy-patch-watch.service
+
+[Install]
+WantedBy=timers.target

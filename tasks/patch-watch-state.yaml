@@ -1,0 +1,1252 @@
+schema: 1
+last_run: '2026-12-03'
+next_due: '2026-12-05'
+seen:
+  git:0248b5a:
+    date: '2026-12-03'
+    source: patch-watch
+  git:0248b5a15ec:
+    date: '2026-12-03'
+    source: patch-watch
+  git:0248b5a15ec0c3a5e289e6d:
+    date: '2026-12-03'
+    source: patch-watch
+  git:03a395e96795:
+    date: '2026-12-03'
+    source: patch-watch
+  git:03a395e967954c22c5a3b8e78483b21d8e69fd88:
+    date: '2026-12-03'
+    source: patch-watch
+  git:0977d22bb005695fef0aee4bc59adfab45b7a496:
+    date: '2026-12-03'
+    source: patch-watch
+  git:0a75869:
+    date: '2026-12-03'
+    source: patch-watch
+  git:0a758694db6:
+    date: '2026-12-03'
+    source: patch-watch
+  git:0e097fc3b12f:
+    date: '2026-12-03'
+    source: patch-watch
+  git:0e097fc3b12f0dda85d59ef73fa059668d5f2501:
+    date: '2026-12-03'
+    source: patch-watch
+  git:12aa0b19f8:
+    date: '2026-12-03'
+    source: patch-watch
+  git:182f38c4bbaeda9f0945:
+    date: '2026-12-03'
+    source: patch-watch
+  git:20260928:
+    date: '2026-12-03'
+    source: patch-watch
+  git:20261008:
+    date: '2026-12-03'
+    source: patch-watch
+  git:27a6b29e31b0:
+    date: '2026-12-03'
+    source: patch-watch
+  git:27a6b29e31b085ef9e8d4b183b81a0aae5ad2d79:
+    date: '2026-12-03'
+    source: patch-watch
+  git:27c312c:
+    date: '2026-12-03'
+    source: patch-watch
+  git:27c312ce9ce:
+    date: '2026-12-03'
+    source: patch-watch
+  git:2814704596e:
+    date: '2026-12-03'
+    source: patch-watch
+  git:312362eca609:
+    date: '2026-12-03'
+    source: patch-watch
+  git:312362eca609ac711cb22f3c064fcd84980be8a9:
+    date: '2026-12-03'
+    source: patch-watch
+  git:37afa37:
+    date: '2026-12-03'
+    source: patch-watch
+  git:37afa37df31:
+    date: '2026-12-03'
+    source: patch-watch
+  git:38e856135890:
+    date: '2026-12-03'
+    source: patch-watch
+  git:38e856135890b2a61732b1ab6df8a17e36d89499:
+    date: '2026-12-03'
+    source: patch-watch
+  git:456215e7ffd4:
+    date: '2026-12-03'
+    source: patch-watch
+  git:456215e7ffd4998a4ac2812dc69efa81fd29e662:
+    date: '2026-12-03'
+    source: patch-watch
+  git:4791be01:
+    date: '2026-12-03'
+    source: patch-watch
+  git:4791be0149a:
+    date: '2026-12-03'
+    source: patch-watch
+  git:49b9657a:
+    date: '2026-12-03'
+    source: patch-watch
+  git:49b9657aba9:
+    date: '2026-12-03'
+    source: patch-watch
+  git:5240ec3d6f0:
+    date: '2026-12-03'
+    source: patch-watch
+  git:55298a8a22e:
+    date: '2026-12-03'
+    source: patch-watch
+  git:56f9699cdf60:
+    date: '2026-12-03'
+    source: patch-watch
+  git:56f9699cdf60436a4adb368ed54d810e1bd7cf43:
+    date: '2026-12-03'
+    source: patch-watch
+  git:5b7881c61f6b:
+    date: '2026-12-03'
+    source: patch-watch
+  git:5b7881c61f6b3c3d210029e21cd922a38ef15c7f:
+    date: '2026-12-03'
+    source: patch-watch
+  git:616acaa0:
+    date: '2026-12-03'
+    source: patch-watch
+  git:616acaa0abc:
+    date: '2026-12-03'
+    source: patch-watch
+  git:64a8df9ae551:
+    date: '2026-12-03'
+    source: patch-watch
+  git:64a8df9ae55184d21579132416e2813cc9db5a5c:
+    date: '2026-12-03'
+    source: patch-watch
+  git:653a5d1dbb87:
+    date: '2026-12-03'
+    source: patch-watch
+  git:653a5d1dbb870618117a5476da413d5b8308c7e1:
+    date: '2026-12-03'
+    source: patch-watch
+  git:6710264625b:
+    date: '2026-12-03'
+    source: patch-watch
+  git:7054326df73b:
+    date: '2026-12-03'
+    source: patch-watch
+  git:7054326df73b1a2daf48e0068ed9c59ecde26681:
+    date: '2026-12-03'
+    source: patch-watch
+  git:70ecf240334d:
+    date: '2026-12-03'
+    source: patch-watch
+  git:70ecf240334d0df6c84a3772600887e8b17d082b:
+    date: '2026-12-03'
+    source: patch-watch
+  git:75d24d4133a:
+    date: '2026-12-03'
+    source: patch-watch
+  git:79bd3ed:
+    date: '2026-12-03'
+    source: patch-watch
+  git:79bd3ed67f5:
+    date: '2026-12-03'
+    source: patch-watch
+  git:7b392dae1818:
+    date: '2026-12-03'
+    source: patch-watch
+  git:7b392dae18189ff5a7af65d816faea7a7c952441:
+    date: '2026-12-03'
+    source: patch-watch
+  git:7e62e836121:
+    date: '2026-12-03'
+    source: patch-watch
+  git:7fc255d:
+    date: '2026-12-03'
+    source: patch-watch
+  git:7fc255d6592:
+    date: '2026-12-03'
+    source: patch-watch
+  git:7ffdc912:
+    date: '2026-12-03'
+    source: patch-watch
+  git:800db27:
+    date: '2026-12-03'
+    source: patch-watch
+  git:800db278:
+    date: '2026-12-03'
+    source: patch-watch
+  git:800db27884e:
+    date: '2026-12-03'
+    source: patch-watch
+  git:8384a5d5b1ea:
+    date: '2026-12-03'
+    source: patch-watch
+  git:8384a5d5b1ea0c922bfca51eacc448b606edd8d8:
+    date: '2026-12-03'
+    source: patch-watch
+  git:8c73fb3fcdbb2afc506d54b3a74acb92e9ae9dce:
+    date: '2026-12-03'
+    source: patch-watch
+  git:90d13ce5d801:
+    date: '2026-12-03'
+    source: patch-watch
+  git:90d13ce5d801b2625b979219d08453aa86a93eea:
+    date: '2026-12-03'
+    source: patch-watch
+  git:9408911:
+    date: '2026-12-03'
+    source: patch-watch
+  git:94089118b51:
+    date: '2026-12-03'
+    source: patch-watch
+  git:94e09ea83c2:
+    date: '2026-12-03'
+    source: patch-watch
+  git:9a271b93:
+    date: '2026-12-03'
+    source: patch-watch
+  git:a1adfe21c3c8:
+    date: '2026-12-03'
+    source: patch-watch
+  git:a1adfe21c3c81918de15f6044e4983d61daaec24:
+    date: '2026-12-03'
+    source: patch-watch
+  git:a6ff917c:
+    date: '2026-12-03'
+    source: patch-watch
+  git:ab8a0456293:
+    date: '2026-12-03'
+    source: patch-watch
+  git:abd06f3d0da8f82e0:
+    date: '2026-12-03'
+    source: patch-watch
+  git:adb4550c1524e2408e3580d:
+    date: '2026-12-03'
+    source: patch-watch
+  git:b3048f4:
+    date: '2026-12-03'
+    source: patch-watch
+  git:b3048f4361e:
+    date: '2026-12-03'
+    source: patch-watch
+  git:b829e09e33c1:
+    date: '2026-12-03'
+    source: patch-watch
+  git:b829e09e33c1a04beec5cb6495e05cb410bbbec8:
+    date: '2026-12-03'
+    source: patch-watch
+  git:b99e806b8db:
+    date: '2026-12-03'
+    source: patch-watch
+  git:c0036019:
+    date: '2026-12-03'
+    source: patch-watch
+  git:c00360192ab:
+    date: '2026-12-03'
+    source: patch-watch
+  git:d038090:
+    date: '2026-12-03'
+    source: patch-watch
+  git:d5101d17196:
+    date: '2026-12-03'
+    source: patch-watch
+  git:d9def92d71ba3503897:
+    date: '2026-12-03'
+    source: patch-watch
+  git:ddc097ae7517:
+    date: '2026-12-03'
+    source: patch-watch
+  git:ddc097ae7517d800169a6c8bef78d413720ae80a:
+    date: '2026-12-03'
+    source: patch-watch
+  git:e87f2af7a562:
+    date: '2026-12-03'
+    source: patch-watch
+  git:e87f2af7a56295e0ada7df45ca9ef681f033bc83:
+    date: '2026-12-03'
+    source: patch-watch
+  git:ed9891635:
+    date: '2026-12-03'
+    source: patch-watch
+  git:f014ccf65fb4:
+    date: '2026-12-03'
+    source: patch-watch
+  git:f014ccf65fb406f052d8e10fba6b167e5a4921c6:
+    date: '2026-12-03'
+    source: patch-watch
+  git:f0fcd19c15c8:
+    date: '2026-12-03'
+    source: patch-watch
+  git:f0fcd19c15c88c7ffd6497488909a42a837ac006:
+    date: '2026-12-03'
+    source: patch-watch
+  git:f13577fb9081:
+    date: '2026-12-03'
+    source: patch-watch
+  git:f13577fb90816e20df2ce9b91fcae899a4ed9fe4:
+    date: '2026-12-03'
+    source: patch-watch
+  git:f317959924bf:
+    date: '2026-12-03'
+    source: patch-watch
+  git:f317959924bfc8ed245eb73cb9f8fd5a3477e661:
+    date: '2026-12-03'
+    source: patch-watch
+  git:f40256a0:
+    date: '2026-12-03'
+    source: patch-watch
+  git:f93b25744d38:
+    date: '2026-12-03'
+    source: patch-watch
+  git:f93b25744d389e3b6ddba37309a27be8ef5549f9:
+    date: '2026-12-03'
+    source: patch-watch
+  git:f9bf31a:
+    date: '2026-12-03'
+    source: patch-watch
+  git:ffa32410df67:
+    date: '2026-12-03'
+    source: patch-watch
+  git:ffa32410df67ac0c639cc959f668f81734b5197f:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:flashinfer-ai/flashinfer#9356:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:flashinfer-ai/flashinfer#9527:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:sgl-project/sglang#23354:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:sgl-project/sglang#29304:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:sgl-project/sglang#41624:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:sgl-project/sglang#43471:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:sgl-project/sglang#45520:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:sgl-project/sglang#46153:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:sgl-project/sglang#48249:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:sgl-project/sglang#48262:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:sgl-project/sglang#53235:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:sgl-project/sglang#53368:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:sgl-project/sglang#53369:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:sgl-project/sglang#53370:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:sgl-project/sglang#54021:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:sgl-project/sglang#54325:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:sgl-project/sglang#54326:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:sgl-project/sglang#54399:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:sgl-project/sglang#54508:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:sgl-project/sglang#54520:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:sgl-project/sglang#54533:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:sgl-project/sglang#54577:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:sgl-project/sglang#54621:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:sgl-project/sglang#54658:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:sgl-project/sglang#54731:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:sgl-project/sglang#54761:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:sgl-project/sglang#54816:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:sgl-project/sglang#54823:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:sgl-project/sglang#54882:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:sgl-project/sglang#54891:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:sgl-project/sglang#54894:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:triton-lang/triton#11154:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:triton-lang/triton#11776:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:triton-lang/triton#12684:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:triton-lang/triton#12751:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:vllm-project/vllm#49818:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:vllm-project/vllm#49891:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:vllm-project/vllm#59740:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:vllm-project/vllm#70253:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:vllm-project/vllm#70750:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:vllm-project/vllm#70786:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:vllm-project/vllm#71075:
+    date: '2026-12-03'
+    source: patch-watch
+  pr:vllm-project/vllm#71326:
+    date: '2026-12-03'
+    source: patch-watch
+  release:NVIDIA/TensorRT-LLM:v1.3.0:
+    date: '2026-12-03'
+    source: patch-watch
+  release:flashinfer-ai/flashinfer:v0.7.1:
+    date: '2026-12-03'
+    source: patch-watch
+  release:flashinfer-ai/flashinfer:v0.7.6:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:FlashML-org/FreeToken:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:Infatoshi/nvfp4-sm120:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:IngeniousIdiocy/pennyroyal-qwen38-flash-optimized:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:InternLM/lmdeploy:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:Lesilva/qwen38-flashnext-nvfp4-kv:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:MiaAI-Lab/Qwen3.8-27B-RTX-6000-PRO-SGLang-DSpark:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:NVIDIA/Model-Optimizer:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:NVIDIA/TensorRT-LLM:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:NVIDIA/cutlass:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:NVIDIA/nixl:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:PygmalionAI/aphrodite-engine:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:Vincent-PRO-AI/vllm-minimax-sm120-nvfp4:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:ai-dynamo/dynamo:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:aiueo52/sglang-rtxpro6000:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:danielwoz/vllm-dspark-nvfp4:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:drowzeys/Implementation-of-Jetha-Chan-A4Q-4bit-attention-for-SM120-SM121-on-DGX-Spark:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:flashinfer-ai/flashinfer:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:gabrielolympie/sglang-flashnext-sm120:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:ggml-org/llama.cpp:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:hikarioyama/sglang-nvfp4-kv-sm120:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:hikarioyama/vllm-nvfp4-kv-sm120:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:huggingface/text-generation-inference:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:ikawrakow/ik_llama.cpp:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:intel/llm-scaler:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:jethac/flashinfer:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:jpezzulli/sglang-rtxpro6000:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:kvcache-ai/Mooncake:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:kvcache-ai/ktransformers:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:lightseekorg/tokenspeed:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:lna-lab/blackwell-geforce-nvfp4-gemm:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:mlc-ai/mlc-llm:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:modular/modular:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:mratsim/sglang-qwen38fn-sm120-turbo:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:ormandj/sglang-glm53-flash-sm120:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:ormandj/sglang-qwen38-flash-next-sm120:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:seanyourhighness/vllm-sm12x-nvfp4-dflash2:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:sgl-project/sglang:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:thomasdenk79-cyber/sglang:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:thomgardiner/sglang-sm120-nvfp4:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:tsarihan/qwen3.8-27b-rtx5090-playbook:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:turboderp-org/exllamav3:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:vllm-project/vllm:
+    date: '2026-12-03'
+    source: patch-watch
+  repo:yhfgyyf/sglang-qwen38-flash-next-sm120:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://arxiv.org/abs/2609.16215:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://arxiv.org/abs/2611.09825:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://arxiv.org/abs/2611.18972:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://arxiv.org/abs/2611.26857:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://arxiv.org/abs/2611.30027:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://arxiv.org/abs/2611.35314:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://arxiv.org/html/2604.26074:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://arxiv.org/html/2605.30580:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://arxiv.org/html/2609.24150:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://arxiv.org/html/2611.09825:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://arxiv.org/html/2611.23463:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://arxiv.org/html/2611.26106:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://arxiv.org/pdf/2602.13836:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://arxiv.org/pdf/2605.03375:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://arxiv.org/pdf/2610.24993:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://arxiv.org/pdf/2610.38355:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://arxiv.org/pdf/2611.34092v1.pdf:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://developer.nvidia.com/blog/how-to-optimize-nvfp4-attention-on-nvidia-rtx-blackwell-through-register-recycling:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://developer.nvidia.com/cuda-toolkit:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://docs.lmcache.ai/kv_cache/storage_backends/gds.html:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://docs.lmcache.ai/kv_cache/storage_backends/local_storage.html:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://docs.nvidia.com/cudnn/operations/BlockScaling/nvfp4_block_scale_conversion:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://docs.nvidia.com/cudnn/operations/LinearAttention:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://docs.nvidia.com/dynamo/latest/design-docs/component-design/kvbm-design:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://docs.nvidia.com/dynamo/latest/kvbm/kvbm_architecture.html:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://docs.nvidia.com/dynamo/reference/components/kvbm-configuration:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://docs.vllm.ai/en/latest/design/arch_overview:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://docs.vllm.ai/en/latest/design/cuda_graphs:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://docs.vllm.ai/en/latest/design/hybrid_kv_cache_manager:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://docs.vllm.ai/en/latest/features/engram:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://docs.vllm.ai/en/latest/features/kv_offloading_usage:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://docs.vllm.ai/en/stable/design/cuda_graphs:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://flashinfer.ai/releases:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/FlashML-org/FreeToken/blob/main/python/freetoken/moe/nvfp4_backends.py:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/Infatoshi/nvfp4-sm120:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/IngeniousIdiocy/pennyroyal-qwen38-flash-optimized:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/InternLM/lmdeploy:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/Lesilva/qwen38-flashnext-nvfp4-kv:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/Lesilva/qwen38-flashnext-nvfp4-kv/commit/c00360192ab:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/MiaAI-Lab/Qwen3.8-27B-RTX-6000-PRO-SGLang-DSpark:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark/commit/d038090:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/NVIDIA/Model-Optimizer:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/NVIDIA/TensorRT-LLM:
+    date: '2026-12-03'
+    source: patch-watch
+  ? url:https://github.com/NVIDIA/TensorRT-LLM/blob/main/docs/source/blogs/tech_blog/blog33_NVFP4_MLA_Unified_4bit_KV_Cache_Storage_and_Attention_Compute_in_TensorRT-LLM.md
+  : date: '2026-12-03'
+    source: patch-watch
+  ? url:https://github.com/NVIDIA/TensorRT-LLM/blob/main/docs/source/deployment-guide/deployment-guide-for-qwen3.8-flash-next-on-trtllm.md
+  : date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/NVIDIA/TensorRT-LLM/blob/main/docs/source/features/speculative-decoding.md:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.3.0:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/NVIDIA/cutlass:
+    date: '2026-12-03'
+    source: patch-watch
+  ? url:https://github.com/NVIDIA/cutlass/blob/main/examples/79_blackwell_geforce_gemm/79d_blackwell_geforce_nvfp4_grouped_gemm.cu
+  : date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/NVIDIA/cutlass/issues/2906:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/NVIDIA/cutlass/issues/3343:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/NVIDIA/nixl:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/PygmalionAI/aphrodite-engine:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/Vincent-PRO-AI/vllm-minimax-sm120-nvfp4:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/ai-dynamo/dynamo:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/aiueo52/sglang-rtxpro6000:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/aiueo52/sglang-rtxpro6000/commit/0a758694db6:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/aiueo52/sglang-rtxpro6000/commit/27c312ce9ce:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/aiueo52/sglang-rtxpro6000/commit/37afa37df31:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/aiueo52/sglang-rtxpro6000/commit/79bd3ed67f5:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/aiueo52/sglang-rtxpro6000/commit/7fc255d6592:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/aiueo52/sglang-rtxpro6000/commit/800db27884e:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/aiueo52/sglang-rtxpro6000/commit/8384a5d5b1ea0c922bfca51eacc448b606edd8d8:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/aiueo52/sglang-rtxpro6000/commit/94089118b51:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/aiueo52/sglang-rtxpro6000/commit/b3048f4361e:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/danielwoz/vllm-dspark-nvfp4:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/drowzeys/Implementation-of-Jetha-Chan-A4Q-4bit-attention-for-SM120-SM121-on-DGX-Spark:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/flashinfer-ai/flashinfer/issues/3935:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/flashinfer-ai/flashinfer/issues/4731:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/flashinfer-ai/flashinfer/pull/9356:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/flashinfer-ai/flashinfer/pull/9527:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.1:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.6:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/gabrielolympie/sglang-flashnext-sm120:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/ggml-org/llama.cpp/issues/25187:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/hikarioyama/sglang-nvfp4-kv-sm120:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/hikarioyama/vllm-nvfp4-kv-sm120:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/huggingface/text-generation-inference:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/ikawrakow/ik_llama.cpp:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/intel/llm-scaler/issues/728:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/jethac/flashinfer:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/jpezzulli/sglang-rtxpro6000:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/kvcache-ai/Mooncake:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/kvcache-ai/ktransformers:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/lightseekorg/tokenspeed:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/lightseekorg/tokenspeed/blob/main/tokenspeed-kernel/README.md:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/lightseekorg/tokenspeed/tree/main/tokenspeed-kernel:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/lna-lab/blackwell-geforce-nvfp4-gemm:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/microsoft/onnxruntime/commit/ed9891635:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/mlc-ai/mlc-llm:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/modular/modular:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/mratsim/sglang-qwen38fn-sm120-turbo:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/ormandj/sglang-glm53-flash-sm120:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/ormandj/sglang-qwen38-flash-next-sm120:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/seanyourhighness/vllm-sm12x-nvfp4-dflash2:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/search?q=%22RTX+PRO+6000%22+sglang&type=repositories:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/commit/03a395e967954c22c5a3b8e78483b21d8e69fd88:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/commit/0977d22bb005695fef0aee4bc59adfab45b7a496:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/commit/0e097fc3b12f0dda85d59ef73fa059668d5f2501:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/commit/27a6b29e31b085ef9e8d4b183b81a0aae5ad2d79:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/commit/2814704596e:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/commit/312362eca609ac711cb22f3c064fcd84980be8a9:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/commit/38e856135890b2a61732b1ab6df8a17e36d89499:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/commit/456215e7ffd4998a4ac2812dc69efa81fd29e662:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/commit/4791be0149a:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/commit/49b9657aba9:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/commit/56f9699cdf60436a4adb368ed54d810e1bd7cf43:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/commit/5b7881c61f6b3c3d210029e21cd922a38ef15c7f:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/commit/616acaa0abc:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/commit/64a8df9ae55184d21579132416e2813cc9db5a5c:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/commit/7054326df73b1a2daf48e0068ed9c59ecde26681:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/commit/70ecf240334d0df6c84a3772600887e8b17d082b:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/commit/75d24d4133a:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/commit/7b392dae18189ff5a7af65d816faea7a7c952441:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/commit/7e62e836121:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/commit/90d13ce5d801b2625b979219d08453aa86a93eea:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/commit/a1adfe21c3c81918de15f6044e4983d61daaec24:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/commit/ab8a0456293:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/commit/b99e806b8db:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/commit/d5101d17196:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/commit/ddc097ae7517d800169a6c8bef78d413720ae80a:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/commit/f014ccf65fb406f052d8e10fba6b167e5a4921c6:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/commit/f0fcd19c15c88c7ffd6497488909a42a837ac006:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/commit/f13577fb90816e20df2ce9b91fcae899a4ed9fe4:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/commit/f317959924bfc8ed245eb73cb9f8fd5a3477e661:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/commit/f93b25744d389e3b6ddba37309a27be8ef5549f9:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/commit/ffa32410df67ac0c639cc959f668f81734b5197f:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/issues/19637:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/issues/31085:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/issues/31783:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/issues/36701:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/pull/23354:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/pull/29304:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/pull/29304/files:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/pull/41624:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/pull/43471:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/pull/45520:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/pull/46153:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/pull/48249:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/pull/48262:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/pull/53235:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/pull/53368:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/pull/53369:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/pull/53370:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/pull/54021:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/pull/54325:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/pull/54326:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/pull/54399:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/pull/54508:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/pull/54520:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/pull/54533:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/pull/54577:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/pull/54621:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/pull/54658:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/pull/54731:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/pull/54761:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/pull/54816:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/pull/54823:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/pull/54882:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/pull/54891:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/sgl-project/sglang/pull/54894:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/thomasdenk79-cyber/sglang/commit/0248b5a15ec:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/thomasdenk79-cyber/sglang/tree/origin/archive/rc-line/feat/adaptive-draft-vocab:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/thomgardiner/sglang-sm120-nvfp4:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/triton-lang/triton/pull/11154:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/triton-lang/triton/pull/11776:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/triton-lang/triton/pull/12684:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/triton-lang/triton/pull/12751:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/tsarihan/qwen3.8-27b-rtx5090-playbook:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/turboderp-org/exllamav3:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/vllm-project/vllm/commit/12aa0b19f8:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/vllm-project/vllm/commit/55298a8a22e:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/vllm-project/vllm/commit/653a5d1dbb870618117a5476da413d5b8308c7e1:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/vllm-project/vllm/commit/6710264625b:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/vllm-project/vllm/commit/8c73fb3fcdbb2afc506d54b3a74acb92e9ae9dce:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/vllm-project/vllm/commit/94e09ea83c2:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/vllm-project/vllm/commit/b829e09e33c1a04beec5cb6495e05cb410bbbec8:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/vllm-project/vllm/commit/e87f2af7a56295e0ada7df45ca9ef681f033bc83:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/vllm-project/vllm/issues/45661:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/vllm-project/vllm/issues/49011:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/vllm-project/vllm/issues/50416:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/vllm-project/vllm/issues/58578:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/vllm-project/vllm/issues/63605:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/vllm-project/vllm/issues/71480:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/vllm-project/vllm/pull/49818:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/vllm-project/vllm/pull/49891:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/vllm-project/vllm/pull/49891/files:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/vllm-project/vllm/pull/59740:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/vllm-project/vllm/pull/70253:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/vllm-project/vllm/pull/70750:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/vllm-project/vllm/pull/70786:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/vllm-project/vllm/pull/71075:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/vllm-project/vllm/pull/71326:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://github.com/yhfgyyf/sglang-qwen38-flash-next-sm120:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://huggingface.co/aiueo52:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://huggingface.co/blog/Avifenesh/masked-mtp-drafts:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local/discussions/10:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://jarvislabs.ai/blog/nvfp4-rtxpro-6000:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://lmsys.org/blog/2026-09-16-nvfp4-kv-cache:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://mistralrs.dev/blog/v0-9-5-qwen-flash-next.html:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://nvidia.github.io/Model-Optimizer/announcements/20260928-single-gpu-ptq.html:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://nvidia.github.io/Model-Optimizer/announcements/20261008-autoquant-kv.html:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://nvidia.github.io/TensorRT-LLM/latest/deployment-guide/deployment-guide-for-qwen3.8-flash-next-on-trtllm.html:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://nvidia.github.io/TensorRT-LLM/latest/features/kv-cache-compression.html:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://nvidia.github.io/TensorRT-LLM/latest/features/speculative-decoding.html:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://raw.githubusercontent.com/Lumnus/b70-flash-next/main/docs/ple-nvme.md:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://vllm.ai/blog/2026-03-24-mrv2:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://www.reddit.com/r/LocalLLaMA/comments/1rrfqlu/i_spent_8_hours_benchmarking_every_moe_backend:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://www.reddit.com/r/LocalLLaMA/comments/1uki6f8/nvfp4_still_isnt_faster_than_fp8_on_blackwell:
+    date: '2026-12-03'
+    source: patch-watch
+  url:https://www.spheron.network/blog/topics/inference-optimization:
+    date: '2026-12-03'
+    source: patch-watch
+last_candidates:
+- T096
+- T097
+- T098
+- T099
+- T100
+- T101
+- T102
+- T103
+- T104
+- T105
+- T106
+- T107
+- T108
+- T109
+- T110
+- T111
+- T112
+- T113
+- T114
+- T115
+- T116
+- T117
+- T118
+- T119
+- T120
+- T121
+last_errors:
+- 'GitHub PR sgl-project/sglang: HTTP Error 403: rate limit exceeded'
+- 'GitHub releases sgl-project/sglang: HTTP Error 403: rate limit exceeded'
+- 'GitHub PR flashinfer-ai/flashinfer: HTTP Error 403: rate limit exceeded'
+- 'GitHub releases flashinfer-ai/flashinfer: HTTP Error 403: rate limit exceeded'
+- 'GitHub PR triton-lang/triton: HTTP Error 403: rate limit exceeded'
+- 'GitHub releases triton-lang/triton: HTTP Error 403: rate limit exceeded'
+- 'GitHub PR vllm-project/vllm: HTTP Error 403: rate limit exceeded'
+- 'GitHub releases vllm-project/vllm: HTTP Error 403: rate limit exceeded'

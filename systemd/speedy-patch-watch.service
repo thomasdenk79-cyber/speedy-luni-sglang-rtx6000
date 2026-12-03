@@ -1,0 +1,15 @@
+[Unit]
+Description=Speedy W2/W3 patch watch (CPU only)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000
+Environment=PYTHONUNBUFFERED=1
+Environment=SPEEDY_ENGINE_REPO=/srv/community-repos/speedy-sglang
+ExecStart=/usr/bin/python3 /home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/tools/patch_watch.py run --apply --engine-repo /srv/community-repos/speedy-sglang --max-candidates 25
+Nice=10
+
+[Install]
+WantedBy=default.target
