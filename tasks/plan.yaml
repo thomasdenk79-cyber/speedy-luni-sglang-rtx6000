@@ -1041,14 +1041,14 @@ tasks:
   title: 'Patch watch proposal: [ROCm][Qwen4Exp] Declare and test UMBP KV offloading
     support for Qwen3.8-Flash-Next (#70114)'
   phase: P9
-  status: todo
+  status: hold-rework
   proposed: true
-  candidate_status: proposed
+  candidate_status: hold-rework
   watch_key: git:653a5d1dbb870618117a5476da413d5b8308c7e1
   watch_source: W2 git vllm/main
   discovered: '2026-12-03'
   watch_url: https://github.com/vllm-project/vllm/commit/653a5d1dbb870618117a5476da413d5b8308c7e1
-  watch_family: qsa-attention
+  watch_family: qsa-attention, hicache, kv-cache-nvfp4
   watch_risk: high
   goal: Evaluate patch-watch candidate [ROCm][Qwen4Exp] Declare and test UMBP KV offloading
     support for Qwen3.8-Flash-Next (#70114). Verify line-level coverage, native-NVFP4
