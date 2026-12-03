@@ -35,7 +35,7 @@ export SGLANG_RND_PLE_META=1
 # qualified donor arm (speedy-evidence-2026-11-27/q22-sidecar.json)
 export SGLANG_QSA_NVFP4_DECODE=cake SGLANG_QSA_NVFP4_SCRATCH=bf16 SGLANG_DONOR_SM120_SWIGLU=1 SGLANG_FLASHINFER_MOE_FUSED_FINALIZE=0 SGLANG_LINEAR_ATTN_NVFP4=1
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True,pinned_max_round_threshold_mb:1024
-podman run --name "$NAME" -d --network host --security-opt label=disable \
+podman run --name "$NAME" -d 9>&- --network host --security-opt label=disable \
   --device nvidia.com/gpu=GPU-780d3589-9811-40ec-db66-93a9146697f3 \
   -v "$ENGINE:/opt/sglang:ro" -v "$MODEL:$MODEL:ro" -v "$CACHE:/srv/llm-cache/speedy/$SHA:rw" \
   -e PYTHONPATH -e TORCH_CUDA_ARCH_LIST -e CUDA_HOME -e CUDACXX \
