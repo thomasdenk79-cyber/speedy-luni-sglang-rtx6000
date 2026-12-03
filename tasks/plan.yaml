@@ -103,6 +103,8 @@ tasks:
   accept:
   - reference numbers with confidence intervals
   - NVFP4 KV vs FP8 KV accuracy difference stated with significance
+  status: blocked
+  _escalation_index: 1
 - id: T004
   title: Worktree and branch hygiene after the rebuild
   phase: P0
@@ -223,7 +225,7 @@ tasks:
   - tools/dispatch.py
   - tests/test_dispatch.py
   - tasks/README.md
-  status: todo
+  status: done
 - id: T008
   title: Per-ticket worktrees in the dispatcher (no shared checkout)
   phase: P0
@@ -258,6 +260,7 @@ tasks:
   - tools/dispatch.py
   - tests/test_dispatch.py
   - tasks/README.md
+  status: work
 - id: T010
   title: Boot donor + FP4-Local (A0.5b)
   phase: P1
@@ -336,6 +339,7 @@ tasks:
   accept:
   - design reviewed by opus
   - change list with files and effort
+  status: done
 - id: T027
   title: Attention decode with FP4/FP8 MMA on SM120 - research
   phase: P6
@@ -398,6 +402,8 @@ tasks:
   accept:
   - kernel table covers >= 95 % of step time
   - TOP-10 brakes with fix ideas
+  status: blocked
+  _escalation_index: 1
 - id: T029
   title: rc5 post-mortem - why HyperBoost speed was lost on modern upstream
   phase: P2
@@ -422,6 +428,7 @@ tasks:
   accept:
   - causes with evidence
   - countermeasures mapped to T2 tickets
+  status: done
 - id: T011
   title: Launch profiles - dev-bench (no bottlenecks at C12) first, prod (KV >= 1.2
     M) later
@@ -460,7 +467,7 @@ tasks:
   - VRAM budget table
   tests:
   - L2
-  status: todo
+  status: work
   _escalation_index: 1
 - id: T012
   title: MTP acceptance diagnosis on FP4-Local
@@ -649,6 +656,7 @@ tasks:
   - L0
   outputs:
   - docs/concept/nvfp4-datapath-donor.md
+  status: done
 - id: T021
   title: NVFP4 data-path audit of upstream nightly
   phase: P2
@@ -706,6 +714,7 @@ tasks:
   - L0
   - L1
   gpu: true
+  status: work
 - id: T031
   title: T2 bootable baseline - upstream nightly + our loader family (FP4-Local)
   phase: P3
@@ -1000,15 +1009,15 @@ tasks:
   title: 'Patch watch proposal: [Perf] [NVIDIA] muse-spark: Add a Hopper (H200) serving
     path with W4A16 MoE, fused attention and pre'
   phase: P9
-  status: todo
+  status: hold-rework
   proposed: true
-  candidate_status: proposed
+  candidate_status: hold-rework
   watch_key: git:90d13ce5d801b2625b979219d08453aa86a93eea
   watch_source: W2 git upstream/alexnails/gemma4-mtp-chain-selection
   discovered: '2026-12-03'
   watch_url: https://github.com/sgl-project/sglang/commit/90d13ce5d801b2625b979219d08453aa86a93eea
-  watch_family: qsa-attention
-  watch_risk: med/high
+  watch_family: qsa-attention, moe-kernels, prefill-sp
+  watch_risk: high
   goal: 'Evaluate patch-watch candidate [Perf] [NVIDIA] muse-spark: Add a Hopper (H200)
     serving path with W4A16 MoE, fused attention and prefill SP (#52182). Verify line-level
     coverage, native-NVFP4 impact, portability, license and risk; classify KEEP or
@@ -1789,4 +1798,4 @@ _infra_state:
   paused: false
   failures: 0
   started_at: null
-  last_at: '2026-12-03T12:48:06Z'
+  last_at: '2026-12-03T15:22:44Z'
