@@ -16,9 +16,8 @@ roles:
   fable:
     model: github-copilot/claude-fable-5.2
 
+# Automatic escalation stops at the cheap reviewer (cost rule R12).
+# opus / astra / fable are assigned only by the judge (set reviewer or model in plan.yaml).
 escalation:
   - executor
   - cheap
-  - opus
-  - astra
-  - fable
