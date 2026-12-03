@@ -154,6 +154,11 @@ Escalation: executor stuck after 3 genuinely different attempts -> reviewer mode
 executor's notes -> Opus -> Astra/Fable (alternating). Flagships only as much as needed (R12).
 
 ## 9. Decisions and open points
+- **Checkpoint history (owner statement 2026-12-03, binding):** the donor runs on t15 used the NVIDIA
+  FP4-Local checkpoint (small NVFP4 PLE - RadixArk's large PLE cannot run on the 64 GB t15). References to
+  RadixArk / `Qwen3.8-Flash-Next-NVFP4` / 206 shards / 47.7 GiB PLE in archived evidence
+  (`speedy-sm120-engine-refs/source-lock.json`, `launch-replay.sh`, arm `bundle.json`) are treated as
+  agent documentation errors. Never use RadixArk; never cite those labels as fact.
 - **Orchestrator (decided 2026-12-03, T005):** option (b) - reuse selected `luni-ai-operator` pieces
   (ticket lifecycle ideas, `blocked-by`, review/judge chain, private repo index, pushguard) with a thin P16
   dispatcher `tools/dispatch.py` calling `opencode run --model <id>`; the old t15 daemon stays parked.
