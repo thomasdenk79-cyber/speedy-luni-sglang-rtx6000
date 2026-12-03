@@ -66,6 +66,15 @@ Pareto: a speed loss is fine if a worthwhile quality gain comes with it, and vic
 
 ## 4. Coarse concept
 
+**Where the lines stand (git merge-base vs upstream/main, 2026-12-03):**
+| Line | Upstream base | On top | Note |
+|---|---|---|---|
+| rc2 `speedy-rc2` | 2026-11-18 (modern) | 62 own commits (FP4-Local loader, NVFP4 KV, HiCache file, Pennyroyal ideas as patches) | not Pennyroyal-based; ~210 tok/s C1 (no HyperBoost) |
+| rc5 / rc5-p1 | 2026-11-23 (modern) | rc2 approach + 18 re-built HyperBoost patches | failed experiment (speed lost), reference only |
+| donor (T1) | **2026-08-27 (old)** | 174 HyperBoost commits (aiueo52) + 32 own | HyperBoost fork never merged newer upstream |
+| speedy-nightly (T2) | current nightly | HyperBoost families + own families, gated vs T1 | the product |
+
+
 **Product:** `speedy-nightly` = upstream nightly + HyperBoost families + our families (FP4-Local, NVFP4 KV,
 Cake, SM120 MoE fixes, self-learning token map) + selected Pennyroyal/vLLM/TRT-LLM/fork ideas + own kernels.
 
