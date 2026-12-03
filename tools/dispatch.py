@@ -195,7 +195,7 @@ def main():
         cpu = [t for t in ready if t.get("gpu") != "yes"][:args.max_parallel]
         gpu = [t for t in ready if t.get("gpu") == "yes"][:1]
         selected = cpu + gpu
-        max_workers = min(len(selected), args.max_parallel)
+        max_workers = len(selected)
         if not selected:
             print("no ready tickets")
         with ThreadPoolExecutor(max_workers=max_workers or 1) as pool:
