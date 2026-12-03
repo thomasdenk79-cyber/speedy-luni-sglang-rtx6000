@@ -1,5 +1,5 @@
 TASK: T026  STATUS: DONE
-COMMITS: speedy-luni-sglang-rtx6000 main 92dc753 docs/concept/mixed-chunk.md,docs/concept/sm120-architecture.md; report commit: PENDING tasks/reports/task_026.md,tasks/reports/task_026.review.md
+COMMITS: speedy-luni-sglang-rtx6000 main 92dc753 docs/concept/mixed-chunk.md,docs/concept/sm120-architecture.md; main db9837b tasks/reports/task_026.md,tasks/reports/task_026.review.md; report-finalizer: PENDING tasks/reports/task_026.md
 EVIDENCE: docs/concept/mixed-chunk.md; docs/concept/sm120-architecture.md; tasks/reports/task_026.review.md; engine reference /srv/community-repos/speedy-sglang@f9bf31ad1a7
 CHECKS: git diff --check -> PASS; staged diff check -> PASS; secret-pattern scan on staged design diff -> PASS; explicit engine path existence -> PASS (10/10); acceptance-section audit -> PASS; Opus review -> APPROVE (P0/P1/P2 none; optional P3 applied); real tickets/GPU/server -> NOT USED
 NUMBERS: No benchmark or GPU numbers (design/L0 task, GPU=no). Effort estimate: Gate A/B 2-4 engineer-weeks; Gate C 2-4 engineer-weeks plus L2/L4/L5 after a measured re-entry gate.
