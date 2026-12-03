@@ -39,7 +39,9 @@ python3 tools/dispatch.py run T004 --escalation-index 1
 python3 tools/dispatch.py loop --max-parallel 2
 ```
 
-`status` shows ticket states; `next` selects todo tickets whose dependencies are done. `run` can print an exact command with `--dry-run`; real runs write JSONL to `tasks/logs/<ID>-<n>.jsonl`, update `tasks/plan.yaml`, and re-render task markdown. GPU tickets are executed under `flock /srv/llm-cache/speedy/gpu.lock`. The loop never starts real tickets in this ticket; it is for later dispatcher operation. Escalation uses `executor -> cheap -> opus -> astra/fable`, advancing one step per blocked run.
+`status` shows ticket states; `next` selects todo tickets whose dependencies are done. `run` can print an exact command with `--dry-run`; real runs write JSONL to `tasks/logs/<ID>-<n>.jsonl`, update `tasks/plan.yaml`, and re-render task markdown. GPU tickets are executed under `flock /srv/llm-cache/speedy/gpu.lock`.
+
+`loop --max-parallel N` continuously re-reads `plan.yaml`, refills CPU and GPU slots as tickets finish, and sleeps 60 seconds when nothing is ready. It keeps at most N CPU tickets and one GPU ticket running. Add `--once` for a bounded test run. Loop and `run` share the same reviewer, PARTIAL retry, and escalation behavior. Escalation advances through `tasks/models.yaml`; the automatic chain stops at the cheap reviewer, after which a ticket remains `blocked` for judge review.
 
 ## Report format (`tasks/reports/task_NNN.md`)
 ```
