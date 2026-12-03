@@ -48,7 +48,11 @@ flash-next-fast` (its own upstream base, 2026-08) + our commits, refreshed to `7
 (`feat/A0-donor-refresh`). It is the max-speed line. Official checkpoint support
 (`nvidia/Qwen3.8-Flash-Next-FP4-Local`) is ported INTO it from the rc2 line (A0.5: CSF scales,
 NVFP4 PLE + modelopt_mixed, exact PLE pin). **Not a base:** `rc/qwen38-rc5*` (upstream 2026-11-23 +
-HyperBoost ports) - failed experiment, slow; `speedy-rc2` - source of loader patches only.
+HyperBoost ports) - failed experiment as a base, kept as **reference** (ideas may be ported later
+as single `feat/*` families); `speedy-rc2` - source of loader patches only.
+Build order (as originally intended): (1) upstream SGLang + HyperBoost = speed baseline,
+(2) adapt the official NVIDIA checkpoint, (3) NVFP4 KV cache. Upstream PRs must stay cherry-pickable
+into this line (Waves B/C), so keep our delta small and in separate commits.
 Checkpoints: FP4-Local = target (QAD, RTX PRO 6000 validated by NVIDIA, PLE NVFP4 ~26.8 GiB);
 `nvidia/...-NVFP4` = datacenter PTQ (B200/B300), 6 GiB more GPU weights, not used.
 
