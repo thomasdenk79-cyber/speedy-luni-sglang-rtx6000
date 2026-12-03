@@ -1,4 +1,4 @@
-# T022 - VRAM and host-RAM budget model
+# T022 - T1 profile ledger - bytes and ms per committed token per component
 
 | Field | Value |
 |---|---|
@@ -6,13 +6,13 @@
 | Status | todo |
 | Model | github-copilot/mai-code-2-flash (reasoning: max) |
 | Reviewer | none |
-| Depends | T011, T020 |
+| Depends | T028, T011 |
 | GPU | no |
 | Serves | R7, G4, G5, G6 |
 | Tests | L0 |
 
 ## Goal
-A small script computes VRAM/RAM budget from checkpoint headers + config + launch flags and predicts KV tokens; validated against T011 measurements within 2 %.
+Review 2026-12-03 (docs/concept/reviews/*): per-component ledger (dense MXFP8 weights, unique MoE experts, draft chain, lm_head, KV/indexer, host gaps) in bytes and ms per COMMITTED token at B=1,4,8; this is the parity reference for every T2 family gate. tools/budget.py predicts VRAM/KV within 2 %.
 
 ## Prerequisites
 - none

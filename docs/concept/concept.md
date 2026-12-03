@@ -78,6 +78,11 @@ Pareto: a speed loss is fine if a worthwhile quality gain comes with it, and vic
 **Product:** `speedy-nightly` = upstream nightly + HyperBoost families + our families (FP4-Local, NVFP4 KV,
 Cake, SM120 MoE fixes, self-learning token map) + selected Pennyroyal/vLLM/TRT-LLM/fork ideas + own kernels.
 
+**Anti-rc5 rules for T2 (review 2026-12-03):** (1) rc5 post-mortem first (T029); (2) T1 profile ledger =
+per-component ms/token reference; each T2 family must reach parity on ITS components (kernel replay bench),
+not only end-to-end; (3) the T2 baseline is upstream + our loader family (stock upstream cannot load
+FP4-Local: no CSF, no NVFP4 PLE, no NVFP4 QSA).
+
 **Two tracks:**
 - **T1 donor** (aiueo52 HyperBoost tree @ `7fc255d` + our commits + A0.5 FP4-Local port): speed yardstick and
   interim production. Minimal investment.
@@ -134,6 +139,13 @@ P9 continuous patch watch.
 - **Evidence:** `bench/runs/<date>-<ticket>/` with `benchmark-identity.json`, logs, summary.
 
 ## 7. Test frame
+
+**Statistics (review 2026-12-03):** single +-4 items of 250 and +-1 % speed are inside the noise. Use: gsm8k
+full (1319) or >= 3 seeds, mmlu >= 1000 items, paired comparison per item; thinking-ON reference; a
+long-context accuracy test (needle/RULER-style at 64K-256K); speed = >= 3 repeats per arm with median and
+spread, effect claimed only if outside the A/A spread measured on the same day. Measure C10/C12 only with
+`--max-running-requests` >= 12.
+
 
 | Level | When | What | Pass |
 |---|---|---|---|

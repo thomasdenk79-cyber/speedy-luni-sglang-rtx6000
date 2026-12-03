@@ -12,7 +12,7 @@
 | Tests | L2 |
 
 ## Goal
-Explain every GB of the 77.1 GB loaded weights vs 68 GiB on disk and reach >= 1.2 M NVFP4 KV tokens with 48 Mamba slots.
+Explain every GB of the 77.1 GB loaded weights vs 68 GiB on disk and reach >= 1.2 M NVFP4 KV tokens with 48 Mamba slots. Review 2026-12-03 (docs/concept/reviews/*): 48 slots admit ~9 requests under the slot policy; size Mamba slots for the target concurrency (C8, later C12 with --max-running-requests 12) instead of assuming 48; KV ~972K tokens (~8 GB) is smaller than the Mamba arena (10.4 GiB).
 
 ## Prerequisites
 - none

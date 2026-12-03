@@ -6,13 +6,13 @@
 | Status | todo |
 | Model | github-copilot/mai-code-2-flash (reasoning: max) |
 | Reviewer | none |
-| Depends | T016, T032 |
+| Depends | T016, T022 |
 | GPU | no |
 | Serves | - |
 | Tests | L0 |
 
 ## Goal
-Reusable gate procedure - ABBA vs T1 at C1-C12 + accuracy; verdict per concept W2 (accept / hold-rework).
+Review 2026-12-03 (docs/concept/reviews/*): gate = per-component parity against the T1 ledger (T022) using a kernel replay bench for the family components, plus end-to-end median of >= 3 runs outside the same-day A/A spread; verdict per concept W2.
 
 ## Prerequisites
 - none

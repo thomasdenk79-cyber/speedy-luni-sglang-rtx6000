@@ -1,4 +1,4 @@
-# T031 - Upstream nightly stock boot with FP4-Local
+# T031 - T2 bootable baseline - upstream nightly + our loader family (FP4-Local)
 
 | Field | Value |
 |---|---|
@@ -12,7 +12,7 @@
 | Tests | L2 |
 
 ## Goal
-Unmodified upstream nightly serves FP4-Local (NVFP4 KV if supported, else FP8 KV) with MTP; numbers recorded as "upstream stock".
+Review 2026-12-03 (docs/concept/reviews/*): stock upstream cannot load FP4-Local (no CSF, no NVFP4 PLE, no NVFP4 QSA). Build nightly/base + F02 loader family (CSF #46153, NVFP4 PLE #41624, exact pin #48249, language-model-only) and boot FP4-Local with FP8 KV first (NVIDIA-validated), then NVFP4 KV. Record what else is missing.
 
 ## Prerequisites
 - none

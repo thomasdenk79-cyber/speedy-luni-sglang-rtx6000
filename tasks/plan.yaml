@@ -81,6 +81,28 @@ tasks:
   - T010
   status: done
   _escalation_index: 1
+- id: T034
+  title: Accuracy harness v2 - statistically sound
+  phase: P0
+  req:
+  - G8
+  - W4
+  reviewer: cheap
+  depends:
+  - T003
+  gpu: 'yes'
+  tests:
+  - L3
+  goal: 'Review 2026-12-03 (docs/concept/reviews/*): +-4 of 250 is inside the noise.
+    Extend tools/acc-run.sh - gsm8k full 1319, mmlu >= 1000 items, thinking ON and
+    OFF references, paired per-item comparison (McNemar), a long-context test (needle/RULER-style
+    64K, 128K, 256K), FP8-KV vs NVFP4-KV comparison mode.'
+  steps:
+  - Extend the harness and document runtime per mode in bench/ACCURACY.md.
+  - Run reference on T1 FP4-Local with FP8 KV and NVFP4 KV.
+  accept:
+  - reference numbers with confidence intervals
+  - NVFP4 KV vs FP8 KV accuracy difference stated with significance
 - id: T004
   title: Worktree and branch hygiene after the rebuild
   phase: P0
@@ -316,17 +338,20 @@ tasks:
   - change list with files and effort
 - id: T027
   title: Attention decode with FP4/FP8 MMA on SM120 - research
-  phase: P2
+  phase: P6
   req:
   - R6
   - G1
   model: github-copilot/mai-code-2
   reviewer: opus
-  depends: []
+  depends:
+  - T028
   tests:
   - L0
-  goal: Decide whether QK^T and PV in the QSA decode (Cake) can use SM120 block-scaled
-    FP4 or FP8 MMA instead of dequant-to-BF16 HMMA, with accuracy and speed estimate.
+  goal: 'Review 2026-12-03 (docs/concept/reviews/*): low priority (Cake ~1 % of GPU
+    time; structural obstacles - V block scales on wrong axis for PV, FP8 P underflow).
+    Decide whether QK^T and PV in the QSA decode (Cake) can use SM120 block-scaled
+    FP4 or FP8 MMA instead of dequant-to-BF16 HMMA, with accuracy and speed estimate.'
   steps:
   - Read the Cake decode sources (SGLANG_QSA_CAKE_PATH package, FlashInfer 0.7.4 cake
     files) and /srv/community-repos/speedy-sm120-engine-refs/kernel-status.md (SASS
@@ -373,6 +398,30 @@ tasks:
   accept:
   - kernel table covers >= 95 % of step time
   - TOP-10 brakes with fix ideas
+- id: T029
+  title: rc5 post-mortem - why HyperBoost speed was lost on modern upstream
+  phase: P2
+  model: github-copilot/mai-code-2
+  reviewer: opus
+  req:
+  - R1
+  - R3
+  depends: []
+  tests:
+  - L0
+  goal: Written causes (with evidence) why rc/qwen38-rc5-p1 (upstream 2026-11-23 +
+    18 HB ports) was slower than the donor, so T2 does not repeat it.
+  steps:
+  - Compare origin/rc/qwen38-rc5-p1 vs donor/flash-next-fast per HB family (docs/hb-family-map.md)
+    - which HB commits were missing or ported differently.
+  - Collect rc5 measurements and notes from the archive (~/orapg-lab-backup/srv/community-repos/speedy-evidence-2026-11-27,
+    speedy-sm120-engine-refs, luni-knowledge-as-code memory; grep rc5).
+  - Identify upstream changes after 2026-08-27 that conflict with HB assumptions (scheduler,
+    spec worker, QSA backend, graph capture, sampling).
+  - Write docs/concept/rc5-postmortem.md with a table cause -> evidence -> T2 countermeasure.
+  accept:
+  - causes with evidence
+  - countermeasures mapped to T2 tickets
 - id: T011
   title: VRAM budget on FP4-Local - reach >= 1.2 M KV with 48 Mamba slots
   phase: P1
@@ -385,8 +434,11 @@ tasks:
   - T010
   gpu: true
   reviewer: cheap
-  goal: Explain every GB of the 77.1 GB loaded weights vs 68 GiB on disk and reach
-    >= 1.2 M NVFP4 KV tokens with 48 Mamba slots.
+  goal: 'Explain every GB of the 77.1 GB loaded weights vs 68 GiB on disk and reach
+    >= 1.2 M NVFP4 KV tokens with 48 Mamba slots. Review 2026-12-03 (docs/concept/reviews/*):
+    48 slots admit ~9 requests under the slot policy; size Mamba slots for the target
+    concurrency (C8, later C12 with --max-running-requests 12) instead of assuming
+    48; KV ~972K tokens (~8 GB) is smaller than the Mamba arena (10.4 GiB).'
   steps:
   - From the boot log and torch.cuda.memory_stats after load, attribute memory to: expert
       packed weights, expert block scales (CSF expanded?), dense FP8/BF16, embed/lm_head,
@@ -606,7 +658,7 @@ tasks:
   accept:
   - docs/concept/nvfp4-datapath-upstream.md with diff section
 - id: T022
-  title: VRAM and host-RAM budget model
+  title: T1 profile ledger - bytes and ms per committed token per component
   phase: P2
   req:
   - R7
@@ -614,11 +666,12 @@ tasks:
   - G5
   - G6
   depends:
+  - T028
   - T011
-  - T020
-  goal: A small script computes VRAM/RAM budget from checkpoint headers + config +
-    launch flags and predicts KV tokens; validated against T011 measurements within
-    2 %.
+  goal: 'Review 2026-12-03 (docs/concept/reviews/*): per-component ledger (dense MXFP8
+    weights, unique MoE experts, draft chain, lm_head, KV/indexer, host gaps) in bytes
+    and ms per COMMITTED token at B=1,4,8; this is the parity reference for every
+    T2 family gate. tools/budget.py predicts VRAM/KV within 2 %.'
   steps:
   - tools/budget.py reading safetensors headers
   - config.json
@@ -647,7 +700,7 @@ tasks:
   - L1
   gpu: true
 - id: T031
-  title: Upstream nightly stock boot with FP4-Local
+  title: T2 bootable baseline - upstream nightly + our loader family (FP4-Local)
   phase: P3
   req:
   - R1
@@ -655,8 +708,10 @@ tasks:
   depends:
   - T030
   gpu: true
-  goal: Unmodified upstream nightly serves FP4-Local (NVFP4 KV if supported, else
-    FP8 KV) with MTP; numbers recorded as "upstream stock".
+  goal: 'Review 2026-12-03 (docs/concept/reviews/*): stock upstream cannot load FP4-Local
+    (no CSF, no NVFP4 PLE, no NVFP4 QSA). Build nightly/base + F02 loader family (CSF
+    #46153, NVFP4 PLE #41624, exact pin #48249, language-model-only) and boot FP4-Local
+    with FP8 KV first (NVIDIA-validated), then NVFP4 KV. Record what else is missing.'
   steps:
   - Use upstream's documented Qwen3.8 Flash-Next command for RTX PRO 6000 (cookbook/presets)
     adapted to port 8001.
@@ -804,9 +859,11 @@ tasks:
   phase: P4
   depends:
   - T016
-  - T032
-  goal: Reusable gate procedure - ABBA vs T1 at C1-C12 + accuracy; verdict per concept
-    W2 (accept / hold-rework).
+  - T022
+  goal: 'Review 2026-12-03 (docs/concept/reviews/*): gate = per-component parity against
+    the T1 ledger (T022) using a kernel replay bench for the family components, plus
+    end-to-end median of >= 3 runs outside the same-day A/A spread; verdict per concept
+    W2.'
   steps:
   - tools/gate.sh <family-branch> using T002/T003 harness; writes bench/gates/<family>.md
   accept:

@@ -2,17 +2,17 @@
 
 | Field | Value |
 |---|---|
-| Phase | P2 |
+| Phase | P6 |
 | Status | todo |
 | Model | github-copilot/mai-code-2 |
 | Reviewer | opus |
-| Depends | none |
+| Depends | T028 |
 | GPU | no |
 | Serves | R6, G1 |
 | Tests | L0 |
 
 ## Goal
-Decide whether QK^T and PV in the QSA decode (Cake) can use SM120 block-scaled FP4 or FP8 MMA instead of dequant-to-BF16 HMMA, with accuracy and speed estimate.
+Review 2026-12-03 (docs/concept/reviews/*): low priority (Cake ~1 % of GPU time; structural obstacles - V block scales on wrong axis for PV, FP8 P underflow). Decide whether QK^T and PV in the QSA decode (Cake) can use SM120 block-scaled FP4 or FP8 MMA instead of dequant-to-BF16 HMMA, with accuracy and speed estimate.
 
 ## Prerequisites
 - none

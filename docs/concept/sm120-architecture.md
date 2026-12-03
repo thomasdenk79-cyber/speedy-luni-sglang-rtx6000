@@ -5,6 +5,38 @@ work should flow on our hardware. Patches and kernels are implementations of thi
 Status per element: `have` (exists in donor/upstream/own), `merge` (exists elsewhere, take it),
 `build` (we write it), `research` (feasibility open). Evidence paths in section 9.
 
+> **Review integration 2026-12-03** (Astra 6.2: `reviews/2026-12-03-astra.md`, Fable 5.2:
+> `reviews/2026-12-03-fable.md`). Corrections below override older statements in this file. Section 0
+> (byte budget) decides priorities; kernels are commissioned only after T028 confirms a term is large.
+
+## 0. Byte budget decides priority (review finding, to be confirmed by T028)
+Decode is bandwidth bound, so priority = bytes read per committed token. Arithmetic estimate (Fable):
+| Term per decode step | Size | Note |
+|---|---|---|
+| Dense weights (attention, linear-attn, shared expert; **MXFP8**) | ~4.9 GB, ~2.7 ms at 1.8 TB/s, independent of batch | largest fixed term -> GEMV efficiency, maybe NVFP4 dense if accuracy holds |
+| Unique MoE experts touched | grows with batch and draft rows | MoE led GPU time at C4 (37 %) on t15 |
+| MTP draft chain (k steps, 1 layer + lm_head subset) | per step x k | draft vocab size and step count matter |
+| lm_head verify (FP8 in T1) | ~0.6 GB | |
+| KV + QSA indexer reads | small vs weights at our budgets | Cake was ~1 % of GPU time -> FP4 attention (T027) is low priority |
+Measure in ms per **committed** token (accept length divides the cost), plus exposed host gaps.
+
+## Corrections (ground truth)
+- Dense attention/linear-attn weights are **MXFP8** (UE8M0 scales per 32), not plain FP8.
+- T1 already serves **lm_head in FP8**; SSM state runs **BF16** while the checkpoint declares float32 (accuracy check needed).
+- The KV store is **not** fused with RoPE/QK-norm today (D8 = build, not have).
+- NVIDIA validated FP4-Local with **FP8 KV**; NVFP4 KV is our extension and needs its own accuracy proof.
+- The SM120 SwiGLU 512-row cap only affects **prefill**.
+- CSF expansion over disk is ~3.34 GiB (not 7 GiB removable); embedding and lm_head are **untied**; the MTP
+  projected table trades VRAM for draft latency - removing it is a trade-off, not a free win.
+- With `--max-running-requests 8`, C10/C12 only measure queueing; measurements beyond C8 need a higher cap.
+- 48 Mamba slots do not imply B=12: the slot policy admits ~9 at 48 slots; capacity is a slot-sizing/config
+  question (KV 972K tokens ~8 GB is smaller than the Mamba arena 10.4 GiB).
+- FP4 attention has structural obstacles (V block scales along the wrong axis for PV; FP8 P underflows
+  without rescaling) - research only.
+- Graph buckets are chosen by hit rate vs memory; PDL only where the consumer has measurable independent work.
+- Mixed step: nightly already advances EAGLE/NEXTN decode tails as one-token extensions next to prefill;
+  validate that path (hybrid state recovery, tail latency) before designing simultaneous verify + prefill.
+
 ## Contents
 1. Hardware facts
 2. Model facts
