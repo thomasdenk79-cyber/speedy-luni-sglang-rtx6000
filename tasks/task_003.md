@@ -36,5 +36,8 @@ One command runs gsm8k 250 and mmlu 250 against port 8001 with thinking on and r
 - Commit identity: `-c user.name="Thomas Denk" -c user.email="thomas.denk@siemens.com"`,
   trailer `Co-authored-by: <your model>`. Push the same day. No `git add -A`, no force push.
 - GPU only under `flock /srv/llm-cache/speedy/gpu.lock`; stop `speedy-8001` before taking the lock.
+- Benchmarks: NEVER measure artificial bottlenecks - use `bench/profiles/dev-bench.env` (max-running 12, graphs 1..12,
+  enough Mamba slots, KV for the prompts); runs with slot waits, retractions, evictions or graph misses are invalid
+  (`/srv/luni-repos/luni-base/docs/benchmarks.md#ground-rule-no-artificial-bottlenecks`).
 - Never edit `~/orapg-lab-backup/**`. Secrets from `~/.config/workstation-setup/credentials.env`, never printed.
 - Report to `tasks/reports/task_003.md` (format in `tasks/README.md`).

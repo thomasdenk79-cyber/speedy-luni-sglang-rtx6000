@@ -8,6 +8,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULTS = {
     "status": "todo",
+    "proposed": False,
     "model": "github-copilot/mai-code-2-flash (reasoning: max)",
     "reviewer": "none",
     "depends": [],
@@ -23,6 +24,9 @@ COMMON = """## Common rules
 - Commit identity: `-c user.name="Thomas Denk" -c user.email="thomas.denk@siemens.com"`,
   trailer `Co-authored-by: <your model>`. Push the same day. No `git add -A`, no force push.
 - GPU only under `flock /srv/llm-cache/speedy/gpu.lock`; stop `speedy-8001` before taking the lock.
+- Benchmarks: NEVER measure artificial bottlenecks - use `bench/profiles/dev-bench.env` (max-running 12, graphs 1..12,
+  enough Mamba slots, KV for the prompts); runs with slot waits, retractions, evictions or graph misses are invalid
+  (`/srv/luni-repos/luni-base/docs/benchmarks.md#ground-rule-no-artificial-bottlenecks`).
 - Never edit `~/orapg-lab-backup/**`. Secrets from `~/.config/workstation-setup/credentials.env`, never printed.
 - Report to `tasks/reports/{fname}` (format in `tasks/README.md`).
 """
@@ -45,13 +49,14 @@ def main():
             sys.exit(f"duplicate id {t['id']}")
         ids.add(t["id"])
         fname = f"task_{int(t['id'][1:]):03d}.md"
+        proposed_line = "| Proposed | true |\n" if t.get("candidate_status") == "proposed" or t.get("proposed") is True else ""
         text = f"""# {t['id']} - {t['title']}
 
 | Field | Value |
 |---|---|
 | Phase | {t['phase']} |
 | Status | {t['status']} |
-| Model | {t['model']} |
+{proposed_line}| Model | {t['model']} |
 | Reviewer | {t['reviewer']} |
 | Depends | {', '.join(t['depends']) or 'none'} |
 | GPU | {t['gpu']} |
