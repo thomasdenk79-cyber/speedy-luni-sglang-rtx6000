@@ -41,7 +41,7 @@ tasks:
     is unavoidable, make it in luni-base on a branch wip/p16/bench and note it.
   - Create bench/profiles/levels-c1-c12.env in the notes repo with the level list
     and request count.
-  - Create tools/bench-run.sh in the notes repo wrapping bench.sh for port 8001 and
+  - Create tools/bench-run.sh in the notes repo wrapping bench.sh for port 30000 and
     writing to bench/runs/<date>-<label>/ including benchmark-identity.json (engine
     sha, image tag, checkpoint path+.source, all SGLANG_* env, argv from podman inspect,
     cache state cold/warm).
@@ -63,7 +63,7 @@ tasks:
   req:
   - G8
   - W4
-  goal: One command runs gsm8k 250 and mmlu 250 against port 8001 with thinking on
+  goal: One command runs gsm8k 250 and mmlu 250 against port 30000 with thinking on
     and records scores with identity.
   steps:
   - Locate the accuracy scripts used in the t15 campaigns (grep -rn gsm8k in ~/orapg-lab-backup/srv/community-repos/speedy-evidence-2026-11-27
@@ -223,7 +223,7 @@ tasks:
   - tools/dispatch.py
   - tests/test_dispatch.py
   - tasks/README.md
-  status: work
+  status: todo
 - id: T008
   title: Per-ticket worktrees in the dispatcher (no shared checkout)
   phase: P0
@@ -721,7 +721,7 @@ tasks:
     with FP8 KV first (NVIDIA-validated), then NVFP4 KV. Record what else is missing.'
   steps:
   - Use upstream's documented Qwen3.8 Flash-Next command for RTX PRO 6000 (cookbook/presets)
-    adapted to port 8001.
+    adapted to port 30000.
   - Record which of our needs are missing (NVFP4 KV, CSF, PLE NVFP4, language-model-only...).
   accept:
   - boots or exact missing-feature list
