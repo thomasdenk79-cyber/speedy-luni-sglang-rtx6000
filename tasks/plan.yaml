@@ -79,7 +79,7 @@ tasks:
   gpu: true
   depends:
   - T010
-  status: todo
+  status: done
   _escalation_index: 1
 - id: T004
   title: Worktree and branch hygiene after the rebuild
@@ -96,7 +96,7 @@ tasks:
   - Commit the list of active worktrees into docs/repo-map.md.
   accept:
   - no findings for speedy repos
-  status: todo
+  status: done
   _escalation_index: 1
 - id: T005
   title: Decide orchestrator (luni-ai-operator evaluation result)
@@ -162,6 +162,45 @@ tasks:
   - tools/dispatch.py
   - tasks/models.yaml
   - tests/test_dispatch.py
+- id: T007
+  title: 'Dispatcher resilience: network retry, auto-push, infra vs task failure'
+  phase: P0
+  req:
+  - R11
+  - R12
+  - R13
+  reviewer: cheap
+  depends:
+  - T006
+  goal: Network/provider failures (503, 429, eNotFound, timeouts, connection reset)
+    never mark a ticket blocked or trigger model escalation; finished tickets are
+    pushed automatically.
+  steps:
+  - Classify an opencode run as INFRA failure when its JSON log or exit shows provider/network
+    errors (HTTP 429/5xx, ENOTFOUND/eNotFound, ECONNRESET, ETIMEDOUT, fetch failed)
+    and no TASK report was written in this run. INFRA -> keep status todo, retry the
+    same model with backoff 1, 2, 5, 10, 20 min; after 2 h of INFRA failures pause
+    the whole loop (not the ticket) and log it.
+  - Only a written report with STATUS BLOCKED/PARTIAL counts as a task failure for
+    escalation.
+  - 'After a ticket is DONE (and its review if any): if the notes repo main is ahead
+    of origin/main and fast-forwardable, push with LUNI_PUSH_GATE=1 and LUNI_PUSH_REASON="dispatcher
+    <ID> <UTC timestamp>"; on non-fast-forward run git pull --rebase once, then retry;
+    never force.'
+  - Unit tests with a fake opencode for INFRA classification, backoff, loop pause,
+    auto-push (use a local bare repo as origin).
+  - Do not restart the running unit speedy-dispatch; the judge restarts it after review.
+  accept:
+  - tests pass
+  - a simulated 503 run leaves the ticket todo and schedules a retry
+  - DONE ticket gets pushed in the test bare repo
+  tests:
+  - L0
+  - L1
+  outputs:
+  - tools/dispatch.py
+  - tests/test_dispatch.py
+  - tasks/README.md
 - id: T010
   title: Boot donor + FP4-Local (A0.5b)
   phase: P1
@@ -211,6 +250,7 @@ tasks:
   - a config with >= 1.2 M KV and 48 slots or a written gap analysis
   tests:
   - L2
+  status: work
 - id: T012
   title: MTP acceptance diagnosis on FP4-Local
   phase: P1
@@ -350,7 +390,7 @@ tasks:
   - Write docs/concept/nvfp4-datapath-donor.md.
   accept:
   - table complete with sizes; reviewed
-  status: todo
+  status: done
   _escalation_index: 1
 - id: T021
   title: NVFP4 data-path audit of upstream nightly
@@ -633,3 +673,4 @@ tasks:
   phase: P9
   goal: Automation that reruns the W2/W3 method for new items only and appends candidates
     to plan.yaml as todo tickets with status proposed.
+  status: work
