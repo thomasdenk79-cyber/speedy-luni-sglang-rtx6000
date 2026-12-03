@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Phase | P0 |
-| Status | todo |
+| Status | work |
 | Model | github-copilot/mai-code-2-flash (reasoning: max) |
 | Reviewer | cheap |
 | Depends | T006 |
