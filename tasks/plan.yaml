@@ -460,7 +460,8 @@ tasks:
   - VRAM budget table
   tests:
   - L2
-  status: work
+  status: todo
+  _escalation_index: 1
 - id: T012
   title: MTP acceptance diagnosis on FP4-Local
   phase: P1
@@ -962,7 +963,7 @@ tasks:
   - systemd/speedy-patch-watch.service
   - systemd/speedy-patch-watch.timer
   - tasks/patch-watch-state.yaml
-  status: work
+  status: done
 - id: T096
   title: 'Patch watch proposal: [Fix] moe: Use Marlin for DeepSeek MXFP4 draft experts
     on SM90 and SM120 (#54518)'
@@ -1788,4 +1789,4 @@ _infra_state:
   paused: false
   failures: 0
   started_at: null
-  last_at: '2026-12-03T12:31:03Z'
+  last_at: '2026-12-03T12:48:06Z'

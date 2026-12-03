@@ -43,6 +43,23 @@ python3 tools/dispatch.py loop --max-parallel 2
 
 `loop --max-parallel N` continuously re-reads `plan.yaml`, refills CPU and GPU slots as tickets finish, and sleeps 60 seconds when nothing is ready. It keeps at most N CPU tickets and one GPU ticket running. Add `--once` for a bounded test run. Loop and `run` share the same reviewer, PARTIAL retry, and escalation behavior. Escalation advances through `tasks/models.yaml`; the automatic chain stops at the cheap reviewer, after which a ticket remains `blocked` for judge review.
 
+### Provider/network resilience
+
+A run is infrastructure-only when the JSONL log or process exit reports provider/network
+failure and that run writes no task report. Such failures leave the ticket `todo`, keep
+its escalation index unchanged, and schedule the same model with backoffs `1, 2, 5,
+10, 20` minutes. After two hours of infrastructure failures, the dispatcher sets a
+whole-loop pause and appends the event to `tasks/logs/dispatcher.jsonl`.
+
+Only a report with `STATUS BLOCKED`, `STATUS PARTIAL`, or `STATUS HOLD-REWORK` is a
+task failure. `PARTIAL` keeps the existing same-model retry once; `BLOCKED` advances
+escalation; a final `HOLD-REWORK` is not dropped.
+
+After a DONE ticket and any configured review, the dispatcher fetches `origin`, pushes
+`main` only when it is ahead and fast-forwardable, and uses the LUNI push gate with
+`dispatcher <TICKET> <UTC timestamp>` as the reason. If local and origin/main diverge,
+it runs one `git pull --rebase origin main` and then retries once; it never force-pushes.
+
 ## Report format (`tasks/reports/task_NNN.md`)
 ```
 TASK: T0NN  STATUS: DONE | BLOCKED | PARTIAL | HOLD-REWORK
