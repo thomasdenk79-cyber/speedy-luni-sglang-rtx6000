@@ -19,7 +19,7 @@ Evaluate patch-watch candidate IngeniousIdiocy/pennyroyal-qwen38-flash-optimized
 - none
 
 ## Steps
-1. Read docs/patch-watch/2026-12-03.md and the source https://github.com/IngeniousIdiocy/pennyroyal-qwen38-flash-optimized.
+1. Read docs/patch-watch/2026-12-03-internet.md and the source https://github.com/IngeniousIdiocy/pennyroyal-qwen38-flash-optimized.
 2. Check line-level coverage against the current upstream/nightly and active family branches.
 3. Run only static or isolated CPU checks; do not apply or benchmark blindly.
 4. Record KEEP or HOLD-REWORK per concept W2, with an explicit missing piece if neutral/negative.
@@ -30,7 +30,7 @@ Evaluate patch-watch candidate IngeniousIdiocy/pennyroyal-qwen38-flash-optimized
 - verdict is KEEP or HOLD-REWORK and is not silently dropped
 
 ## Outputs
-- docs/patch-watch/2026-12-03.md
+- docs/patch-watch/2026-12-03-internet.md
 
 ## Escalation
 3 genuinely different attempts -> reviewer (cheap) -> opus -> astra/fable (alternating); never drop (W2)

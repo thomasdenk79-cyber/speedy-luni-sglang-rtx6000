@@ -110,9 +110,23 @@ class PatchWatchTests(unittest.TestCase):
         timer = (ROOT / "systemd" / "speedy-patch-watch.timer").read_text()
         service = (ROOT / "systemd" / "speedy-patch-watch.service").read_text()
         self.assertIn("OnUnitActiveSec=48h", timer)
+        self.assertIn("TimeoutStartSec=30min", service)
         self.assertIn("patch_watch.py run --apply", service)
         self.assertNotIn("gpu.lock", service)
         self.assertNotIn("speedy-8001", service)
+
+    def test_w3_ticket_references_internet_report(self):
+        candidate = {
+            "key": "repo:example/sm120",
+            "title": "SM120 example",
+            "source": "W3 internet repository search",
+            "url": "https://github.com/example/sm120",
+            "family": "other",
+            "risk": "med",
+        }
+        ticket = patch_watch.make_ticket(candidate, "T121", date(2026, 12, 3))
+        self.assertIn("2026-12-03-internet.md", ticket["outputs"][0])
+        self.assertIn("2026-12-03-internet.md", ticket["steps"][0])
 
 
 if __name__ == "__main__":

@@ -31,6 +31,12 @@ check() {
     printf 'timer=disabled\n'
     return 1
   fi
+  if systemctl --user is-active speedy-patch-watch.timer >/dev/null 2>&1; then
+    printf 'timer=active\n'
+  else
+    printf 'timer=inactive\n'
+    return 1
+  fi
 }
 
 cmd=${1:-install}

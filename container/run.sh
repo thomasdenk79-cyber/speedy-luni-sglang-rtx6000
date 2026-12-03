@@ -6,7 +6,7 @@ ENGINE=${SPEEDY_ENGINE:-/srv/community-repos/speedy-wt/next}
 SHA=$(git -C "$ENGINE" rev-parse --short=12 HEAD)
 CACHE=/srv/llm-cache/speedy/$SHA
 MODEL=${SPEEDY_MODEL:-/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local}
-NAME=speedy-8001
+NAME=${SPEEDY_NAME:-speedy-8001}
 podman rm -f "$NAME" >/dev/null 2>&1 || true
 mkdir -p "$CACHE"/{home,jit,flashinfer,triton,torch-ext,cuda,cute,nvfp4,tmp,cake,workspace,logs}
 export PYTHONPATH="$CACHE/flashinfer-vt:/opt/sglang/python"
@@ -47,11 +47,11 @@ podman run --name "$NAME" -d 9>&- --network host --security-opt label=disable \
   -e LAB_KV_DTYPE -e LAB_DRAFT_KV_DTYPE -e MAMBA_SLOTS \
   -e SGLANG_ADAPTIVE_POLICY -e SGLANG_DRAFT_LOGITS_OUT -e SGLANG_MTP_EMBED_TABLE \
   -e SGLANG_NVFP4_DENSE_PREFILL_NATIVE_FP4 -e SGLANG_ENABLE_METRICS -e SGLANG_RND_PLE_META -e SGLANG_QSA_NVFP4_DECODE -e SGLANG_QSA_NVFP4_SCRATCH -e SGLANG_DONOR_SM120_SWIGLU -e SGLANG_FLASHINFER_MOE_FUSED_FINALIZE -e SGLANG_LINEAR_ATTN_NVFP4 -e PYTORCH_CUDA_ALLOC_CONF \
-  -e SPEEDY_ADMIN_KEY \
-  -e SPEEDY_MAX_RUNNING=${SPEEDY_MAX_RUNNING:-12} -e SPEEDY_GRAPH_BS="${SPEEDY_GRAPH_BS:-1 2 3 4 5 6 7 8 9 10 11 12}" -e SPEEDY_MODEL_PATH=$MODEL -e SPEEDY_MEM_FRACTION=${SPEEDY_MEM_FRACTION:-0.92} -e SPEEDY_MAMBA_SLOTS=${SPEEDY_MAMBA_SLOTS:-48} -e SPEEDY_DRAFT_QUANT_ARGS="${SPEEDY_DRAFT_QUANT_ARGS-}" localhost/speedy-sglang-base:latest bash -lc '
+  -e SPEEDY_ADMIN_KEY -e SPEEDY_API_KEY \
+  -e SPEEDY_SERVED_NAME=${SPEEDY_SERVED_NAME:-flash-next} -e SPEEDY_PORT=${SPEEDY_PORT:-8001} -e SPEEDY_MAX_RUNNING=${SPEEDY_MAX_RUNNING:-12} -e SPEEDY_GRAPH_BS="${SPEEDY_GRAPH_BS:-1 2 3 4 5 6 7 8 9 10 11 12}" -e SPEEDY_MODEL_PATH=$MODEL -e SPEEDY_MEM_FRACTION=${SPEEDY_MEM_FRACTION:-0.92} -e SPEEDY_MAMBA_SLOTS=${SPEEDY_MAMBA_SLOTS:-48} -e SPEEDY_DRAFT_QUANT_ARGS="${SPEEDY_DRAFT_QUANT_ARGS-}" localhost/speedy-sglang-base:latest bash -lc '
 exec python -P -B /opt/sglang/server.py serve \
   --model-path $SPEEDY_MODEL_PATH \
-  --load-format safetensors --served-model-name flash-next --host 127.0.0.1 --port 8001 --tp 1 \
+  --load-format safetensors --served-model-name $SPEEDY_SERVED_NAME --host 0.0.0.0 --port $SPEEDY_PORT --tp 1 \
   --dtype bfloat16 --quantization modelopt_fp4 --kv-cache-dtype nvfp4 \
   --speculative-draft-kv-cache-dtype fp8_e4m3 --mem-fraction-static 0.96 \
   --context-length 262144 --page-size 64 --max-running-requests $SPEEDY_MAX_RUNNING --sleep-on-idle \
@@ -71,6 +71,6 @@ exec python -P -B /opt/sglang/server.py serve \
   --mem-fraction-static $SPEEDY_MEM_FRACTION --speculative-adaptive \
   --speculative-adaptive-config /opt/sglang/adaptive/w16_c4.json \
   --enable-request-time-stats-logging --decode-log-interval 10 \
-  --admin-api-key="$SPEEDY_ADMIN_KEY"
+  --admin-api-key="$SPEEDY_ADMIN_KEY" ${SPEEDY_API_KEY:+--api-key="$SPEEDY_API_KEY"}
 '
 printf '%s\n' "$NAME"

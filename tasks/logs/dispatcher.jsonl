@@ -1,0 +1,8 @@
+{"event": "auto_push_skipped", "left": 0, "reason": "dispatcher T099 2026-12-03T12:22:32Z", "result": "not_ahead", "right": 0, "ticket": "T099", "ts": "2026-12-03T12:22:32Z"}
+{"event": "auto_push_skipped", "left": 0, "reason": "dispatcher T099 2026-12-03T12:22:47Z", "result": "not_ahead", "right": 0, "ticket": "T099", "ts": "2026-12-03T12:22:47Z"}
+{"event": "done_push_failed", "result": null, "ticket": "T099", "ts": "2026-12-03T13:06:42Z"}
+{"event": "done_push_failed", "result": null, "ticket": "T099", "ts": "2026-12-03T13:08:37Z"}
+{"event": "done_push_failed", "result": null, "ticket": "T099", "ts": "2026-12-03T13:09:16Z"}
+{"event": "done_push_failed", "result": null, "ticket": "T099", "ts": "2026-12-03T13:09:27Z"}
+{"event": "done_push_failed", "result": null, "ticket": "T099", "ts": "2026-12-03T13:12:29Z"}
+{"event": "done_push_failed", "result": null, "ticket": "T099", "ts": "2026-12-03T13:13:03Z"}

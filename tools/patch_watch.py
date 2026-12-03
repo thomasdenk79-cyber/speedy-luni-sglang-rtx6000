@@ -627,7 +627,11 @@ def make_ticket(item: dict, ticket_id: str, run_date: dt.date) -> dict:
     url = str(item.get("url") or "")
     family = str(item.get("family") or "other")
     risk = str(item.get("risk") or "med")
-    report = f"docs/patch-watch/{run_date.isoformat()}.md"
+    report = (
+        f"docs/patch-watch/{run_date.isoformat()}-internet.md"
+        if str(item.get("source", "")).startswith("W3")
+        else f"docs/patch-watch/{run_date.isoformat()}.md"
+    )
     goal = (
         f"Evaluate patch-watch candidate {title}. Verify line-level coverage, native-NVFP4 impact, "
         "portability, license and risk; classify KEEP or HOLD-REWORK before any engine change."
@@ -1020,13 +1024,7 @@ def main() -> int:
             "apply": apply,
         }
         if apply:
-            w2_report, w3_report = write_reports(run_date, cutoff, [], [])
-            result["reports"] = [str(w2_report), str(w3_report)]
             state["schema"] = 1
-            state["last_run"] = run_date.isoformat()
-            state["next_due"] = (run_date + dt.timedelta(days=2)).isoformat()
-            state["seen"] = state.get("seen", {})
-            state["last_candidates"] = []
             state["last_errors"] = result["errors"]
             save_yaml(STATE, state)
     else:

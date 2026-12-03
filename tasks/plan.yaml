@@ -223,7 +223,8 @@ tasks:
   - tools/dispatch.py
   - tests/test_dispatch.py
   - tasks/README.md
-  status: work
+  status: todo
+  _escalation_index: 1
 - id: T008
   title: Per-ticket worktrees in the dispatcher (no shared checkout)
   phase: P0
@@ -258,6 +259,27 @@ tasks:
   - tools/dispatch.py
   - tests/test_dispatch.py
   - tasks/README.md
+- id: T009
+  title: Second worker hp (ZBook Fury) - LATER, owner gate
+  phase: P0
+  status: hold-rework
+  req:
+  - R12
+  - R13
+  reviewer: cheap
+  depends:
+  - T008
+  goal: 'When the owner releases it: run CPU tickets and SM120 kernel microbenchmarks
+    on host hp (ssh hp; CachyOS, fish login shell, 24 threads, 188 GB RAM, RTX PRO
+    4000 Blackwell Laptop 16 GB = SM120) via the dispatcher.'
+  steps:
+  - OWNER GATE - hp is being set up (KVM, iGPU passthrough, Looking Glass) and reboots
+    often; do not start before the owner says so.
+  - Remote run via ssh hp with bash -lc (login shell is fish); clone repos to the
+    same /srv paths; own GPU lock on hp.
+  - Dispatcher - worker field per ticket (p16|hp), heartbeat, re-queue on host reboot.
+  accept:
+  - one CPU ticket and one kernel microbench run on hp end to end
 - id: T010
   title: Boot donor + FP4-Local (A0.5b)
   phase: P1
@@ -1771,7 +1793,7 @@ tasks:
     coverage, native-NVFP4 impact, portability, license and risk; classify KEEP or
     HOLD-REWORK before any engine change.'
   steps:
-  - Read docs/patch-watch/2026-12-03.md and the source https://github.com/IngeniousIdiocy/pennyroyal-qwen38-flash-optimized.
+  - Read docs/patch-watch/2026-12-03-internet.md and the source https://github.com/IngeniousIdiocy/pennyroyal-qwen38-flash-optimized.
   - Check line-level coverage against the current upstream/nightly and active family
     branches.
   - Run only static or isolated CPU checks; do not apply or benchmark blindly.
@@ -1784,9 +1806,9 @@ tasks:
   - L0
   gpu: false
   outputs:
-  - docs/patch-watch/2026-12-03.md
+  - docs/patch-watch/2026-12-03-internet.md
 _infra_state:
   paused: false
   failures: 0
   started_at: null
-  last_at: '2026-12-03T12:48:06Z'
+  last_at: '2026-12-03T13:12:29Z'

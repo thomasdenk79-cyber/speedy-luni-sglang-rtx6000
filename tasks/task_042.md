@@ -33,7 +33,9 @@ Epic - FP4-Local loads natively on T2 with packed PLE and no vision tower.
 - Read first: `/srv/luni-repos/luni-base/AGENTS.md`, `docs/concept/concept.md` (sections 1, 3, 7, 8).
 - Commit identity: `-c user.name="Thomas Denk" -c user.email="thomas.denk@siemens.com"`,
   trailer `Co-authored-by: <your model>`. Push the same day. No `git add -A`, no force push.
-- GPU only under `flock /srv/llm-cache/speedy/gpu.lock`; stop `speedy-8001` before taking the lock.
+- GPU: if this ticket was started by tools/dispatch.py as a GPU ticket, the GPU lock is ALREADY held for you -
+  do NOT call flock on /srv/llm-cache/speedy/gpu.lock (it deadlocks). Outside the dispatcher use
+  `flock -o /srv/llm-cache/speedy/gpu.lock <cmd>`. Stop `speedy-8001` before starting your own server.
 - Benchmarks: NEVER measure artificial bottlenecks - use `bench/profiles/dev-bench.env` (max-running 12, graphs 1..12,
   enough Mamba slots, KV for the prompts); runs with slot waits, retractions, evictions or graph misses are invalid
   (`/srv/luni-repos/luni-base/docs/benchmarks.md#ground-rule-no-artificial-bottlenecks`).
