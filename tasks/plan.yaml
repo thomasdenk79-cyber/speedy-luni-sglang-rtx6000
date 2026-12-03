@@ -166,7 +166,7 @@ tasks:
   - R5
   - R14
   gpu: true
-  status: work
+  status: done
   goal: feat/A0.5-fp4local boots with FP4-Local, answers correctly; KV, accept len,
     Cake line and host RAM reported.
   steps:
