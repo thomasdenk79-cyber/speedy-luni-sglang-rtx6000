@@ -34,11 +34,17 @@ Design rules (binding for every patch):
 One engine, one checkpoint, one launch: **Qwen3.8 Flash-Next NVFP4 on RTX PRO 6000 (SM120)**,
 NVFP4 KV cache, MTP, maximum C1-C4 speed for coding agents, later HiCache.
 
-| Metric | Last measured (t15, 30.11.) | Target |
+Values below are **wishes, not gates** (owner, 2026-12-03). Work by Pareto: a speed loss is fine if
+the quality gain is worth it, and vice versa. KV: >= 1.2 M tokens is the floor (C6 works well,
+C8 still fine); grow KV only as far as it helps the concurrency we actually run. Production will
+likely be fixed at C4-C8; **measure C1-C12** to see scaling (C12 is the useful maximum because of
+KV pressure). A surprisingly high C12 result would raise the priority of more KV capacity.
+
+| Metric | Last measured (t15, 30.11.) | Wish |
 |---|---|---|
 | C1 decode | 449.9 tok/s (A16d) | 500 |
 | C4 / C8 aggregate | 689 / 805 tok/s | 800 / 1000 |
-| KV pool | 932,288; Q22 arm 1,288,832 | >= 1.3 M default |
+| KV pool | 932,288; Q22 arm 1,288,832 | >= 1.2 M (floor), more only if C8-C12 needs it |
 | Host RAM | ~55 GB (PLE pinned) | <= 40 GB, leaves room for HiCache |
 | Startup to ready | 281 s (rc2) / 46 min with JIT storm | < 240 s warm, no JIT with model loaded |
 
@@ -124,7 +130,7 @@ thomasdenk79-cyber/sglang (origin)            /srv/community-repos/speedy-sglang
 | P3 CPU tests | executor | the patch's own tests + `test/registered` files matching touched modules; all pass |
 | P4 GPU smoke | executor, GPU lock | boot on `:8001` with `bench/profiles/default.env`; no Traceback except known torchcodec block; 20 chat requests OK; KV tokens logged |
 | P5 Accuracy | executor | gsm8k 250 + mmlu 250 within +-4 items of control |
-| P6 Speed | executor | ABBA (control, cand, cand, control) at C1, C4, C8, BetterBench `d00ad5e`, same profile; `benchmark-identity.json` |
+| P6 Speed | executor | ABBA (control, cand, cand, control) at C1-C12 (at least C1, C2, C4, C6, C8, C10, C12), BetterBench `d00ad5e`, same profile; `benchmark-identity.json` |
 | P7 Verdict | judge | ACCEPT if no metric < -1.0 % and (gain >= +1.0 % in any of C1/C4/C8/KV/RAM/startup, or a WHY that is not speed). Otherwise **HOLD-REWORK, never silent drop** (see rule below). REJECT only if the patch is conceptually wrong for the target architecture (section 1), or breaks correctness that cannot be fixed |
 | P8 Land | executor | merge into `speedy/next`, push, register `gpu_validated: true` + evidence path |
 
