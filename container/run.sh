@@ -51,7 +51,7 @@ podman run --name "$NAME" -d 9>&- --network host --security-opt label=disable \
   -e SPEEDY_SERVED_NAME=${SPEEDY_SERVED_NAME:-flash-next} -e SPEEDY_PORT=${SPEEDY_PORT:-8001} -e SPEEDY_MAX_RUNNING=${SPEEDY_MAX_RUNNING:-12} -e SPEEDY_GRAPH_BS="${SPEEDY_GRAPH_BS:-1 2 3 4 5 6 7 8 9 10 11 12}" -e SPEEDY_MODEL_PATH=$MODEL -e SPEEDY_MEM_FRACTION=${SPEEDY_MEM_FRACTION:-0.92} -e SPEEDY_MAMBA_SLOTS=${SPEEDY_MAMBA_SLOTS:-48} -e SPEEDY_DRAFT_QUANT_ARGS="${SPEEDY_DRAFT_QUANT_ARGS-}" localhost/speedy-sglang-base:latest bash -lc '
 exec python -P -B /opt/sglang/server.py serve \
   --model-path $SPEEDY_MODEL_PATH \
-  --load-format safetensors --served-model-name $SPEEDY_SERVED_NAME --host 0.0.0.0 --port $SPEEDY_PORT --tp 1 \
+  --load-format safetensors --language-model-only --served-model-name $SPEEDY_SERVED_NAME --host 0.0.0.0 --port $SPEEDY_PORT --tp 1 \
   --dtype bfloat16 --quantization modelopt_fp4 --kv-cache-dtype nvfp4 \
   --speculative-draft-kv-cache-dtype fp8_e4m3 --mem-fraction-static 0.96 \
   --context-length 262144 --page-size 64 --max-running-requests $SPEEDY_MAX_RUNNING --sleep-on-idle \
