@@ -43,6 +43,15 @@ NVFP4 KV cache, MTP, maximum C1-C4 speed for coding agents, later HiCache.
 
 ## 3. Source architecture
 
+**Base line (owner decision 2026-12-03):** the *donor* = HyperBoost tree `aiueo52/sglang-rtxpro6000
+flash-next-fast` (its own upstream base, 2026-08) + our commits, refreshed to `7fc255d`
+(`feat/A0-donor-refresh`). It is the max-speed line. Official checkpoint support
+(`nvidia/Qwen3.8-Flash-Next-FP4-Local`) is ported INTO it from the rc2 line (A0.5: CSF scales,
+NVFP4 PLE + modelopt_mixed, exact PLE pin). **Not a base:** `rc/qwen38-rc5*` (upstream 2026-11-23 +
+HyperBoost ports) - failed experiment, slow; `speedy-rc2` - source of loader patches only.
+Checkpoints: FP4-Local = target (QAD, RTX PRO 6000 validated by NVIDIA, PLE NVFP4 ~26.8 GiB);
+`nvidia/...-NVFP4` = datacenter PTQ (B200/B300), 6 GiB more GPU weights, not used.
+
 ```
 thomasdenk79-cyber/sglang (origin)            /srv/community-repos/speedy-sglang
   speedy/main      <- only qualified merges (start = lkg-sm120-f9bf31a)
