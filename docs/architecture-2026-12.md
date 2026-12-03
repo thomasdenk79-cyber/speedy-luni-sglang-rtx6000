@@ -53,6 +53,15 @@ as single `feat/*` families); `speedy-rc2` - source of loader patches only.
 Build order (as originally intended): (1) upstream SGLang + HyperBoost = speed baseline,
 (2) adapt the official NVIDIA checkpoint, (3) NVFP4 KV cache. Upstream PRs must stay cherry-pickable
 into this line (Waves B/C), so keep our delta small and in separate commits.
+
+**Two tracks (owner requirement 2026-12-03: current upstream nightly + current FlashInfer/Triton):**
+| Track | Content | Role |
+|---|---|---|
+| T1 `donor` | HyperBoost tree (upstream base 2026-08-27, 173 HyperBoost commits) + FP4-Local + NVFP4 KV | production now, **speed reference** |
+| T2 `speedy-nightly` | current `upstream/main` + HyperBoost ported as families + our families; FlashInfer/Triton latest | target line; becomes production when it matches T1 |
+- T2 gate after every family: ABBA vs T1 at C1/C4/C8; < 98 % of T1 -> stop and find the gap before the next family (rc5 lacked this).
+- Where upstream already has an equivalent, take upstream and drop the HyperBoost code.
+- Family map: `docs/hb-family-map.md` (173 commits -> family, upstream-equivalent yes/partial/no).
 Checkpoints: FP4-Local = target (QAD, RTX PRO 6000 validated by NVIDIA, PLE NVFP4 ~26.8 GiB);
 `nvidia/...-NVFP4` = datacenter PTQ (B200/B300), 6 GiB more GPU weights, not used.
 
