@@ -40,11 +40,19 @@ generated from [`tasks/plan.yaml`](../../tasks/plan.yaml). Hardware/data-flow de
 
 Pareto: a speed loss is fine if a worthwhile quality gain comes with it, and vice versa.
 
+**Optimisation order (owner 2026-12-03):** (1) speed and quality first; (2) then balance resources -
+KV cache, HiCache, RAM, VRAM - so speed and quality stay in balance with what the host has. Memory
+hierarchy for that step: **VRAM >> RAM >> SSD**. The KV-to-concurrency ratio is not a fixed rule; it depends on
+agent role (explorer, architect, implementer), checkpoint and workload.
+**Scaling measurement:** always measure up to the upper limit to learn whether and how we scale - run with
+`--max-running-requests 12` and CUDA graphs for decode batch sizes 1..12 (`--cuda-graph-bs-decode 1 ... 12`).
+The production sweet spot (likely C4-C8) is chosen afterwards from the curve.
+
 | Id | Metric | Last known | Wish |
 |---|---|---|---|
 | G1 | C1 decode tok/s | 449.9 (A16d, RadixArk, t15) | 500 |
 | G2 | C4 / C8 aggregate tok/s | 689 / 805 | 800 / 1000 |
-| G3 | Scaling C1-C12 | not measured beyond C8 | measured every RC; production later fixed at C4-C8 |
+| G3 | Scaling C1-C12 | not measured beyond C8 | measured every RC with max-running 12 + graphs 1..12; sweet spot chosen from the curve |
 | G4 | KV pool (NVFP4 tokens) | 971,904 with 24 Mamba slots (FP4-Local, P16, 2026-12-03) | **>= 1.2 M floor** (C6 good, C8 ok); more only if C8-C12 results justify it |
 | G5 | Host RAM peak | 39 GB (FP4-Local, packed PLE) | <= 40 GB, leaves room for HiCache |
 | G6 | VRAM for weights | 77.1 GB loaded vs 68 GiB on disk | close the gap (CSF scales, MTP embed copy) |

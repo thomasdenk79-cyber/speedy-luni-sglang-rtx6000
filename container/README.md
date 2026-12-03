@@ -41,3 +41,7 @@ Serialize GPU work with `flock /srv/llm-cache/speedy/gpu.lock`. Stop the residen
 ## Gotchas
 - `pip` is absent in uv venvs: always `uv pip`.
 - `--no-deps` editable installs leave SGLang's runtime dependencies out; `engine-deps.txt` installs them in the image.
+
+## Concurrency variables
+- `SPEEDY_MAX_RUNNING` (default 12) -> `--max-running-requests`.
+- `SPEEDY_GRAPH_BS` (default `1 2 ... 12`) -> `--cuda-graph-bs-decode`; must cover every batch size up to `SPEEDY_MAX_RUNNING` for scaling measurements.
