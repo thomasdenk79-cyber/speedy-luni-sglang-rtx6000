@@ -125,11 +125,22 @@ thomasdenk79-cyber/sglang (origin)            /srv/community-repos/speedy-sglang
 | P4 GPU smoke | executor, GPU lock | boot on `:8001` with `bench/profiles/default.env`; no Traceback except known torchcodec block; 20 chat requests OK; KV tokens logged |
 | P5 Accuracy | executor | gsm8k 250 + mmlu 250 within +-4 items of control |
 | P6 Speed | executor | ABBA (control, cand, cand, control) at C1, C4, C8, BetterBench `d00ad5e`, same profile; `benchmark-identity.json` |
-| P7 Verdict | judge | ACCEPT if no metric < -1.0 % and (gain >= +1.0 % in any of C1/C4/C8/KV/RAM/startup, or a WHY that is not speed); REJECT if any < -1.5 % or acc out of band; else HOLD |
+| P7 Verdict | judge | ACCEPT if no metric < -1.0 % and (gain >= +1.0 % in any of C1/C4/C8/KV/RAM/startup, or a WHY that is not speed). Otherwise **HOLD-REWORK, never silent drop** (see rule below). REJECT only if the patch is conceptually wrong for the target architecture (section 1), or breaks correctness that cannot be fixed |
 | P8 Land | executor | merge into `speedy/next`, push, register `gpu_validated: true` + evidence path |
 
 Patch families that touch the same files are tested **together** as one unit (see `patch-groups.md`
 in `speedy-sm120-engine-refs`).
+
+**Concept first, never drop good ideas (owner rule 2026-12-03):**
+- A neutral or negative measurement does NOT reject a patch. Past "losers" were mostly incomplete
+  implementations (a missing piece, wrong flag, untouched follow-up path) or preparation for later
+  patches. Verdict = `HOLD-REWORK` with a written hypothesis of what was missing; the branch stays.
+- Decide by concept: if a patch fits the native-NVFP4 data path and removes a conversion, copy or
+  sync, it is kept and its implementation is fixed until it measures as expected.
+- Preparatory patches (APIs, layouts, buffers for a later kernel) are judged together with the
+  patch they enable.
+- Only correctness failures and concept conflicts end a patch; record the reason in
+  `patches/register.yaml`.
 
 ## 6. Patch catalogue
 
@@ -161,7 +172,7 @@ patch set 01-05 (`27c312c`). Upstream claims: cold start 170 s -> 31.5 s, C1 392
 | A8 | Cake stream warning -> debug (0003b) | rewrite from `A24-LEDGER.md` description | comfort |
 | A9 | Cake counter fix, QSA ring fallback | check if already in `c3a7545`; else rebuild from `A24-LEDGER.md` + `speedy-evidence-2026-11-27/sm120-port` | correctness |
 | A10 | Q22 capacity profile | flags from `speedy-evidence-2026-11-27/q22-sidecar.json`; `DISPLAY_RESERVE_GB` sweep 4.2 -> 3.0 -> 2.0 | KV >= 1.29 M |
-Excluded: `0003-cake-workspace-owner` (assert breaks), Q23 sync fix (-2 %), A25 FlashInfer package (C8 -1.3 %).
+HOLD-REWORK (not dropped): `0003-cake-workspace-owner` (assert breaks), Q23 sync fix (-2 %), A25 FlashInfer package (C8 -1.3 %), P0.2b cached FP8 copy (concept conflict: duplicate weights - superseded by native NVFP4).
 
 ### Wave B - merged upstream ports (low risk)
 B1 #45520 SM12x NVFP4 MoE auto runner; B2 #48249 exact-size PLE pin; B3 #53368/#53369/#53370 SM120
