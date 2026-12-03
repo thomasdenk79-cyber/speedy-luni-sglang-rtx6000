@@ -158,13 +158,18 @@ def valid_task_report_status(ticket_id: str) -> str:
     if not path.exists():
         return "none"
     text = path.read_text(encoding="utf-8", errors="replace")
-    report_id_match = re.search(r"^TASK:\s*(\S+)\s+STATUS:\s*(DONE|BLOCKED|PARTIAL|HOLD-REWORK)\s*$", text, re.M)
-    if not report_id_match:
+    status_match = None
+    for line in text.splitlines():
+        match = re.fullmatch(r"TASK:[ \t]*(\S+)[ \t]+STATUS:[ \t]*(DONE|BLOCKED|PARTIAL|HOLD-REWORK)[ \t]*", line)
+        if match:
+            status_match = match
+            break
+    if not status_match:
         return "none"
-    report_id = report_id_match.group(1).upper()
+    report_id = status_match.group(1).upper()
     if report_id != ticket_id.upper():
         return "none"
-    return report_id_match.group(2).lower()
+    return status_match.group(2).lower()
 
 
 def report_written_since(ticket_id: str, snapshot: dict) -> bool:
@@ -396,18 +401,23 @@ def valid_reviewer_status(ticket_id: str) -> str:
         return "none"
     text = path.read_text(encoding="utf-8", errors="replace")
 
-    task_match = re.search(r"^TASK:\s*(\S+)", text, re.M)
-    if task_match and task_match.group(1).upper() != ticket_id.upper():
+    for line in text.splitlines():
+        review_match = re.fullmatch(r"TASK:[ \t]*(\S+)[ \t]+REVIEW:[ \t]*(PASS|FAIL)[ \t]*", line)
+        if review_match:
+            if review_match.group(1).upper() != ticket_id.upper():
+                return "none"
+            return review_match.group(2).lower()
+
+    status_match = None
+    for line in text.splitlines():
+        match = re.fullmatch(r"STATUS:[ \t]*(APPROVED(?:[ \t]+\([^\r\n]*\))?|BLOCKED|PASS|FAIL)[ \t]*", line)
+        if match:
+            status_match = match
+            break
+    if not status_match:
         return "none"
-
-    review_match = re.search(r"^TASK:\s*(\S+)\s+REVIEW:\s*(PASS|FAIL)\s*$", text, re.M)
-    if review_match:
-        if review_match.group(1).upper() != ticket_id.upper():
-            return "none"
-        return review_match.group(2).lower()
-
-    status_match = re.search(r"^STATUS:\s*(APPROVED|BLOCKED|PASS|FAIL)\s*$", text, re.M)
-    return status_match.group(1).lower() if status_match else "none"
+    value = status_match.group(1)
+    return "approved" if value.upper().startswith("APPROVED") else value.lower()
 
 
 valid_review_status = valid_reviewer_status
@@ -510,14 +520,15 @@ def schedule_infra_retry(ticket_id: str, now: datetime | str | None = None,
 schedule_infra = schedule_infra_retry
 
 
-def reset_infra_state(now: datetime | str | None = None) -> None:
+def reset_infra_state(now: datetime | str | None = None, resume_paused: bool = False) -> None:
     now_dt = parse_utc(now) or datetime.now(timezone.utc)
 
     def modify(plan):
         state = plan.setdefault("_infra_state", {})
-        if not state.get("paused", False):
-            state.update({"failures": 0, "started_at": None,
-                          "last_at": utc_timestamp(now_dt)})
+        state.update({"failures": 0, "started_at": None,
+                      "last_at": utc_timestamp(now_dt)})
+        if resume_paused:
+            state["paused"] = False
 
     update_plan(modify)
 
@@ -605,6 +616,7 @@ def git_push_done_ticket(ticket_id: str, repo: Path | None = None,
         result["rebase_attempted"] = True
         result["rebase_output"] = rebased.stdout.strip()
         if rebased.returncode != 0:
+            git_git(repo, "rebase", "--abort")
             result["error"] = "pull --rebase failed"
             push_log_event(ticket_id, "push_failed", **result)
             return result
@@ -626,7 +638,9 @@ def git_push_done_ticket(ticket_id: str, repo: Path | None = None,
         rebased = git_git(repo, "pull", "--rebase", "origin", "main")
         result["rebase_attempted"] = True
         result["rebase_output"] = rebased.stdout.strip()
-        if rebased.returncode == 0:
+        if rebased.returncode != 0:
+            git_git(repo, "rebase", "--abort")
+        elif rebased.returncode == 0:
             pushed = git_git(repo, "push", "origin", "main", env=env)
             if pushed.returncode == 0:
                 result["pushed"] = True
@@ -665,7 +679,7 @@ def finish_done(ticket: dict) -> str:
         ticket.get("reviewer", "none") != "none" and
         (review_result.get("returncode", 1) != 0 or
          review_result.get("status") not in ("pass", "approved") or
-         not review_result.get("written", True))
+         not review_result.get("written", False))
     )
     if reviewer_failed:
         clear_ticket_retry(ticket_id)
@@ -676,9 +690,16 @@ def finish_done(ticket: dict) -> str:
         return "hold-rework"
 
     render()
-    reset_infra_state()
     push_result = git_push_done_ticket(ticket_id)
     infra_log_event(ticket_id, "done_ticket_auto_push", **push_result)
+    if push_result.get("pushed") is True or push_result.get("reason") == "already current":
+        reset_infra_state(resume_paused=True)
+        return "done"
+    if push_result.get("pushed") is False:
+        clear_ticket_retry(ticket_id)
+        set_status(ticket_id, "hold-rework")
+        render()
+        return "hold-rework"
     return "done"
 
 

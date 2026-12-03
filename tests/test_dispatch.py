@@ -65,7 +65,7 @@ class DispatchTests(unittest.TestCase):
         dispatch.set_status = lambda i, s: None
         dispatch.render = lambda: None
         dispatch.clear_ticket_retry = lambda i: None
-        dispatch.reset_infra_state = lambda: None
+        dispatch.reset_infra_state = lambda *args, **kwargs: None
         dispatch.git_push_done_ticket = lambda i: {"pushed": True}
         with tempfile.TemporaryDirectory() as td:
             old_root = dispatch.ROOT
@@ -176,6 +176,25 @@ class DispatchTests(unittest.TestCase):
                 first = dispatch.report_snapshot("T099")
                 report.touch()
                 self.assertFalse(dispatch.report_written_since("T099", first))
+            finally:
+                dispatch.ROOT = old_root
+
+    def test_split_line_report_status_and_review_are_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            old_root = dispatch.ROOT
+            dispatch.ROOT = td
+            try:
+                report = td / "tasks" / "reports" / "task_099.md"
+                report.parent.mkdir(parents=True)
+                report.write_text("TASK:\nT099 STATUS: DONE\n", encoding="utf-8")
+                self.assertEqual(dispatch.valid_task_report_status("T099"), "none")
+
+                review = td / "tasks" / "reports" / "task_099.review.md"
+                review.write_text("TASK: T099\nREVIEW: PASS\n", encoding="utf-8")
+                self.assertEqual(dispatch.valid_reviewer_status("T099"), "none")
+                review.write_text("STATUS:\nPASS\n", encoding="utf-8")
+                self.assertEqual(dispatch.valid_reviewer_status("T099"), "none")
             finally:
                 dispatch.ROOT = old_root
 
@@ -434,6 +453,28 @@ class DispatchTests(unittest.TestCase):
             self.assertTrue(result["pushed"])
             remote_main = git(repo, "rev-parse", "origin/main")
             self.assertEqual(remote_main.stdout.strip(), git(repo, "rev-parse", "main").stdout.strip())
+
+    def test_push_failure_does_not_remain_done(self):
+        ticket = {"id": "T099", "gpu": False, "reviewer": "none"}
+        old_reviewer = dispatch.run_reviewer
+        old_set_status = dispatch.set_status
+        old_render = dispatch.render
+        old_push = dispatch.git_push_done_ticket
+        dispatch.run_reviewer = lambda _ticket: {"reviewed": True, "returncode": 0,
+                                                  "status": "none", "written": True}
+        dispatch.set_status = lambda _ticket_id, _status: None
+        dispatch.render = lambda: None
+        dispatch.git_push_done_ticket = lambda _ticket_id: {"pushed": False,
+                                                              "reason": "push_failed",
+                                                              "error": "simulated failure"}
+        try:
+            result = dispatch.finish_done(ticket)
+            self.assertEqual(result, "hold-rework")
+        finally:
+            dispatch.run_reviewer = old_reviewer
+            dispatch.set_status = old_set_status
+            dispatch.render = old_render
+            dispatch.git_push_done_ticket = old_push
 
     def test_non_fast_forward_pull_rebase_once_then_retry(self):
         with tempfile.TemporaryDirectory() as td:
