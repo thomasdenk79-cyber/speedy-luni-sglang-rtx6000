@@ -16,6 +16,21 @@ Repo map: [repo-map.md](repo-map.md). History/plan: [plan-2026-12-p16-rebuild.md
 
 ## 1. Goal and targets
 
+**North star (owner, 2026-12-03): one product, `speedy-nightly`** - a modern, conceptually clean
+SM120 stack: current **upstream SGLang nightly** + **HyperBoost speed** + **Lesilva NVFP4 KV** +
+selected **Pennyroyal** patches + newest **FlashInfer/Triton SM120** work + **own kernels** where
+something is missing. A showcase project: future-proof, upstream-mergeable.
+
+Design rules (binding for every patch):
+1. **Native NVFP4 end to end.** Weights (FP4-Local QAD), KV cache and PLE stay NVFP4; attention/MoE
+   consume NVFP4 directly. Convert to FP8/BF16 only where the hardware path requires it; no duplicate
+   weight copies (P0.2b rejected for that reason). Every remaining conversion is listed with its cost.
+2. **Save RAM and VRAM** wherever it does not cost speed (packed PLE, exact pins, no scratch copies).
+3. **Upstream form.** Each patch = one clean commit in a family branch, written so it could be a PR to
+   upstream; rebasing onto a new nightly stays routine.
+4. **Measured.** Every family proves its value by ABBA; the donor (T1) is only the speed yardstick and
+   gets no development beyond running FP4-Local for a fair comparison.
+
 One engine, one checkpoint, one launch: **Qwen3.8 Flash-Next NVFP4 on RTX PRO 6000 (SM120)**,
 NVFP4 KV cache, MTP, maximum C1-C4 speed for coding agents, later HiCache.
 
