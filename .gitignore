@@ -3,3 +3,4 @@ log/
 bench/__pycache__/
 tools/__pycache__/
 tasks/.plan.lock
+tests/__pycache__/

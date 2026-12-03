@@ -148,7 +148,7 @@ def build_command(ticket: dict, model: str, dry_run: bool = False):
               f"Write the final report to {report}. Do not dispatch real tickets.")
     cmd = ["opencode", "run", "--model", model, "--format", "json", prompt]
     if is_gpu_ticket(ticket):
-        cmd = ["flock", GPU_LOCK, *cmd]
+        cmd = ["flock", "-o", GPU_LOCK, *cmd]  # -o: children (servers) must not inherit the lock
     return cmd
 
 

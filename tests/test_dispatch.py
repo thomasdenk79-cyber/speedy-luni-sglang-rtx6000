@@ -100,7 +100,7 @@ class DispatchTests(unittest.TestCase):
     def test_gpu_and_cpu_commands(self):
         gpu = dispatch.build_command({"id": "T011", "gpu": True}, "model")
         cpu = dispatch.build_command({"id": "T006", "gpu": False}, "model")
-        self.assertEqual(gpu[:2], ["flock", dispatch.GPU_LOCK])
+        self.assertEqual(gpu[:3], ["flock", "-o", dispatch.GPU_LOCK])
         self.assertEqual(cpu[0], "opencode")
 
 

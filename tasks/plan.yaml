@@ -79,6 +79,8 @@ tasks:
   gpu: true
   depends:
   - T010
+  status: todo
+  _escalation_index: 1
 - id: T004
   title: Worktree and branch hygiene after the rebuild
   phase: P0
@@ -94,6 +96,8 @@ tasks:
   - Commit the list of active worktrees into docs/repo-map.md.
   accept:
   - no findings for speedy repos
+  status: todo
+  _escalation_index: 1
 - id: T005
   title: Decide orchestrator (luni-ai-operator evaluation result)
   phase: P0
@@ -346,6 +350,8 @@ tasks:
   - Write docs/concept/nvfp4-datapath-donor.md.
   accept:
   - table complete with sizes; reviewed
+  status: todo
+  _escalation_index: 1
 - id: T021
   title: NVFP4 data-path audit of upstream nightly
   phase: P2
