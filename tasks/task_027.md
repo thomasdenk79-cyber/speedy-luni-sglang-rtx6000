@@ -1,0 +1,42 @@
+# T027 - Attention decode with FP4/FP8 MMA on SM120 - research
+
+| Field | Value |
+|---|---|
+| Phase | P2 |
+| Status | todo |
+| Model | github-copilot/mai-code-2 |
+| Reviewer | opus |
+| Depends | none |
+| GPU | no |
+| Serves | R6, G1 |
+| Tests | L0 |
+
+## Goal
+Decide whether QK^T and PV in the QSA decode (Cake) can use SM120 block-scaled FP4 or FP8 MMA instead of dequant-to-BF16 HMMA, with accuracy and speed estimate.
+
+## Prerequisites
+- none
+
+## Steps
+1. Read the Cake decode sources (SGLANG_QSA_CAKE_PATH package, FlashInfer 0.7.4 cake files) and /srv/community-repos/speedy-sm120-engine-refs/kernel-status.md (SASS HMMA BF16).
+2. Survey FP4/FP8 attention kernels - FlashInfer xqa/trtllm-gen/sm120 fmha, TensorRT-LLM XQA FP8/FP4 KV, SageAttention-style quantized attention, CUTLASS SM120 examples.
+3. Estimate bytes and MMA throughput for B=1..12, 2048 selected tokens, 24 q / 2 kv heads, d=256; compare to measured decode attention time (T028).
+4. Propose numerics (Q per-head FP8/NVFP4, P FP8, FP32 accumulate) and an accuracy test plan.
+
+## Acceptance
+- go/no-go with numbers
+- kernel design outline if go
+
+## Outputs
+- none
+
+## Escalation
+3 genuinely different attempts -> reviewer (cheap) -> opus -> astra/fable (alternating); never drop (W2)
+
+## Common rules
+- Read first: `/srv/luni-repos/luni-base/AGENTS.md`, `docs/concept/concept.md` (sections 1, 3, 7, 8).
+- Commit identity: `-c user.name="Thomas Denk" -c user.email="thomas.denk@siemens.com"`,
+  trailer `Co-authored-by: <your model>`. Push the same day. No `git add -A`, no force push.
+- GPU only under `flock /srv/llm-cache/speedy/gpu.lock`; stop `speedy-8001` before taking the lock.
+- Never edit `~/orapg-lab-backup/**`. Secrets from `~/.config/workstation-setup/credentials.env`, never printed.
+- Report to `tasks/reports/task_027.md` (format in `tasks/README.md`).

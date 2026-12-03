@@ -7,9 +7,9 @@
 | Model | github-copilot/mai-code-2-flash (reasoning: max) |
 | Reviewer | none |
 | Depends | none |
-| GPU | no |
-| Serves | - |
-| Tests | L0 |
+| GPU | False |
+| Serves | R11, R13 |
+| Tests | L0, L1 |
 
 ## Goal
 Automation that reruns the W2/W3 method for new items only and appends candidates to plan.yaml as todo tickets with status proposed.
@@ -18,13 +18,21 @@ Automation that reruns the W2/W3 method for new items only and appends candidate
 - none
 
 ## Steps
-1. (see goal)
+1. Implement tools/patch_watch.py with read-only W2 git/API discovery and W3 repository search, 48-hour due state and watch-key deduplication.
+2. Append each new candidate as a todo ticket with proposed candidate_status metadata and generate a dated W2/W3 report.
+3. Install a user systemd service/timer pair that runs every 48 hours; run as CPU-only, no GPU lock or engine state change.
 
 ## Acceptance
-- none
+- repeat runs are deduplicated and do not append existing watch keys
+- new candidates are todo with candidate_status proposed
+- status/due/offline/dry-run behavior is tested and timer cadence is 48 hours
 
 ## Outputs
-- none
+- tools/patch_watch.py
+- tests/test_patch_watch.py
+- systemd/speedy-patch-watch.service
+- systemd/speedy-patch-watch.timer
+- tasks/patch-watch-state.yaml
 
 ## Escalation
 3 genuinely different attempts -> reviewer (cheap) -> opus -> astra/fable (alternating); never drop (W2)

@@ -256,6 +256,123 @@ tasks:
   tests:
   - L0
   - L2
+- id: T025
+  title: CSF expert scales - in-place decode, free the compressed source
+  phase: P2
+  req:
+  - R6
+  - R7
+  - G6
+  reviewer: cheap
+  depends:
+  - T024
+  gpu: 'yes'
+  tests:
+  - L0
+  - L1
+  - L2
+  goal: Loading FP4-Local leaves exactly one copy of the expert block scales (E4M3,
+    swizzled as the MoE kernel needs) and no retained CSF buffer or transient duplicate
+    larger than one layer.
+  steps:
+  - Read docs/concept/sm120-architecture.md D1 and the corrected audit (T024).
+  - Measure peak and steady VRAM of the scale path per layer (torch.cuda.memory_stats
+    around one layer load).
+  - Stream per layer - decode CSF directly into the final swizzled parameter storage,
+    free CSF bytes immediately; parallel CPU decode (numpy, AVX2 threads) if faster
+    than GPU.
+  - Unit test - bit-exact scales vs current path for 3 layers; record VRAM delta.
+  accept:
+  - bit-exact
+  - no extra retained scale copy
+  - load time not worse
+- id: T026
+  title: Mixed chunked prefill + decode for the hybrid model - feasibility and design
+  phase: P2
+  req:
+  - R9
+  - G2
+  - G3
+  model: github-copilot/mai-code-2
+  reviewer: opus
+  depends: []
+  tests:
+  - L0
+  goal: Design docs/concept/mixed-chunk.md for running decode requests and a prefill
+    chunk in one forward on SGLang with GDN + QSA + MTP, based on how vLLM does it.
+  steps:
+  - Study vLLM chunked prefill / mixed batches for hybrid (mamba/GDN) models with
+    spec decode - token budget, attention metadata, mamba state handling, piecewise
+    CUDA graphs.
+  - Find why SGLang --enable-mixed-chunk is unsupported for Qwen3.8 hybrid (guards
+    in server_args, scheduler, model runner, GDN backend, QSA backend, eagle worker).
+  - Write the design - batch composition, metadata per path (GDN chunked + recurrent
+    rows, QSA indexer mixed lengths, verify rows), graphs (decode graphed, prefill
+    eager), scheduler budget, expected gain, risks, change list with files and effort.
+  - List quick wins possible earlier (prefill_decode_interval, smaller chunks under
+    decode load).
+  accept:
+  - design reviewed by opus
+  - change list with files and effort
+- id: T027
+  title: Attention decode with FP4/FP8 MMA on SM120 - research
+  phase: P2
+  req:
+  - R6
+  - G1
+  model: github-copilot/mai-code-2
+  reviewer: opus
+  depends: []
+  tests:
+  - L0
+  goal: Decide whether QK^T and PV in the QSA decode (Cake) can use SM120 block-scaled
+    FP4 or FP8 MMA instead of dequant-to-BF16 HMMA, with accuracy and speed estimate.
+  steps:
+  - Read the Cake decode sources (SGLANG_QSA_CAKE_PATH package, FlashInfer 0.7.4 cake
+    files) and /srv/community-repos/speedy-sm120-engine-refs/kernel-status.md (SASS
+    HMMA BF16).
+  - Survey FP4/FP8 attention kernels - FlashInfer xqa/trtllm-gen/sm120 fmha, TensorRT-LLM
+    XQA FP8/FP4 KV, SageAttention-style quantized attention, CUTLASS SM120 examples.
+  - Estimate bytes and MMA throughput for B=1..12, 2048 selected tokens, 24 q / 2
+    kv heads, d=256; compare to measured decode attention time (T028).
+  - Propose numerics (Q per-head FP8/NVFP4, P FP8, FP32 accumulate) and an accuracy
+    test plan.
+  accept:
+  - go/no-go with numbers
+  - kernel design outline if go
+- id: T028
+  title: PRIORITY - profile decode and prefill, find the top brakes, SM120 coverage
+    of every kernel
+  phase: P1
+  req:
+  - R2
+  - R6
+  - G1
+  - G2
+  reviewer: cheap
+  depends: []
+  gpu: 'yes'
+  tests:
+  - L2
+  goal: Ranked list of where time goes per decode step (B=1, 4, 8, 12) and per 8K
+    prefill on the T1 server (FP4-Local), split GPU kernels vs host (scheduler, Python,
+    syncs, launches), with SM120 coverage per kernel; top brakes become the next tickets.
+  steps:
+  - Start the T1 server (container/run.sh, SPEEDY_ENGINE=/srv/community-repos/speedy-wt/A05,
+    best known config) under the GPU lock.
+  - nsys profile (or torch profiler with CUDA activities) 50 decode steps at B=1,4,8,12
+    and one 8K prefill; also py-spy dump of the scheduler process for host time.
+  - Report per step - total ms, GPU busy %, host ms (run_batch, metadata, sampling,
+    event syncs), launches, graph replay on/off; per kernel - time share, MMA type
+    from SASS (cuobjdump -sass | grep -c OMMA/QMMA/HMMA), source (upstream/FlashInfer/HB/own),
+    SM120-native yes/no, bytes moved vs 1.8 TB/s.
+  - Compare with Q20 (t15, 22.26 ms/step, host 15.69 ms, sync 4.69 ms, MoE persistent
+    7.90 ms).
+  - Write docs/concept/profile-t1-p16.md with a TOP-10 brakes table (ms/step, % share,
+    cause, fix idea, ticket proposal).
+  accept:
+  - kernel table covers >= 95 % of step time
+  - TOP-10 brakes with fix ideas
 - id: T011
   title: VRAM budget on FP4-Local - reach >= 1.2 M KV with 48 Mamba slots
   phase: P1
@@ -752,6 +869,34 @@ tasks:
 - id: T095
   title: P9 continuous patch watch (every 2 days)
   phase: P9
+  req:
+  - R11
+  - R13
+  model: 'github-copilot/mai-code-2-flash (reasoning: max)'
+  reviewer: none
+  depends: []
+  prereq: []
   goal: Automation that reruns the W2/W3 method for new items only and appends candidates
     to plan.yaml as todo tickets with status proposed.
+  steps:
+  - Implement tools/patch_watch.py with read-only W2 git/API discovery and W3 repository
+    search, 48-hour due state and watch-key deduplication.
+  - Append each new candidate as a todo ticket with proposed candidate_status metadata
+    and generate a dated W2/W3 report.
+  - Install a user systemd service/timer pair that runs every 48 hours; run as CPU-only,
+    no GPU lock or engine state change.
+  accept:
+  - repeat runs are deduplicated and do not append existing watch keys
+  - new candidates are todo with candidate_status proposed
+  - status/due/offline/dry-run behavior is tested and timer cadence is 48 hours
+  tests:
+  - L0
+  - L1
+  gpu: false
+  outputs:
+  - tools/patch_watch.py
+  - tests/test_patch_watch.py
+  - systemd/speedy-patch-watch.service
+  - systemd/speedy-patch-watch.timer
+  - tasks/patch-watch-state.yaml
   status: work

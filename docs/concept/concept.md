@@ -1,7 +1,7 @@
 # speedy-nightly concept (requirements, goals, design, implementation, test frame)
 
 Owner: flagship judge. Binding for every agent and ticket. Tickets: [`tasks/`](../../tasks/README.md),
-generated from [`tasks/plan.yaml`](../../tasks/plan.yaml). Detail evidence:
+generated from [`tasks/plan.yaml`](../../tasks/plan.yaml). Hardware/data-flow design: [sm120-architecture.md](sm120-architecture.md). Detail evidence:
 [architecture-2026-12.md](../architecture-2026-12.md), [hb-family-map.md](../hb-family-map.md),
 [patch-watch/2026-12-03.md](../patch-watch/2026-12-03.md),
 [patch-watch/2026-12-03-internet.md](../patch-watch/2026-12-03-internet.md).
