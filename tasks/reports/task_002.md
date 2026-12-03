@@ -1,0 +1,6 @@
+TASK: T002  STATUS: DONE
+COMMITS: /srv/community-repos/speedy-luni-sglang-rtx6000 main 0fbe81b bench/mock_engine.py, bench/profiles/levels-c1-c12.env, bench/runs/2026-12-03-t002-mock-final/, tasks/plan.yaml, tasks/task_002.md, tools/bench-run.sh
+EVIDENCE: bench/profiles/levels-c1-c12.env; tools/bench-run.sh; bench/runs/2026-12-03-t002-mock-final/summary.md; bench/runs/2026-12-03-t002-mock-final/benchmark-identity.json
+CHECKS: bash -n tools/bench-run.sh -> passed; python3 -m py_compile bench/mock_engine.py -> passed; ruff check bench/mock_engine.py -> passed; git diff --check -> passed; pinned BetterBench d00ad5ec8098c06584a88ec3468bacd37d5ed098 v0.6.0/corpus 1.0 -> passed; final mock run -> 48/48 at C1,C2,C4,C6,C8,C10,C12; live fail-closed provenance gate negative test -> container inspect failure exit 1; live cache-state gate -> explicit cold/warm required; independent cheap-review role -> PASS, no P0/P1/P2/P3 findings
+NUMBERS: mock-only, unqualified: C1 231.1, C2 463.4, C4 926.6, C6 1373.5, C8 1815.6, C10 2200.2, C12 701.8 aggregate tok/s; mock values are pipeline evidence only, not GPU performance; 48/48 success at every level
+OPEN / HYPOTHESIS: live GPU benchmark is deliberately not run in this ticket; run later with tools/bench-run.sh --cache-state cold|warm --label <unique>, without changing the BetterBench pin or request ladder
