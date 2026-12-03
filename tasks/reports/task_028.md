@@ -1,5 +1,5 @@
 TASK: T028  STATUS: BLOCKED
-COMMITS: <repo> <branch> <pending> <docs/concept/profile-t1-p16.md, tasks/reports/task_028.md, bench/runs/2026-12-03-task-028/*>; no T028 commit yet; peer A05 fix 316d3a7db1bb python/sglang/srt/models/qwen4_exp.py
+COMMITS: speedy-luni-sglang-rtx6000 main 772705e docs/concept/profile-t1-p16.md, tasks/reports/task_028.md, bench/runs/2026-12-03-task-028/*; peer A05 fix 316d3a7db1bb python/sglang/srt/models/qwen4_exp.py
 EVIDENCE: bench/runs/2026-12-03-task-028/current-container.log; bench/runs/2026-12-03-task-028/runtime-state.txt; bench/runs/2026-12-03-task-028/podman-events.log; bench/runs/2026-12-03-task-028/engine-log.txt; bench/runs/2026-12-03-task-028/nvidia-smi.txt; docs/concept/profile-t1-p16.md; A05 python/sglang/srt/speculative/eagle_worker_v2.py:493-516; A05 serve-fast.sh:268-272
 CHECKS: `podman logs speedy-prod` -> three startup attempts inspected; PLE meta-device path fixed by peer, later draft-head guard failed
 CHECKS: `curl http://127.0.0.1:30000/health` -> not established during the controlled T028 window
