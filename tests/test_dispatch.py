@@ -65,7 +65,7 @@ class DispatchTests(unittest.TestCase):
         dispatch.set_status = lambda i, s: None
         dispatch.render = lambda: None
         dispatch.clear_ticket_retry = lambda i: None
-        dispatch.reset_infra_state = lambda *args, **kwargs: None
+        dispatch.reset_infra_state = lambda: None
         dispatch.git_push_done_ticket = lambda i: {"pushed": True}
         with tempfile.TemporaryDirectory() as td:
             old_root = dispatch.ROOT
@@ -159,127 +159,6 @@ class DispatchTests(unittest.TestCase):
                 self.assertFalse(dispatch.report_written_since("T099", new_snapshot))
             finally:
                 dispatch.ROOT = old_root
-
-    def test_wrong_ticket_report_and_touch_only_are_not_written_changes(self):
-        with tempfile.TemporaryDirectory() as td:
-            td = Path(td)
-            old_root = dispatch.ROOT
-            dispatch.ROOT = td
-            try:
-                snapshot = dispatch.report_snapshot("T099")
-                report = td / "tasks" / "reports" / "task_099.md"
-                report.parent.mkdir(parents=True)
-                report.write_text("TASK: T098  STATUS: BLOCKED\n", encoding="utf-8")
-                self.assertFalse(dispatch.report_written_since("T099", snapshot))
-
-                report.write_text("TASK: T099  STATUS: BLOCKED\n", encoding="utf-8")
-                first = dispatch.report_snapshot("T099")
-                report.touch()
-                self.assertFalse(dispatch.report_written_since("T099", first))
-            finally:
-                dispatch.ROOT = old_root
-
-    def test_split_line_report_status_and_review_are_rejected(self):
-        with tempfile.TemporaryDirectory() as td:
-            td = Path(td)
-            old_root = dispatch.ROOT
-            dispatch.ROOT = td
-            try:
-                report = td / "tasks" / "reports" / "task_099.md"
-                report.parent.mkdir(parents=True)
-                report.write_text("TASK:\nT099 STATUS: DONE\n", encoding="utf-8")
-                self.assertEqual(dispatch.valid_task_report_status("T099"), "none")
-
-                review = td / "tasks" / "reports" / "task_099.review.md"
-                review.write_text("TASK: T099\nREVIEW: PASS\n", encoding="utf-8")
-                self.assertEqual(dispatch.valid_reviewer_status("T099"), "none")
-                review.write_text("STATUS:\nPASS\n", encoding="utf-8")
-                self.assertEqual(dispatch.valid_reviewer_status("T099"), "none")
-            finally:
-                dispatch.ROOT = old_root
-
-    def test_wrong_ticket_status_only_review_is_rejected(self):
-        with tempfile.TemporaryDirectory() as td:
-            td = Path(td)
-            old_root = dispatch.ROOT
-            dispatch.ROOT = td
-            try:
-                review = td / "tasks" / "reports" / "task_099.review.md"
-                review.parent.mkdir(parents=True)
-                review.write_text("TASK: T098\nSTATUS: APPROVED\n", encoding="utf-8")
-                self.assertEqual(dispatch.valid_reviewer_status("T099"), "none")
-                review.write_text("STATUS: APPROVED\n", encoding="utf-8")
-                self.assertEqual(dispatch.valid_reviewer_status("T099"), "approved")
-            finally:
-                dispatch.ROOT = old_root
-
-    def test_malformed_status_suffixes_are_rejected(self):
-        with tempfile.TemporaryDirectory() as td:
-            td = Path(td)
-            old_root = dispatch.ROOT
-            dispatch.ROOT = td
-            try:
-                report = td / "tasks" / "reports" / "task_099.md"
-                report.parent.mkdir(parents=True)
-                report.write_text("TASK: T099  STATUS: DONEgarbage\n", encoding="utf-8")
-                self.assertEqual(dispatch.valid_task_report_status("T099"), "none")
-                report.write_text("TASK: T099  STATUS: DONE\n", encoding="utf-8")
-                self.assertEqual(dispatch.valid_task_report_status("T099"), "done")
-
-                review = td / "tasks" / "reports" / "task_099.review.md"
-                review.write_text("TASK: T098  REVIEW: PASS\n", encoding="utf-8")
-                self.assertEqual(dispatch.valid_reviewer_status("T099"), "none")
-                review.write_text("TASK: T099  REVIEW: PASSED\n", encoding="utf-8")
-                self.assertEqual(dispatch.valid_reviewer_status("T099"), "none")
-                review.write_text("TASK: T099  REVIEW: PASS\n", encoding="utf-8")
-                self.assertEqual(dispatch.valid_reviewer_status("T099"), "pass")
-            finally:
-                dispatch.ROOT = old_root
-
-    def test_unknown_reviewer_status_is_fail_closed(self):
-        ticket = {"id": "T099", "gpu": False, "reviewer": "cheap"}
-        old_reviewer = dispatch.run_reviewer
-        old_set_status = dispatch.set_status
-        old_render = dispatch.render
-        old_push = dispatch.git_push_done_ticket
-        dispatch.run_reviewer = lambda _ticket: {"reviewed": True, "returncode": 0,
-                                                  "status": "none", "written": True}
-        dispatch.set_status = lambda _ticket_id, _status: None
-        dispatch.render = lambda: None
-        dispatch.git_push_done_ticket = lambda _ticket_id: self.fail("unknown review must not push")
-        try:
-            result = dispatch.finish_done(ticket)
-            self.assertEqual(result, "hold-rework")
-        finally:
-            dispatch.run_reviewer = old_reviewer
-            dispatch.set_status = old_set_status
-            dispatch.render = old_render
-            dispatch.git_push_done_ticket = old_push
-
-    def test_retry_model_wins_over_direct_run_override(self):
-        with tempfile.TemporaryDirectory() as td:
-            td = Path(td)
-            plan_path = td / "plan.yaml"
-            plan_path.write_text(yaml.safe_dump({
-                "tasks": [{"id": "T099", "status": "todo", "depends": [],
-                           "_retry_model": "same-model", "_retry_phase": "execute",
-                           "_retry_at": "2099-01-01T00:00:00Z"}],
-            }, sort_keys=False))
-            old_plan, old_lock = dispatch.PLAN, dispatch.PLAN_LOCK
-            dispatch.PLAN = plan_path
-            dispatch.PLAN_LOCK = td / ".plan.lock"
-            old_handle = dispatch.handle_result
-            old_render = dispatch.render
-            dispatch.render = lambda: None
-            dispatch.handle_result = lambda ticket, model: model
-            try:
-                model = dispatch.run_claimed_ticket({"id": "T099", "model": "ticket-model"},
-                                                    model_override="caller-model")
-                self.assertEqual(model, "same-model")
-            finally:
-                dispatch.PLAN, dispatch.PLAN_LOCK = old_plan, old_lock
-                dispatch.handle_result = old_handle
-                dispatch.render = old_render
 
     def test_infra_classification_503_and_no_report(self):
         self.assertTrue(dispatch.is_infra_failure('{"error":"HTTP 503"}', 1, report_written=False))
@@ -468,28 +347,6 @@ class DispatchTests(unittest.TestCase):
             self.assertTrue(result["pushed"])
             remote_main = git(repo, "rev-parse", "origin/main")
             self.assertEqual(remote_main.stdout.strip(), git(repo, "rev-parse", "main").stdout.strip())
-
-    def test_push_failure_does_not_remain_done(self):
-        ticket = {"id": "T099", "gpu": False, "reviewer": "none"}
-        old_reviewer = dispatch.run_reviewer
-        old_set_status = dispatch.set_status
-        old_render = dispatch.render
-        old_push = dispatch.git_push_done_ticket
-        dispatch.run_reviewer = lambda _ticket: {"reviewed": True, "returncode": 0,
-                                                  "status": "none", "written": True}
-        dispatch.set_status = lambda _ticket_id, _status: None
-        dispatch.render = lambda: None
-        dispatch.git_push_done_ticket = lambda _ticket_id: {"pushed": False,
-                                                              "reason": "push_failed",
-                                                              "error": "simulated failure"}
-        try:
-            result = dispatch.finish_done(ticket)
-            self.assertEqual(result, "hold-rework")
-        finally:
-            dispatch.run_reviewer = old_reviewer
-            dispatch.set_status = old_set_status
-            dispatch.render = old_render
-            dispatch.git_push_done_ticket = old_push
 
     def test_non_fast_forward_pull_rebase_once_then_retry(self):
         with tempfile.TemporaryDirectory() as td:

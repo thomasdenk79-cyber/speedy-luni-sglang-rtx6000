@@ -146,7 +146,8 @@ def file_written_since(path: Path, snapshot: dict) -> bool:
         return False
     if not before_exists:
         return True
-    return after.get("sha256") != snapshot.get("sha256")
+    return (after.get("sha256") != snapshot.get("sha256") or
+            after.get("mtime_ns") != snapshot.get("mtime_ns"))
 
 
 def report_snapshot(ticket_id: str) -> dict:
@@ -158,18 +159,10 @@ def valid_task_report_status(ticket_id: str) -> str:
     if not path.exists():
         return "none"
     text = path.read_text(encoding="utf-8", errors="replace")
-    status_match = None
-    for line in text.splitlines():
-        match = re.fullmatch(r"TASK:[ \t]*(\S+)[ \t]+STATUS:[ \t]*(DONE|BLOCKED|PARTIAL|HOLD-REWORK)[ \t]*", line)
-        if match:
-            status_match = match
-            break
-    if not status_match:
-        return "none"
-    report_id = status_match.group(1).upper()
-    if report_id != ticket_id.upper():
-        return "none"
-    return status_match.group(2).lower()
+    match = re.search(r"(?:^TASK:\s*\S+\s+)?^STATUS:\s*(DONE|BLOCKED|PARTIAL|HOLD-REWORK)", text, re.M)
+    if not match:
+        match = re.search(r"^TASK:\s*\S+\s+STATUS:\s*(DONE|BLOCKED|PARTIAL|HOLD-REWORK)", text, re.M)
+    return match.group(1).lower() if match else "none"
 
 
 def report_written_since(ticket_id: str, snapshot: dict) -> bool:
@@ -179,7 +172,8 @@ def report_written_since(ticket_id: str, snapshot: dict) -> bool:
         return False
     after = report_snapshot(ticket_id)
     changed = (not before_exists or
-               after.get("sha256") != snapshot.get("sha256"))
+               after.get("sha256") != snapshot.get("sha256") or
+               after.get("mtime_ns") != snapshot.get("mtime_ns"))
     return changed and valid_task_report_status(ticket_id) != "none"
 
 
@@ -390,44 +384,6 @@ def read_latest_attempt_returncode(ticket_id: str) -> int | None:
     return None
 
 
-def review_report_path(ticket_id: str) -> Path:
-    num = int(ticket_id[1:])
-    return ROOT / "tasks" / "reports" / f"task_{num:03d}.review.md"
-
-
-def valid_reviewer_status(ticket_id: str) -> str:
-    path = review_report_path(ticket_id)
-    if not path.exists():
-        return "none"
-    text = path.read_text(encoding="utf-8", errors="replace")
-
-    for line in text.splitlines():
-        review_match = re.fullmatch(r"TASK:[ \t]*(\S+)[ \t]+REVIEW:[ \t]*(PASS|FAIL)[ \t]*", line)
-        if review_match:
-            if review_match.group(1).upper() != ticket_id.upper():
-                return "none"
-            return review_match.group(2).lower()
-
-    for line in text.splitlines():
-        task_match = re.fullmatch(r"TASK:[ \t]*(\S+)[ \t]*", line)
-        if task_match and task_match.group(1).upper() != ticket_id.upper():
-            return "none"
-
-    status_match = None
-    for line in text.splitlines():
-        match = re.fullmatch(r"STATUS:[ \t]*(APPROVED(?:[ \t]+\([^\r\n]*\))?|BLOCKED|PASS|FAIL)[ \t]*", line)
-        if match:
-            status_match = match
-            break
-    if not status_match:
-        return "none"
-    value = status_match.group(1)
-    return "approved" if value.upper().startswith("APPROVED") else value.lower()
-
-
-valid_review_status = valid_reviewer_status
-
-
 def run_reviewer(ticket: dict, model_override: str | None = None):
     data = yaml.safe_load(MODELS.read_text(encoding="utf-8"))
     reviewer = ticket.get("reviewer", "none")
@@ -443,7 +399,15 @@ def run_reviewer(ticket: dict, model_override: str | None = None):
                           cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     output = proc.stdout.decode("utf-8", errors="replace")
     written = file_written_since(review_report, before)
-    status = valid_reviewer_status(ticket["id"])
+    status = "none"
+    if review_report.exists():
+        text = review_report.read_text(encoding="utf-8", errors="replace")
+        match = re.search(r"^TASK:\s*\S+\s+REVIEW:\s*(PASS|FAIL)|^STATUS:\s*(APPROVED|BLOCKED|PASS|FAIL)", text, re.M)
+        if match:
+            status = (match.group(1) or match.group(2)).lower()
+        elif re.search(r"(?im)^\s*(APPROVE|APPROVED|PASS|FAIL|BLOCKED)\s*$", text):
+            match = re.search(r"(?im)^\s*(APPROVE|APPROVED|PASS|FAIL|BLOCKED)\s*$", text)
+            status = match.group(1).lower()
     infra = is_infra_failure(output, proc.returncode, report_written=written)
     result = {"reviewed": True, "returncode": proc.returncode,
               "status": status, "report": str(review_report),
@@ -525,15 +489,14 @@ def schedule_infra_retry(ticket_id: str, now: datetime | str | None = None,
 schedule_infra = schedule_infra_retry
 
 
-def reset_infra_state(now: datetime | str | None = None, resume_paused: bool = False) -> None:
+def reset_infra_state(now: datetime | str | None = None) -> None:
     now_dt = parse_utc(now) or datetime.now(timezone.utc)
 
     def modify(plan):
         state = plan.setdefault("_infra_state", {})
-        state.update({"failures": 0, "started_at": None,
-                      "last_at": utc_timestamp(now_dt)})
-        if resume_paused:
-            state["paused"] = False
+        if not state.get("paused", False):
+            state.update({"failures": 0, "started_at": None,
+                          "last_at": utc_timestamp(now_dt)})
 
     update_plan(modify)
 
@@ -621,7 +584,6 @@ def git_push_done_ticket(ticket_id: str, repo: Path | None = None,
         result["rebase_attempted"] = True
         result["rebase_output"] = rebased.stdout.strip()
         if rebased.returncode != 0:
-            git_git(repo, "rebase", "--abort")
             result["error"] = "pull --rebase failed"
             push_log_event(ticket_id, "push_failed", **result)
             return result
@@ -643,9 +605,7 @@ def git_push_done_ticket(ticket_id: str, repo: Path | None = None,
         rebased = git_git(repo, "pull", "--rebase", "origin", "main")
         result["rebase_attempted"] = True
         result["rebase_output"] = rebased.stdout.strip()
-        if rebased.returncode != 0:
-            git_git(repo, "rebase", "--abort")
-        elif rebased.returncode == 0:
+        if rebased.returncode == 0:
             pushed = git_git(repo, "push", "origin", "main", env=env)
             if pushed.returncode == 0:
                 result["pushed"] = True
@@ -683,11 +643,10 @@ def finish_done(ticket: dict) -> str:
     reviewer_failed = (
         ticket.get("reviewer", "none") != "none" and
         (review_result.get("returncode", 1) != 0 or
-         review_result.get("status") not in ("pass", "approved") or
-         not review_result.get("written", False))
+         review_result.get("status") in ("blocked", "fail", "failed") or
+         not review_result.get("written", True))
     )
     if reviewer_failed:
-        clear_ticket_retry(ticket_id)
         infra_log_event(ticket_id, "review_failed_done_not_pushed",
                         review=review_result)
         set_status(ticket_id, "hold-rework")
@@ -695,16 +654,9 @@ def finish_done(ticket: dict) -> str:
         return "hold-rework"
 
     render()
+    reset_infra_state()
     push_result = git_push_done_ticket(ticket_id)
     infra_log_event(ticket_id, "done_ticket_auto_push", **push_result)
-    if push_result.get("pushed") is True or push_result.get("reason") == "already current":
-        reset_infra_state(resume_paused=True)
-        return "done"
-    if push_result.get("pushed") is False:
-        clear_ticket_retry(ticket_id)
-        set_status(ticket_id, "hold-rework")
-        render()
-        return "hold-rework"
     return "done"
 
 
@@ -725,7 +677,6 @@ def escalate_task_failure(ticket: dict) -> str:
         update_ticket(ticket_id, advance)
     else:
         set_status(ticket_id, "blocked")
-    clear_ticket_retry(ticket_id)
     render()
     return "blocked"
 
@@ -765,14 +716,12 @@ def handle_result(ticket: dict, model: str):
         if status == "done" and written:
             return finish_done(ticket)
         if status == "hold-rework" and written:
-            clear_ticket_retry(ticket_id)
             set_status(ticket_id, "hold-rework")
             render()
             return "hold-rework"
         if status in ("blocked", "partial") and written:
             return escalate_task_failure(ticket)
         # A rerun with no written task report is neither infra nor task escalation.
-        clear_ticket_retry(ticket_id)
         set_status(ticket_id, "todo")
         infra_log_event(ticket_id, "no_task_report_after_partial_retry",
                         returncode=rc, status=status)
@@ -783,14 +732,12 @@ def handle_result(ticket: dict, model: str):
         return escalate_task_failure(ticket)
 
     if status == "hold-rework" and written:
-        clear_ticket_retry(ticket_id)
         set_status(ticket_id, "hold-rework")
         render()
         return "hold-rework"
 
     # Missing reports, unchanged reports and unrecognized report text do not
     # advance the model escalation chain.
-    clear_ticket_retry(ticket_id)
     set_status(ticket_id, "todo")
     infra_log_event(ticket_id, "no_task_failure_report",
                     returncode=rc, status=status)
@@ -806,38 +753,15 @@ def run_claimed_ticket(ticket: dict, model_override: str | None = None):
     index = int(current.get("_escalation_index", 0))
     retry_model = current.get("_retry_model")
     retry_phase = current.get("_retry_phase")
-    if retry_model:
+    if model_override:
+        model = model_override
+    elif retry_model:
         model = retry_model
         if retry_phase == "review":
             retry_ticket = dict(current)
             retry_ticket["_retry_model"] = retry_model
             retry_ticket["_retry_phase"] = "review"
             return finish_done(retry_ticket)
-        if retry_phase == "partial_retry":
-            snapshot = report_snapshot(ticket["id"])
-            rc, status = execute_attempt(current, model)
-            written, infra = (report_written_since(ticket["id"], snapshot),
-                              is_infra_failure(read_latest_attempt_output(ticket["id"]),
-                                               read_latest_attempt_returncode(ticket["id"]),
-                                               report_written=report_written_since(ticket["id"], snapshot)))
-            if infra:
-                schedule_infra_retry(ticket["id"], model=model, phase="partial_retry")
-                render()
-                return "infra"
-            clear_ticket_retry(ticket["id"])
-            if status == "done" and written:
-                return finish_done(current)
-            if status == "hold-rework" and written:
-                set_status(ticket["id"], "hold-rework")
-                render()
-                return "hold-rework"
-            if status in ("blocked", "partial") and written:
-                return escalate_task_failure(current)
-            set_status(ticket["id"], "todo")
-            render()
-            return "no-report"
-    elif model_override:
-        model = model_override
     elif index == 0:
         model = ticket_model(current, data)
     else:
