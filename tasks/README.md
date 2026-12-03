@@ -29,6 +29,18 @@ Concept and rules: [`docs/concept/concept.md`](../docs/concept/concept.md).
 3. Reviewer (if set) writes `tasks/reports/task_NNN.review.md`; judge sets `done`/`hold-rework`.
 4. Never delete a ticket; superseded tickets get `status: hold-rework` with a note (concept W2).
 
+## Dispatcher
+
+```bash
+python3 tools/dispatch.py status
+python3 tools/dispatch.py next
+python3 tools/dispatch.py run T004 --dry-run
+python3 tools/dispatch.py run T004 --escalation-index 1
+python3 tools/dispatch.py loop --max-parallel 2
+```
+
+`status` shows ticket states; `next` selects todo tickets whose dependencies are done. `run` can print an exact command with `--dry-run`; real runs write JSONL to `tasks/logs/<ID>-<n>.jsonl`, update `tasks/plan.yaml`, and re-render task markdown. GPU tickets are executed under `flock /srv/llm-cache/speedy/gpu.lock`. The loop never starts real tickets in this ticket; it is for later dispatcher operation. Escalation uses `executor -> cheap -> opus -> astra/fable`, advancing one step per blocked run.
+
 ## Report format (`tasks/reports/task_NNN.md`)
 ```
 TASK: T0NN  STATUS: DONE | BLOCKED | PARTIAL | HOLD-REWORK

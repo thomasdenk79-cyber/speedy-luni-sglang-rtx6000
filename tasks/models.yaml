@@ -1,0 +1,24 @@
+# Exact OpenCode model IDs and variants for ticket dispatch.
+roles:
+  executor:
+    model: github-copilot/mai-code-2-flash
+    variant: max
+  cheap:
+    model: github-copilot/claude-sonnet-5.5
+    variants:
+      - github-copilot/claude-sonnet-5.5
+      - github-copilot/gpt-6.1-terra
+      - github-copilot/gpt-6.2-sol
+  opus:
+    model: github-copilot/claude-opus-5.5
+  astra:
+    model: github-copilot/gpt-6.2-astra
+  fable:
+    model: github-copilot/claude-fable-5.2
+
+escalation:
+  - executor
+  - cheap
+  - opus
+  - astra
+  - fable
