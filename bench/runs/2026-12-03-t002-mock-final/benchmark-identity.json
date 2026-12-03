@@ -1,0 +1,88 @@
+{
+  "schema": "luni.benchmark.identity.v1",
+  "run_id": "2026-12-03-t002-mock-final",
+  "utc": "2026-12-03T11:08:41Z",
+  "host": "P16",
+  "url": "http://127.0.0.1:39129",
+  "model_served": "flash-next",
+  "tool": {
+    "path": "/srv/luni-repos/luni-base/scripts",
+    "remote": "git@github.com:thomasdenk79-cyber/luni-base.git",
+    "sha": "1e3eaad0b5d7f0fe1b63517e6bd5850251203170",
+    "branch": "main",
+    "dirty_count": 0,
+    "entrypoint": "scripts/bench/bench.sh",
+    "recipe_sha256": null
+  },
+  "engine": {
+    "pid": "982448",
+    "cwd": "/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000",
+    "source_repo": {
+      "path": "/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000",
+      "remote": "git@github.com:thomasdenk79-cyber/speedy-luni-sglang-rtx6000.git",
+      "sha": "fb1a4512cddddff6bf65d052ad3c01af36d18c6a",
+      "branch": "main",
+      "dirty_count": 8
+    },
+    "effective_flags": {},
+    "hicache_gb": "unknown",
+    "image_digest": null,
+    "image_note": "bench/mock_engine.py test double; no GPU or container image",
+    "sha": "mock-engine",
+    "image_tag": "mock",
+    "podman_container": "mock",
+    "podman_argv": [],
+    "podman_args": [],
+    "sglang_env": {}
+  },
+  "model": {
+    "path": "unknown",
+    "revision": "unknown"
+  },
+  "workload_profile": {
+    "modes": [
+      "bb"
+    ],
+    "levels": "1,2,4,6,8,10,12",
+    "bb_repeat": 1,
+    "context": "150000:200000",
+    "config": "/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/2026-12-03-t002-mock-final/config.json",
+    "concurrency_requests": 48,
+    "cache_state": "cold",
+    "betterbench_pin": "d00ad5ec8098c06584a88ec3468bacd37d5ed098"
+  },
+  "kpi_sources": [
+    "master.log",
+    "summary.json",
+    "bb-120816/run-1/results.json"
+  ],
+  "qualification": {
+    "status": "unqualified",
+    "reason": "mock engine: pipeline test only; no GPU performance reference"
+  },
+  "artifact_sha256": {
+    "bb-120816/bb-levels.json": "daf953672578d03e8d236b10f13fe9697e79b7fe7fd850b2a22a2d991e509574",
+    "bb-120816/run-1/bb.log": "d276c6b9400378141185171b1459a6aff29c77d51149138aef01383ec58aa97e",
+    "bb-120816/run-1/results.json": "8a10e94a8fc474aa494747cffbcf3bfdb9c4f305b4ade8fe974fecd8401c188b",
+    "config.json": "9debfb88160126b18e2c30488d0e3f7f5c8f7449f3dc99df4631b3591a90c2ee",
+    "master.log": "c5a3222d28ccd2217aa156475ba8cbef1e1a42af9a3f6f5b85a4485dc79023aa",
+    "mock.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "summary.json": "d0b3b199f07e15283088c3c10c36d3d76f7a15dab5ffc04f0dcb4d212ff42e2e",
+    "summary.md": "8e26066d65f2cc4bb06e629d734e42e4e2be968fda163e2b36b38654dd81334f",
+    "wrapper.env": "db4945189e69c3cb6bfca5e5d9e5a32de5d7d68843804338f05f563c7c170f5b"
+  },
+  "checkpoint": {
+    "path": null,
+    "source": null
+  },
+  "cache_state": "cold",
+  "container": "mock",
+  "podman_argv": [],
+  "sglang_env": {},
+  "engine_sha": "mock-engine",
+  "image_tag": "mock",
+  "image_digest": null,
+  "checkpoint_path": null,
+  "checkpoint_source": null,
+  "mock_run": true
+}

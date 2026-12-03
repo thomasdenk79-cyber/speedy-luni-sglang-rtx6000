@@ -56,7 +56,7 @@ tasks:
   outputs:
   - tools/bench-run.sh
   - bench/profiles/levels-c1-c12.env
-  status: work
+  status: done
 - id: T003
   title: Accuracy harness (gsm8k 250 + mmlu 250, fixed template)
   phase: P0

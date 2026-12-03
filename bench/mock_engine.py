@@ -70,7 +70,7 @@ class Handler(BaseHTTPRequestHandler):
         n = int(self.headers.get("Content-Length", 0))
         try:
             req = json.loads(self.rfile.read(n) or b"{}")
-        except Exception:
+        except (json.JSONDecodeError, UnicodeDecodeError):
             req = {}
         text = req.get("prompt") or req.get("messages") or ""
         prompt_tokens = max(1, len(str(text)) // 4)

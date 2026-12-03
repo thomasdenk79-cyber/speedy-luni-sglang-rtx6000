@@ -1,0 +1,647 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+CANONICAL_BENCH="/srv/luni-repos/luni-base/scripts/bench/bench.sh"
+PROFILE="$REPO_ROOT/bench/profiles/levels-c1-c12.env"
+PINNED_BB_REPO="/srv/community-repos/BetterBench"
+PINNED_BB_COMMIT="d00ad5ec8098c06584a88ec3468bacd37d5ed098"
+PINNED_BB_BIN="$PINNED_BB_REPO/.venv/bin/betterbench"
+PINNED_BB_PY="$PINNED_BB_REPO/.venv/bin/python3"
+CANONICAL_BB_LINK="$HOME/.local/bin/betterbench"
+
+URL="http://127.0.0.1:8001"
+MODEL="flash-next"
+LABEL="run"
+OUT_ROOT="$REPO_ROOT/bench/runs"
+REPEAT=1
+CACHE_STATE="auto"
+CONTAINER="speedy-8001"
+MOCK_PORT=""
+LEVELS=""
+REQUESTS=""
+
+usage() {
+  cat <<'USAGE'
+Usage: tools/bench-run.sh [OPTIONS]
+
+Options:
+  --label LABEL       Run label suffix (default: run)
+  --url URL           Engine base URL (default: http://127.0.0.1:8001)
+  --model NAME        Served model name (default: flash-next)
+  --out-root DIR      Result root (default: bench/runs)
+  --repeat N          BetterBench repeat count (default: 1)
+  --levels LIST       Override profile levels (default: profile 1,2,4,6,8,10,12)
+  --cache-state STATE cold|warm (default: auto; mock=cold, live=explicit cold|warm)
+  --container NAME    Podman container for provenance (default: speedy-8001)
+  --mock [PORT]       Start bench/mock_engine.py locally (default port: 39124)
+  --mock-port PORT    Start mock on PORT
+  -h, --help          Show this help
+
+The wrapper invokes the canonical luni-base bench.sh once with bb mode.
+No benchmark implementation is forked or copied.
+USAGE
+}
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --label) LABEL="$2"; shift 2 ;;
+    --url) URL="$2"; shift 2 ;;
+    --model) MODEL="$2"; shift 2 ;;
+    --out-root) OUT_ROOT="$2"; shift 2 ;;
+    --repeat) REPEAT="$2"; shift 2 ;;
+    --levels) LEVELS="$2"; shift 2 ;;
+    --cache-state) CACHE_STATE="$2"; shift 2 ;;
+    --container) CONTAINER="$2"; shift 2 ;;
+    --mock)
+      if [[ $# -gt 1 && "$2" =~ ^[0-9]+$ ]]; then
+        MOCK_PORT="$2"; shift 2
+      else
+        MOCK_PORT="39124"; shift
+      fi
+      ;;
+    --mock-port) MOCK_PORT="$2"; shift 2 ;;
+    --label=*) LABEL="${1#*=}"; shift ;;
+    --url=*) URL="${1#*=}"; shift ;;
+    --model=*) MODEL="${1#*=}"; shift ;;
+    --out-root=*) OUT_ROOT="${1#*=}"; shift ;;
+    --repeat=*) REPEAT="${1#*=}"; shift ;;
+    --levels=*) LEVELS="${1#*=}"; shift ;;
+    --cache-state=*) CACHE_STATE="${1#*=}"; shift ;;
+    --container=*) CONTAINER="${1#*=}"; shift ;;
+    --mock-port=*) MOCK_PORT="${1#*=}"; shift ;;
+    -h|--help) usage; exit 0 ;;
+    *) echo "unknown option: $1" >&2; usage >&2; exit 2 ;;
+  esac
+done
+
+LEVELS_OVERRIDE="$LEVELS"
+REQUESTS_OVERRIDE="$REQUESTS"
+if [[ -f "$PROFILE" ]]; then
+  # shellcheck disable=SC1090
+  source "$PROFILE"
+fi
+LEVELS="${LEVELS_OVERRIDE:-${CONCURRENCY_LEVELS:-${LEVELS:-1,2,4,6,8,10,12}}}"
+REQUESTS="${REQUESTS_OVERRIDE:-${CONCURRENCY_REQUESTS:-${REQUESTS:-48}}}"
+
+if [[ "$REQUESTS" != "48" ]]; then
+  echo "T002 requires 48 requests per level; profile requests=$REQUESTS" >&2
+  exit 2
+fi
+if [[ ! -x "$CANONICAL_BENCH" ]]; then
+  echo "canonical benchmark driver missing or not executable: $CANONICAL_BENCH" >&2
+  exit 2
+fi
+if [[ ! -d "$PINNED_BB_REPO" || ! -x "$PINNED_BB_BIN" ]]; then
+  echo "pinned BetterBench missing: $PINNED_BB_REPO (run uv venv + uv pip install -e .)" >&2
+  exit 2
+fi
+
+PINNED_SHA="$(env -u GIT_INDEX_FILE git -C "$PINNED_BB_REPO" rev-parse HEAD 2>/dev/null || true)"
+if [[ "$PINNED_SHA" != "$PINNED_BB_COMMIT" ]]; then
+  echo "BetterBench source must be $PINNED_BB_COMMIT; found ${PINNED_SHA:-unknown}" >&2
+  exit 2
+fi
+PINNED_DIRTY="$(env -u GIT_INDEX_FILE git -C "$PINNED_BB_REPO" status --porcelain --untracked-files=no 2>/dev/null || true)"
+if [[ -n "$PINNED_DIRTY" ]]; then
+  echo "BetterBench source is dirty: $PINNED_BB_REPO" >&2
+  exit 2
+fi
+if [[ "$("$PINNED_BB_BIN" --version 2>&1 | tail -1)" != *"0.6.0"* ]]; then
+  echo "pinned BetterBench is not 0.6.0" >&2
+  exit 2
+fi
+if [[ ! -x "$PINNED_BB_PY" ]] || ! "$PINNED_BB_PY" -c 'import betterbench' >/dev/null 2>&1; then
+  echo "pinned BetterBench interpreter cannot import betterbench: $PINNED_BB_PY" >&2
+  exit 2
+fi
+PINNED_MODULE="$("$PINNED_BB_PY" -c 'import betterbench, os; print(os.path.dirname(betterbench.__file__))' 2>/dev/null || true)"
+PINNED_REPO_REAL="$(readlink -f "$PINNED_BB_REPO")"
+PINNED_MODULE_REAL="$(readlink -f "$PINNED_MODULE")"
+case "$PINNED_MODULE_REAL" in
+  "$PINNED_REPO_REAL"/*) : ;;
+  *) echo "pinned BetterBench module is outside $PINNED_BB_REPO: $PINNED_MODULE" >&2; exit 2 ;;
+esac
+
+mkdir -p "$(dirname "$CANONICAL_BB_LINK")"
+if [[ -e "$CANONICAL_BB_LINK" || -L "$CANONICAL_BB_LINK" ]]; then
+  LINK_TARGET="$(readlink -f "$CANONICAL_BB_LINK" 2>/dev/null || true)"
+  if [[ "$LINK_TARGET" != "$(readlink -f "$PINNED_BB_BIN")" ]]; then
+    echo "refusing to replace $CANONICAL_BB_LINK (target=$LINK_TARGET)" >&2
+    exit 2
+  fi
+else
+  ln -s "$PINNED_BB_BIN" "$CANONICAL_BB_LINK"
+fi
+
+LABEL="$(printf '%s' "$LABEL" | tr '[:upper:]' '[:lower:]' | tr -c 'a-z0-9._-' '-')"
+if [[ -z "$LABEL" || "$LABEL" == "-" ]]; then
+  echo "label must contain alphanumeric characters" >&2
+  exit 2
+fi
+
+if [[ "$CACHE_STATE" == "auto" ]]; then
+  if [[ -n "$MOCK_PORT" ]]; then
+    CACHE_STATE="cold"
+  else
+    echo "live benchmark requires --cache-state cold|warm" >&2
+    exit 2
+  fi
+fi
+if [[ "$CACHE_STATE" != "cold" && "$CACHE_STATE" != "warm" ]]; then
+  echo "cache state must be cold or warm, got: $CACHE_STATE" >&2
+  exit 2
+fi
+
+DATE="$(date -u +%Y-%m-%d)"
+RUN_LABEL="$DATE-$LABEL"
+case "$OUT_ROOT" in
+  /*) : ;;
+  *) OUT_ROOT="$REPO_ROOT/$OUT_ROOT" ;;
+esac
+mkdir -p "$OUT_ROOT"
+RUN_ROOT="$OUT_ROOT/$RUN_LABEL"
+if [[ -e "$RUN_ROOT" ]]; then
+  echo "refusing to reuse existing run root: $RUN_ROOT (use a unique --label)" >&2
+  exit 2
+fi
+mkdir -p "$RUN_ROOT"
+
+MOCK_PID=""
+# shellcheck disable=SC2317
+cleanup_mock() {
+  if [[ -n "$MOCK_PID" ]] && kill -0 "$MOCK_PID" 2>/dev/null; then
+    kill "$MOCK_PID" 2>/dev/null || true
+    wait "$MOCK_PID" 2>/dev/null || true
+  fi
+}
+trap cleanup_mock EXIT INT TERM
+
+if [[ -n "$MOCK_PORT" ]]; then
+  CONTAINER="mock"
+  URL="http://127.0.0.1:$MOCK_PORT"
+  python3 "$REPO_ROOT/bench/mock_engine.py" "$MOCK_PORT" >"$RUN_ROOT/mock.log" 2>&1 &
+  MOCK_PID=$!
+  READY=0
+  for _ in $(seq 1 100); do
+    if curl -fsS -m1 "$URL/health" >/dev/null 2>&1; then READY=1; break; fi
+    if ! kill -0 "$MOCK_PID" 2>/dev/null; then break; fi
+    sleep 0.05
+  done
+  if [[ "$READY" != "1" ]]; then
+    echo "mock engine failed to start on $URL" >&2
+    exit 1
+  fi
+fi
+
+if [[ -z "$MOCK_PORT" ]]; then
+  python3 - "$CONTAINER" "$RUN_ROOT" "$CACHE_STATE" <<'PY'
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+container = sys.argv[1]
+root = Path(sys.argv[2])
+cache_state = sys.argv[3]
+
+try:
+    raw = subprocess.check_output(["podman", "inspect", container], text=True, stderr=subprocess.DEVNULL)
+    inspected = json.loads(raw)
+except (subprocess.CalledProcessError, json.JSONDecodeError, OSError) as exc:
+    raise SystemExit(f"live provenance gate: podman inspect failed for {container}: {exc}")
+
+if len(inspected) != 1:
+    raise SystemExit(f"live provenance gate: podman inspect returned {len(inspected)} records")
+
+c = inspected[0]
+config = c.get("Config") or {}
+env_entries = config.get("Env") or []
+container_env = {}
+for item in env_entries:
+    if "=" in item:
+        key, value = item.split("=", 1)
+        container_env[key] = value
+
+image_tag = c.get("ImageName")
+image_id = c.get("Image")
+image_digest = c.get("ImageDigest")
+checkpoint_path = container_env.get("SPEEDY_MODEL_PATH")
+checkpoint_source = ""
+engine_mount = ""
+
+if not image_tag:
+    raise SystemExit("live provenance gate: ImageName missing")
+if not image_id:
+    raise SystemExit("live provenance gate: Image ID missing")
+if not image_digest:
+    raise SystemExit("live provenance gate: immutable ImageDigest missing")
+if not isinstance(image_digest, str) or not image_digest.startswith("sha256:"):
+    raise SystemExit("live provenance gate: ImageDigest is not a sha256 digest")
+if not checkpoint_path:
+    raise SystemExit("live provenance gate: SPEEDY_MODEL_PATH missing")
+
+source_file = Path(checkpoint_path) / ".source"
+try:
+    checkpoint_source = source_file.read_text(encoding="utf-8").strip()
+except (OSError, UnicodeDecodeError):
+    raise SystemExit(f"live provenance gate: checkpoint .source missing: {source_file}")
+if not checkpoint_source:
+    raise SystemExit(f"live provenance gate: checkpoint .source empty: {source_file}")
+
+for mount in c.get("Mounts") or []:
+    if mount.get("Destination") == "/opt/sglang":
+        engine_mount = mount.get("Source") or ""
+        break
+if not engine_mount:
+    raise SystemExit("live provenance gate: /opt/sglang engine mount missing")
+
+try:
+    engine_sha = subprocess.check_output(
+        ["env", "-u", "GIT_INDEX_FILE", "git", "-C", engine_mount, "rev-parse", "HEAD"],
+        text=True,
+        stderr=subprocess.DEVNULL,
+    ).strip()
+    engine_branch = subprocess.check_output(
+        ["env", "-u", "GIT_INDEX_FILE", "git", "-C", engine_mount, "branch", "--show-current"],
+        text=True,
+        stderr=subprocess.DEVNULL,
+    ).strip()
+except (subprocess.CalledProcessError, OSError):
+    raise SystemExit(f"live provenance gate: engine mount is not a Git worktree: {engine_mount}")
+if not engine_sha:
+    raise SystemExit("live provenance gate: engine commit SHA missing")
+
+podman_argv = config.get("Cmd") or c.get("Args") or []
+if isinstance(podman_argv, str):
+    podman_argv = [podman_argv]
+if not podman_argv:
+    raise SystemExit("live provenance gate: podman argv missing")
+
+sglang_env = {k: v for k, v in container_env.items() if k.startswith("SGLANG_")}
+pid = c.get("State", {}).get("Pid")
+if pid:
+    try:
+        for item in Path("/proc", str(pid), "environ").read_bytes().split(b"\0"):
+            if b"=" in item:
+                key, value = item.split(b"=", 1)
+                key_text = key.decode("utf-8", "replace")
+                if key_text.startswith("SGLANG_"):
+                    sglang_env[key_text] = value.decode("utf-8", "replace")
+    except (OSError, UnicodeDecodeError):
+        pass
+provenance = {
+    "schema": "speedy.bench.podman-provenance.v1",
+    "container": container,
+    "cache_state_declared": cache_state,
+    "image": {
+        "tag": image_tag,
+        "id": image_id,
+        "digest": image_digest,
+    },
+    "engine": {
+        "mount": engine_mount,
+        "sha": engine_sha,
+        "branch": engine_branch or None,
+    },
+    "checkpoint": {
+        "path": checkpoint_path,
+        "source": checkpoint_source,
+    },
+    "podman_argv": podman_argv,
+    "podman_args": c.get("Args") or [],
+    "sglang_env": dict(sorted(sglang_env.items())),
+}
+(root / "podman-provenance.json").write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
+print(json.dumps({
+    "container": container,
+    "image_tag": image_tag,
+    "image_digest": image_digest,
+    "engine_sha": engine_sha,
+    "checkpoint": checkpoint_path,
+    "checkpoint_source": checkpoint_source,
+    "sglang_env_count": len(sglang_env),
+    "cache_state_declared": cache_state,
+}, indent=2))
+PY
+
+  if ! curl -fsS -m10 "$URL/health" >/dev/null 2>&1; then
+    echo "live provenance gate: engine health failed at $URL/health" >&2
+    exit 1
+  fi
+  if ! curl -fsS -m10 "$URL/v1/models" >/dev/null 2>&1; then
+    echo "live provenance gate: engine model list failed at $URL/v1/models" >&2
+    exit 1
+  fi
+fi
+
+cat > "$RUN_ROOT/wrapper.env" <<EOF
+LEVELS=$LEVELS
+REQUESTS=$REQUESTS
+URL=$URL
+MODEL=$MODEL
+CACHE_STATE=$CACHE_STATE
+CONTAINER=$CONTAINER
+MOCK=$([[ "$CONTAINER" == "mock" ]] && echo 1 || echo 0)
+EOF
+
+set +e
+BETTERBENCH_NO_UPDATE_CHECK=1 "$CANONICAL_BENCH" \
+  --url "$URL" \
+  --model "$MODEL" \
+  --out "$OUT_ROOT" \
+  --label "$RUN_LABEL" \
+  --levels "$LEVELS" \
+  --repeat "$REPEAT" \
+  bb
+BENCH_RC=$?
+set -e
+
+python3 - "$RUN_ROOT" "$URL" "$MODEL" "$LEVELS" "$REQUESTS" "$CACHE_STATE" "$CONTAINER" "$PINNED_BB_COMMIT" <<'PY'
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+root = Path(sys.argv[1])
+url = sys.argv[2]
+model = sys.argv[3]
+levels_text = sys.argv[4]
+requests = int(sys.argv[5])
+cache_state = sys.argv[6]
+container = sys.argv[7]
+pinned_bb = sys.argv[8]
+
+
+def sh(*args):
+    env = dict(os.environ)
+    env.pop("GIT_INDEX_FILE", None)
+    try:
+        return subprocess.check_output(args, text=True, stderr=subprocess.DEVNULL, env=env).strip()
+    except Exception:
+        return ""
+
+
+def git_repo(path):
+    if not path:
+        return None
+    sha = sh("git", "-C", path, "rev-parse", "HEAD")
+    if not sha:
+        return None
+    return {
+        "path": path,
+        "sha": sha,
+        "branch": sh("git", "-C", path, "branch", "--show-current") or None,
+        "dirty_count": len(sh("git", "-C", path, "status", "--porcelain").splitlines()),
+    }
+
+
+inspect = {}
+podman_argv = []
+container_env = {}
+sglang_env = {}
+live_image_tag = None
+live_image_digest = None
+live_engine_source = None
+live_checkpoint_path = None
+live_checkpoint_source = None
+provenance_path = root / "podman-provenance.json"
+
+if container != "mock":
+    try:
+        provenance = json.loads(provenance_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SystemExit(f"live provenance gate: missing valid provenance: {provenance_path}: {exc}")
+
+    image = provenance.get("image") or {}
+    engine = provenance.get("engine") or {}
+    checkpoint = provenance.get("checkpoint") or {}
+    live_image_tag = image.get("tag")
+    live_image_digest = image.get("digest")
+    live_engine_source = engine
+    live_checkpoint_path = checkpoint.get("path")
+    live_checkpoint_source = checkpoint.get("source")
+    podman_argv = provenance.get("podman_argv") or []
+    sglang_env = dict(provenance.get("sglang_env") or {})
+    inspect = {
+        "ImageName": image.get("tag"),
+        "Image": image.get("id"),
+        "ImageDigest": image.get("digest"),
+        "Args": provenance.get("podman_args") or [],
+        "Mounts": [{"Destination": "/opt/sglang", "Source": engine.get("mount", "")}],
+        "Config": {
+            "Cmd": podman_argv,
+            "Env": [f"{key}={value}" for key, value in sglang_env.items()],
+        },
+    }
+else:
+    inspect = {}
+
+config = inspect.get("Config", {}) if inspect else {}
+container_env = {}
+if container != "mock":
+    container_env.update({k: v for k, v in sglang_env.items()})
+else:
+    env_entries = config.get("Env", []) or []
+    for item in env_entries:
+        if "=" in item:
+            key, value = item.split("=", 1)
+            container_env[key] = value
+    podman_argv = []
+    sglang_env = {}
+
+identity_path = root / "benchmark-identity.json"
+try:
+    identity = json.loads(identity_path.read_text())
+except Exception:
+    identity = {"schema": "luni.benchmark.identity.v1"}
+
+pid = identity.get("engine", {}).get("pid")
+if pid:
+    try:
+        data = Path("/proc", str(pid), "environ").read_bytes()
+        for item in data.split(b"\0"):
+            if b"=" in item:
+                key, value = item.split(b"=", 1)
+                key_text = key.decode("utf-8", "replace")
+                if key_text.startswith("SGLANG_"):
+                    sglang_env[key_text] = value.decode("utf-8", "replace")
+    except Exception:
+        pass
+
+mount_source = ""
+for mount in inspect.get("Mounts", []) or []:
+    if mount.get("Destination") == "/opt/sglang":
+        mount_source = mount.get("Source", "")
+        break
+
+engine_source = git_repo(mount_source)
+if engine_source is None:
+    existing_engine = identity.get("engine", {}).get("source_repo")
+    if isinstance(existing_engine, dict) and existing_engine.get("sha") not in (None, "unknown"):
+        engine_source = existing_engine
+
+if container == "mock":
+    checkpoint_path = container_env.get("SPEEDY_MODEL_PATH") or ""
+    if not checkpoint_path:
+        effective = identity.get("engine", {}).get("effective_flags", {})
+        checkpoint_path = effective.get("model-path", "")
+    checkpoint_source = ""
+    if checkpoint_path:
+        source_file = Path(checkpoint_path) / ".source"
+        try:
+            checkpoint_source = source_file.read_text(encoding="utf-8").strip()
+        except (OSError, UnicodeDecodeError):
+            checkpoint_source = ""
+else:
+    checkpoint_path = live_checkpoint_path or ""
+    checkpoint_source = live_checkpoint_source or ""
+
+if container == "mock":
+    engine_sha = "mock-engine"
+    image_tag = "mock"
+    image_digest = None
+    image_note = "bench/mock_engine.py test double; no GPU or container image"
+else:
+    engine_sha = (live_engine_source or {}).get("sha")
+    engine_sha = engine_sha if engine_sha not in (None, "unknown", "") else None
+    image_tag = live_image_tag
+    image_digest = live_image_digest
+    image_note = "immutable Podman image digest from pre-benchmark provenance gate"
+
+if engine_sha:
+    identity.setdefault("engine", {})["sha"] = engine_sha
+identity.setdefault("engine", {})["image_tag"] = image_tag
+identity.setdefault("engine", {})["image_digest"] = image_digest
+identity.setdefault("engine", {})["image_note"] = image_note
+identity["engine"]["podman_container"] = container
+identity["engine"]["podman_argv"] = podman_argv
+identity["engine"]["podman_args"] = inspect.get("Args") if inspect else []
+identity["engine"]["sglang_env"] = dict(sorted(sglang_env.items()))
+identity["engine"]["source_repo"] = engine_source or identity.get("engine", {}).get("source_repo", {"path": "unknown"})
+identity["checkpoint"] = {"path": checkpoint_path or None, "source": checkpoint_source or None}
+identity["cache_state"] = cache_state
+identity["container"] = container
+identity["podman_argv"] = podman_argv
+identity["sglang_env"] = dict(sorted(sglang_env.items()))
+identity["engine_sha"] = engine_sha
+identity["image_tag"] = image_tag
+identity["image_digest"] = image_digest
+identity["checkpoint_path"] = checkpoint_path or None
+identity["checkpoint_source"] = checkpoint_source or None
+identity.setdefault("workload_profile", {})["levels"] = levels_text
+identity["workload_profile"]["concurrency_requests"] = requests
+identity["workload_profile"]["cache_state"] = cache_state
+identity["workload_profile"]["betterbench_pin"] = pinned_bb
+identity.setdefault("mock_run", container == "mock")
+identity["url"] = url
+identity["model_served"] = model
+
+if container == "mock":
+    identity.setdefault("qualification", {})
+    identity["qualification"] = {
+        "status": "unqualified",
+        "reason": "mock engine: pipeline test only; no GPU performance reference",
+    }
+
+result_paths = sorted(root.rglob("results.json"), key=lambda p: p.stat().st_mtime)
+result = None
+if result_paths:
+    try:
+        result = json.loads(result_paths[-1].read_text())
+    except Exception:
+        result = None
+
+lines = [
+    "# Benchmark Summary",
+    "",
+    f"- **Run:** `{root.name}`",
+    f"- **UTC:** `{identity.get('utc', 'unknown')}`",
+    f"- **Host:** `{identity.get('host', 'unknown')}`",
+    f"- **Target:** `{url}`",
+    f"- **Model:** `{model}`",
+    f"- **Mode:** `{'mock' if container == 'mock' else 'live'}`",
+    f"- **Cache state:** `{cache_state}`",
+    f"- **Concurrencies:** {', '.join('C' + x for x in levels_text.split(',') if x)}",
+    f"- **Requests per level:** `{requests}`",
+    f"- **Qualification:** `{identity.get('qualification', {}).get('status', 'unknown')}`",
+    "",
+    "## Identity",
+    "",
+    f"- Engine SHA: `{engine_sha or 'unknown'}`",
+    f"- Engine source: `{identity.get('engine', {}).get('source_repo', {}).get('path', 'unknown')}`",
+    f"- Image tag: `{('mock' if container == 'mock' else (image_tag or 'unknown'))}`",
+    f"- Image digest: `{image_digest or 'unknown'}`",
+    f"- Checkpoint: `{checkpoint_path or 'unknown'}`",
+    f"- Checkpoint source: `{checkpoint_source or 'unknown'}`",
+    f"- Podman container: `{container}`",
+    f"- SGLANG_* variables: `{len(sglang_env)}`",
+    "",
+]
+
+if result:
+    concurrencies = result.get("concurrency", [])
+    prefill = result.get("prefill", [])
+    if concurrencies:
+        lines += ["## Concurrency results", "", "| Level | OK | Aggregate tok/s | Decode med tok/s | TTFT p50 ms |", "|---:|---:|---:|---:|---:|"]
+        import statistics
+        for item in concurrencies:
+            level = item.get("level")
+            ok = item.get("ok")
+            requested = item.get("requests")
+            aggregate = item.get("aggregate_tps")
+            decode = item.get("decode_tps", [])
+            ttft = item.get("ttft_ms", [])
+            decode_med = statistics.median([x for x in decode if isinstance(x, (int, float))]) if decode else None
+            ttft_med = statistics.median([x for x in ttft if isinstance(x, (int, float))]) if ttft else None
+            ok_text = f"{ok}/{requested}" if ok is not None and requested is not None else "unknown"
+            agg_text = f"{aggregate:.1f}" if isinstance(aggregate, (int, float)) else "unknown"
+            dec_text = f"{decode_med:.1f}" if decode_med is not None else "unknown"
+            ttft_text = f"{ttft_med:.1f}" if ttft_med is not None else "unknown"
+            lines.append(f"| C{level} | {ok_text} | {agg_text} | {dec_text} | {ttft_text} |")
+        lines.append("")
+    if prefill:
+        lines += ["## Prefill results", "", "| Target depth | Samples | pp tok/s min/med/max |", "|---:|---:|---:|"]
+        import statistics
+        for item in prefill:
+            depth = item.get("target_depth")
+            values = [x for x in item.get("pp_tps", []) if isinstance(x, (int, float))]
+            if values:
+                stats = f"{min(values):.0f}/{statistics.median(values):.0f}/{max(values):.0f}"
+            else:
+                stats = "unknown"
+            lines.append(f"| {depth} | {len(values)} | {stats} |")
+        lines.append("")
+else:
+    lines += ["## Concurrency results", "", "No BetterBench results.json was produced.", ""]
+
+summary_path = root / "summary.md"
+summary_path.write_text("\n".join(lines))
+
+artifacts = {}
+for path in sorted(root.rglob("*")):
+    if not path.is_file() or path == identity_path:
+        continue
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    artifacts[str(path.relative_to(root))] = h.hexdigest()
+identity["artifact_sha256"] = artifacts
+identity_path.write_text(json.dumps(identity, indent=2) + "\n")
+
+print(json.dumps({
+    "run_root": str(root),
+    "identity": str(identity_path),
+    "summary": str(summary_path),
+    "engine_sha": engine_sha,
+    "image_tag": image_tag,
+    "checkpoint_path": checkpoint_path or None,
+    "cache_state": cache_state,
+    "sglang_env_count": len(sglang_env),
+}, indent=2))
+PY
+
+exit "$BENCH_RC"

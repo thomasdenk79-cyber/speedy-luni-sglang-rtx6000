@@ -1,0 +1,49 @@
+12:08:15 START url=http://127.0.0.1:39129 model=flash-next modes=bb label=2026-12-03-t002-mock-final
+12:08:16 DETECT pid=982448 hicache_gb=? hicache_metrics=0  hicache_on=0 max_running=4 max_total_tokens=0
+12:08:16 CAP: HiCache off -> default sessions=4
+12:08:16 RAMP levels=1,2,3,4 duration=180s each
+12:08:16 MODE START bb -> bb-120816
+12:08:16 BB levels=1,2,4,6,8,10,12 config=/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/2026-12-03-t002-mock-final/bb-120816/bb-levels.json (greedy via CLI overrides template)
+12:08:16 BB repeat 1/1
+## Concurrency sweep
+
+| level | ok/req | aggregate t/s | TTFT p50 | TTFT p99 | per-req decode t/s (med) |
+|--:|--:|--:|--:|--:|--:|
+| 1 | 48/48 | 225.2 | 2.0 | 2.7† | 232.8 |
+| 2 | 48/48 | 449.1 | 1.9 | 3.4† | 233.0 |
+| 4 | 48/48 | 896.0 | 1.9 | 3.2† | 233.9 |
+| 6 | 48/48 | 1345.9 | 1.7 | 5.1† | 236.4 |
+BB run=1 c=1 ok=48/48 aggregate_tps=225.2 decode_tps_med=232.8 ttft_p50_ms=2.0
+BB run=1 c=2 ok=48/48 aggregate_tps=449.1 decode_tps_med=233.0 ttft_p50_ms=1.9
+BB run=1 c=4 ok=48/48 aggregate_tps=896.0 decode_tps_med=233.9 ttft_p50_ms=1.9
+BB run=1 c=6 ok=48/48 aggregate_tps=1345.9 decode_tps_med=236.4 ttft_p50_ms=1.7
+BB run=1 c=8 ok=48/48 aggregate_tps=1750.6 decode_tps_med=234.1 ttft_p50_ms=2.4
+BB run=1 c=10 ok=48/48 aggregate_tps=2039.0 decode_tps_med=231.9 ttft_p50_ms=3.1
+BB run=1 c=12 ok=48/48 aggregate_tps=2501.4 decode_tps_med=235.1 ttft_p50_ms=4.1
+BB run=1 PREFILL depth=2000 n=8 pp_tps min/med/max=739243/990617/1241306
+BB run=1 PREFILL depth=8000 n=8 pp_tps min/med/max=2201140/2909483/4432875
+BB run=1 PREFILL depth=16000 n=8 pp_tps min/med/max=3429014/4478454/5412994
+BB run=1 PREFILL depth=32000 n=8 pp_tps min/med/max=6006470/7407295/12151801
+BB run=1 PREFILL depth=64000 n=8 pp_tps min/med/max=8810365/11481217/17765462
+BB-AGG runs=1 levels=[1, 2, 4, 6, 8, 10, 12]
+BB-AGG c=1 runs=1 aggregate_tps min/med/max=225.2/225.2/225.2
+BB-AGG c=2 runs=1 aggregate_tps min/med/max=449.1/449.1/449.1
+BB-AGG c=4 runs=1 aggregate_tps min/med/max=896.0/896.0/896.0
+BB-AGG c=6 runs=1 aggregate_tps min/med/max=1345.9/1345.9/1345.9
+BB-AGG c=8 runs=1 aggregate_tps min/med/max=1750.6/1750.6/1750.6
+BB-AGG c=10 runs=1 aggregate_tps min/med/max=2039.0/2039.0/2039.0
+BB-AGG c=12 runs=1 aggregate_tps min/med/max=2501.4/2501.4/2501.4
+BB-AGG PREFILL depth=2000 n=8 pp_tps min/med/max=739243/990617/1241306
+BB-AGG PREFILL depth=8000 n=8 pp_tps min/med/max=2201140/2909483/4432875
+BB-AGG PREFILL depth=16000 n=8 pp_tps min/med/max=3429014/4478454/5412994
+BB-AGG PREFILL depth=32000 n=8 pp_tps min/med/max=6006470/7407295/12151801
+BB-AGG PREFILL depth=64000 n=8 pp_tps min/med/max=8810365/11481217/17765462
+12:08:41 MODE END bb rc=0 dir=/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/2026-12-03-t002-mock-final/bb-120816
+{
+  "identity": "/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/2026-12-03-t002-mock-final/benchmark-identity.json",
+  "status": "qualified",
+  "tool_sha": "1e3eaad0b5d7f0fe1b63517e6bd5850251203170",
+  "engine_sha": "fb1a4512cddddff6bf65d052ad3c01af36d18c6a",
+  "artifacts": 7
+}
+12:08:41 DONE fail=0 root=/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/2026-12-03-t002-mock-final
