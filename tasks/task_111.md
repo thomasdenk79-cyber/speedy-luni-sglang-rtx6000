@@ -40,7 +40,8 @@ Evaluate patch-watch candidate Build and run STANDALONE and multi-layer EAGLE dr
 - Commit identity: `-c user.name="Thomas Denk" -c user.email="thomas.denk@siemens.com"`,
   trailer `Co-authored-by: <your model>`. Push the same day. No `git add -A`, no force push.
 - ONE server, always on 127.0.0.1:30000 (container `speedy-prod`, sgtop watches it). Use it for measurements and
-  profiling (`/start_profile`). If a ticket needs other flags: restart it on port 30000 with `container/run.sh`, and
+  profiling (`/start_profile`). Restart ONLY if the ticket really needs different server flags (each restart = 6-7 min
+  outage for the owner's sgtop). If a ticket needs other flags: restart it on port 30000 with `container/run.sh`, and
   at the end restore production with `bench/profiles/prod.env`. Never leave the GPU without a server on 30000.
 - GPU lock: a dispatcher GPU ticket already holds it - do NOT call flock on /srv/llm-cache/speedy/gpu.lock
   yourself (deadlock). Outside the dispatcher use `flock -o /srv/llm-cache/speedy/gpu.lock <cmd>`.
