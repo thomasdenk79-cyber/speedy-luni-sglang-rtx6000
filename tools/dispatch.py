@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timedelta, timezone
 import fcntl
+import hashlib
+import json
 import os
 from pathlib import Path
 import re
@@ -22,25 +25,203 @@ MODELS = ROOT / "tasks" / "models.yaml"
 PLAN_LOCK = ROOT / "tasks" / ".plan.lock"
 GPU_LOCK = "/srv/llm-cache/speedy/gpu.lock"
 
+INFRA_BACKOFF_SECONDS = (60, 120, 300, 600, 1200)
+INFRA_BACKOFF_MINUTES = (1, 2, 5, 10, 20)
+INFRA_PAUSE_AFTER_SECONDS = 2 * 60 * 60
+INFRA_RETRY_FIELD = "_retry_at"
+BACKOFF_SECONDS = INFRA_BACKOFF_SECONDS
+_last_attempt_output = {}
+
+
+def utc_timestamp(now: datetime | None = None) -> str:
+    if now is None:
+        now = datetime.now(timezone.utc)
+    if isinstance(now, str):
+        parsed = parse_utc(now)
+        if parsed is not None:
+            now = parsed
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=timezone.utc)
+    return now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def parse_utc(value: str | datetime | None) -> datetime | None:
+    if not value:
+        return None
+    if isinstance(value, datetime):
+        parsed = value
+    else:
+        try:
+            if value.endswith("Z"):
+                value = value[:-1] + "+00:00"
+            parsed = datetime.fromisoformat(value)
+        except (AttributeError, TypeError, ValueError):
+            return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc)
+
+
+def infra_backoff_seconds(failure_count: int) -> int:
+    """Return the retry delay; the 20 minute delay is retained after the fifth failure."""
+    index = max(int(failure_count), 1) - 1
+    if index >= len(INFRA_BACKOFF_SECONDS):
+        return INFRA_BACKOFF_SECONDS[-1]
+    return INFRA_BACKOFF_SECONDS[index]
+
+
+retry_delay_seconds = infra_backoff_seconds
+backoff_seconds = infra_backoff_seconds
+infra_backoff = infra_backoff_seconds
+
+
+INFRA_MARKERS = (
+    "ENOTFOUND",
+    "eNotFound",
+    "ECONNRESET",
+    "ETIMEDOUT",
+    "fetch failed",
+    "connection reset",
+    "socket hang up",
+    "network error",
+    "network is unreachable",
+    "timed out",
+    "timeout",
+    "deadline exceeded",
+    "too many requests",
+    "rate limit",
+)
+
+
+def is_infra_failure(output: str = "", returncode: int | None = None,
+                     report_written: bool = False) -> bool:
+    """Classify provider/network failures only when this run wrote no report."""
+    if report_written:
+        return False
+    text = output or ""
+    if not isinstance(text, str):
+        text = str(text)
+    lower = text.lower()
+    for marker in INFRA_MARKERS:
+        if marker.lower() in lower:
+            return True
+    status_match = re.compile(r"(?i)(?:429|5(?:[0-9]{2}|xx))(?![0-9])")
+    if status_match.search(text):
+        return True
+    if isinstance(returncode, int):
+        if returncode == 429 or 500 <= returncode <= 599:
+            return True
+    if isinstance(returncode, dict):
+        for key in ("exit_code", "exitCode", "code", "status"):
+            value = returncode.get(key)
+            if isinstance(value, int) and value:
+                return is_infra_failure(text, value, report_written)
+    return False
+
+
+# Short aliases for unit and integration callers.
+classify_infra_failure = is_infra_failure
+infra_failure = is_infra_failure
+
+
+def report_path(ticket_id: str) -> Path:
+    num = int(ticket_id[1:])
+    return ROOT / "tasks" / "reports" / f"task_{num:03d}.md"
+
+
+def file_snapshot(path: Path) -> dict:
+    path = Path(path)
+    if not path.exists():
+        return {"exists": False, "sha256": None, "mtime_ns": None}
+    data = path.read_bytes()
+    stat = path.stat()
+    return {"exists": True, "sha256": hashlib.sha256(data).hexdigest(),
+            "mtime_ns": stat.st_mtime_ns}
+
+
+def file_written_since(path: Path, snapshot: dict) -> bool:
+    before_exists = bool(snapshot.get("exists"))
+    after = file_snapshot(path)
+    if not after["exists"]:
+        return False
+    if not before_exists:
+        return True
+    return (after.get("sha256") != snapshot.get("sha256") or
+            after.get("mtime_ns") != snapshot.get("mtime_ns"))
+
+
+def report_snapshot(ticket_id: str) -> dict:
+    return file_snapshot(report_path(ticket_id))
+
+
+def valid_task_report_status(ticket_id: str) -> str:
+    path = report_path(ticket_id)
+    if not path.exists():
+        return "none"
+    text = path.read_text(encoding="utf-8", errors="replace")
+    match = re.search(r"(?:^TASK:\s*\S+\s+)?^STATUS:\s*(DONE|BLOCKED|PARTIAL|HOLD-REWORK)", text, re.M)
+    if not match:
+        match = re.search(r"^TASK:\s*\S+\s+STATUS:\s*(DONE|BLOCKED|PARTIAL|HOLD-REWORK)", text, re.M)
+    return match.group(1).lower() if match else "none"
+
+
+def report_written_since(ticket_id: str, snapshot: dict) -> bool:
+    before_exists = bool(snapshot.get("exists"))
+    path = report_path(ticket_id)
+    if not path.exists():
+        return False
+    after = report_snapshot(ticket_id)
+    changed = (not before_exists or
+               after.get("sha256") != snapshot.get("sha256") or
+               after.get("mtime_ns") != snapshot.get("mtime_ns"))
+    return changed and valid_task_report_status(ticket_id) != "none"
+
+
+def infra_log_event(ticket_id: str, event: str, **details) -> None:
+    logdir = ROOT / "tasks" / "logs"
+    logdir.mkdir(parents=True, exist_ok=True)
+    row = {"ts": utc_timestamp(), "ticket": ticket_id, "event": event}
+    row.update(details)
+    with (logdir / "infra.jsonl").open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(row, sort_keys=True) + "\n")
+
+
+def infra_loop_paused(plan: dict) -> bool:
+    state = plan.get("_infra_state") or {}
+    return bool(state.get("paused", False))
+
+
+def loop_paused(plan: dict) -> bool:
+    return infra_loop_paused(plan)
+
+
+is_infra_loop_paused = infra_loop_paused
 
 def load_plan():
     return yaml.safe_load(PLAN.read_text(encoding="utf-8") or "{}")
 
 
-def update_ticket(ticket_id: str, modify):
-    """Exclusive flock, reload, modify target, and atomically rename plan.yaml."""
+def update_plan(modify):
+    """Exclusive flock, reload, modify plan, and atomically rename plan.yaml."""
     PLAN_LOCK.parent.mkdir(parents=True, exist_ok=True)
     with PLAN_LOCK.open("a+") as lock:
         fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
         plan = yaml.safe_load(PLAN.read_text(encoding="utf-8") or "{}")
-        ticket = next((t for t in plan["tasks"] if t["id"] == ticket_id), None)
-        if ticket is None:
-            raise KeyError(ticket_id)
-        modify(ticket, plan)
+        modify(plan)
         tmp = PLAN.with_suffix(".yaml.tmp")
         tmp.write_text(yaml.safe_dump(plan, sort_keys=False, allow_unicode=True), encoding="utf-8")
         os.replace(tmp, PLAN)
         fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
+
+
+def update_ticket(ticket_id: str, modify):
+    """Atomically modify one ticket plus optional top-level plan state."""
+    def modify_plan(plan):
+        ticket = next((t for t in plan["tasks"] if t["id"] == ticket_id), None)
+        if ticket is None:
+            raise KeyError(ticket_id)
+        modify(ticket, plan)
+    update_plan(modify_plan)
 
 
 def set_status(ticket_id: str, status: str):
@@ -82,10 +263,16 @@ def startable_tickets(plan, cpu_running: int, gpu_running: int, max_parallel: in
 
 
 def ready_tasks(plan):
+    if infra_loop_paused(plan):
+        return []
     tickets = {t["id"]: t for t in plan["tasks"]}
     ready = []
+    now = datetime.now(timezone.utc)
     for ticket in plan["tasks"]:
         if ticket.get("status", "todo") != "todo":
+            continue
+        retry_at = parse_utc(ticket.get(INFRA_RETRY_FIELD))
+        if retry_at is not None and retry_at > now:
             continue
         if all(tickets.get(dep, {}).get("status") == "done" for dep in ticket.get("depends", [])):
             ready.append(ticket)
@@ -157,64 +344,405 @@ def render():
 
 
 def report_status(ticket_id: str):
-    num = int(ticket_id[1:])
-    report = ROOT / "tasks" / "reports" / f"task_{num:03d}.md"
-    if not report.exists():
-        return "blocked"
-    text = report.read_text(encoding="utf-8", errors="replace")
-    m = re.search(r"^TASK:\s*\S+\s+STATUS:\s*(DONE|BLOCKED|PARTIAL|HOLD-REWORK)", text, re.M)
-    return m.group(1).lower() if m else "blocked"
+    return valid_task_report_status(ticket_id)
 
 
-def run_reviewer(ticket: dict):
+def latest_log(ticket_id: str) -> Path | None:
+    logdir = ROOT / "tasks" / "logs"
+    pat = re.compile(rf"{re.escape(ticket_id)}-(\d+)\.jsonl$")
+    matches = []
+    for path in logdir.glob("*.jsonl") if logdir.exists() else ():
+        match = pat.match(path.name)
+        if match:
+            matches.append((int(match.group(1)), path))
+    return max(matches, default=(0, None))[1]
+
+
+def read_latest_attempt_output(ticket_id: str) -> str:
+    stored = globals().get("_last_attempt_output")
+    if isinstance(stored, dict):
+        output = stored.pop(ticket_id, None)
+        if output:
+            return str(output)
+    elif isinstance(stored, str) and stored:
+        globals()["_last_attempt_output"] = {}
+        return stored
+    path = latest_log(ticket_id)
+    if path is None:
+        return ""
+    return path.read_text(encoding="utf-8", errors="replace")
+
+
+def read_latest_attempt_returncode(ticket_id: str) -> int | None:
+    stored = globals().get("_last_attempt_returncode")
+    if isinstance(stored, dict):
+        value = stored.pop(ticket_id, None)
+        if isinstance(value, int):
+            return value
+    if isinstance(stored, int):
+        return stored
+    return None
+
+
+def run_reviewer(ticket: dict, model_override: str | None = None):
     data = yaml.safe_load(MODELS.read_text(encoding="utf-8"))
     reviewer = ticket.get("reviewer", "none")
     if reviewer == "none":
-        return
+        return {"reviewed": True, "returncode": 0, "status": "none", "report": None}
     num = int(ticket["id"][1:])
     review_report = ROOT / "tasks" / "reports" / f"task_{num:03d}.review.md"
-    model = model_for("cheap" if reviewer == "cheap" else reviewer, data)
+    model = model_override or model_for("cheap" if reviewer == "cheap" else reviewer, data)
     prompt = (f"Review {ticket['id']} in {ROOT}. Read its rendered ticket and implementation diff. "
               f"Write concise review findings to {review_report}.")
-    subprocess.run(["opencode", "run", "--model", model, "--format", "json", prompt], cwd=ROOT)
+    before = file_snapshot(review_report)
+    proc = subprocess.run(["opencode", "run", "--model", model, "--format", "json", prompt],
+                          cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    output = proc.stdout.decode("utf-8", errors="replace")
+    written = file_written_since(review_report, before)
+    status = "none"
+    if review_report.exists():
+        text = review_report.read_text(encoding="utf-8", errors="replace")
+        match = re.search(r"^TASK:\s*\S+\s+REVIEW:\s*(PASS|FAIL)|^STATUS:\s*(APPROVED|BLOCKED|PASS|FAIL)", text, re.M)
+        if match:
+            status = (match.group(1) or match.group(2)).lower()
+        elif re.search(r"(?im)^\s*(APPROVE|APPROVED|PASS|FAIL|BLOCKED)\s*$", text):
+            match = re.search(r"(?im)^\s*(APPROVE|APPROVED|PASS|FAIL|BLOCKED)\s*$", text)
+            status = match.group(1).lower()
+    infra = is_infra_failure(output, proc.returncode, report_written=written)
+    result = {"reviewed": True, "returncode": proc.returncode,
+              "status": status, "report": str(review_report),
+              "written": written, "output": output,
+              "infra": infra, "model": model}
+    return result
 
 
 def execute_attempt(ticket: dict, model: str):
     cmd = build_command(ticket, model)
     log = next_log(ticket["id"])
     proc = subprocess.run(cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    log.write_text(proc.stdout.decode("utf-8", errors="replace"), encoding="utf-8")
+    output = proc.stdout.decode("utf-8", errors="replace")
+    log.write_text(output, encoding="utf-8")
+    globals()["_last_attempt_output"] = {ticket["id"]: output}
+    globals()["_last_attempt_returncode"] = {ticket["id"]: proc.returncode}
     return proc.returncode, report_status(ticket["id"])
 
 
-def handle_result(ticket: dict, model: str):
-    rc, status = execute_attempt(ticket, model)
-    if status == "done":
-        set_status(ticket["id"], "done")
-        run_reviewer(ticket)
+def schedule_infra_retry(ticket_id: str, now: datetime | str | None = None,
+                         log_event: bool = True, model: str | None = None,
+                         phase: str = "execute") -> dict:
+    """Keep an INFRA ticket retryable without escalation and update loop pause state."""
+    now_dt = parse_utc(now) or datetime.now(timezone.utc)
+    now_text = utc_timestamp(now_dt)
+    result = {}
+
+    def modify(plan):
+        state = plan.setdefault("_infra_state", {})
+        failures = int(state.get("failures", 0) or 0) + 1
+        started_at = parse_utc(state.get("started_at"))
+        if started_at is None:
+            started_at = now_dt
+
+        elapsed = max(0.0, (now_dt - started_at).total_seconds())
+        paused = bool(state.get("paused", False)) or elapsed >= INFRA_PAUSE_AFTER_SECONDS
+        delay = infra_backoff_seconds(failures)
+
+        state.update({
+            "paused": paused,
+            "failures": failures,
+            "started_at": utc_timestamp(started_at),
+            "last_at": now_text,
+        })
+        ticket = next((item for item in plan["tasks"] if item["id"] == ticket_id), None)
+        ticket_failures = 0
+        if ticket is not None:
+            ticket_failures = int(ticket.get("_infra_failures", 0) or 0) + 1
+            delay = infra_backoff_seconds(ticket_failures)
+            ticket["status"] = "todo"
+            ticket["_infra_failures"] = ticket_failures
+            ticket["_retry_phase"] = phase
+            if model:
+                ticket["_retry_model"] = model
+            ticket[INFRA_RETRY_FIELD] = utc_timestamp(now_dt + timedelta(seconds=delay))
+
+        result.update({
+            "ticket": ticket_id,
+            "failures": failures,
+            "ticket_failures": ticket_failures,
+            "delay_seconds": delay,
+            "retry_at": ticket[INFRA_RETRY_FIELD] if ticket is not None else None,
+            "paused": paused,
+            "started_at": state["started_at"],
+            "model": model,
+            "phase": phase,
+        })
+
+    update_plan(modify)
+    if log_event:
+        infra_log_event(ticket_id, "infra_retry", **result)
+    if result.get("paused"):
+        if log_event:
+            infra_log_event(ticket_id, "loop_paused", pause_after_seconds=INFRA_PAUSE_AFTER_SECONDS,
+                            **{key: value for key, value in result.items() if key != "ticket"})
+    return result
+
+
+schedule_infra = schedule_infra_retry
+
+
+def reset_infra_state(now: datetime | str | None = None) -> None:
+    now_dt = parse_utc(now) or datetime.now(timezone.utc)
+
+    def modify(plan):
+        state = plan.setdefault("_infra_state", {})
+        if not state.get("paused", False):
+            state.update({"failures": 0, "started_at": None,
+                          "last_at": utc_timestamp(now_dt)})
+
+    update_plan(modify)
+
+
+def clear_ticket_retry(ticket_id: str) -> None:
+    def modify(ticket, _plan):
+        ticket.pop(INFRA_RETRY_FIELD, None)
+        ticket.pop("_retry_model", None)
+        ticket.pop("_retry_phase", None)
+        ticket.pop("_infra_failures", None)
+    update_ticket(ticket_id, modify)
+
+
+def push_log_event(ticket_id: str, event: str, **details) -> None:
+    logdir = ROOT / "tasks" / "logs"
+    logdir.mkdir(parents=True, exist_ok=True)
+    row = {"ts": utc_timestamp(), "ticket": ticket_id, "event": event}
+    row.update(details)
+    with (logdir / "auto-push.jsonl").open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(row, sort_keys=True) + "\n")
+
+
+def git_git(repo: Path, *args: str, timeout: int = 60,
+            env: dict | None = None) -> subprocess.CompletedProcess:
+    git_env = dict(os.environ if env is None else env)
+    git_env.pop("GIT_INDEX_FILE", None)
+    return subprocess.run(["git", "-C", str(repo), *args], cwd=repo,
+                          env=git_env, stdout=subprocess.PIPE,
+                          stderr=subprocess.STDOUT, text=True, timeout=timeout)
+
+
+def auto_push_done_ticket(ticket_id: str, repo: Path | None = None,
+                          now: datetime | str | None = None) -> dict:
+    return git_push_done_ticket(ticket_id, repo=repo, now=now)
+
+
+def git_push_done_ticket(ticket_id: str, repo: Path | None = None,
+                         now: datetime | str | None = None) -> dict:
+    """Push committed main to origin only after fetch and fast-forward checks."""
+    repo = Path(repo) if repo is not None else ROOT
+    now_dt = parse_utc(now) or datetime.now(timezone.utc)
+    timestamp = utc_timestamp(now_dt)
+    result = {"ticket": ticket_id, "timestamp": timestamp, "pushed": False,
+              "rebase_attempted": False}
+
+    fetched = git_git(repo, "fetch", "origin", "--prune")
+    if fetched.returncode != 0:
+        result["error"] = fetched.stdout.strip()
+        push_log_event(ticket_id, "push_failed", **result)
+        return result
+
+    branch = git_git(repo, "symbolic-ref", "--short", "HEAD")
+    if branch.returncode != 0 or branch.stdout.strip() != "main":
+        result["error"] = "main checkout required"
+        push_log_event(ticket_id, "push_failed", **result)
+        return result
+
+    remote_ref = git_git(repo, "rev-parse", "--verify", "refs/remotes/origin/main")
+    local_ref = git_git(repo, "rev-parse", "--verify", "refs/heads/main")
+    if remote_ref.returncode != 0 or local_ref.returncode != 0:
+        result["error"] = "missing main or origin/main"
+        push_log_event(ticket_id, "push_failed", **result)
+        return result
+
+    remote_sha = remote_ref.stdout.strip()
+    local_sha = local_ref.stdout.strip()
+    result["remote_sha"] = remote_sha
+    result["local_sha"] = local_sha
+
+    if remote_sha == local_sha:
+        result["pushed"] = False
+        result["reason"] = "already current"
+        push_log_event(ticket_id, "push_skipped", **result)
+        return result
+
+    ahead = git_git(repo, "rev-list", "--count", "origin/main..main")
+    if ahead.returncode != 0 or int(ahead.stdout.strip() or "0") == 0:
+        result["reason"] = "main is not ahead of origin/main"
+        push_log_event(ticket_id, "push_skipped", **result)
+        return result
+
+    ff = git_git(repo, "merge-base", "--is-ancestor", "origin/main", "main")
+    if ff.returncode != 0:
+        rebased = git_git(repo, "pull", "--rebase", "origin", "main")
+        result["rebase_attempted"] = True
+        result["rebase_output"] = rebased.stdout.strip()
+        if rebased.returncode != 0:
+            result["error"] = "pull --rebase failed"
+            push_log_event(ticket_id, "push_failed", **result)
+            return result
+
+    env = dict(os.environ)
+    env.pop("GIT_INDEX_FILE", None)
+    env["LUNI_PUSH_GATE"] = "1"
+    env["LUNI_PUSH_REASON"] = f"dispatcher {ticket_id} {timestamp}"
+    pushed = git_git(repo, "push", "origin", "main", env=env)
+
+    if pushed.returncode == 0:
+        result["pushed"] = True
+        result["reason"] = "pushed"
+        push_log_event(ticket_id, "push_succeeded", **result)
+        return result
+
+    # A push can race a peer after preflight. Rebase once and retry once.
+    if not result["rebase_attempted"]:
+        rebased = git_git(repo, "pull", "--rebase", "origin", "main")
+        result["rebase_attempted"] = True
+        result["rebase_output"] = rebased.stdout.strip()
+        if rebased.returncode == 0:
+            pushed = git_git(repo, "push", "origin", "main", env=env)
+            if pushed.returncode == 0:
+                result["pushed"] = True
+                result["reason"] = "pushed after rebase"
+                push_log_event(ticket_id, "push_succeeded", **result)
+                return result
+
+    result["error"] = pushed.stdout.strip()
+    push_log_event(ticket_id, "push_failed", **result)
+    return result
+
+
+# Public naming aliases for tests and dispatcher callers.
+auto_push_done_ticket = git_push_done_ticket
+push_done_ticket = git_push_done_ticket
+auto_push = git_push_done_ticket
+
+
+def finish_done(ticket: dict) -> str:
+    ticket_id = ticket["id"]
+    retry_model = ticket.get("_retry_model")
+    retry_phase = ticket.get("_retry_phase")
+    clear_ticket_retry(ticket_id)
+    set_status(ticket_id, "done")
+    review_result = (run_reviewer(ticket, model_override=retry_model)
+                     if retry_phase == "review" and retry_model
+                     else run_reviewer(ticket)) or {}
+
+    if review_result.get("infra", False):
+        schedule_infra_retry(ticket_id, model=review_result.get("model"), phase="review")
+        set_status(ticket_id, "todo")
         render()
-        return "done"
-    if status == "partial":
-        rc, status = execute_attempt(ticket, model)
-        if status == "done":
-            set_status(ticket["id"], "done")
-            run_reviewer(ticket)
-            render()
-            return "done"
-    # BLOCKED, HOLD-REWORK, or PARTIAL after retry: advance one escalation step.
+        return "infra"
+
+    reviewer_failed = (
+        ticket.get("reviewer", "none") != "none" and
+        (review_result.get("returncode", 1) != 0 or
+         review_result.get("status") in ("blocked", "fail", "failed") or
+         not review_result.get("written", True))
+    )
+    if reviewer_failed:
+        infra_log_event(ticket_id, "review_failed_done_not_pushed",
+                        review=review_result)
+        set_status(ticket_id, "hold-rework")
+        render()
+        return "hold-rework"
+
+    render()
+    reset_infra_state()
+    push_result = git_push_done_ticket(ticket_id)
+    infra_log_event(ticket_id, "done_ticket_auto_push", **push_result)
+    return "done"
+
+
+def escalate_task_failure(ticket: dict) -> str:
+    ticket_id = ticket["id"]
     plan = load_plan()
-    current = next((t for t in plan["tasks"] if t["id"] == ticket["id"]), {})
+    current = next((item for item in plan["tasks"] if item["id"] == ticket_id), {})
     index = int(current.get("_escalation_index", 0))
     chain = yaml.safe_load(MODELS.read_text(encoding="utf-8"))["escalation"]
     if index + 1 < len(chain):
-        def advance(t, _plan):
-            t["status"] = "todo"
-            t["_escalation_index"] = index + 1
-        update_ticket(ticket["id"], advance)
+        def advance(item, _plan):
+            item["status"] = "todo"
+            item["_escalation_index"] = index + 1
+            item.pop(INFRA_RETRY_FIELD, None)
+            item.pop("_retry_model", None)
+            item.pop("_retry_phase", None)
+            item.pop("_infra_failures", None)
+        update_ticket(ticket_id, advance)
     else:
-        set_status(ticket["id"], "blocked")
+        set_status(ticket_id, "blocked")
     render()
     return "blocked"
+
+
+def handle_result(ticket: dict, model: str):
+    ticket_id = ticket["id"]
+
+    def classify_attempt(snapshot: dict, rc: int, status: str):
+        written = report_written_since(ticket_id, snapshot)
+        output = read_latest_attempt_output(ticket_id)
+        returncode = read_latest_attempt_returncode(ticket_id)
+        if returncode is None:
+            returncode = rc
+        infra = is_infra_failure(output, returncode, report_written=written)
+        return written, infra
+
+    snapshot = report_snapshot(ticket_id)
+    rc, status = execute_attempt(ticket, model)
+    written, infra = classify_attempt(snapshot, rc, status)
+
+    if infra:
+        schedule_infra_retry(ticket_id, model=model, phase="execute")
+        render()
+        return "infra"
+
+    if status == "done" and written:
+        return finish_done(ticket)
+
+    if status == "partial" and written:
+        snapshot = report_snapshot(ticket_id)
+        rc, status = execute_attempt(ticket, model)
+        written, infra = classify_attempt(snapshot, rc, status)
+        if infra:
+            schedule_infra_retry(ticket_id, model=model, phase="partial_retry")
+            render()
+            return "infra"
+        if status == "done" and written:
+            return finish_done(ticket)
+        if status == "hold-rework" and written:
+            set_status(ticket_id, "hold-rework")
+            render()
+            return "hold-rework"
+        if status in ("blocked", "partial") and written:
+            return escalate_task_failure(ticket)
+        # A rerun with no written task report is neither infra nor task escalation.
+        set_status(ticket_id, "todo")
+        infra_log_event(ticket_id, "no_task_report_after_partial_retry",
+                        returncode=rc, status=status)
+        render()
+        return "no-report"
+
+    if status == "blocked" and written:
+        return escalate_task_failure(ticket)
+
+    if status == "hold-rework" and written:
+        set_status(ticket_id, "hold-rework")
+        render()
+        return "hold-rework"
+
+    # Missing reports, unchanged reports and unrecognized report text do not
+    # advance the model escalation chain.
+    set_status(ticket_id, "todo")
+    infra_log_event(ticket_id, "no_task_failure_report",
+                    returncode=rc, status=status)
+    render()
+    return "no-report"
 
 
 def run_claimed_ticket(ticket: dict, model_override: str | None = None):
@@ -223,7 +751,21 @@ def run_claimed_ticket(ticket: dict, model_override: str | None = None):
     plan = load_plan()
     current = next((t for t in plan["tasks"] if t["id"] == ticket["id"]), ticket)
     index = int(current.get("_escalation_index", 0))
-    model = model_override or (ticket_model(current, data) if index == 0 else escalation_model(current, index))
+    retry_model = current.get("_retry_model")
+    retry_phase = current.get("_retry_phase")
+    if model_override:
+        model = model_override
+    elif retry_model:
+        model = retry_model
+        if retry_phase == "review":
+            retry_ticket = dict(current)
+            retry_ticket["_retry_model"] = retry_model
+            retry_ticket["_retry_phase"] = "review"
+            return finish_done(retry_ticket)
+    elif index == 0:
+        model = ticket_model(current, data)
+    else:
+        model = escalation_model(current, index)
     return handle_result(current, model)
 
 

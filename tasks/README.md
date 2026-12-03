@@ -43,6 +43,16 @@ python3 tools/dispatch.py loop --max-parallel 2
 
 `loop --max-parallel N` continuously re-reads `plan.yaml`, refills CPU and GPU slots as tickets finish, and sleeps 60 seconds when nothing is ready. It keeps at most N CPU tickets and one GPU ticket running. Add `--once` for a bounded test run. Loop and `run` share the same reviewer, PARTIAL retry, and escalation behavior. Escalation advances through `tasks/models.yaml`; the automatic chain stops at the cheap reviewer, after which a ticket remains `blocked` for judge review.
 
+### Infra retry and task failure
+
+An attempt is INFRA only when the JSON log or exit evidence contains HTTP 429/5xx, `ENOTFOUND`/`eNotFound`, `ECONNRESET`, `ETIMEDOUT`, `fetch failed`, or a connection-reset/network timeout marker and no task report is written by that run. INFRA leaves the ticket `todo`, clears it for the same model, and schedules the retry at 1, 2, 5, 10, then 20 minutes. The loop-wide `_infra_state.paused` flag is set and logged after two hours of INFRA failures; `ready_tasks()` and `loop` do not dispatch again while paused.
+
+Only a report written by the run with `STATUS: BLOCKED`, `STATUS: PARTIAL`, or `STATUS: HOLD-REWORK` is a task outcome. PARTIAL keeps the existing same-model one retry; BLOCKED/HOLD-REWORK follow the existing task escalation and judge rules. A missing or unchanged report never advances `_escalation_index`.
+
+### DONE auto-push
+
+After `STATUS: DONE` and an optional reviewer run, the dispatcher fetches `origin`, verifies that `main` is ahead and fast-forwardable, and pushes `main` with `LUNI_PUSH_GATE=1` and `LUNI_PUSH_REASON="dispatcher <ID> <UTC timestamp>"`. If `main` diverged, it runs `git pull --rebase origin main` once and retries the push once; it never force-pushes or retries rebase recursively.
+
 ## Report format (`tasks/reports/task_NNN.md`)
 ```
 TASK: T0NN  STATUS: DONE | BLOCKED | PARTIAL | HOLD-REWORK

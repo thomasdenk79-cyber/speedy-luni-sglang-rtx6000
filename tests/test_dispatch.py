@@ -3,7 +3,9 @@ import os
 import subprocess
 import tempfile
 import threading
+import shlex
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import yaml
@@ -42,20 +44,43 @@ class DispatchTests(unittest.TestCase):
         ticket = {"id": "T099", "gpu": False}
         calls = []
         original = dispatch.execute_attempt
-        dispatch.execute_attempt = lambda t, m: (calls.append(m) or (0, "partial" if len(calls) == 1 else "done"))
         original_reviewer = dispatch.run_reviewer
         original_status = dispatch.set_status
         original_render = dispatch.render
-        dispatch.run_reviewer = lambda t: None
+        original_clear = dispatch.clear_ticket_retry
+        original_reset = dispatch.reset_infra_state
+        original_push = dispatch.git_push_done_ticket
+
+        def execute(_ticket, model):
+            calls.append(model)
+            report = dispatch.report_path("T099")
+            report.parent.mkdir(parents=True, exist_ok=True)
+            status = "PARTIAL" if len(calls) == 1 else "DONE"
+            report.write_text(f"TASK: T099  STATUS: {status}\n", encoding="utf-8")
+            return 0, status.lower()
+
+        dispatch.execute_attempt = execute
+        dispatch.run_reviewer = lambda t: {"reviewed": True, "returncode": 0,
+                                           "status": "approved", "written": True}
         dispatch.set_status = lambda i, s: None
         dispatch.render = lambda: None
-        try:
-            dispatch.handle_result(ticket, "same-model")
-        finally:
-            dispatch.execute_attempt = original
-            dispatch.run_reviewer = original_reviewer
-            dispatch.set_status = original_status
-            dispatch.render = original_render
+        dispatch.clear_ticket_retry = lambda i: None
+        dispatch.reset_infra_state = lambda: None
+        dispatch.git_push_done_ticket = lambda i: {"pushed": True}
+        with tempfile.TemporaryDirectory() as td:
+            old_root = dispatch.ROOT
+            dispatch.ROOT = Path(td)
+            try:
+                dispatch.handle_result(ticket, "same-model")
+            finally:
+                dispatch.ROOT = old_root
+                dispatch.execute_attempt = original
+                dispatch.run_reviewer = original_reviewer
+                dispatch.set_status = original_status
+                dispatch.render = original_render
+                dispatch.clear_ticket_retry = original_clear
+                dispatch.reset_infra_state = original_reset
+                dispatch.git_push_done_ticket = original_push
         self.assertEqual(calls, ["same-model", "same-model"])
 
     def test_escalation_stops_at_cheap_and_sets_blocked(self):
@@ -97,11 +122,270 @@ class DispatchTests(unittest.TestCase):
             finally:
                 dispatch.PLAN, dispatch.PLAN_LOCK = old_plan, old_lock
 
+    def test_fake_opencode_jsonl_503_via_subprocess(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            fake = td / "opencode"
+            fake.write_text("#!/bin/sh\nprintf '%s\\n' '{\"error\":\"HTTP 503 Service Unavailable\"}'\nexit 1\n")
+            fake.chmod(0o755)
+            env = dict(os.environ)
+            env["PATH"] = str(td) + os.pathsep + env.get("PATH", "")
+            proc = subprocess.run(["opencode", "run", "--model", "test", "--format", "json", "x"],
+                                  env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                  text=True)
+            self.assertEqual(proc.returncode, 1)
+            self.assertTrue(dispatch.is_infra_failure(proc.stdout, proc.returncode,
+                                                       report_written=False))
+
     def test_gpu_and_cpu_commands(self):
         gpu = dispatch.build_command({"id": "T011", "gpu": True}, "model")
         cpu = dispatch.build_command({"id": "T006", "gpu": False}, "model")
         self.assertEqual(gpu[:3], ["flock", "-o", dispatch.GPU_LOCK])
         self.assertEqual(cpu[0], "opencode")
+
+    def test_missing_or_unchanged_report_is_not_task_failure(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            old_root = dispatch.ROOT
+            dispatch.ROOT = td
+            try:
+                snapshot = dispatch.report_snapshot("T099")
+                self.assertFalse(dispatch.report_written_since("T099", snapshot))
+                report = td / "tasks" / "reports" / "task_099.md"
+                report.parent.mkdir(parents=True)
+                report.write_text("TASK: T099  STATUS: BLOCKED\n")
+                new_snapshot = dispatch.report_snapshot("T099")
+                self.assertTrue(dispatch.report_written_since("T099", snapshot))
+                self.assertFalse(dispatch.report_written_since("T099", new_snapshot))
+            finally:
+                dispatch.ROOT = old_root
+
+    def test_infra_classification_503_and_no_report(self):
+        self.assertTrue(dispatch.is_infra_failure('{"error":"HTTP 503"}', 1, report_written=False))
+        self.assertTrue(dispatch.is_infra_failure('fetch failed ECONNRESET', 1, report_written=False))
+        self.assertTrue(dispatch.is_infra_failure('getaddrinfo ENOTFOUND provider.invalid', 1, report_written=False))
+        self.assertTrue(dispatch.is_infra_failure('429 Too Many Requests', 1, report_written=False))
+        self.assertFalse(dispatch.is_infra_failure('{"error":"HTTP 503"}', 1, report_written=True))
+        self.assertFalse(dispatch.is_infra_failure('ordinary task failed', 1, report_written=True))
+
+    def test_backoff_sequence_and_20_minute_tail(self):
+        expected = [60, 120, 300, 600, 1200]
+        self.assertEqual([dispatch.infra_backoff_seconds(i) for i in range(1, 6)], expected)
+        self.assertEqual(dispatch.infra_backoff_seconds(6), 1200)
+
+    def test_ready_tasks_honors_retry_at_and_infra_pause(self):
+        now = datetime.now(timezone.utc)
+        retry_later = now + timedelta(minutes=5)
+        plan = {"tasks": [{"id": "T099", "status": "todo", "depends": [],
+                           "_retry_at": dispatch.utc_timestamp(retry_later)}],
+                "_infra_state": {"paused": False, "failures": 1}}
+        self.assertEqual(dispatch.ready_tasks(plan), [])
+        plan["tasks"][0]["_retry_at"] = dispatch.utc_timestamp(now - timedelta(minutes=1))
+        self.assertEqual([t["id"] for t in dispatch.ready_tasks(plan)], ["T099"])
+        plan["_infra_state"]["paused"] = True
+        self.assertEqual(dispatch.ready_tasks(plan), [])
+
+    def test_simulated_503_keeps_ticket_todo_and_schedules_retry(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            plan_path = td / "plan.yaml"
+            plan_path.write_text(yaml.safe_dump({
+                "tasks": [{"id": "T099", "status": "work", "depends": []}],
+                "_infra_state": {"paused": False, "failures": 0, "started_at": None,
+                                 "last_at": None},
+            }, sort_keys=False))
+            report = td / "tasks" / "reports" / "task_099.md"
+            report.parent.mkdir(parents=True)
+            old_plan, old_lock, old_root = dispatch.PLAN, dispatch.PLAN_LOCK, dispatch.ROOT
+            dispatch.PLAN = plan_path
+            dispatch.PLAN_LOCK = td / "tasks" / ".plan.lock"
+            dispatch.ROOT = td
+            old_execute = dispatch.execute_attempt
+            old_render = dispatch.render
+            dispatch.execute_attempt = lambda _t, _m: (1, "none")
+            dispatch.render = lambda: None
+            globals()["dispatch"]._last_attempt_output = {"T099": '{"error":"HTTP 503"}'}
+            globals()["dispatch"]._last_attempt_returncode = {"T099": 1}
+            try:
+                ticket = {"id": "T099", "gpu": False}
+                result = dispatch.handle_result(ticket, "same-model")
+                plan = yaml.safe_load(plan_path.read_text())
+                state = plan["_infra_state"]
+                self.assertEqual(result, "infra")
+                self.assertEqual(plan["tasks"][0]["status"], "todo")
+                self.assertEqual(state["failures"], 1)
+                self.assertIn("_retry_at", plan["tasks"][0])
+            finally:
+                dispatch.PLAN, dispatch.PLAN_LOCK, dispatch.ROOT = old_plan, old_lock, old_root
+                dispatch.execute_attempt = old_execute
+                dispatch.render = old_render
+
+    def test_infra_retry_keeps_same_model_and_phase(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            plan_path = td / "plan.yaml"
+            plan_path.write_text(yaml.safe_dump({
+                "tasks": [{"id": "T099", "status": "todo", "depends": []}],
+                "_infra_state": {"paused": False, "failures": 0,
+                                 "started_at": None, "last_at": None},
+            }, sort_keys=False))
+            old_plan, old_lock = dispatch.PLAN, dispatch.PLAN_LOCK
+            dispatch.PLAN = plan_path
+            dispatch.PLAN_LOCK = td / ".plan.lock"
+            try:
+                dispatch.schedule_infra_retry("T099", model="same-model",
+                                              phase="execute", log_event=False)
+                plan = yaml.safe_load(plan_path.read_text())
+                ticket = plan["tasks"][0]
+                self.assertEqual(ticket["_retry_model"], "same-model")
+                self.assertEqual(ticket["_retry_phase"], "execute")
+                self.assertIn("_retry_at", ticket)
+            finally:
+                dispatch.PLAN, dispatch.PLAN_LOCK = old_plan, old_lock
+
+    def test_loop_pause_after_two_hours_is_logged_in_plan(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            plan_path = td / "plan.yaml"
+            plan_path.write_text(yaml.safe_dump({
+                "tasks": [{"id": "T099", "status": "todo", "depends": []}],
+                "_infra_state": {"paused": False, "failures": 1,
+                                 "started_at": "2026-12-03T10:00:00Z",
+                                 "last_at": "2026-12-03T10:30:00Z"},
+            }, sort_keys=False))
+            old_plan, old_lock, old_root = dispatch.PLAN, dispatch.PLAN_LOCK, dispatch.ROOT
+            dispatch.PLAN = plan_path
+            dispatch.PLAN_LOCK = td / ".plan.lock"
+            dispatch.ROOT = td
+            try:
+                result = dispatch.schedule_infra_retry(
+                    "T099", now="2026-12-03T12:00:00Z", log_event=False)
+                plan = yaml.safe_load(plan_path.read_text())
+                self.assertTrue(result["paused"])
+                self.assertTrue(plan["_infra_state"]["paused"])
+                self.assertTrue(dispatch.infra_loop_paused(plan))
+            finally:
+                dispatch.PLAN, dispatch.PLAN_LOCK, dispatch.ROOT = old_plan, old_lock, old_root
+
+    def test_reviewer_infra_is_retry_not_done_push(self):
+        ticket = {"id": "T099", "gpu": False, "reviewer": "cheap"}
+        old_reviewer = dispatch.run_reviewer
+        old_schedule = dispatch.schedule_infra_retry
+        old_set_status = dispatch.set_status
+        old_render = dispatch.render
+        old_push = dispatch.git_push_done_ticket
+        dispatch.run_reviewer = lambda _ticket: {"reviewed": True, "returncode": 1,
+                                                  "status": "none", "written": False,
+                                                  "infra": True, "model": "cheap-model"}
+        scheduled = []
+        dispatch.schedule_infra_retry = lambda ticket_id, **kwargs: scheduled.append((ticket_id, kwargs))
+        dispatch.set_status = lambda _ticket_id, _status: None
+        dispatch.render = lambda: None
+        dispatch.git_push_done_ticket = lambda _ticket_id: self.fail("push must not follow reviewer infra")
+        try:
+            result = dispatch.finish_done(ticket)
+            self.assertEqual(result, "infra")
+            self.assertEqual(scheduled, [("T099", {"model": "cheap-model", "phase": "review"})])
+        finally:
+            dispatch.run_reviewer = old_reviewer
+            dispatch.schedule_infra_retry = old_schedule
+            dispatch.set_status = old_set_status
+            dispatch.render = old_render
+            dispatch.git_push_done_ticket = old_push
+
+    def test_reviewer_failure_prevents_done_push(self):
+        ticket = {"id": "T099", "gpu": False, "reviewer": "cheap"}
+        old_reviewer = dispatch.run_reviewer
+        old_set_status = dispatch.set_status
+        old_render = dispatch.render
+        old_push = dispatch.git_push_done_ticket
+        dispatch.run_reviewer = lambda _ticket: {"reviewed": True, "returncode": 0,
+                                                  "status": "fail", "written": True}
+        dispatch.set_status = lambda _ticket_id, _status: None
+        dispatch.render = lambda: None
+        dispatch.git_push_done_ticket = lambda _ticket_id: self.fail("push must not follow failed review")
+        try:
+            result = dispatch.finish_done(ticket)
+            self.assertEqual(result, "hold-rework")
+        finally:
+            dispatch.run_reviewer = old_reviewer
+            dispatch.set_status = old_set_status
+            dispatch.render = old_render
+            dispatch.git_push_done_ticket = old_push
+
+    def test_auto_push_done_ticket_to_local_bare_origin(self):
+        def git(cwd, *args, env=None):
+            run_env = dict(os.environ if env is None else env)
+            run_env.pop("GIT_INDEX_FILE", None)
+            return subprocess.run(["git", *args], cwd=cwd, env=run_env,
+                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                  text=True, check=False)
+
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            bare = td / "origin.git"
+            bare.mkdir()
+            subprocess.run(["git", "init", "--bare", "-q", str(bare)], check=True)
+
+            repo = td / "repo"
+            repo.mkdir()
+            git(repo, "init", "-q", "-b", "main")
+            git(repo, "config", "user.name", "Thomas Denk")
+            git(repo, "config", "user.email", "thomas.denk@siemens.com")
+            git(repo, "remote", "add", "origin", str(bare))
+            (repo / "notes.txt").write_text("base\n")
+            git(repo, "add", "--", "notes.txt")
+            git(repo, "commit", "-q", "-m", "base")
+            git(repo, "push", "-q", "-u", "origin", "main")
+
+            (repo / "ticket.txt").write_text("done\n")
+            git(repo, "add", "--", "ticket.txt")
+            git(repo, "commit", "-q", "-m", "T099 done")
+
+            result = dispatch.git_push_done_ticket("T099", repo=repo,
+                                                   now="2026-12-03T12:00:00Z")
+            self.assertTrue(result["pushed"])
+            remote_main = git(repo, "rev-parse", "origin/main")
+            self.assertEqual(remote_main.stdout.strip(), git(repo, "rev-parse", "main").stdout.strip())
+
+    def test_non_fast_forward_pull_rebase_once_then_retry(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            bare = td / "origin.git"
+            subprocess.run(["git", "init", "--bare", "-q", "-b", "main", str(bare)], check=True)
+
+            seed = td / "seed"
+            subprocess.run(["git", "init", "-q", "-b", "main", str(seed)], check=True)
+            subprocess.run(["git", "-C", str(seed), "config", "user.name", "Thomas Denk"], check=True)
+            subprocess.run(["git", "-C", str(seed), "config", "user.email", "thomas.denk@siemens.com"], check=True)
+            (seed / "base.txt").write_text("base\n")
+            subprocess.run(["git", "-C", str(seed), "add", "--", "base.txt"], check=True)
+            subprocess.run(["git", "-C", str(seed), "commit", "-q", "-m", "base"], check=True)
+            subprocess.run(["git", "-C", str(seed), "remote", "add", "origin", str(bare)], check=True)
+            subprocess.run(["git", "-C", str(seed), "push", "-q", "-u", "origin", "main"], check=True)
+
+            repo = td / "repo"
+            subprocess.run(["git", "clone", "-q", str(bare), str(repo)], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.name", "Thomas Denk"], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.email", "thomas.denk@siemens.com"], check=True)
+
+            (repo / "local.txt").write_text("local\n")
+            subprocess.run(["git", "-C", str(repo), "add", "--", "local.txt"], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-q", "-m", "local ticket"], check=True)
+
+            peer = td / "peer"
+            subprocess.run(["git", "clone", "-q", str(bare), str(peer)], check=True)
+            subprocess.run(["git", "-C", str(peer), "config", "user.name", "Thomas Denk"], check=True)
+            subprocess.run(["git", "-C", str(peer), "config", "user.email", "thomas.denk@siemens.com"], check=True)
+            (peer / "peer.txt").write_text("peer\n")
+            subprocess.run(["git", "-C", str(peer), "add", "--", "peer.txt"], check=True)
+            subprocess.run(["git", "-C", str(peer), "commit", "-q", "-m", "peer commit"], check=True)
+            subprocess.run(["git", "-C", str(peer), "push", "-q", "origin", "main"], check=True)
+
+            result = dispatch.git_push_done_ticket("T099", repo=repo,
+                                                   now="2026-12-03T12:00:00Z")
+            self.assertTrue(result["rebase_attempted"])
+            self.assertTrue(result["pushed"])
 
 
 if __name__ == "__main__":
