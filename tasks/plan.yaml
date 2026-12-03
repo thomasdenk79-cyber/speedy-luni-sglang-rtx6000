@@ -423,7 +423,8 @@ tasks:
   - causes with evidence
   - countermeasures mapped to T2 tickets
 - id: T011
-  title: VRAM budget on FP4-Local - reach >= 1.2 M KV with 48 Mamba slots
+  title: Launch profiles - dev-bench (no bottlenecks at C12) first, prod (KV >= 1.2
+    M) later
   phase: P1
   req:
   - G4
@@ -434,11 +435,14 @@ tasks:
   - T010
   gpu: true
   reviewer: cheap
-  goal: 'Explain every GB of the 77.1 GB loaded weights vs 68 GiB on disk and reach
-    >= 1.2 M NVFP4 KV tokens with 48 Mamba slots. Review 2026-12-03 (docs/concept/reviews/*):
-    48 slots admit ~9 requests under the slot policy; size Mamba slots for the target
-    concurrency (C8, later C12 with --max-running-requests 12) instead of assuming
-    48; KV ~972K tokens (~8 GB) is smaller than the Mamba arena (10.4 GiB).'
+  goal: 'Owner rule 2026-12-03: measure without artificial bottlenecks. Deliver bench/profiles/dev-bench.env
+    for container/run.sh: max-running 12, decode graphs 1..12, Mamba slots so that
+    12 requests are admitted without slot waits (find the slot policy - about 5 slots
+    per request with mamba-radix extra_buffer - and whether a cheaper strategy is
+    fine for benchmarks), KV large enough for BetterBench prompts at C12 with zero
+    evictions/retractions; verify with a C12 run (server log - no retract, no slot
+    wait, no queue). Then explain the VRAM budget (weights vs Mamba vs KV vs graphs)
+    and draft bench/profiles/prod.env (KV >= 1.2 M) as a later step.'
   steps:
   - From the boot log and torch.cuda.memory_stats after load, attribute memory to: expert
       packed weights, expert block scales (CSF expanded?), dense FP8/BF16, embed/lm_head,
@@ -450,8 +454,10 @@ tasks:
     sweep 0.92-0.96 with prefill CUDA-graph cap, Mamba 48 vs 32.
   - Write bench/VRAM-BUDGET-FP4LOCAL.md with a table (item, GB, removable?, how).
   accept:
-  - budget table complete
-  - a config with >= 1.2 M KV and 48 slots or a written gap analysis
+  - C12 run with 12 concurrent running requests, zero retractions/evictions/slot waits
+    in the log
+  - dev-bench.env committed
+  - VRAM budget table
   tests:
   - L2
   status: work
@@ -957,3 +963,829 @@ tasks:
   - systemd/speedy-patch-watch.timer
   - tasks/patch-watch-state.yaml
   status: work
+- id: T096
+  title: 'Patch watch proposal: [Fix] moe: Use Marlin for DeepSeek MXFP4 draft experts
+    on SM90 and SM120 (#54518)'
+  phase: P9
+  status: todo
+  proposed: true
+  candidate_status: proposed
+  watch_key: git:312362eca609ac711cb22f3c064fcd84980be8a9
+  watch_source: W2 git upstream/alexnails/gemma4-mtp-chain-selection
+  discovered: '2026-12-03'
+  watch_url: https://github.com/sgl-project/sglang/commit/312362eca609ac711cb22f3c064fcd84980be8a9
+  watch_family: mtp-spec-decode
+  watch_risk: med/high
+  goal: 'Evaluate patch-watch candidate [Fix] moe: Use Marlin for DeepSeek MXFP4 draft
+    experts on SM90 and SM120 (#54518). Verify line-level coverage, native-NVFP4 impact,
+    portability, license and risk; classify KEEP or HOLD-REWORK before any engine
+    change.'
+  steps:
+  - Read docs/patch-watch/2026-12-03.md and the source https://github.com/sgl-project/sglang/commit/312362eca609ac711cb22f3c064fcd84980be8a9.
+  - Check line-level coverage against the current upstream/nightly and active family
+    branches.
+  - Run only static or isolated CPU checks; do not apply or benchmark blindly.
+  - Record KEEP or HOLD-REWORK per concept W2, with an explicit missing piece if neutral/negative.
+  accept:
+  - dated watch report contains source, family, native-NVFP4 impact and risk
+  - no engine branch, worktree or GPU state is changed
+  - verdict is KEEP or HOLD-REWORK and is not silently dropped
+  tests:
+  - L0
+  gpu: false
+  outputs:
+  - docs/patch-watch/2026-12-03.md
+- id: T097
+  title: 'Patch watch proposal: [Perf] [NVIDIA] muse-spark: Add a Hopper (H200) serving
+    path with W4A16 MoE, fused attention and pre'
+  phase: P9
+  status: todo
+  proposed: true
+  candidate_status: proposed
+  watch_key: git:90d13ce5d801b2625b979219d08453aa86a93eea
+  watch_source: W2 git upstream/alexnails/gemma4-mtp-chain-selection
+  discovered: '2026-12-03'
+  watch_url: https://github.com/sgl-project/sglang/commit/90d13ce5d801b2625b979219d08453aa86a93eea
+  watch_family: qsa-attention
+  watch_risk: med/high
+  goal: 'Evaluate patch-watch candidate [Perf] [NVIDIA] muse-spark: Add a Hopper (H200)
+    serving path with W4A16 MoE, fused attention and prefill SP (#52182). Verify line-level
+    coverage, native-NVFP4 impact, portability, license and risk; classify KEEP or
+    HOLD-REWORK before any engine change.'
+  steps:
+  - Read docs/patch-watch/2026-12-03.md and the source https://github.com/sgl-project/sglang/commit/90d13ce5d801b2625b979219d08453aa86a93eea.
+  - Check line-level coverage against the current upstream/nightly and active family
+    branches.
+  - Run only static or isolated CPU checks; do not apply or benchmark blindly.
+  - Record KEEP or HOLD-REWORK per concept W2, with an explicit missing piece if neutral/negative.
+  accept:
+  - dated watch report contains source, family, native-NVFP4 impact and risk
+  - no engine branch, worktree or GPU state is changed
+  - verdict is KEEP or HOLD-REWORK and is not silently dropped
+  tests:
+  - L0
+  gpu: false
+  outputs:
+  - docs/patch-watch/2026-12-03.md
+- id: T098
+  title: 'Patch watch proposal: [ROCm][Qwen4Exp] Declare and test UMBP KV offloading
+    support for Qwen3.8-Flash-Next (#70114)'
+  phase: P9
+  status: todo
+  proposed: true
+  candidate_status: proposed
+  watch_key: git:653a5d1dbb870618117a5476da413d5b8308c7e1
+  watch_source: W2 git vllm/main
+  discovered: '2026-12-03'
+  watch_url: https://github.com/vllm-project/vllm/commit/653a5d1dbb870618117a5476da413d5b8308c7e1
+  watch_family: qsa-attention
+  watch_risk: high
+  goal: Evaluate patch-watch candidate [ROCm][Qwen4Exp] Declare and test UMBP KV offloading
+    support for Qwen3.8-Flash-Next (#70114). Verify line-level coverage, native-NVFP4
+    impact, portability, license and risk; classify KEEP or HOLD-REWORK before any
+    engine change.
+  steps:
+  - Read docs/patch-watch/2026-12-03.md and the source https://github.com/vllm-project/vllm/commit/653a5d1dbb870618117a5476da413d5b8308c7e1.
+  - Check line-level coverage against the current upstream/nightly and active family
+    branches.
+  - Run only static or isolated CPU checks; do not apply or benchmark blindly.
+  - Record KEEP or HOLD-REWORK per concept W2, with an explicit missing piece if neutral/negative.
+  accept:
+  - dated watch report contains source, family, native-NVFP4 impact and risk
+  - no engine branch, worktree or GPU state is changed
+  - verdict is KEEP or HOLD-REWORK and is not silently dropped
+  tests:
+  - L0
+  gpu: false
+  outputs:
+  - docs/patch-watch/2026-12-03.md
+- id: T099
+  title: 'Patch watch proposal: Revert "[Fix] moe: Skip swap-AB tactics with a static
+    2-CTA GEMM1 (SGLANG_DISABLE_CUTEDSL_MOE_SWAPAB'
+  phase: P9
+  status: todo
+  proposed: true
+  candidate_status: proposed
+  watch_key: git:0e097fc3b12f0dda85d59ef73fa059668d5f2501
+  watch_source: W2 git upstream/glm53-agentx/consolidated
+  discovered: '2026-12-03'
+  watch_url: https://github.com/sgl-project/sglang/commit/0e097fc3b12f0dda85d59ef73fa059668d5f2501
+  watch_family: moe-kernels
+  watch_risk: med/high
+  goal: 'Evaluate patch-watch candidate Revert "[Fix] moe: Skip swap-AB tactics with
+    a static 2-CTA GEMM1 (SGLANG_DISABLE_CUTEDSL_MOE_SWAPAB_STATIC_2CTA_GEMM1)". Verify
+    line-level coverage, native-NVFP4 impact, portability, license and risk; classify
+    KEEP or HOLD-REWORK before any engine change.'
+  steps:
+  - Read docs/patch-watch/2026-12-03.md and the source https://github.com/sgl-project/sglang/commit/0e097fc3b12f0dda85d59ef73fa059668d5f2501.
+  - Check line-level coverage against the current upstream/nightly and active family
+    branches.
+  - Run only static or isolated CPU checks; do not apply or benchmark blindly.
+  - Record KEEP or HOLD-REWORK per concept W2, with an explicit missing piece if neutral/negative.
+  accept:
+  - dated watch report contains source, family, native-NVFP4 impact and risk
+  - no engine branch, worktree or GPU state is changed
+  - verdict is KEEP or HOLD-REWORK and is not silently dropped
+  tests:
+  - L0
+  gpu: false
+  outputs:
+  - docs/patch-watch/2026-12-03.md
+- id: T100
+  title: 'Patch watch proposal: [Fix] moe: Skip swap-AB tactics with a static 2-CTA
+    GEMM1 (SGLANG_DISABLE_CUTEDSL_MOE_SWAPAB_STATIC_'
+  phase: P9
+  status: todo
+  proposed: true
+  candidate_status: proposed
+  watch_key: git:f13577fb90816e20df2ce9b91fcae899a4ed9fe4
+  watch_source: W2 git upstream/glm53-agentx/consolidated
+  discovered: '2026-12-03'
+  watch_url: https://github.com/sgl-project/sglang/commit/f13577fb90816e20df2ce9b91fcae899a4ed9fe4
+  watch_family: moe-kernels
+  watch_risk: med/high
+  goal: 'Evaluate patch-watch candidate [Fix] moe: Skip swap-AB tactics with a static
+    2-CTA GEMM1 (SGLANG_DISABLE_CUTEDSL_MOE_SWAPAB_STATIC_2CTA_GEMM1). Verify line-level
+    coverage, native-NVFP4 impact, portability, license and risk; classify KEEP or
+    HOLD-REWORK before any engine change.'
+  steps:
+  - Read docs/patch-watch/2026-12-03.md and the source https://github.com/sgl-project/sglang/commit/f13577fb90816e20df2ce9b91fcae899a4ed9fe4.
+  - Check line-level coverage against the current upstream/nightly and active family
+    branches.
+  - Run only static or isolated CPU checks; do not apply or benchmark blindly.
+  - Record KEEP or HOLD-REWORK per concept W2, with an explicit missing piece if neutral/negative.
+  accept:
+  - dated watch report contains source, family, native-NVFP4 impact and risk
+  - no engine branch, worktree or GPU state is changed
+  - verdict is KEEP or HOLD-REWORK and is not silently dropped
+  tests:
+  - L0
+  gpu: false
+  outputs:
+  - docs/patch-watch/2026-12-03.md
+- id: T101
+  title: 'Patch watch proposal: [37/88] [sglang-miles] Quantized weight-update fixes:
+    Qwen3.5 draft KV budget, UE8M0 partial blocks,'
+  phase: P9
+  status: todo
+  proposed: true
+  candidate_status: proposed
+  watch_key: git:7b392dae18189ff5a7af65d816faea7a7c952441
+  watch_source: W2 git upstream/jiajun/r3-row-pin-1-row-pool
+  discovered: '2026-12-03'
+  watch_url: https://github.com/sgl-project/sglang/commit/7b392dae18189ff5a7af65d816faea7a7c952441
+  watch_family: mtp-spec-decode
+  watch_risk: high
+  goal: 'Evaluate patch-watch candidate [37/88] [sglang-miles] Quantized weight-update
+    fixes: Qwen3.5 draft KV budget, UE8M0 partial blocks, mxfp8 fused indexer, NVFP4
+    input scales (#43251). Verify line-level coverage, native-NVFP4 impact, portability,
+    license and risk; classify KEEP or HOLD-REWORK before any engine change.'
+  steps:
+  - Read docs/patch-watch/2026-12-03.md and the source https://github.com/sgl-project/sglang/commit/7b392dae18189ff5a7af65d816faea7a7c952441.
+  - Check line-level coverage against the current upstream/nightly and active family
+    branches.
+  - Run only static or isolated CPU checks; do not apply or benchmark blindly.
+  - Record KEEP or HOLD-REWORK per concept W2, with an explicit missing piece if neutral/negative.
+  accept:
+  - dated watch report contains source, family, native-NVFP4 impact and risk
+  - no engine branch, worktree or GPU state is changed
+  - verdict is KEEP or HOLD-REWORK and is not silently dropped
+  tests:
+  - L0
+  gpu: false
+  outputs:
+  - docs/patch-watch/2026-12-03.md
+- id: T102
+  title: 'Patch watch proposal: Carry a draft''s construction-time MoE choices in
+    its MoE backends'
+  phase: P9
+  status: todo
+  proposed: true
+  candidate_status: proposed
+  watch_key: git:ffa32410df67ac0c639cc959f668f81734b5197f
+  watch_source: W2 git upstream/cheng/hot-fix/draft-moe-backends
+  discovered: '2026-12-03'
+  watch_url: https://github.com/sgl-project/sglang/commit/ffa32410df67ac0c639cc959f668f81734b5197f
+  watch_family: mtp-spec-decode
+  watch_risk: high
+  goal: Evaluate patch-watch candidate Carry a draft's construction-time MoE choices
+    in its MoE backends. Verify line-level coverage, native-NVFP4 impact, portability,
+    license and risk; classify KEEP or HOLD-REWORK before any engine change.
+  steps:
+  - Read docs/patch-watch/2026-12-03.md and the source https://github.com/sgl-project/sglang/commit/ffa32410df67ac0c639cc959f668f81734b5197f.
+  - Check line-level coverage against the current upstream/nightly and active family
+    branches.
+  - Run only static or isolated CPU checks; do not apply or benchmark blindly.
+  - Record KEEP or HOLD-REWORK per concept W2, with an explicit missing piece if neutral/negative.
+  accept:
+  - dated watch report contains source, family, native-NVFP4 impact and risk
+  - no engine branch, worktree or GPU state is changed
+  - verdict is KEEP or HOLD-REWORK and is not silently dropped
+  tests:
+  - L0
+  gpu: false
+  outputs:
+  - docs/patch-watch/2026-12-03.md
+- id: T103
+  title: 'Patch watch proposal: Select a draft''s MoE choices with one draft scope'
+  phase: P9
+  status: todo
+  proposed: true
+  candidate_status: proposed
+  watch_key: git:64a8df9ae55184d21579132416e2813cc9db5a5c
+  watch_source: W2 git upstream/cheng/refactor/moe-backends-model-entry
+  discovered: '2026-12-03'
+  watch_url: https://github.com/sgl-project/sglang/commit/64a8df9ae55184d21579132416e2813cc9db5a5c
+  watch_family: mtp-spec-decode
+  watch_risk: high
+  goal: Evaluate patch-watch candidate Select a draft's MoE choices with one draft
+    scope. Verify line-level coverage, native-NVFP4 impact, portability, license and
+    risk; classify KEEP or HOLD-REWORK before any engine change.
+  steps:
+  - Read docs/patch-watch/2026-12-03.md and the source https://github.com/sgl-project/sglang/commit/64a8df9ae55184d21579132416e2813cc9db5a5c.
+  - Check line-level coverage against the current upstream/nightly and active family
+    branches.
+  - Run only static or isolated CPU checks; do not apply or benchmark blindly.
+  - Record KEEP or HOLD-REWORK per concept W2, with an explicit missing piece if neutral/negative.
+  accept:
+  - dated watch report contains source, family, native-NVFP4 impact and risk
+  - no engine branch, worktree or GPU state is changed
+  - verdict is KEEP or HOLD-REWORK and is not silently dropped
+  tests:
+  - L0
+  gpu: false
+  outputs:
+  - docs/patch-watch/2026-12-03.md
+- id: T104
+  title: 'Patch watch proposal: [Fix] [NVIDIA] attention: Auto-split SM120 FA4 target
+    verification (#37952)'
+  phase: P9
+  status: todo
+  proposed: true
+  candidate_status: proposed
+  watch_key: git:7054326df73b1a2daf48e0068ed9c59ecde26681
+  watch_source: W2 git upstream/alexnails/gemma4-mtp-chain-selection
+  discovered: '2026-12-03'
+  watch_url: https://github.com/sgl-project/sglang/commit/7054326df73b1a2daf48e0068ed9c59ecde26681
+  watch_family: qsa-attention
+  watch_risk: med/high
+  goal: 'Evaluate patch-watch candidate [Fix] [NVIDIA] attention: Auto-split SM120
+    FA4 target verification (#37952). Verify line-level coverage, native-NVFP4 impact,
+    portability, license and risk; classify KEEP or HOLD-REWORK before any engine
+    change.'
+  steps:
+  - Read docs/patch-watch/2026-12-03.md and the source https://github.com/sgl-project/sglang/commit/7054326df73b1a2daf48e0068ed9c59ecde26681.
+  - Check line-level coverage against the current upstream/nightly and active family
+    branches.
+  - Run only static or isolated CPU checks; do not apply or benchmark blindly.
+  - Record KEEP or HOLD-REWORK per concept W2, with an explicit missing piece if neutral/negative.
+  accept:
+  - dated watch report contains source, family, native-NVFP4 impact and risk
+  - no engine branch, worktree or GPU state is changed
+  - verdict is KEEP or HOLD-REWORK and is not silently dropped
+  tests:
+  - L0
+  gpu: false
+  outputs:
+  - docs/patch-watch/2026-12-03.md
+- id: T105
+  title: 'Patch watch proposal: [Fix] MXFP4: Reduce peak memory during Humming weight
+    preprocessing (#51526)'
+  phase: P9
+  status: todo
+  proposed: true
+  candidate_status: proposed
+  watch_key: git:a1adfe21c3c81918de15f6044e4983d61daaec24
+  watch_source: W2 git upstream/alexnails/gemma4-mtp-chain-selection
+  discovered: '2026-12-03'
+  watch_url: https://github.com/sgl-project/sglang/commit/a1adfe21c3c81918de15f6044e4983d61daaec24
+  watch_family: moe-kernels
+  watch_risk: med/high
+  goal: 'Evaluate patch-watch candidate [Fix] MXFP4: Reduce peak memory during Humming
+    weight preprocessing (#51526). Verify line-level coverage, native-NVFP4 impact,
+    portability, license and risk; classify KEEP or HOLD-REWORK before any engine
+    change.'
+  steps:
+  - Read docs/patch-watch/2026-12-03.md and the source https://github.com/sgl-project/sglang/commit/a1adfe21c3c81918de15f6044e4983d61daaec24.
+  - Check line-level coverage against the current upstream/nightly and active family
+    branches.
+  - Run only static or isolated CPU checks; do not apply or benchmark blindly.
+  - Record KEEP or HOLD-REWORK per concept W2, with an explicit missing piece if neutral/negative.
+  accept:
+  - dated watch report contains source, family, native-NVFP4 impact and risk
+  - no engine branch, worktree or GPU state is changed
+  - verdict is KEEP or HOLD-REWORK and is not silently dropped
+  tests:
+  - L0
+  gpu: false
+  outputs:
+  - docs/patch-watch/2026-12-03.md
+- id: T106
+  title: 'Patch watch proposal: Default SM100 GDN decode to FlashInfer only for --mamba-ssm-dtype
+    bfloat16'
+  phase: P9
+  status: todo
+  proposed: true
+  candidate_status: proposed
+  watch_key: git:03a395e967954c22c5a3b8e78483b21d8e69fd88
+  watch_source: W2 git upstream/cheng/hot-fix/draft-moe-backends
+  discovered: '2026-12-03'
+  watch_url: https://github.com/sgl-project/sglang/commit/03a395e967954c22c5a3b8e78483b21d8e69fd88
+  watch_family: qsa-attention
+  watch_risk: high
+  goal: Evaluate patch-watch candidate Default SM100 GDN decode to FlashInfer only
+    for --mamba-ssm-dtype bfloat16. Verify line-level coverage, native-NVFP4 impact,
+    portability, license and risk; classify KEEP or HOLD-REWORK before any engine
+    change.
+  steps:
+  - Read docs/patch-watch/2026-12-03.md and the source https://github.com/sgl-project/sglang/commit/03a395e967954c22c5a3b8e78483b21d8e69fd88.
+  - Check line-level coverage against the current upstream/nightly and active family
+    branches.
+  - Run only static or isolated CPU checks; do not apply or benchmark blindly.
+  - Record KEEP or HOLD-REWORK per concept W2, with an explicit missing piece if neutral/negative.
+  accept:
+  - dated watch report contains source, family, native-NVFP4 impact and risk
+  - no engine branch, worktree or GPU state is changed
+  - verdict is KEEP or HOLD-REWORK and is not silently dropped
+  tests:
+  - L0
+  gpu: false
+  outputs:
+  - docs/patch-watch/2026-12-03.md
+- id: T107
+  title: 'Patch watch proposal: Admit FlashInfer GDN decode and verify by the SSM
+    state dtype'
+  phase: P9
+  status: todo
+  proposed: true
+  candidate_status: proposed
+  watch_key: git:56f9699cdf60436a4adb368ed54d810e1bd7cf43
+  watch_source: W2 git upstream/cheng/hot-fix/draft-moe-backends
+  discovered: '2026-12-03'
+  watch_url: https://github.com/sgl-project/sglang/commit/56f9699cdf60436a4adb368ed54d810e1bd7cf43
+  watch_family: qsa-attention
+  watch_risk: high
+  goal: Evaluate patch-watch candidate Admit FlashInfer GDN decode and verify by the
+    SSM state dtype. Verify line-level coverage, native-NVFP4 impact, portability,
+    license and risk; classify KEEP or HOLD-REWORK before any engine change.
+  steps:
+  - Read docs/patch-watch/2026-12-03.md and the source https://github.com/sgl-project/sglang/commit/56f9699cdf60436a4adb368ed54d810e1bd7cf43.
+  - Check line-level coverage against the current upstream/nightly and active family
+    branches.
+  - Run only static or isolated CPU checks; do not apply or benchmark blindly.
+  - Record KEEP or HOLD-REWORK per concept W2, with an explicit missing piece if neutral/negative.
+  accept:
+  - dated watch report contains source, family, native-NVFP4 impact and risk
+  - no engine branch, worktree or GPU state is changed
+  - verdict is KEEP or HOLD-REWORK and is not silently dropped
+  tests:
+  - L0
+  gpu: false
+  outputs:
+  - docs/patch-watch/2026-12-03.md
+- id: T108
+  title: 'Patch watch proposal: Default SM100 GDN decode to FlashInfer by the SSM
+    state dtype'
+  phase: P9
+  status: todo
+  proposed: true
+  candidate_status: proposed
+  watch_key: git:70ecf240334d0df6c84a3772600887e8b17d082b
+  watch_source: W2 git upstream/cheng/hot-fix/draft-moe-backends
+  discovered: '2026-12-03'
+  watch_url: https://github.com/sgl-project/sglang/commit/70ecf240334d0df6c84a3772600887e8b17d082b
+  watch_family: qsa-attention
+  watch_risk: high
+  goal: Evaluate patch-watch candidate Default SM100 GDN decode to FlashInfer by the
+    SSM state dtype. Verify line-level coverage, native-NVFP4 impact, portability,
+    license and risk; classify KEEP or HOLD-REWORK before any engine change.
+  steps:
+  - Read docs/patch-watch/2026-12-03.md and the source https://github.com/sgl-project/sglang/commit/70ecf240334d0df6c84a3772600887e8b17d082b.
+  - Check line-level coverage against the current upstream/nightly and active family
+    branches.
+  - Run only static or isolated CPU checks; do not apply or benchmark blindly.
+  - Record KEEP or HOLD-REWORK per concept W2, with an explicit missing piece if neutral/negative.
+  accept:
+  - dated watch report contains source, family, native-NVFP4 impact and risk
+  - no engine branch, worktree or GPU state is changed
+  - verdict is KEEP or HOLD-REWORK and is not silently dropped
+  tests:
+  - L0
+  gpu: false
+  outputs:
+  - docs/patch-watch/2026-12-03.md
+- id: T109
+  title: 'Patch watch proposal: Size and autotune a draft''s graphs for the MoE backends
+    it runs with'
+  phase: P9
+  status: todo
+  proposed: true
+  candidate_status: proposed
+  watch_key: git:f317959924bfc8ed245eb73cb9f8fd5a3477e661
+  watch_source: W2 git upstream/cheng/refactor/moe-backends-model-entry
+  discovered: '2026-12-03'
+  watch_url: https://github.com/sgl-project/sglang/commit/f317959924bfc8ed245eb73cb9f8fd5a3477e661
+  watch_family: mtp-spec-decode
+  watch_risk: high
+  goal: Evaluate patch-watch candidate Size and autotune a draft's graphs for the
+    MoE backends it runs with. Verify line-level coverage, native-NVFP4 impact, portability,
+    license and risk; classify KEEP or HOLD-REWORK before any engine change.
+  steps:
+  - Read docs/patch-watch/2026-12-03.md and the source https://github.com/sgl-project/sglang/commit/f317959924bfc8ed245eb73cb9f8fd5a3477e661.
+  - Check line-level coverage against the current upstream/nightly and active family
+    branches.
+  - Run only static or isolated CPU checks; do not apply or benchmark blindly.
+  - Record KEEP or HOLD-REWORK per concept W2, with an explicit missing piece if neutral/negative.
+  accept:
+  - dated watch report contains source, family, native-NVFP4 impact and risk
+  - no engine branch, worktree or GPU state is changed
+  - verdict is KEEP or HOLD-REWORK and is not silently dropped
+  tests:
+  - L0
+  gpu: false
+  outputs:
+  - docs/patch-watch/2026-12-03.md
+- id: T110
+  title: 'Patch watch proposal: qwen4_exp: add Looped Transformer recurrent-depth
+    runtime and fused LoRA/mixer kernels'
+  phase: P9
+  status: todo
+  proposed: true
+  candidate_status: proposed
+  watch_key: git:8384a5d5b1ea0c922bfca51eacc448b606edd8d8
+  watch_source: W2 git donor/flash-next-fast
+  discovered: '2026-12-03'
+  watch_url: https://github.com/aiueo52/sglang-rtxpro6000/commit/8384a5d5b1ea0c922bfca51eacc448b606edd8d8
+  watch_family: moe-kernels
+  watch_risk: med/high
+  goal: 'Evaluate patch-watch candidate qwen4_exp: add Looped Transformer recurrent-depth
+    runtime and fused LoRA/mixer kernels. Verify line-level coverage, native-NVFP4
+    impact, portability, license and risk; classify KEEP or HOLD-REWORK before any
+    engine change.'
+  steps:
+  - Read docs/patch-watch/2026-12-03.md and the source https://github.com/aiueo52/sglang-rtxpro6000/commit/8384a5d5b1ea0c922bfca51eacc448b606edd8d8.
+  - Check line-level coverage against the current upstream/nightly and active family
+    branches.
+  - Run only static or isolated CPU checks; do not apply or benchmark blindly.
+  - Record KEEP or HOLD-REWORK per concept W2, with an explicit missing piece if neutral/negative.
+  accept:
+  - dated watch report contains source, family, native-NVFP4 impact and risk
+  - no engine branch, worktree or GPU state is changed
+  - verdict is KEEP or HOLD-REWORK and is not silently dropped
+  tests:
+  - L0
+  gpu: false
+  outputs:
+  - docs/patch-watch/2026-12-03.md
+- id: T111
+  title: 'Patch watch proposal: Build and run STANDALONE and multi-layer EAGLE drafts
+    with their own MoE backends'
+  phase: P9
+  status: todo
+  proposed: true
+  candidate_status: proposed
+  watch_key: git:27a6b29e31b085ef9e8d4b183b81a0aae5ad2d79
+  watch_source: W2 git upstream/cheng/hot-fix/draft-moe-backends
+  discovered: '2026-12-03'
+  watch_url: https://github.com/sgl-project/sglang/commit/27a6b29e31b085ef9e8d4b183b81a0aae5ad2d79
+  watch_family: mtp-spec-decode
+  watch_risk: high
+  goal: Evaluate patch-watch candidate Build and run STANDALONE and multi-layer EAGLE
+    drafts with their own MoE backends. Verify line-level coverage, native-NVFP4 impact,
+    portability, license and risk; classify KEEP or HOLD-REWORK before any engine
+    change.
+  steps:
+  - Read docs/patch-watch/2026-12-03.md and the source https://github.com/sgl-project/sglang/commit/27a6b29e31b085ef9e8d4b183b81a0aae5ad2d79.
+  - Check line-level coverage against the current upstream/nightly and active family
+    branches.
+  - Run only static or isolated CPU checks; do not apply or benchmark blindly.
+  - Record KEEP or HOLD-REWORK per concept W2, with an explicit missing piece if neutral/negative.
+  accept:
+  - dated watch report contains source, family, native-NVFP4 impact and risk
+  - no engine branch, worktree or GPU state is changed
+  - verdict is KEEP or HOLD-REWORK and is not silently dropped
+  tests:
+  - L0
+  gpu: false
+  outputs:
+  - docs/patch-watch/2026-12-03.md
+- id: T112
+  title: 'Patch watch proposal: Keep a multi-layer EAGLE draft on the target''s all-to-all
+    backend'
+  phase: P9
+  status: todo
+  proposed: true
+  candidate_status: proposed
+  watch_key: git:456215e7ffd4998a4ac2812dc69efa81fd29e662
+  watch_source: W2 git upstream/cheng/hot-fix/draft-moe-backends
+  discovered: '2026-12-03'
+  watch_url: https://github.com/sgl-project/sglang/commit/456215e7ffd4998a4ac2812dc69efa81fd29e662
+  watch_family: mtp-spec-decode
+  watch_risk: high
+  goal: Evaluate patch-watch candidate Keep a multi-layer EAGLE draft on the target's
+    all-to-all backend. Verify line-level coverage, native-NVFP4 impact, portability,
+    license and risk; classify KEEP or HOLD-REWORK before any engine change.
+  steps:
+  - Read docs/patch-watch/2026-12-03.md and the source https://github.com/sgl-project/sglang/commit/456215e7ffd4998a4ac2812dc69efa81fd29e662.
+  - Check line-level coverage against the current upstream/nightly and active family
+    branches.
+  - Run only static or isolated CPU checks; do not apply or benchmark blindly.
+  - Record KEEP or HOLD-REWORK per concept W2, with an explicit missing piece if neutral/negative.
+  accept:
+  - dated watch report contains source, family, native-NVFP4 impact and risk
+  - no engine branch, worktree or GPU state is changed
+  - verdict is KEEP or HOLD-REWORK and is not silently dropped
+  tests:
+  - L0
+  gpu: false
+  outputs:
+  - docs/patch-watch/2026-12-03.md
+- id: T113
+  title: 'Patch watch proposal: [Perf][MoE] Raise the SM100 Triton fallback bound
+    in TritonOrCutlassExperts to 32 tokens (#66562)'
+  phase: P9
+  status: todo
+  proposed: true
+  candidate_status: proposed
+  watch_key: git:b829e09e33c1a04beec5cb6495e05cb410bbbec8
+  watch_source: W2 git vllm/main
+  discovered: '2026-12-03'
+  watch_url: https://github.com/vllm-project/vllm/commit/b829e09e33c1a04beec5cb6495e05cb410bbbec8
+  watch_family: moe-kernels
+  watch_risk: med/high
+  goal: Evaluate patch-watch candidate [Perf][MoE] Raise the SM100 Triton fallback
+    bound in TritonOrCutlassExperts to 32 tokens (#66562). Verify line-level coverage,
+    native-NVFP4 impact, portability, license and risk; classify KEEP or HOLD-REWORK
+    before any engine change.
+  steps:
+  - Read docs/patch-watch/2026-12-03.md and the source https://github.com/vllm-project/vllm/commit/b829e09e33c1a04beec5cb6495e05cb410bbbec8.
+  - Check line-level coverage against the current upstream/nightly and active family
+    branches.
+  - Run only static or isolated CPU checks; do not apply or benchmark blindly.
+  - Record KEEP or HOLD-REWORK per concept W2, with an explicit missing piece if neutral/negative.
+  accept:
+  - dated watch report contains source, family, native-NVFP4 impact and risk
+  - no engine branch, worktree or GPU state is changed
+  - verdict is KEEP or HOLD-REWORK and is not silently dropped
+  tests:
+  - L0
+  gpu: false
+  outputs:
+  - docs/patch-watch/2026-12-03.md
+- id: T114
+  title: 'Patch watch proposal: [Perf] causal_conv1d: prefetch prefill input rows
+    8 tokens ahead (#54463)'
+  phase: P9
+  status: todo
+  proposed: true
+  candidate_status: proposed
+  watch_key: git:ddc097ae7517d800169a6c8bef78d413720ae80a
+  watch_source: W2 git upstream/alexnails/gemma4-mtp-chain-selection
+  discovered: '2026-12-03'
+  watch_url: https://github.com/sgl-project/sglang/commit/ddc097ae7517d800169a6c8bef78d413720ae80a
+  watch_family: qsa-attention
+  watch_risk: high
+  goal: 'Evaluate patch-watch candidate [Perf] causal_conv1d: prefetch prefill input
+    rows 8 tokens ahead (#54463). Verify line-level coverage, native-NVFP4 impact,
+    portability, license and risk; classify KEEP or HOLD-REWORK before any engine
+    change.'
+  steps:
+  - Read docs/patch-watch/2026-12-03.md and the source https://github.com/sgl-project/sglang/commit/ddc097ae7517d800169a6c8bef78d413720ae80a.
+  - Check line-level coverage against the current upstream/nightly and active family
+    branches.
+  - Run only static or isolated CPU checks; do not apply or benchmark blindly.
+  - Record KEEP or HOLD-REWORK per concept W2, with an explicit missing piece if neutral/negative.
+  accept:
+  - dated watch report contains source, family, native-NVFP4 impact and risk
+  - no engine branch, worktree or GPU state is changed
+  - verdict is KEEP or HOLD-REWORK and is not silently dropped
+  tests:
+  - L0
+  gpu: false
+  outputs:
+  - docs/patch-watch/2026-12-03.md
+- id: T115
+  title: 'Patch watch proposal: [1/88] [sglang-miles] True on-policy training and
+    tuple-aware row-parallel math (#18639, #30742)'
+  phase: P9
+  status: todo
+  proposed: true
+  candidate_status: proposed
+  watch_key: git:f014ccf65fb406f052d8e10fba6b167e5a4921c6
+  watch_source: W2 git upstream/jiajun/r3-row-pin-1-row-pool
+  discovered: '2026-12-03'
+  watch_url: https://github.com/sgl-project/sglang/commit/f014ccf65fb406f052d8e10fba6b167e5a4921c6
+  watch_family: qsa-attention
+  watch_risk: med/high
+  goal: 'Evaluate patch-watch candidate [1/88] [sglang-miles] True on-policy training
+    and tuple-aware row-parallel math (#18639, #30742). Verify line-level coverage,
+    native-NVFP4 impact, portability, license and risk; classify KEEP or HOLD-REWORK
+    before any engine change.'
+  steps:
+  - Read docs/patch-watch/2026-12-03.md and the source https://github.com/sgl-project/sglang/commit/f014ccf65fb406f052d8e10fba6b167e5a4921c6.
+  - Check line-level coverage against the current upstream/nightly and active family
+    branches.
+  - Run only static or isolated CPU checks; do not apply or benchmark blindly.
+  - Record KEEP or HOLD-REWORK per concept W2, with an explicit missing piece if neutral/negative.
+  accept:
+  - dated watch report contains source, family, native-NVFP4 impact and risk
+  - no engine branch, worktree or GPU state is changed
+  - verdict is KEEP or HOLD-REWORK and is not silently dropped
+  tests:
+  - L0
+  gpu: false
+  outputs:
+  - docs/patch-watch/2026-12-03.md
+- id: T116
+  title: 'Patch watch proposal: [25/88] [sglang-miles] Kimi K3 LoRA, fused shared
+    experts and in-place MXFP4 reload (#37704, #41074,'
+  phase: P9
+  status: todo
+  proposed: true
+  candidate_status: proposed
+  watch_key: git:f0fcd19c15c88c7ffd6497488909a42a837ac006
+  watch_source: W2 git upstream/jiajun/r3-row-pin-1-row-pool
+  discovered: '2026-12-03'
+  watch_url: https://github.com/sgl-project/sglang/commit/f0fcd19c15c88c7ffd6497488909a42a837ac006
+  watch_family: qsa-attention
+  watch_risk: med/high
+  goal: 'Evaluate patch-watch candidate [25/88] [sglang-miles] Kimi K3 LoRA, fused
+    shared experts and in-place MXFP4 reload (#37704, #41074, #41925). Verify line-level
+    coverage, native-NVFP4 impact, portability, license and risk; classify KEEP or
+    HOLD-REWORK before any engine change.'
+  steps:
+  - Read docs/patch-watch/2026-12-03.md and the source https://github.com/sgl-project/sglang/commit/f0fcd19c15c88c7ffd6497488909a42a837ac006.
+  - Check line-level coverage against the current upstream/nightly and active family
+    branches.
+  - Run only static or isolated CPU checks; do not apply or benchmark blindly.
+  - Record KEEP or HOLD-REWORK per concept W2, with an explicit missing piece if neutral/negative.
+  accept:
+  - dated watch report contains source, family, native-NVFP4 impact and risk
+  - no engine branch, worktree or GPU state is changed
+  - verdict is KEEP or HOLD-REWORK and is not silently dropped
+  tests:
+  - L0
+  gpu: false
+  outputs:
+  - docs/patch-watch/2026-12-03.md
+- id: T117
+  title: 'Patch watch proposal: [Chore] deps: Bump FlashInfer to 0.7.5.post1 (#51964)'
+  phase: P9
+  status: todo
+  proposed: true
+  candidate_status: proposed
+  watch_key: git:38e856135890b2a61732b1ab6df8a17e36d89499
+  watch_source: W2 git upstream/glm53-agentx/consolidated
+  discovered: '2026-12-03'
+  watch_url: https://github.com/sgl-project/sglang/commit/38e856135890b2a61732b1ab6df8a17e36d89499
+  watch_family: qsa-attention
+  watch_risk: med/high
+  goal: 'Evaluate patch-watch candidate [Chore] deps: Bump FlashInfer to 0.7.5.post1
+    (#51964). Verify line-level coverage, native-NVFP4 impact, portability, license
+    and risk; classify KEEP or HOLD-REWORK before any engine change.'
+  steps:
+  - Read docs/patch-watch/2026-12-03.md and the source https://github.com/sgl-project/sglang/commit/38e856135890b2a61732b1ab6df8a17e36d89499.
+  - Check line-level coverage against the current upstream/nightly and active family
+    branches.
+  - Run only static or isolated CPU checks; do not apply or benchmark blindly.
+  - Record KEEP or HOLD-REWORK per concept W2, with an explicit missing piece if neutral/negative.
+  accept:
+  - dated watch report contains source, family, native-NVFP4 impact and risk
+  - no engine branch, worktree or GPU state is changed
+  - verdict is KEEP or HOLD-REWORK and is not silently dropped
+  tests:
+  - L0
+  gpu: false
+  outputs:
+  - docs/patch-watch/2026-12-03.md
+- id: T118
+  title: 'Patch watch proposal: [Attention] Add --attention-backend CAKE (FlashInfer
+    Cake FMHA) (#71023)'
+  phase: P9
+  status: todo
+  proposed: true
+  candidate_status: proposed
+  watch_key: git:e87f2af7a56295e0ada7df45ca9ef681f033bc83
+  watch_source: W2 git vllm/main
+  discovered: '2026-12-03'
+  watch_url: https://github.com/vllm-project/vllm/commit/e87f2af7a56295e0ada7df45ca9ef681f033bc83
+  watch_family: qsa-attention
+  watch_risk: med/high
+  goal: Evaluate patch-watch candidate [Attention] Add --attention-backend CAKE (FlashInfer
+    Cake FMHA) (#71023). Verify line-level coverage, native-NVFP4 impact, portability,
+    license and risk; classify KEEP or HOLD-REWORK before any engine change.
+  steps:
+  - Read docs/patch-watch/2026-12-03.md and the source https://github.com/vllm-project/vllm/commit/e87f2af7a56295e0ada7df45ca9ef681f033bc83.
+  - Check line-level coverage against the current upstream/nightly and active family
+    branches.
+  - Run only static or isolated CPU checks; do not apply or benchmark blindly.
+  - Record KEEP or HOLD-REWORK per concept W2, with an explicit missing piece if neutral/negative.
+  accept:
+  - dated watch report contains source, family, native-NVFP4 impact and risk
+  - no engine branch, worktree or GPU state is changed
+  - verdict is KEEP or HOLD-REWORK and is not silently dropped
+  tests:
+  - L0
+  gpu: false
+  outputs:
+  - docs/patch-watch/2026-12-03.md
+- id: T119
+  title: 'Patch watch proposal: [4/88] [sglang-miles] MTP related fix (#18647)'
+  phase: P9
+  status: todo
+  proposed: true
+  candidate_status: proposed
+  watch_key: git:f93b25744d389e3b6ddba37309a27be8ef5549f9
+  watch_source: W2 git upstream/jiajun/r3-row-pin-1-row-pool
+  discovered: '2026-12-03'
+  watch_url: https://github.com/sgl-project/sglang/commit/f93b25744d389e3b6ddba37309a27be8ef5549f9
+  watch_family: mtp-spec-decode
+  watch_risk: high
+  goal: Evaluate patch-watch candidate [4/88] [sglang-miles] MTP related fix (#18647).
+    Verify line-level coverage, native-NVFP4 impact, portability, license and risk;
+    classify KEEP or HOLD-REWORK before any engine change.
+  steps:
+  - Read docs/patch-watch/2026-12-03.md and the source https://github.com/sgl-project/sglang/commit/f93b25744d389e3b6ddba37309a27be8ef5549f9.
+  - Check line-level coverage against the current upstream/nightly and active family
+    branches.
+  - Run only static or isolated CPU checks; do not apply or benchmark blindly.
+  - Record KEEP or HOLD-REWORK per concept W2, with an explicit missing piece if neutral/negative.
+  accept:
+  - dated watch report contains source, family, native-NVFP4 impact and risk
+  - no engine branch, worktree or GPU state is changed
+  - verdict is KEEP or HOLD-REWORK and is not silently dropped
+  tests:
+  - L0
+  gpu: false
+  outputs:
+  - docs/patch-watch/2026-12-03.md
+- id: T120
+  title: 'Patch watch proposal: [46/88] [sglang-miles] [Fix] true-on-policy: Allocate
+    the graph logits buffer in the logits dtype (#'
+  phase: P9
+  status: todo
+  proposed: true
+  candidate_status: proposed
+  watch_key: git:5b7881c61f6b3c3d210029e21cd922a38ef15c7f
+  watch_source: W2 git upstream/jiajun/r3-row-pin-1-row-pool
+  discovered: '2026-12-03'
+  watch_url: https://github.com/sgl-project/sglang/commit/5b7881c61f6b3c3d210029e21cd922a38ef15c7f
+  watch_family: mtp-spec-decode
+  watch_risk: high
+  goal: 'Evaluate patch-watch candidate [46/88] [sglang-miles] [Fix] true-on-policy:
+    Allocate the graph logits buffer in the logits dtype (#44517). Verify line-level
+    coverage, native-NVFP4 impact, portability, license and risk; classify KEEP or
+    HOLD-REWORK before any engine change.'
+  steps:
+  - Read docs/patch-watch/2026-12-03.md and the source https://github.com/sgl-project/sglang/commit/5b7881c61f6b3c3d210029e21cd922a38ef15c7f.
+  - Check line-level coverage against the current upstream/nightly and active family
+    branches.
+  - Run only static or isolated CPU checks; do not apply or benchmark blindly.
+  - Record KEEP or HOLD-REWORK per concept W2, with an explicit missing piece if neutral/negative.
+  accept:
+  - dated watch report contains source, family, native-NVFP4 impact and risk
+  - no engine branch, worktree or GPU state is changed
+  - verdict is KEEP or HOLD-REWORK and is not silently dropped
+  tests:
+  - L0
+  gpu: false
+  outputs:
+  - docs/patch-watch/2026-12-03.md
+- id: T121
+  title: 'Patch watch proposal: IngeniousIdiocy/pennyroyal-qwen38-flash-optimized:
+    Fastest SM120 inference stack for Qwen3.8-Flash-N'
+  phase: P9
+  status: todo
+  proposed: true
+  candidate_status: proposed
+  watch_key: repo:IngeniousIdiocy/pennyroyal-qwen38-flash-optimized
+  watch_source: W3 internet repository search
+  discovered: '2026-12-03'
+  watch_url: https://github.com/IngeniousIdiocy/pennyroyal-qwen38-flash-optimized
+  watch_family: other
+  watch_risk: med
+  goal: 'Evaluate patch-watch candidate IngeniousIdiocy/pennyroyal-qwen38-flash-optimized:
+    Fastest SM120 inference stack for Qwen3.8-Flash-Next (NVFP4) on a single NVIDIA
+    RTX PRO 6000 Blackwell (96 GB), built on Penny Royal v3.1.7. Verify line-level
+    coverage, native-NVFP4 impact, portability, license and risk; classify KEEP or
+    HOLD-REWORK before any engine change.'
+  steps:
+  - Read docs/patch-watch/2026-12-03.md and the source https://github.com/IngeniousIdiocy/pennyroyal-qwen38-flash-optimized.
+  - Check line-level coverage against the current upstream/nightly and active family
+    branches.
+  - Run only static or isolated CPU checks; do not apply or benchmark blindly.
+  - Record KEEP or HOLD-REWORK per concept W2, with an explicit missing piece if neutral/negative.
+  accept:
+  - dated watch report contains source, family, native-NVFP4 impact and risk
+  - no engine branch, worktree or GPU state is changed
+  - verdict is KEEP or HOLD-REWORK and is not silently dropped
+  tests:
+  - L0
+  gpu: false
+  outputs:
+  - docs/patch-watch/2026-12-03.md
+_infra_state:
+  paused: false
+  failures: 0
+  started_at: null
+  last_at: '2026-12-03T12:31:03Z'

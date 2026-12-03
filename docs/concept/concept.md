@@ -47,6 +47,11 @@ agent role (explorer, architect, implementer), checkpoint and workload.
 **Scaling measurement:** always measure up to the upper limit to learn whether and how we scale - run with
 `--max-running-requests 12` and CUDA graphs for decode batch sizes 1..12 (`--cuda-graph-bs-decode 1 ... 12`).
 The production sweet spot (likely C4-C8) is chosen afterwards from the curve.
+**No artificial bottlenecks while developing (owner 2026-12-03):** every benchmark/comparison during patch
+and kernel work runs with the `dev-bench` profile - max-running 12, decode graphs 1..12, generous Mamba
+slots (no slot admission limit at C12), KV sized for the benchmark prompts (no eviction/retraction, no
+queueing from KV pressure). A run that shows slot waits, retractions or KV evictions is invalid for
+comparison. The resource-balanced `prod` profile (KV >= 1.2 M, HiCache) is tuned later.
 
 | Id | Metric | Last known | Wish |
 |---|---|---|---|

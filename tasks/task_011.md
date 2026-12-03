@@ -1,4 +1,4 @@
-# T011 - VRAM budget on FP4-Local - reach >= 1.2 M KV with 48 Mamba slots
+# T011 - Launch profiles - dev-bench (no bottlenecks at C12) first, prod (KV >= 1.2 M) later
 
 | Field | Value |
 |---|---|
@@ -12,7 +12,7 @@
 | Tests | L2 |
 
 ## Goal
-Explain every GB of the 77.1 GB loaded weights vs 68 GiB on disk and reach >= 1.2 M NVFP4 KV tokens with 48 Mamba slots. Review 2026-12-03 (docs/concept/reviews/*): 48 slots admit ~9 requests under the slot policy; size Mamba slots for the target concurrency (C8, later C12 with --max-running-requests 12) instead of assuming 48; KV ~972K tokens (~8 GB) is smaller than the Mamba arena (10.4 GiB).
+Owner rule 2026-12-03: measure without artificial bottlenecks. Deliver bench/profiles/dev-bench.env for container/run.sh: max-running 12, decode graphs 1..12, Mamba slots so that 12 requests are admitted without slot waits (find the slot policy - about 5 slots per request with mamba-radix extra_buffer - and whether a cheaper strategy is fine for benchmarks), KV large enough for BetterBench prompts at C12 with zero evictions/retractions; verify with a C12 run (server log - no retract, no slot wait, no queue). Then explain the VRAM budget (weights vs Mamba vs KV vs graphs) and draft bench/profiles/prod.env (KV >= 1.2 M) as a later step.
 
 ## Prerequisites
 - none
@@ -24,8 +24,9 @@ Explain every GB of the 77.1 GB loaded weights vs 68 GiB on disk and reach >= 1.
 4. Write bench/VRAM-BUDGET-FP4LOCAL.md with a table (item, GB, removable?, how).
 
 ## Acceptance
-- budget table complete
-- a config with >= 1.2 M KV and 48 slots or a written gap analysis
+- C12 run with 12 concurrent running requests, zero retractions/evictions/slot waits in the log
+- dev-bench.env committed
+- VRAM budget table
 
 ## Outputs
 - none
