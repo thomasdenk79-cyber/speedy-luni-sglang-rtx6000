@@ -141,13 +141,13 @@ P9 continuous patch watch.
 | Role | Model | Use |
 |---|---|---|
 | Executor (default) | `github-copilot/mai-code-2-flash`, max reasoning | ports, debugging, builds, tests, research, ticket expansion |
-| Second opinion / reviewer | Sonnet, Terra or Sol (cheapest available) | independent review of non-trivial tickets; one per ticket where marked |
+| Second opinion / reviewer | `mai-code-2` (qualified 2026-12-03, ~50 % cheaper); fallback Terra, Sol | independent review of non-trivial tickets; one per ticket where marked |
 | Judge, concept, RC review | Opus 5.5 | concept, plan, family gates with disputes, every RC, escalation level 1 |
 | Cross-judge / architect | Astra 6.2 and Fable 5.2, alternating | major release (RC2), architecture disputes, escalation level 2 when Opus is stuck |
 
 Exact model IDs (OpenCode, `provider/model#variant`): executor `github-copilot/mai-code-2-flash`
-(variant max reasoning); cheap reviewers `github-copilot/claude-sonnet-5.5`, `github-copilot/gpt-6.1-terra`,
-`github-copilot/gpt-6.2-sol`; judge `github-copilot/claude-opus-5.5`; cross-judges
+(variant max reasoning); cheap reviewer `github-copilot/mai-code-2` (fallback `github-copilot/gpt-6.1-terra`,
+`github-copilot/gpt-6.2-sol`); judge `github-copilot/claude-opus-5.5`; cross-judges
 `github-copilot/gpt-6.2-astra`, `github-copilot/claude-fable-5.2`. Catalog: `tasks/models.yaml`.
 
 Escalation: executor stuck after 3 genuinely different attempts -> reviewer model tries once with the

@@ -3,10 +3,11 @@ roles:
   executor:
     model: github-copilot/mai-code-2-flash
     variant: max
+  # qualified 2026-12-03 on the T020 audit review (verified code refs, recomputed sizes, found real errors)
   cheap:
-    model: github-copilot/claude-sonnet-5.5
+    model: github-copilot/mai-code-2
     variants:
-      - github-copilot/claude-sonnet-5.5
+      - github-copilot/mai-code-2
       - github-copilot/gpt-6.1-terra
       - github-copilot/gpt-6.2-sol
   opus:
