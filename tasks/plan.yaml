@@ -67,7 +67,29 @@ tasks:
   steps:
     - Read the evaluation report (judge session, 2026-12-03) and implement only what the decision says.
   accept: [decision in docs/concept/concept.md section 9]
-  status: work
+  status: done
+
+- id: T006
+  title: Thin ticket dispatcher tools/dispatch.py (opencode run per ticket)
+  phase: P0
+  req: [R13, R12, W6]
+  reviewer: cheap
+  depends: [T005]
+  goal: A small, restart-safe dispatcher that runs ready tickets from tasks/plan.yaml with the exact model per ticket, enforces dependencies, the GPU lock, parallelism limits, the reviewer step and the escalation chain, and records state back into plan.yaml.
+  steps:
+    - Read the evaluation summary in docs/concept/concept.md section 9 and reuse ideas from luni-ai-operator origin/dev (read via git show; do not run its daemon) - bin/task_queue.py (blocked-by ordering), bin/task_review.py (review settle), scripts/repo_index.sh (private index), scripts/pushguard-hook.
+    - Create tasks/models.yaml mapping roles to exact ids (concept section 8) and the variant for max reasoning (find the variant names with `~/.opencode/bin/opencode models --verbose` or the docs).
+    - Implement tools/dispatch.py - commands `status`, `next`, `run <id>`, `loop --max-parallel N` (default 2 CPU + 1 GPU). A ticket is ready when status todo, all depends done. GPU tickets take `flock /srv/llm-cache/speedy/gpu.lock`. Runs `opencode run --model <id> --format json "<prompt>"` where the prompt is the rendered task_NNN.md plus the report path; working dir = notes repo. Writes logs to tasks/logs/<id>-<n>.jsonl, sets status work/done/blocked, re-renders tickets.
+    - Escalation - when the report says BLOCKED, re-dispatch with the next model in the chain (executor -> cheap reviewer -> opus -> astra/fable alternating), max one step per run; never mark tickets dropped.
+    - Reviewer - when reviewer != none, after DONE start the reviewer model on the same ticket with a review prompt; result to tasks/reports/<id>.review.md.
+    - Tests - unit tests with a fake opencode binary (tests/test_dispatch.py) for ready-selection, dependency blocking, GPU serialization and escalation order.
+    - Document usage in tasks/README.md. Do not start the loop on real tickets; the judge does that.
+  accept:
+    - "tests pass"
+    - "status and next work on the real plan"
+    - "run T004 --dry-run prints the exact opencode command"
+  tests: [L0, L1]
+  outputs: [tools/dispatch.py, tasks/models.yaml, tests/test_dispatch.py]
 
 # ---------------- P1 T1 donor reference on P16 ----------------
 - id: T010

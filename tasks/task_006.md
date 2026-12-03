@@ -1,0 +1,48 @@
+# T006 - Thin ticket dispatcher tools/dispatch.py (opencode run per ticket)
+
+| Field | Value |
+|---|---|
+| Phase | P0 |
+| Status | todo |
+| Model | github-copilot/mai-code-2-flash (reasoning: max) |
+| Reviewer | cheap |
+| Depends | T005 |
+| GPU | no |
+| Serves | R13, R12, W6 |
+| Tests | L0, L1 |
+
+## Goal
+A small, restart-safe dispatcher that runs ready tickets from tasks/plan.yaml with the exact model per ticket, enforces dependencies, the GPU lock, parallelism limits, the reviewer step and the escalation chain, and records state back into plan.yaml.
+
+## Prerequisites
+- none
+
+## Steps
+1. Read the evaluation summary in docs/concept/concept.md section 9 and reuse ideas from luni-ai-operator origin/dev (read via git show; do not run its daemon) - bin/task_queue.py (blocked-by ordering), bin/task_review.py (review settle), scripts/repo_index.sh (private index), scripts/pushguard-hook.
+2. Create tasks/models.yaml mapping roles to exact ids (concept section 8) and the variant for max reasoning (find the variant names with `~/.opencode/bin/opencode models --verbose` or the docs).
+3. Implement tools/dispatch.py - commands `status`, `next`, `run <id>`, `loop --max-parallel N` (default 2 CPU + 1 GPU). A ticket is ready when status todo, all depends done. GPU tickets take `flock /srv/llm-cache/speedy/gpu.lock`. Runs `opencode run --model <id> --format json "<prompt>"` where the prompt is the rendered task_NNN.md plus the report path; working dir = notes repo. Writes logs to tasks/logs/<id>-<n>.jsonl, sets status work/done/blocked, re-renders tickets.
+4. Escalation - when the report says BLOCKED, re-dispatch with the next model in the chain (executor -> cheap reviewer -> opus -> astra/fable alternating), max one step per run; never mark tickets dropped.
+5. Reviewer - when reviewer != none, after DONE start the reviewer model on the same ticket with a review prompt; result to tasks/reports/<id>.review.md.
+6. Tests - unit tests with a fake opencode binary (tests/test_dispatch.py) for ready-selection, dependency blocking, GPU serialization and escalation order.
+7. Document usage in tasks/README.md. Do not start the loop on real tickets; the judge does that.
+
+## Acceptance
+- tests pass
+- status and next work on the real plan
+- run T004 --dry-run prints the exact opencode command
+
+## Outputs
+- tools/dispatch.py
+- tasks/models.yaml
+- tests/test_dispatch.py
+
+## Escalation
+3 genuinely different attempts -> reviewer (cheap) -> opus -> astra/fable (alternating); never drop (W2)
+
+## Common rules
+- Read first: `/srv/luni-repos/luni-base/AGENTS.md`, `docs/concept/concept.md` (sections 1, 3, 7, 8).
+- Commit identity: `-c user.name="Thomas Denk" -c user.email="thomas.denk@siemens.com"`,
+  trailer `Co-authored-by: <your model>`. Push the same day. No `git add -A`, no force push.
+- GPU only under `flock /srv/llm-cache/speedy/gpu.lock`; stop `speedy-8001` before taking the lock.
+- Never edit `~/orapg-lab-backup/**`. Secrets from `~/.config/workstation-setup/credentials.env`, never printed.
+- Report to `tasks/reports/task_006.md` (format in `tasks/README.md`).

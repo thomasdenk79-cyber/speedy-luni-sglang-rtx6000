@@ -145,10 +145,17 @@ P9 continuous patch watch.
 | Judge, concept, RC review | Opus 5.5 | concept, plan, family gates with disputes, every RC, escalation level 1 |
 | Cross-judge / architect | Astra 6.2 and Fable 5.2, alternating | major release (RC2), architecture disputes, escalation level 2 when Opus is stuck |
 
+Exact model IDs (OpenCode, `provider/model#variant`): executor `github-copilot/mai-code-2-flash`
+(variant max reasoning); cheap reviewers `github-copilot/claude-sonnet-5.5`, `github-copilot/gpt-6.1-terra`,
+`github-copilot/gpt-6.2-sol`; judge `github-copilot/claude-opus-5.5`; cross-judges
+`github-copilot/gpt-6.2-astra`, `github-copilot/claude-fable-5.2`. Catalog: `tasks/models.yaml`.
+
 Escalation: executor stuck after 3 genuinely different attempts -> reviewer model tries once with the
 executor's notes -> Opus -> Astra/Fable (alternating). Flagships only as much as needed (R12).
 
-## 9. Open decisions
-- Operator revival on P16 (ticket T005) vs. subagent dispatch.
+## 9. Decisions and open points
+- **Orchestrator (decided 2026-12-03, T005):** option (b) - reuse selected `luni-ai-operator` pieces
+  (ticket lifecycle ideas, `blocked-by`, review/judge chain, private repo index, pushguard) with a thin P16
+  dispatcher `tools/dispatch.py` calling `opencode run --model <id>`; the old t15 daemon stays parked.
 - Delete `nvidia/Qwen3.8-Flash-Next-NVFP4` (124 GB) after T1 runs on FP4-Local.
 - Torch version for T2 (2.13 cu130 vs newest cu13x) decided in T030 by what FlashInfer/sgl-kernel nightly need.
