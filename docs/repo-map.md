@@ -38,3 +38,13 @@ One engine repo, one notes repo. Everything else is archive. Check with
 | `speedy-evidence-2026-11-27` (11 GB) | 27.11.-01.12. campaign evidence (A16d..A25, Q15-Q23) |
 | `BetterBench` | bench tool, pin `d00ad5e` |
 | `vllm-official` | upstream mirror |
+
+## Active worktrees (T004, 2026-12-03)
+
+| Worktree | Branch | Repo | Status |
+|---|---|---|---|
+| `/srv/community-repos/speedy-wt/A0` | `feat/A0-h4-trims` | `speedy-sglang` | pushed |
+| `/srv/community-repos/speedy-wt/A05` | `feat/A0.5-fp4local` | `speedy-sglang` | pushed |
+| `/srv/community-repos/speedy-wt/next` | `speedy/next` | `speedy-sglang` | pushed |
+| `/srv/community-repos/speedy-wt/recipe-E` | `wip/p16/E` | this repo | active, dirty (kept) |
+| `/srv/community-repos/speedy-wt/recipe-T006b` | `wip/p16/T006b` | this repo | active, dirty (kept) |
