@@ -198,6 +198,21 @@ class DispatchTests(unittest.TestCase):
             finally:
                 dispatch.ROOT = old_root
 
+    def test_wrong_ticket_status_only_review_is_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            old_root = dispatch.ROOT
+            dispatch.ROOT = td
+            try:
+                review = td / "tasks" / "reports" / "task_099.review.md"
+                review.parent.mkdir(parents=True)
+                review.write_text("TASK: T098\nSTATUS: APPROVED\n", encoding="utf-8")
+                self.assertEqual(dispatch.valid_reviewer_status("T099"), "none")
+                review.write_text("STATUS: APPROVED\n", encoding="utf-8")
+                self.assertEqual(dispatch.valid_reviewer_status("T099"), "approved")
+            finally:
+                dispatch.ROOT = old_root
+
     def test_malformed_status_suffixes_are_rejected(self):
         with tempfile.TemporaryDirectory() as td:
             td = Path(td)

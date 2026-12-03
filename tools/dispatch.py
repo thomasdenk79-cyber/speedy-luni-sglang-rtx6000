@@ -408,6 +408,11 @@ def valid_reviewer_status(ticket_id: str) -> str:
                 return "none"
             return review_match.group(2).lower()
 
+    for line in text.splitlines():
+        task_match = re.fullmatch(r"TASK:[ \t]*(\S+)[ \t]*", line)
+        if task_match and task_match.group(1).upper() != ticket_id.upper():
+            return "none"
+
     status_match = None
     for line in text.splitlines():
         match = re.fullmatch(r"STATUS:[ \t]*(APPROVED(?:[ \t]+\([^\r\n]*\))?|BLOCKED|PASS|FAIL)[ \t]*", line)
