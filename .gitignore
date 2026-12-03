@@ -1,2 +1,5 @@
 # agent run artifacts — audit ledger (log/push-gate.jsonl) and scratch
 log/
+bench/__pycache__/
+tools/__pycache__/
+tasks/.plan.lock
