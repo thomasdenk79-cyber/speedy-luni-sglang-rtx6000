@@ -1,6 +1,6 @@
-TASK: T008  STATUS: DONE
-COMMITS: speedy-luni-sglang-rtx6000 tkt/T008 b86c44e tools/dispatch.py tests/test_dispatch.py tasks/README.md tasks/reports/task_008.md tasks/reports/task_008.review.md
+TASK: T008  STATUS: HOLD-REWORK
+COMMITS: speedy-luni-sglang-rtx6000 tkt/T008 b86c44e 0701447 tools/dispatch.py tests/test_dispatch.py tasks/README.md tasks/reports/task_008.md tasks/reports/task_008.review.md
 EVIDENCE: tools/dispatch.py; tests/test_dispatch.py; tasks/README.md
 CHECKS: python3 -m unittest -v tests.test_dispatch -> 32 tests passed; python3 -m unittest discover -s tests -v -> 46 tests passed; python3 -m py_compile tools/dispatch.py tests/test_dispatch.py -> passed; git diff --check -> passed; python3 tools/dispatch.py run T008 --dry-run -> worktree path /srv/community-repos/speedy-wt/tkt-T008 shown; staged-deletion, merge-conflict, worktree reuse, and missing-worktree tests -> passed
 NUMBERS: 32 dispatcher tests; 46 full discovered tests; no benchmark or GPU work; dry-run worktree path verified
-OPEN / HYPOTHESIS: none. Ticket execution and review use /srv/community-repos/speedy-wt/tkt-<ID>; status writes stay in the main checkout through its locked helper; DONE merges tkt/<ID> no-ff, handles merge/conflict and worktree cleanup, and excludes foreign staged deletions from ticket commits.
+OPEN / HYPOTHESIS: HOLD-REWORK — main now contains peer changes to tools/dispatch.py after the ticket branch diverged, and merge-tree reports a content conflict in tools/dispatch.py. The ticket branch remains at b86c44e/0701447 for rework; missing/unrelated staged changes in the shared main checkout must remain untouched. Reapply or reconcile the T008 dispatcher changes with the newer main implementation, rerun tests, then merge again.
