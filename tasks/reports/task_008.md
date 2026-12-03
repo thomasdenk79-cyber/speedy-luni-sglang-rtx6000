@@ -1,0 +1,6 @@
+TASK: T008  STATUS: HOLD-REWORK
+COMMITS: speedy-luni-sglang-rtx6000 tkt/T008 b86c44e 0701447 9120759 tools/dispatch.py tests/test_dispatch.py tasks/README.md tasks/reports/task_008.md tasks/reports/task_008.review.md
+EVIDENCE: /srv/community-repos/speedy-wt/tkt-T008/tools/dispatch.py; /srv/community-repos/speedy-wt/tkt-T008/tests/test_dispatch.py; /srv/community-repos/speedy-wt/tkt-T008/tasks/README.md
+CHECKS: python3 -m unittest -v tests.test_dispatch -> 32 passed; python3 -m unittest discover -s tests -v -> 46 passed; python3 -m py_compile tools/dispatch.py tests/test_dispatch.py -> passed; git diff --check -> passed; python3 tools/dispatch.py run T008 --dry-run -> worktree path /srv/community-repos/speedy-wt/tkt-T008; merge-tree main refs/heads/tkt/T008 -> conflict in tools/dispatch.py
+NUMBERS: 32 dispatcher tests; 46 full discovered tests; no benchmark or GPU work; merge conflict found before shared-main merge
+OPEN / HYPOTHESIS: HOLD-REWORK — peer changes to tools/dispatch.py landed on main after this ticket branch diverged. Leave tkt/T008 at 9120759; reapply or reconcile the T008 implementation with newer main, rerun tests, and merge again. Foreign staged/unstaged peer changes in main were not altered.

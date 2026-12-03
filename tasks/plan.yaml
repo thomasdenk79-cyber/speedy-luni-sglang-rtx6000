@@ -260,7 +260,8 @@ tasks:
   - tools/dispatch.py
   - tests/test_dispatch.py
   - tasks/README.md
-  status: work
+  note: merge-conflict
+  status: hold-rework
 - id: T010
   title: Boot donor + FP4-Local (A0.5b)
   phase: P1
