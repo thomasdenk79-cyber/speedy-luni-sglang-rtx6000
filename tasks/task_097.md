@@ -20,7 +20,7 @@ Evaluate patch-watch candidate [Perf] [NVIDIA] muse-spark: Add a Hopper (H200) s
 
 ## Steps
 1. Read docs/patch-watch/2026-12-03.md and the source https://github.com/sgl-project/sglang/commit/90d13ce5d801b2625b979219d08453aa86a93eea.
-2. Check line-level coverage against the current upstream/nightly and active family branches.
+2. Check line-level coverage against live upstream/main e06da2ed96fc, upstream/alexnails/gemma4-mtp-chain-selection 46d9de0025a, and active family branches.
 3. Run only static or isolated CPU checks; do not apply or benchmark blindly.
 4. Record KEEP or HOLD-REWORK per concept W2, with an explicit missing piece if neutral/negative.
 
