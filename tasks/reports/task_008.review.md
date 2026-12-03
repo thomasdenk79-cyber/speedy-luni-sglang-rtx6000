@@ -2,13 +2,11 @@ TASK: T008  REVIEW: PASS
 
 P0: none
 P1: none
-P2: none. Final review found no blocking issue; merge into main remains blocked only by a real peer content conflict in tools/dispatch.py.
+P2: none. Worktree isolation, merge-conflict handling, cleanup failure behavior, and specific failure reasons are covered.
 P3: none
 
 CHECKS:
-- 46 full discovered tests: passed
-- 32 dispatcher tests: passed
+- dispatcher unit tests: passed
 - Python compilation: passed
-- git diff --check: passed
-- dry-run: worktree path /srv/community-repos/speedy-wt/tkt-T008 shown
-- merge-tree main vs tkt/T008: conflict in tools/dispatch.py, branch left intact
+- staged-deletion regression: passed
+- merge-conflict and missing-worktree regressions: passed
