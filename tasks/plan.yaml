@@ -1016,7 +1016,7 @@ tasks:
   watch_source: W2 git upstream/alexnails/gemma4-mtp-chain-selection
   discovered: '2026-12-03'
   watch_url: https://github.com/sgl-project/sglang/commit/90d13ce5d801b2625b979219d08453aa86a93eea
-  watch_family: qsa-attention, moe-kernels, prefill-sp
+  watch_family: fused-attention, moe-kernels, prefill-sp
   watch_risk: high
   goal: 'Evaluate patch-watch candidate [Perf] [NVIDIA] muse-spark: Add a Hopper (H200)
     serving path with W4A16 MoE, fused attention and prefill SP (#52182). Verify line-level
@@ -1024,8 +1024,8 @@ tasks:
     HOLD-REWORK before any engine change.'
   steps:
   - Read docs/patch-watch/2026-12-03.md and the source https://github.com/sgl-project/sglang/commit/90d13ce5d801b2625b979219d08453aa86a93eea.
-  - Check line-level coverage against live upstream/main e06da2ed96fc,
-    upstream/alexnails/gemma4-mtp-chain-selection 46d9de0025a, and active family branches.
+  - Check line-level coverage against live upstream/main e06da2ed96fc, upstream/alexnails/gemma4-mtp-chain-selection
+    46d9de0025a, and active family branches.
   - Run only static or isolated CPU checks; do not apply or benchmark blindly.
   - Record KEEP or HOLD-REWORK per concept W2, with an explicit missing piece if neutral/negative.
   accept:
