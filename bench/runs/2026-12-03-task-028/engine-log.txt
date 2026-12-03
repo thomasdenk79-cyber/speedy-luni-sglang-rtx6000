@@ -1,0 +1,3 @@
+316d3a7db1bb5ef4686eda367809c86d6707dac2 qwen4_exp: pin PLE host table with a real CUDA device when the NVFP4 table is on meta
+611b671feb3afbae863196c13f6bfd7f0e0e6f27 fix: initialize donor PLE host staging state
+66a35b72d6b3a9a196dd4e9c64df91acc173f4f9 server_args: allow --language-model-only for Qwen4ExpForConditionalGeneration

@@ -1,0 +1,33 @@
+ M bench/ACCURACY.md
+ M container/README.md
+ M container/run.sh
+MM docs/concept/nvfp4-datapath-donor.md
+ M tasks/README.md
+ M tasks/plan.yaml
+D  tasks/reports/task_024.md
+ M tasks/reports/task_026.review.md
+ M tasks/task_028.md
+ M tasks/task_034.md
+ M tests/test_dispatch.py
+ M tools/acc-run.sh
+ M tools/acc_eval.py
+ M tools/dispatch.py
+?? __pycache__/
+?? bench/profiles/dev-bench.env
+?? bench/runs/2026-12-03-task-028/
+?? container/run-fast.sh
+?? docs/concept/rc5-postmortem.md
+?? tasks/logs/T026-1.jsonl
+?? tasks/logs/T028-1.jsonl
+?? tasks/logs/T029-1.jsonl
+?? tasks/logs/T034-1.jsonl
+?? tasks/logs/T034-2.jsonl
+?? tasks/logs/T034-3.jsonl
+?? tasks/logs/auto-push.jsonl
+?? tasks/logs/infra.jsonl
+?? tasks/reports/task_024.md
+?? tasks/reports/task_029.md
+?? tasks/reports/task_029.review.md
+?? tasks/reports/task_034.md
+?? tests/test_acc_harness.py
+?? tools/acc_compare.py
