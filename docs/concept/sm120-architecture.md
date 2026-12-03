@@ -34,8 +34,9 @@ Measure in ms per **committed** token (accept length divides the cost), plus exp
 - FP4 attention has structural obstacles (V block scales along the wrong axis for PV; FP8 P underflows
   without rescaling) - research only.
 - Graph buckets are chosen by hit rate vs memory; PDL only where the consumer has measurable independent work.
-- Mixed step: nightly already advances EAGLE/NEXTN decode tails as one-token extensions next to prefill;
-  validate that path (hybrid state recovery, tail latency) before designing simultaneous verify + prefill.
+- Mixed step: the donor force-disables mixed chunk for EAGLE/NEXTN (`speculative_hook.py`). Gate A must first
+  adapt the non-speculative one-token-tail path to spec-v2 and validate hybrid state/token ownership before
+  designing simultaneous verify + prefill; see [mixed-chunk.md](mixed-chunk.md).
 
 ## Contents
 1. Hardware facts
@@ -143,7 +144,7 @@ GPU (one CUDA graph per B, PDL between kernels):
 | CUDA graphs | decode, draft-extend, draft-decode, verify for B = 1..12; prefill graphs up to a token cap that fits memory | have (B 1..8) -> extend to 12 |
 | PDL | `griddepcontrol` between consecutive kernels inside graphs (HB PDL ports) | have partially -> audit all hot kernels |
 | Host overlap | scheduler prepares step N+1 during step N; results via pinned async D2H; no event sync in the loop (Q20: 4.69 ms/step sync, 15.7 ms host `run_batch`) | build (vLLM MRV2 ideas, upstream 616acaa) |
-| **Mixed chunked prefill + decode** | one forward = running decode requests + a prefill chunk under a token budget (vLLM default). SGLang `--enable-mixed-chunk` exists but is not supported for the hybrid model (GDN states, QSA, spec decode). Design: decode part graphed, prefill chunk eager in the same step; GDN/Mamba state per request slot; QSA indexer handles mixed lengths; spec decode verify rows coexist with prefill rows. Gain: no decode stalls during long prefills (smoother agents), better GPU fill at C4-C12 | **research -> build** (ticket T026) |
+| **Mixed chunked prefill + decode** | Gate A adapts SGLang's non-speculative one-token mixed-tail `EXTEND` path to EAGLE/NEXTN spec-v2 next to a bounded prefill chunk; the mixed step is eager and speculative decoding resumes on the next pure verify/decode step. Gate B tunes smaller, prefix-aware chunks plus `prefill_decode_interval`. A true simultaneous verify-row + prefill forward is deferred to Gate C because it needs per-row GDN rollback/commit, QSA verify metadata, sampling, and graph coverage. See [mixed-chunk.md](mixed-chunk.md) | **design complete -> Gate A implementation** (ticket T026) |
 | Streams | side streams for HC / PLE prefetch / HiCache I/O; join before dependent kernels | have (partly) |
 | Autotune / JIT | prebuilt per image; autotune cache replay; never compile with a loaded model | have |
 
