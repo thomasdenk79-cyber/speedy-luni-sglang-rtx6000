@@ -968,9 +968,9 @@ tasks:
   title: 'Patch watch proposal: [Fix] moe: Use Marlin for DeepSeek MXFP4 draft experts
     on SM90 and SM120 (#54518)'
   phase: P9
-  status: todo
+  status: done
   proposed: true
-  candidate_status: proposed
+  candidate_status: keep
   watch_key: git:312362eca609ac711cb22f3c064fcd84980be8a9
   watch_source: W2 git upstream/alexnails/gemma4-mtp-chain-selection
   discovered: '2026-12-03'
