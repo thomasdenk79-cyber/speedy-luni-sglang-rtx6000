@@ -39,7 +39,7 @@ python3 tools/dispatch.py run T004 --escalation-index 1
 python3 tools/dispatch.py loop --max-parallel 2
 ```
 
-`status` shows ticket states; `next` selects todo tickets whose dependencies are done. `run` can print an exact command with `--dry-run`; real runs write JSONL to `tasks/logs/<ID>-<n>.jsonl`, update `tasks/plan.yaml`, and re-render task markdown. GPU tickets are executed under `flock /srv/llm-cache/speedy/gpu.lock`.
+`status` shows ticket states; `next` selects todo tickets whose dependencies are done. `run` can print an exact command with `--dry-run`; real runs create or reuse `/srv/community-repos/speedy-wt/tkt-<ID>` on branch `tkt/<ID>`, write JSONL to the main checkout's `tasks/logs/<ID>-<n>.jsonl`, update `tasks/plan.yaml` in the main checkout through the locked helper, and re-render task markdown. GPU tickets are executed under `flock /srv/llm-cache/speedy/gpu.lock`.
 
 `loop --max-parallel N` continuously re-reads `plan.yaml`, refills CPU and GPU slots as tickets finish, and sleeps 60 seconds when nothing is ready. It keeps at most N CPU tickets and one GPU ticket running. Add `--once` for a bounded test run. Loop and `run` share the same reviewer, PARTIAL retry, and escalation behavior. Escalation advances through `tasks/models.yaml`; the automatic chain stops at the cheap reviewer, after which a ticket remains `blocked` for judge review.
 
@@ -51,7 +51,11 @@ Only a report written by the run with `STATUS: BLOCKED`, `STATUS: PARTIAL`, or `
 
 ### DONE auto-push
 
-After `STATUS: DONE` and an optional reviewer run, the dispatcher fetches `origin`, verifies that `main` is ahead and fast-forwardable, and pushes `main` with `LUNI_PUSH_GATE=1` and `LUNI_PUSH_REASON="dispatcher <ID> <UTC timestamp>"`. If `main` diverged, it runs `git pull --rebase origin main` once and retries the push once; it never force-pushes or retries rebase recursively.
+After `STATUS: DONE` and an optional reviewer PASS, the dispatcher fetches `origin` and merges the ticket branch `tkt/<ID>` into the main checkout with `--no-ff`. Ticket execution and review run only in `/srv/community-repos/speedy-wt/tkt-<ID>`; status and report paths in the main checkout are not used as ticket workspace. A merge conflict leaves the ticket branch intact and sets `status: hold-rework` with `note: merge-conflict`. If merge and review succeed, the dispatcher verifies that `main` is ahead and fast-forwardable, and pushes `main` with `LUNI_PUSH_GATE=1` and `LUNI_PUSH_REASON="dispatcher <ID> <UTC timestamp>"`. If `main` diverged, it runs `git pull --rebase origin main` once and retries the push once; it never force-pushes or retries rebase recursively. A clean ticket worktree is removed after merge.
+
+### Per-ticket worktrees
+
+Before each ticket run, `tools/dispatch.py` creates or reuses `/srv/community-repos/speedy-wt/tkt-<ID>` on branch `tkt/<ID>`. `opencode` starts in that directory, and the prompt forbids `tasks/plan.yaml` edits and `git add -A`. Status changes continue to use the main checkout's locked `tasks/.plan.lock` helper. The isolated branch prevents an existing foreign staged deletion or unstaged edit in `main` from entering the ticket commit.
 
 ## Report format (`tasks/reports/task_NNN.md`)
 ```

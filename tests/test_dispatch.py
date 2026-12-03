@@ -143,6 +143,318 @@ class DispatchTests(unittest.TestCase):
         self.assertEqual(gpu[:3], ["flock", "-o", dispatch.GPU_LOCK])
         self.assertEqual(cpu[0], "opencode")
 
+    def test_dry_run_command_includes_ticket_worktree_and_no_shared_root(self):
+        old_root = dispatch.WORKTREES_ROOT
+        with tempfile.TemporaryDirectory() as td:
+            dispatch.WORKTREES_ROOT = Path(td)
+            try:
+                command = dispatch.build_command(
+                    {"id": "T099", "gpu": False}, "model", dry_run=True)
+            finally:
+                dispatch.WORKTREES_ROOT = old_root
+        rendered = " ".join(command)
+        self.assertIn("/tkt-T099", rendered)
+        self.assertIn("Do not edit tasks/plan.yaml", rendered)
+        self.assertNotIn("Working directory: " + str(dispatch.ROOT), rendered)
+
+    def test_ticket_worktree_created_and_reused_in_temp_repo(self):
+        def git(cwd, *args):
+            return subprocess.run(["git", *args], cwd=cwd,
+                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                  text=True, check=False)
+
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            repo = td / "repo"
+            worktrees = td / "worktrees"
+            repo.mkdir()
+            git(repo, "init", "-q", "-b", "main")
+            git(repo, "config", "user.name", "Thomas Denk")
+            git(repo, "config", "user.email", "thomas.denk@siemens.com")
+            (repo / "notes.txt").write_text("base\n")
+            git(repo, "add", "--", "notes.txt")
+            git(repo, "commit", "-q", "-m", "base")
+            git(repo, "remote", "add", "origin", str(td / "origin.git"))
+
+            bare = td / "origin.git"
+            subprocess.run(["git", "init", "--bare", "-q", str(bare)], check=True)
+            git(repo, "push", "-q", "-u", "origin", "main")
+
+            old_root, old_worktrees = dispatch.ROOT, dispatch.WORKTREES_ROOT
+            dispatch.ROOT = repo
+            dispatch.WORKTREES_ROOT = worktrees
+            try:
+                first = dispatch.ensure_ticket_worktree({"id": "T099"}, repo=repo)
+                second = dispatch.ensure_ticket_worktree({"id": "T099"}, repo=repo)
+                branch = git(worktrees / "tkt-T099", "symbolic-ref", "--short", "HEAD")
+                self.assertTrue(first["created"])
+                self.assertFalse(second["created"])
+                self.assertEqual(branch.stdout.strip(), "tkt/T099")
+            finally:
+                dispatch.ROOT, dispatch.WORKTREES_ROOT = old_root, old_worktrees
+
+    def test_foreign_staged_deletion_is_not_in_ticket_commit(self):
+        def git(cwd, *args):
+            run_env = dict(os.environ)
+            run_env.pop("GIT_INDEX_FILE", None)
+            return subprocess.run(["git", *args], cwd=cwd, env=run_env,
+                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                  text=True, check=False)
+
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            main = td / "main"
+            main.mkdir()
+            git(main, "init", "-q", "-b", "main")
+            git(main, "config", "user.name", "Thomas Denk")
+            git(main, "config", "user.email", "thomas.denk@siemens.com")
+            (main / "foreign.txt").write_text("foreign\n")
+            git(main, "add", "--", "foreign.txt")
+            git(main, "commit", "-q", "-m", "base")
+
+            git(main, "worktree", "add", "-q", "-b", "tkt/T099", str(td / "wt-T099"), "main")
+            wt = td / "wt-T099"
+            (wt / "ticket.txt").write_text("ticket\n")
+            git(wt, "add", "--", "ticket.txt")
+            git(wt, "-c", "user.name=Thomas Denk", "-c", "user.email=thomas.denk@siemens.com",
+                "commit", "-q", "-m", "T099 ticket")
+
+            (main / "foreign.txt").unlink()
+            git(main, "add", "--", "foreign.txt")
+            staged = git(main, "diff", "--cached", "--name-status")
+            self.assertIn("D\tforeign.txt", staged.stdout)
+
+            merge_tree = git(main, "merge-tree", "--write-tree", "main", "tkt/T099")
+            self.assertEqual(merge_tree.returncode, 0)
+            result_tree = merge_tree.stdout.splitlines()[0].strip()
+            commit = git(main, "-c", "user.name=Thomas Denk",
+                         "-c", "user.email=thomas.denk@siemens.com",
+                         "commit-tree", result_tree,
+                         "-p", git(main, "rev-parse", "main").stdout.strip(),
+                         "-p", git(main, "rev-parse", "tkt/T099").stdout.strip())
+            self.assertEqual(commit.returncode, 0)
+            ticket_delta = git(main, "diff-tree", "--no-commit-id", "--name-status", "-r",
+                               git(main, "rev-parse", "tkt/T099").stdout.strip(),
+                               commit.stdout.strip())
+            self.assertNotIn("foreign.txt", ticket_delta.stdout)
+
+    def test_foreign_staged_deletion_survives_done_merge_without_ticket_delta(self):
+        def git(cwd, *args):
+            run_env = dict(os.environ)
+            run_env.pop("GIT_INDEX_FILE", None)
+            return subprocess.run(["git", *args], cwd=cwd, env=run_env,
+                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                  text=True, check=False)
+
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            repo = td / "repo"
+            worktrees = td / "worktrees"
+            repo.mkdir()
+            git(repo, "init", "-q", "-b", "main")
+            git(repo, "config", "user.name", "Thomas Denk")
+            git(repo, "config", "user.email", "thomas.denk@siemens.com")
+            (repo / "foreign.txt").write_text("foreign\n")
+            git(repo, "add", "--", "foreign.txt")
+            git(repo, "commit", "-q", "-m", "base")
+
+            bare = td / "origin.git"
+            subprocess.run(["git", "init", "--bare", "-q", str(bare)], check=True)
+            git(repo, "remote", "add", "origin", str(bare))
+            git(repo, "push", "-q", "-u", "origin", "main")
+
+            worktrees.mkdir()
+            git(repo, "worktree", "add", "-q", "-b", "tkt/T099", str(worktrees / "tkt-T099"), "main")
+            wt = worktrees / "tkt-T099"
+            (wt / "ticket.txt").write_text("ticket\n")
+            git(wt, "add", "--", "ticket.txt")
+            git(wt, "-c", "user.name=Thomas Denk", "-c", "user.email=thomas.denk@siemens.com",
+                "commit", "-q", "-m", "T099 ticket")
+
+            (repo / "foreign.txt").unlink()
+            git(repo, "add", "--", "foreign.txt")
+
+            tasks_dir = repo / "tasks"
+            tasks_dir.mkdir()
+            plan_path = tasks_dir / "plan.yaml"
+            plan_path.write_text(yaml.safe_dump({"tasks": [{
+                "id": "T099", "status": "done", "depends": [], "reviewer": "none"
+            }]} , sort_keys=False), encoding="utf-8")
+
+            old_root = dispatch.ROOT
+            old_plan = dispatch.PLAN
+            old_lock = dispatch.PLAN_LOCK
+            old_worktrees = dispatch.WORKTREES_ROOT
+            dispatch.ROOT = repo
+            dispatch.PLAN = plan_path
+            dispatch.PLAN_LOCK = tasks_dir / ".plan.lock"
+            dispatch.WORKTREES_ROOT = worktrees
+            try:
+                result = dispatch.merge_ticket_done({"id": "T099"})
+            finally:
+                dispatch.ROOT = old_root
+                dispatch.PLAN = old_plan
+                dispatch.PLAN_LOCK = old_lock
+                dispatch.WORKTREES_ROOT = old_worktrees
+
+            self.assertTrue(result["merged"])
+            self.assertFalse((worktrees / "tkt-T099").exists())
+            branch = git(repo, "show-ref", "--verify", "refs/heads/tkt/T099")
+            self.assertEqual(branch.returncode, 0)
+            staged = git(repo, "diff", "--cached", "--name-status")
+            self.assertIn("D\tforeign.txt", staged.stdout)
+            head_delta = git(repo, "diff", "--name-status", "HEAD^1", "HEAD")
+            self.assertIn("A\tticket.txt", head_delta.stdout)
+            self.assertNotIn("foreign.txt", head_delta.stdout)
+
+    def test_merge_conflict_marks_ticket_hold_rework_with_note(self):
+        def git(cwd, *args):
+            run_env = dict(os.environ)
+            run_env.pop("GIT_INDEX_FILE", None)
+            return subprocess.run(["git", *args], cwd=cwd, env=run_env,
+                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                  text=True, check=False)
+
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            repo = td / "repo"
+            worktrees = td / "worktrees"
+            repo.mkdir()
+            git(repo, "init", "-q", "-b", "main")
+            git(repo, "config", "user.name", "Thomas Denk")
+            git(repo, "config", "user.email", "thomas.denk@siemens.com")
+            (repo / "same.txt").write_text("base\n")
+            git(repo, "add", "--", "same.txt")
+            git(repo, "commit", "-q", "-m", "base")
+            worktrees.mkdir()
+            git(repo, "worktree", "add", "-q", "-b", "tkt/T099", str(worktrees / "tkt-T099"), "main")
+            wt = worktrees / "tkt-T099"
+            (repo / "same.txt").write_text("main\n")
+            git(repo, "add", "--", "same.txt")
+            git(repo, "commit", "-q", "-m", "main change")
+            (wt / "same.txt").write_text("ticket\n")
+            git(wt, "add", "--", "same.txt")
+            git(wt, "-c", "user.name=Thomas Denk", "-c", "user.email=thomas.denk@siemens.com",
+                "commit", "-q", "-m", "ticket change")
+
+            tasks_dir = repo / "tasks"
+            tasks_dir.mkdir()
+            plan_path = tasks_dir / "plan.yaml"
+            plan_path.write_text(yaml.safe_dump({"tasks": [{
+                "id": "T099", "status": "done", "depends": [], "reviewer": "none"
+            }]} , sort_keys=False), encoding="utf-8")
+
+            old_root = dispatch.ROOT
+            old_plan = dispatch.PLAN
+            old_lock = dispatch.PLAN_LOCK
+            old_worktrees = dispatch.WORKTREES_ROOT
+            dispatch.ROOT = repo
+            dispatch.PLAN = plan_path
+            dispatch.PLAN_LOCK = tasks_dir / ".plan.lock"
+            dispatch.WORKTREES_ROOT = worktrees
+            try:
+                result = dispatch.merge_ticket_done({"id": "T099"})
+            finally:
+                dispatch.ROOT = old_root
+                dispatch.PLAN = old_plan
+                dispatch.PLAN_LOCK = old_lock
+                dispatch.WORKTREES_ROOT = old_worktrees
+
+            self.assertFalse(result["merged"])
+            self.assertEqual(result["reason"], "merge-conflict")
+            plan = yaml.safe_load(plan_path.read_text())
+            ticket = next(item for item in plan["tasks"] if item["id"] == "T099")
+            self.assertEqual(ticket["status"], "hold-rework")
+            self.assertEqual(ticket["note"], "merge-conflict")
+            branch = git(repo, "show-ref", "--verify", "refs/heads/tkt/T099")
+            self.assertEqual(branch.returncode, 0)
+            self.assertTrue((worktrees / "tkt-T099").exists())
+
+    def test_missing_worktree_is_hold_rework_not_merged(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            repo = td / "repo"
+            worktrees = td / "worktrees"
+            repo.mkdir()
+
+            subprocess.run(["git", "init", "-q", "-b", "main", str(repo)], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.name", "Thomas Denk"], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.email", "thomas.denk@siemens.com"], check=True)
+            (repo / "base.txt").write_text("base\n")
+            subprocess.run(["git", "-C", str(repo), "add", "--", "base.txt"], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-q", "-m", "base"], check=True)
+
+            tasks_dir = repo / "tasks"
+            tasks_dir.mkdir()
+            plan_path = tasks_dir / "plan.yaml"
+            plan_path.write_text(yaml.safe_dump({"tasks": [{
+                "id": "T099", "status": "done", "depends": [], "reviewer": "none"
+            }]} , sort_keys=False), encoding="utf-8")
+
+            old_root = dispatch.ROOT
+            old_plan = dispatch.PLAN
+            old_lock = dispatch.PLAN_LOCK
+            old_worktrees = dispatch.WORKTREES_ROOT
+            dispatch.ROOT = repo
+            dispatch.PLAN = plan_path
+            dispatch.PLAN_LOCK = tasks_dir / ".plan.lock"
+            dispatch.WORKTREES_ROOT = worktrees
+            try:
+                result = dispatch.merge_ticket_done({"id": "T099"})
+            finally:
+                dispatch.ROOT = old_root
+                dispatch.PLAN = old_plan
+                dispatch.PLAN_LOCK = old_lock
+                dispatch.WORKTREES_ROOT = old_worktrees
+
+            self.assertFalse(result["merged"])
+            self.assertEqual(result["reason"], "worktree-missing")
+            plan = yaml.safe_load(plan_path.read_text())
+            ticket = next(item for item in plan["tasks"] if item["id"] == "T099")
+            self.assertEqual(ticket["status"], "hold-rework")
+            self.assertEqual(ticket["note"], "worktree-missing")
+
+    def test_finish_done_preserves_specific_merge_reason(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            plan_path = td / "plan.yaml"
+            plan_path.write_text(yaml.safe_dump({"tasks": [{
+                "id": "T099", "status": "work", "depends": [], "reviewer": "none"
+            }]} , sort_keys=False), encoding="utf-8")
+
+            old_plan, old_lock = dispatch.PLAN, dispatch.PLAN_LOCK
+            dispatch.PLAN = plan_path
+            dispatch.PLAN_LOCK = td / ".plan.lock"
+
+            old_reviewer = dispatch.run_reviewer
+            old_render = dispatch.render
+            old_merge = dispatch.merge_ticket_done
+            old_push = dispatch.git_push_done_ticket
+            dispatch.run_reviewer = lambda _ticket: {
+                "reviewed": True, "returncode": 0, "status": "none",
+                "written": True, "infra": False
+            }
+            dispatch.render = lambda: None
+            dispatch.merge_ticket_done = lambda _ticket: {
+                "ticket": "T099", "merged": False,
+                "reason": "merge-commit-failed", "error": "simulated"
+            }
+            dispatch.git_push_done_ticket = lambda _ticket_id: self.fail("merge failure must not push")
+            try:
+                result = dispatch.finish_done({"id": "T099", "gpu": False, "reviewer": "none"})
+            finally:
+                dispatch.PLAN, dispatch.PLAN_LOCK = old_plan, old_lock
+                dispatch.run_reviewer = old_reviewer
+                dispatch.render = old_render
+                dispatch.merge_ticket_done = old_merge
+                dispatch.git_push_done_ticket = old_push
+
+            self.assertEqual(result, "hold-rework")
+            plan = yaml.safe_load(plan_path.read_text())
+            ticket = next(item for item in plan["tasks"] if item["id"] == "T099")
+            self.assertEqual(ticket["status"], "hold-rework")
+            self.assertEqual(ticket["note"], "merge-commit-failed")
+
     def test_missing_or_unchanged_report_is_not_task_failure(self):
         with tempfile.TemporaryDirectory() as td:
             td = Path(td)
