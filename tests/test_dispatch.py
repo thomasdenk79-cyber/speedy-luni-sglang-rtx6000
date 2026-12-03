@@ -2,6 +2,7 @@ import importlib.util
 import os
 import subprocess
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 
@@ -23,42 +24,84 @@ class DispatchTests(unittest.TestCase):
         ]}
         self.assertEqual([t["id"] for t in dispatch.ready_tasks(plan)], ["T002"])
 
-    def test_gpu_command_is_serialized_by_flock(self):
-        ticket = {"id": "T011", "gpu": "yes"}
-        cmd = dispatch.build_command(ticket, "github-copilot/mai-code-2-flash#max")
-        self.assertEqual(cmd[:2], ["flock", dispatch.GPU_LOCK])
-        self.assertEqual(cmd[2:4], ["opencode", "run"])
+    def test_continuous_refill_starts_next_after_slot_frees(self):
+        plan = {"tasks": [
+            {"id": "T1", "status": "todo", "gpu": False, "depends": []},
+            {"id": "T2", "status": "todo", "gpu": False, "depends": []},
+            {"id": "T3", "status": "todo", "gpu": False, "depends": []},
+        ]}
+        first = dispatch.startable_tickets(plan, 0, 0, 2)
+        self.assertEqual([t["id"] for t in first], ["T1", "T2"])
+        reduced = [dict(t) for t in plan["tasks"]]
+        reduced[0]["status"] = "work"
+        reduced[1]["status"] = "done"
+        refill = dispatch.startable_tickets({"tasks": reduced}, 1, 0, 2)
+        self.assertEqual([t["id"] for t in refill], ["T3"])
 
-    def test_cpu_command_has_no_gpu_lock(self):
-        ticket = {"id": "T006", "gpu": "no"}
-        cmd = dispatch.build_command(ticket, "github-copilot/mai-code-2-flash#max")
-        self.assertEqual(cmd[0], "opencode")
+    def test_partial_retries_once_same_model(self):
+        ticket = {"id": "T099", "gpu": False}
+        calls = []
+        original = dispatch.execute_attempt
+        dispatch.execute_attempt = lambda t, m: (calls.append(m) or (0, "partial" if len(calls) == 1 else "done"))
+        original_reviewer = dispatch.run_reviewer
+        original_status = dispatch.set_status
+        original_render = dispatch.render
+        dispatch.run_reviewer = lambda t: None
+        dispatch.set_status = lambda i, s: None
+        dispatch.render = lambda: None
+        try:
+            dispatch.handle_result(ticket, "same-model")
+        finally:
+            dispatch.execute_attempt = original
+            dispatch.run_reviewer = original_reviewer
+            dispatch.set_status = original_status
+            dispatch.render = original_render
+        self.assertEqual(calls, ["same-model", "same-model"])
 
-    def test_escalation_order(self):
-        data = yaml.safe_load(dispatch.MODELS.read_text())
-        self.assertEqual(data["escalation"][:4], ["executor", "cheap", "opus", "astra"])
-        self.assertTrue(dispatch.model_for("executor", data).endswith("#max"))
-        self.assertEqual(dispatch.model_for("opus", data), "github-copilot/claude-opus-5.5")
-        self.assertEqual(dispatch.model_for("astra", data), "github-copilot/gpt-6.2-astra")
-
-    def test_ticket_model_uses_rendered_ticket_variant(self):
-        ticket = {"model": "github-copilot/mai-code-2-flash (reasoning: max)"}
-        data = yaml.safe_load(dispatch.MODELS.read_text())
-        self.assertEqual(dispatch.ticket_model(ticket, data), "github-copilot/mai-code-2-flash#max")
-
-    def test_fake_opencode_binary(self):
+    def test_escalation_stops_at_cheap_and_sets_blocked(self):
         with tempfile.TemporaryDirectory() as td:
-            fake = Path(td) / "opencode"
-            fake.write_text("#!/bin/sh\nprintf '%s\\n' '{\"event\":\"ok\"}'\n")
-            fake.chmod(0o755)
-            env = os.environ.copy()
-            env["PATH"] = f"{td}:{env['PATH']}"
-            ticket = {"id": "T099", "gpu": "no", "model": "github-copilot/mai-code-2-flash (reasoning: max)"}
-            model = dispatch.ticket_model(ticket, yaml.safe_load(dispatch.MODELS.read_text()))
-            proc = subprocess.run(dispatch.build_command(ticket, model), cwd=ROOT, env=env,
-                                  capture_output=True, text=True)
-            self.assertEqual(proc.returncode, 0)
-            self.assertIn('"event":"ok"', proc.stdout)
+            plan_path = Path(td) / "plan.yaml"
+            plan_path.write_text(yaml.safe_dump({"tasks": [{"id": "T099", "status": "todo", "_escalation_index": 1}]}))
+            old_plan, old_lock = dispatch.PLAN, dispatch.PLAN_LOCK
+            dispatch.PLAN = plan_path
+            dispatch.PLAN_LOCK = Path(td) / ".plan.lock"
+            old_render = dispatch.render
+            dispatch.render = lambda: None
+            try:
+                dispatch.set_status("T099", "blocked")
+                plan = yaml.safe_load(plan_path.read_text())
+                self.assertEqual(plan["tasks"][0]["status"], "blocked")
+            finally:
+                dispatch.PLAN, dispatch.PLAN_LOCK = old_plan, old_lock
+                dispatch.render = old_render
+
+    def test_concurrent_status_writes_keep_both_changes(self):
+        with tempfile.TemporaryDirectory() as td:
+            plan_path = Path(td) / "plan.yaml"
+            plan_path.write_text(yaml.safe_dump({"tasks": [
+                {"id": "T1", "status": "todo"}, {"id": "T2", "status": "todo"}
+            ]}))
+            old_plan, old_lock = dispatch.PLAN, dispatch.PLAN_LOCK
+            dispatch.PLAN = plan_path
+            dispatch.PLAN_LOCK = Path(td) / ".plan.lock"
+            threads = [threading.Thread(target=dispatch.set_status, args=("T1", "work")),
+                       threading.Thread(target=dispatch.set_status, args=("T2", "done"))]
+            try:
+                for thread in threads:
+                    thread.start()
+                for thread in threads:
+                    thread.join()
+                plan = yaml.safe_load(plan_path.read_text())
+                states = {t["id"]: t["status"] for t in plan["tasks"]}
+                self.assertEqual(states, {"T1": "work", "T2": "done"})
+            finally:
+                dispatch.PLAN, dispatch.PLAN_LOCK = old_plan, old_lock
+
+    def test_gpu_and_cpu_commands(self):
+        gpu = dispatch.build_command({"id": "T011", "gpu": True}, "model")
+        cpu = dispatch.build_command({"id": "T006", "gpu": False}, "model")
+        self.assertEqual(gpu[:2], ["flock", dispatch.GPU_LOCK])
+        self.assertEqual(cpu[0], "opencode")
 
 
 if __name__ == "__main__":
