@@ -1,0 +1,1094 @@
+## donor
+### donor/flash-next-fast 2026-12-03 37afa37df31
+37afa37df31|2026-12-03|serve-fast.sh: disable output-changing prune/GDN-NVFP4 defaults in normal edition
+
+README.md
+serve-fast.sh
+7fc255d6592|2026-12-01|flashinfer-overlays: add an on-disk object cache for GDN DSL kernels
+
+MODIFICATIONS.md
+README.md
+flashinfer-overlays/MANIFEST.json
+flashinfer-overlays/vt/flashinfer/gdn_kernels/delta_rule_dsl/custom_compile_cache.py
+flashinfer-overlays/vtoea/flashinfer/gdn_kernels/delta_rule_dsl/custom_compile_cache.py
+test/test_gdn_dsl_object_cache.py
+94089118b51|2026-12-01|gdn_flashinfer.py: warm both fused SM12x GDN prefill variants at start-up
+
+python/sglang/srt/layers/attention/linear/kernels/gdn_flashinfer.py
+test/test_gdn_prefill_warm.py
+3affa62c677|2026-12-01|serve-fast.sh, serve-local.sh: let Python cache bytecode
+
+MODIFICATIONS.md
+serve-fast.sh
+serve-local.sh
+test/test_pycache_launcher.py
+9d2c24fd20c|2026-12-01|serve-fast.sh: Bundle 2 draft-side defaults for wa hyper pro (OEA=1) too
+
+MODIFICATIONS.md
+serve-fast.sh
+test/test_bundle2_launcher.py
+b0d4b858acc|2026-12-01|serve-fast.sh: drop request-time stats logging and decode log interval 10 from wa
+
+serve-fast.sh
+b4dab6f5cf1|2026-11-30|serve-local.sh, server.py: keep the admin key out of process command lines
+
+MODIFICATIONS.md
+README.md
+serve-local.sh
+server.py
+test/registered/unit/test_argv_redaction.py
+d2eaef01869|2026-11-30|MODIFICATIONS.md: rows for the start-up, HiCache, decode and key-split changes
+
+MODIFICATIONS.md
+test/registered/unit/mem_cache/test_hicache_staged_write_back_dispatch.py
+test/registered/unit/model_loader/test_prefetch_checkpoints.py
+6dcdc6123d8|2026-11-30|README, oea: name the two output-changing defaults and their off values
+
+README.md
+oea
+0a758694db6|2026-11-30|QSA: key-split indexer prefill, on in serve-fast.sh
+
+python/sglang/srt/environ.py
+python/sglang/srt/layers/attention/qsa/mqa.py
+serve-fast.sh
+70818676f31|2026-11-30|serve-fast.sh: start-up switches on by default, prepin for both editions
+
+serve-fast.sh
+test/test_hicache_prepin_launcher.py
+79bd3ed67f5|2026-11-30|Decode path: NVFP4 GDN projection, H4 draft trims, width table v2
+
+adaptive/w16_c4.json
+python/sglang/kernels/ops/mamba/mamba_state_scatter_triton.py
+python/sglang/kernels/ops/speculative/pb_dl.py
+python/sglang/kernels/ops/speculative/sparse_rs.py
+python/sglang/srt/disaggregation/decode.py
+python/sglang/srt/disaggregation/prefill.py
+python/sglang/srt/environ.py
+python/sglang/srt/layers/attention/hybrid_linear_attn_backend.py
+python/sglang/srt/layers/attention/qsa/mqa.py
+python/sglang/srt/layers/quantization/gdn_qkvz_nvfp4.py
+python/sglang/srt/managers/scheduler_components/weight_updater.py
+python/sglang/srt/mem_cache/mamba_checkpoint_pool.py
+python/sglang/srt/mem_cache/memory_pool.py
+python/sglang/srt/mem_cache/multi_ended_allocator.py
+python/sglang/srt/mem_cache/pb_recovery_fence.py
+python/sglang/srt/mem_cache/pool_host/mamba.py
+python/sglang/srt/model_executor/model_runner.py
+python/sglang/srt/models/qwen3_5.py
+python/sglang/srt/models/qwen4_exp.py
+python/sglang/srt/models/qwen4_exp_mtp.py
+python/sglang/srt/speculative/eagle_worker_v2.py
+test/test_c8_table.py
+800db27884e|2026-11-30|HiCache: order mamba host-to-device loads before batch reads
+
+python/sglang/srt/environ.py
+python/sglang/srt/managers/cache_controller.py
+python/sglang/srt/mem_cache/hybrid_cache/hybrid_cache_controller.py
+python/sglang/srt/mem_cache/l2_transfer.py
+test/registered/unit/mem_cache/test_hicache_staged_write_back_dispatch.py
+b3048f4361e|2026-11-30|Start-up path: load and boot changes behind switches
+
+flashinfer-overlays/MANIFEST.json
+flashinfer-overlays/vt/flashinfer/gdn_kernels/delta_rule_dsl/custom_compile_cache.py
+flashinfer-overlays/vt/flashinfer/gdn_kernels/gdn_aot_cache.py
+flashinfer-overlays/vt/flashinfer/gdn_kernels/gdn_decode_bf16_state.py
+flashinfer-overlays/vtoea/flashinfer/_pinned_workspace.py
+flashinfer-overlays/vtoea/flashinfer/decode.py
+flashinfer-overlays/vtoea/flashinfer/gdn_kernels/delta_rule_dsl/custom_compile_cache.py
+flashinfer-overlays/vtoea/flashinfer/gdn_kernels/gdn_aot_cache.py
+flashinfer-overlays/vtoea/flashinfer/gdn_kernels/gdn_decode_bf16_state.py
+flashinfer-overlays/vtoea/flashinfer/prefill.py
+python/sglang/__init__.py
+python/sglang/_front_timing.py
+python/sglang/kernels/jit/cute_dsl_cache.py
+python/sglang/launch_server.py
+python/sglang/srt/distributed/bootstrap.py
+python/sglang/srt/entrypoints/engine.py
+python/sglang/srt/environ.py
+python/sglang/srt/layers/attention/linear/gdn_backend.py
+python/sglang/srt/layers/attention/linear/kernels/gdn_flashinfer.py
+python/sglang/srt/layers/moe/fused_moe_triton/layer.py
+python/sglang/srt/layers/quantization/utils.py
+python/sglang/srt/layers/quantization/w8a16_gemv.py
+python/sglang/srt/managers/data_parallel_controller.py
+python/sglang/srt/managers/detokenizer_manager.py
+python/sglang/srt/managers/scheduler.py
+python/sglang/srt/mem_cache/pool_host/base.py
+python/sglang/srt/mem_cache/pool_host/common.py
+python/sglang/srt/mem_cache/pool_host/mamba.py
+python/sglang/srt/mem_cache/pool_host/mha.py
+python/sglang/srt/mem_cache/pool_host/qsa.py
+python/sglang/srt/mem_cache/storage/mmap/mmap_allocator.py
+python/sglang/srt/model_executor/model_runner.py
+python/sglang/srt/model_executor/runner/base_cuda_graph_runner.py
+python/sglang/srt/model_loader/h2d_stager.py
+python/sglang/srt/model_loader/loader.py
+python/sglang/srt/model_loader/moe_bulk_loader.py
+python/sglang/srt/model_loader/ple_defer.py
+python/sglang/srt/model_loader/ple_early.py
+python/sglang/srt/model_loader/ple_early_reader.py
+python/sglang/srt/model_loader/utils.py
+python/sglang/srt/model_loader/weight_utils.py
+python/sglang/srt/models/qwen3_5_mtp.py
+python/sglang/srt/models/qwen4_exp.py
+python/sglang/srt/models/qwen4_exp_mtp.py
+python/sglang/srt/models/registry.py
+python/sglang/srt/multimodal/processors/base_processor.py
+python/sglang/srt/multimodal/processors/llava.py
+python/sglang/srt/server_args.py
+python/sglang/srt/utils/common.py
+python/sglang/srt/utils/video_decoder.py
+server.py
+test/registered/unit/model_loader/test_prefetch_checkpoints.py
+27c312ce9ce|2026-11-27|Add h4-trims/ with five opt-in H4 speculative decoding trims
+
+h4-trims/README.md
+h4-trims/SHA256SUMS
+h4-trims/apply.sh
+h4-trims/experimental/06-copy-k.patch
+h4-trims/patches/01-dl-tail.patch
+h4-trims/patches/02-qsa-cta.patch
+h4-trims/patches/03-qsa-copy-event.patch
+h4-trims/patches/04-dl-bookkeeping.patch
+h4-trims/patches/05-recovery-commit.patch
+h4-trims/sources.json
+### donor/pennyroyal-main-sm120-final 2026-09-27 468e63a96a6
+### donor/traffic-history 2026-09-27 4b3f00d8244
+### donor/john/pennyroyal-container-20260914 2026-09-14 b976bb329cf
+## pennyroyal
+### pennyroyal/traffic-history 2026-12-02 f3ff54389f2
+f3ff54389f2|2026-12-02|Archive Hugging Face counters collected 2026-12-02T21:38:25Z [skip ci]
+
+HUGGINGFACE-DOWNLOADS.md
+huggingface-downloads.json
+huggingface-snapshots/2026-12-02/2026-12-02T213825Z-46975493224-1.json
+00942b6d0a4|2026-12-02|Archive package downloads collected 2026-12-02T21:37:50Z [skip ci]
+
+PACKAGE-DOWNLOADS.md
+package-downloads.json
+package-snapshots/2026-12-02/2026-12-02T213750Z-46975493224-1.json
+cc44096e4f8|2026-12-02|Archive traffic collected 2026-12-02T21:37:44Z [skip ci]
+
+README.md
+daily.json
+repository-metrics.json
+snapshots/2026-12-02/2026-12-02T213744Z-46975493224-1.json
+0fbf9cb4660|2026-12-02|Archive Hugging Face counters collected 2026-12-02T11:16:41Z [skip ci]
+
+HUGGINGFACE-DOWNLOADS.md
+huggingface-downloads.json
+huggingface-snapshots/2026-12-02/2026-12-02T111641Z-46869455548-1.json
+164b0d28f29|2026-12-02|Archive package downloads collected 2026-12-02T11:16:07Z [skip ci]
+
+PACKAGE-DOWNLOADS.md
+package-downloads.json
+package-snapshots/2026-12-02/2026-12-02T111607Z-46869455548-1.json
+1146f5924dc|2026-12-02|Archive traffic collected 2026-12-02T11:16:01Z [skip ci]
+
+README.md
+daily.json
+repository-metrics.json
+snapshots/2026-12-02/2026-12-02T111601Z-46869455548-1.json
+8cea238d3a1|2026-12-01|Archive Hugging Face counters collected 2026-12-01T16:05:01Z [skip ci]
+
+HUGGINGFACE-DOWNLOADS.md
+huggingface-downloads.json
+huggingface-snapshots/2026-12-01/2026-12-01T160501Z-46686671600-1.json
+c26c988707b|2026-12-01|Archive package downloads collected 2026-12-01T16:04:21Z [skip ci]
+
+PACKAGE-DOWNLOADS.md
+package-downloads.json
+package-snapshots/2026-12-01/2026-12-01T160421Z-46686671600-1.json
+49207802f4c|2026-12-01|Archive traffic collected 2026-12-01T16:04:10Z [skip ci]
+
+README.md
+daily.json
+repository-metrics.json
+snapshots/2026-12-01/2026-12-01T160410Z-46686671600-1.json
+cde5c0fb703|2026-12-01|Archive Hugging Face counters collected 2026-12-01T11:16:39Z [skip ci]
+
+HUGGINGFACE-DOWNLOADS.md
+huggingface-downloads.json
+huggingface-snapshots/2026-12-01/2026-12-01T111639Z-46634730376-1.json
+f69ef622d84|2026-12-01|Archive package downloads collected 2026-12-01T11:16:05Z [skip ci]
+
+PACKAGE-DOWNLOADS.md
+package-downloads.json
+package-snapshots/2026-12-01/2026-12-01T111605Z-46634730376-1.json
+0c4cda239e2|2026-12-01|Archive traffic collected 2026-12-01T11:16:00Z [skip ci]
+
+README.md
+daily.json
+repository-metrics.json
+snapshots/2026-12-01/2026-12-01T111600Z-46634730376-1.json
+6666e773aa2|2026-11-30|Archive Hugging Face counters collected 2026-11-30T08:21:10Z [skip ci]
+
+HUGGINGFACE-DOWNLOADS.md
+huggingface-downloads.json
+huggingface-snapshots/2026-11-30/2026-11-30T082110Z-46380832062-1.json
+156255f2810|2026-11-30|Archive package downloads collected 2026-11-30T08:20:35Z [skip ci]
+
+PACKAGE-DOWNLOADS.md
+package-downloads.json
+package-snapshots/2026-11-30/2026-11-30T082035Z-46380832062-1.json
+40d7347aae5|2026-11-30|Archive traffic collected 2026-11-30T08:20:29Z [skip ci]
+
+README.md
+daily.json
+repository-metrics.json
+snapshots/2026-11-30/2026-11-30T082029Z-46380832062-1.json
+3b9a2b62d09|2026-11-29|Archive Hugging Face counters collected 2026-11-29T07:26:41Z [skip ci]
+
+HUGGINGFACE-DOWNLOADS.md
+huggingface-downloads.json
+huggingface-snapshots/2026-11-29/2026-11-29T072641Z-46237973777-1.json
+f4613e4d063|2026-11-29|Archive package downloads collected 2026-11-29T07:26:12Z [skip ci]
+
+PACKAGE-DOWNLOADS.md
+package-downloads.json
+package-snapshots/2026-11-29/2026-11-29T072612Z-46237973777-1.json
+6cf49f46bf1|2026-11-29|Archive traffic collected 2026-11-29T07:26:07Z [skip ci]
+
+README.md
+daily.json
+repository-metrics.json
+snapshots/2026-11-29/2026-11-29T072607Z-46237973777-1.json
+a38436c3095|2026-11-28|Archive Hugging Face counters collected 2026-11-28T07:48:08Z [skip ci]
+
+HUGGINGFACE-DOWNLOADS.md
+huggingface-downloads.json
+huggingface-snapshots/2026-11-28/2026-11-28T074808Z-46122815156-1.json
+3c152c8d0e4|2026-11-28|Archive package downloads collected 2026-11-28T07:47:40Z [skip ci]
+
+PACKAGE-DOWNLOADS.md
+package-downloads.json
+package-snapshots/2026-11-28/2026-11-28T074740Z-46122815156-1.json
+6511c7b7a7b|2026-11-28|Archive traffic collected 2026-11-28T07:47:36Z [skip ci]
+
+README.md
+daily.json
+repository-metrics.json
+snapshots/2026-11-28/2026-11-28T074736Z-46122815156-1.json
+6128ddecb1a|2026-11-27|Archive Hugging Face counters collected 2026-11-27T08:32:03Z [skip ci]
+
+HUGGINGFACE-DOWNLOADS.md
+huggingface-downloads.json
+huggingface-snapshots/2026-11-27/2026-11-27T083203Z-45966312401-1.json
+3d516b80d31|2026-11-27|Archive package downloads collected 2026-11-27T08:31:29Z [skip ci]
+
+PACKAGE-DOWNLOADS.md
+package-downloads.json
+package-snapshots/2026-11-27/2026-11-27T083129Z-45966312401-1.json
+a4f38e01012|2026-11-27|Archive traffic collected 2026-11-27T08:31:24Z [skip ci]
+
+README.md
+daily.json
+repository-metrics.json
+snapshots/2026-11-27/2026-11-27T083124Z-45966312401-1.json
+8a566856843|2026-11-26|Archive Hugging Face counters collected 2026-11-26T11:16:04Z [skip ci]
+
+HUGGINGFACE-DOWNLOADS.md
+huggingface-downloads.json
+huggingface-snapshots/2026-11-26/2026-11-26T111604Z-45808882665-1.json
+837747ed99e|2026-11-26|Archive package downloads collected 2026-11-26T11:15:26Z [skip ci]
+
+PACKAGE-DOWNLOADS.md
+package-downloads.json
+package-snapshots/2026-11-26/2026-11-26T111526Z-45808882665-1.json
+35bdf2fe677|2026-11-26|Archive traffic collected 2026-11-26T11:15:20Z [skip ci]
+
+README.md
+daily.json
+repository-metrics.json
+snapshots/2026-11-26/2026-11-26T111520Z-45808882665-1.json
+b9db2d9f9be|2026-11-25|Archive Hugging Face counters collected 2026-11-25T08:33:12Z [skip ci]
+
+HUGGINGFACE-DOWNLOADS.md
+huggingface-downloads.json
+huggingface-snapshots/2026-11-25/2026-11-25T083312Z-45577149487-1.json
+5c6d988fa55|2026-11-25|Archive package downloads collected 2026-11-25T08:32:31Z [skip ci]
+
+PACKAGE-DOWNLOADS.md
+package-downloads.json
+package-snapshots/2026-11-25/2026-11-25T083231Z-45577149487-1.json
+a8829fbfabb|2026-11-25|Archive traffic collected 2026-11-25T08:32:25Z [skip ci]
+
+README.md
+daily.json
+repository-metrics.json
+snapshots/2026-11-25/2026-11-25T083225Z-45577149487-1.json
+0051cea6be2|2026-11-24|Archive Hugging Face counters collected 2026-11-24T09:53:56Z [skip ci]
+
+HUGGINGFACE-DOWNLOADS.md
+huggingface-downloads.json
+huggingface-snapshots/2026-11-24/2026-11-24T095356Z-45369399935-1.json
+118f6e1ec88|2026-11-24|Archive package downloads collected 2026-11-24T09:53:16Z [skip ci]
+
+PACKAGE-DOWNLOADS.md
+package-downloads.json
+package-snapshots/2026-11-24/2026-11-24T095316Z-45369399935-1.json
+584df10eecd|2026-11-24|Archive traffic collected 2026-11-24T09:53:10Z [skip ci]
+
+README.md
+daily.json
+repository-metrics.json
+snapshots/2026-11-24/2026-11-24T095310Z-45369399935-1.json
+0febc9ed092|2026-11-23|Archive Hugging Face counters collected 2026-11-23T07:37:54Z [skip ci]
+
+HUGGINGFACE-DOWNLOADS.md
+huggingface-downloads.json
+huggingface-snapshots/2026-11-23/2026-11-23T073754Z-45132426283-1.json
+27f41b4b73d|2026-11-23|Archive package downloads collected 2026-11-23T07:37:26Z [skip ci]
+
+PACKAGE-DOWNLOADS.md
+package-downloads.json
+package-snapshots/2026-11-23/2026-11-23T073726Z-45132426283-1.json
+3d569ffd12e|2026-11-23|Archive traffic collected 2026-11-23T07:37:22Z [skip ci]
+
+README.md
+daily.json
+repository-metrics.json
+snapshots/2026-11-23/2026-11-23T073722Z-45132426283-1.json
+1cbe4097f6d|2026-11-22|Archive Hugging Face counters collected 2026-11-22T06:47:26Z [skip ci]
+
+HUGGINGFACE-DOWNLOADS.md
+huggingface-downloads.json
+huggingface-snapshots/2026-11-22/2026-11-22T064726Z-44995254561-1.json
+020556d1896|2026-11-22|Archive package downloads collected 2026-11-22T06:46:55Z [skip ci]
+
+PACKAGE-DOWNLOADS.md
+package-downloads.json
+package-snapshots/2026-11-22/2026-11-22T064655Z-44995254561-1.json
+f9a27a65d77|2026-11-22|Archive traffic collected 2026-11-22T06:46:50Z [skip ci]
+
+README.md
+daily.json
+repository-metrics.json
+snapshots/2026-11-22/2026-11-22T064650Z-44995254561-1.json
+9dea71413d7|2026-11-21|Archive Hugging Face counters collected 2026-11-21T07:06:29Z [skip ci]
+
+HUGGINGFACE-DOWNLOADS.md
+huggingface-downloads.json
+huggingface-snapshots/2026-11-21/2026-11-21T070629Z-44878629096-1.json
+24102b760b7|2026-11-21|Archive package downloads collected 2026-11-21T07:06:01Z [skip ci]
+
+PACKAGE-DOWNLOADS.md
+package-downloads.json
+package-snapshots/2026-11-21/2026-11-21T070601Z-44878629096-1.json
+16b2717bd9b|2026-11-21|Archive traffic collected 2026-11-21T07:05:58Z [skip ci]
+
+README.md
+daily.json
+repository-metrics.json
+snapshots/2026-11-21/2026-11-21T070558Z-44878629096-1.json
+f62036b4639|2026-11-20|Archive Hugging Face counters collected 2026-11-20T07:14:36Z [skip ci]
+
+HUGGINGFACE-DOWNLOADS.md
+huggingface-downloads.json
+huggingface-snapshots/2026-11-20/2026-11-20T071436Z-44693433667-1.json
+8e9a47c9e77|2026-11-20|Archive package downloads collected 2026-11-20T07:14:06Z [skip ci]
+
+PACKAGE-DOWNLOADS.md
+package-downloads.json
+package-snapshots/2026-11-20/2026-11-20T071406Z-44693433667-1.json
+f18328c68b8|2026-11-20|Archive traffic collected 2026-11-20T07:14:02Z [skip ci]
+
+README.md
+daily.json
+repository-metrics.json
+snapshots/2026-11-20/2026-11-20T071402Z-44693433667-1.json
+c8fd0245aec|2026-11-19|Archive Hugging Face counters collected 2026-11-19T11:16:07Z [skip ci]
+
+HUGGINGFACE-DOWNLOADS.md
+huggingface-downloads.json
+huggingface-snapshots/2026-11-19/2026-11-19T111607Z-44513128573-1.json
+ede256eab93|2026-11-19|Archive package downloads collected 2026-11-19T11:15:27Z [skip ci]
+
+PACKAGE-DOWNLOADS.md
+package-downloads.json
+package-snapshots/2026-11-19/2026-11-19T111527Z-44513128573-1.json
+0d5ee3d50f3|2026-11-19|Archive traffic collected 2026-11-19T11:15:21Z [skip ci]
+
+README.md
+daily.json
+repository-metrics.json
+snapshots/2026-11-19/2026-11-19T111521Z-44513128573-1.json
+d30ae2c6edf|2026-11-19|Archive package downloads collected 2026-11-19T07:24:08Z [skip ci]
+
+PACKAGE-DOWNLOADS.md
+package-downloads.json
+package-snapshots/2026-11-19/2026-11-19T072408Z-44479296452-1.json
+1fad1077fa5|2026-11-19|Archive traffic collected 2026-11-19T07:24:03Z [skip ci]
+
+README.md
+daily.json
+repository-metrics.json
+snapshots/2026-11-19/2026-11-19T072403Z-44479296452-1.json
+d96138f6ead|2026-11-18|Archive Hugging Face counters collected 2026-11-18T07:28:39Z [skip ci]
+
+HUGGINGFACE-DOWNLOADS.md
+huggingface-downloads.json
+huggingface-snapshots/2026-11-18/2026-11-18T072839Z-44259092175-1.json
+5b78a9bb5b2|2026-11-18|Archive package downloads collected 2026-11-18T07:28:11Z [skip ci]
+
+PACKAGE-DOWNLOADS.md
+package-downloads.json
+package-snapshots/2026-11-18/2026-11-18T072811Z-44259092175-1.json
+051555c990e|2026-11-18|Archive traffic collected 2026-11-18T07:28:07Z [skip ci]
+
+README.md
+daily.json
+repository-metrics.json
+snapshots/2026-11-18/2026-11-18T072807Z-44259092175-1.json
+0ca389d68f4|2026-11-17|Archive Hugging Face counters collected 2026-11-17T07:54:47Z [skip ci]
+
+HUGGINGFACE-DOWNLOADS.md
+huggingface-downloads.json
+huggingface-snapshots/2026-11-17/2026-11-17T075447Z-44042261493-1.json
+8afdc503136|2026-11-17|Archive package downloads collected 2026-11-17T07:54:15Z [skip ci]
+
+PACKAGE-DOWNLOADS.md
+package-downloads.json
+package-snapshots/2026-11-17/2026-11-17T075415Z-44042261493-1.json
+dfb4b7f1b62|2026-11-17|Archive traffic collected 2026-11-17T07:54:11Z [skip ci]
+
+README.md
+daily.json
+repository-metrics.json
+snapshots/2026-11-17/2026-11-17T075411Z-44042261493-1.json
+f13553cd6fb|2026-11-16|Archive Hugging Face counters collected 2026-11-16T06:29:18Z [skip ci]
+
+HUGGINGFACE-DOWNLOADS.md
+huggingface-downloads.json
+huggingface-snapshots/2026-11-16/2026-11-16T062918Z-43816977337-1.json
+79eba251e51|2026-11-16|Archive package downloads collected 2026-11-16T06:28:39Z [skip ci]
+
+PACKAGE-DOWNLOADS.md
+package-downloads.json
+package-snapshots/2026-11-16/2026-11-16T062839Z-43816977337-1.json
+5073151dadd|2026-11-16|Archive traffic collected 2026-11-16T06:28:34Z [skip ci]
+
+README.md
+daily.json
+repository-metrics.json
+snapshots/2026-11-16/2026-11-16T062834Z-43816977337-1.json
+### pennyroyal/pennyroyal-main-sm120-final 2026-11-19 ed41c9dd0fb
+ed41c9dd0fb|2026-11-19|Merge pull request #175 from jpezzulli/release/3.1.7-publication-record-20261119
+ac5ca5d32f6|2026-11-19|Publish the Penny Royal 3.1.7 release and verified image records
+
+CHANGES.md
+CONFIGURATION.md
+PROVENANCE.md
+README.md
+RELEASE_NOTES_3.1.7.md
+docker/pennyroyal/README.md
+llms.txt
+release-3.1.7.json
+5963a682dde|2026-11-19|Merge pull request #174 from jpezzulli/release/3.1.7-packaging-20261119
+b58d724c69d|2026-11-19|Merge pull request #173 from jpezzulli/release/3.1.7-flash-next-allocator
+4c0921f383d|2026-11-19|Merge pull request #172 from jpezzulli/release/3.1.7-anthropic-display
+527f8cdd000|2026-11-19|Record the verified 3.1.7 image and live TP1 smoke
+
+PROVENANCE.md
+release-3.1.7.json
+c0f6a537203|2026-11-19|Record reviewed 3.1.7 PRs, credits and release checks
+
+CHANGES.md
+CONFIGURATION.md
+PROVENANCE.md
+README.md
+RELEASE_NOTES_3.1.7.md
+docker/pennyroyal/README.md
+llms.txt
+release-3.1.7.json
+b86f5500f35|2026-11-19|chore(release): prepare Penny Royal 3.1.7 assets and records
+
+CHANGES.md
+CONFIGURATION.md
+PROVENANCE.md
+README.md
+RELEASE_NOTES_3.1.7.md
+configs/pennyroyal/pennyroyal.version
+docker/pennyroyal/.env.example
+docker/pennyroyal/README.md
+docker/pennyroyal/compose.yaml
+docker/pennyroyal/launch/run.sh
+llms.txt
+release-3.1.7.json
+scripts/pennyroyal/penny_config.py
+scripts/pennyroyal/test_penny_recipes.py
+8f8f293064c|2026-11-19|Bring the accepted 3.1.7 release notes into packaging
+8cc86e7957a|2026-11-19|Apply Black formatting to test_prebuilt_container_launch.py
+
+test/registered/unit/pennyroyal/test_prebuilt_container_launch.py
+795bd023582|2026-11-19|Carry the reviewed Anthropic test formatting into the stacked branch
+c65f5962445|2026-11-19|Apply Black formatting to test_serving.py
+
+test/registered/unit/entrypoints/anthropic/test_serving.py
+112870adb0c|2026-11-19|Draft Penny Royal 3.1.7 release notes
+
+RELEASE_NOTES_3.1.7.md
+d3d2bd613ed|2026-11-19|fix(launch): default expandable segments off above TP1 on Flash-Next
+
+CONFIGURATION.md
+configs/pennyroyal/serve-flash-next-dflash2.sh
+configs/pennyroyal/serve-flash-next-frspec.sh
+configs/pennyroyal/serve-flash-next.sh
+docker/pennyroyal/launch/config/start-flash-next-dflash2.sh
+docker/pennyroyal/launch/config/start-flash-next-frspec.sh
+docker/pennyroyal/launch/config/start-flash-next.sh
+test/registered/unit/pennyroyal/test_prebuilt_container_launch.py
+8a7cb0be806|2026-11-19|fix(anthropic): accept thinking.display="updates" on adaptive and enabled
+
+python/sglang/srt/entrypoints/anthropic/protocol.py
+python/sglang/srt/entrypoints/anthropic/serving.py
+test/registered/unit/entrypoints/anthropic/test_serving.py
+### pennyroyal/release/3.1.7-publication-record-20261119 2026-11-19 ac5ca5d32f6
+ac5ca5d32f6|2026-11-19|Publish the Penny Royal 3.1.7 release and verified image records
+
+CHANGES.md
+CONFIGURATION.md
+PROVENANCE.md
+README.md
+RELEASE_NOTES_3.1.7.md
+docker/pennyroyal/README.md
+llms.txt
+release-3.1.7.json
+527f8cdd000|2026-11-19|Record the verified 3.1.7 image and live TP1 smoke
+
+PROVENANCE.md
+release-3.1.7.json
+c0f6a537203|2026-11-19|Record reviewed 3.1.7 PRs, credits and release checks
+
+CHANGES.md
+CONFIGURATION.md
+PROVENANCE.md
+README.md
+RELEASE_NOTES_3.1.7.md
+docker/pennyroyal/README.md
+llms.txt
+release-3.1.7.json
+b86f5500f35|2026-11-19|chore(release): prepare Penny Royal 3.1.7 assets and records
+
+CHANGES.md
+CONFIGURATION.md
+PROVENANCE.md
+README.md
+RELEASE_NOTES_3.1.7.md
+configs/pennyroyal/pennyroyal.version
+docker/pennyroyal/.env.example
+docker/pennyroyal/README.md
+docker/pennyroyal/compose.yaml
+docker/pennyroyal/launch/run.sh
+llms.txt
+release-3.1.7.json
+scripts/pennyroyal/penny_config.py
+scripts/pennyroyal/test_penny_recipes.py
+8f8f293064c|2026-11-19|Bring the accepted 3.1.7 release notes into packaging
+8cc86e7957a|2026-11-19|Apply Black formatting to test_prebuilt_container_launch.py
+
+test/registered/unit/pennyroyal/test_prebuilt_container_launch.py
+795bd023582|2026-11-19|Carry the reviewed Anthropic test formatting into the stacked branch
+c65f5962445|2026-11-19|Apply Black formatting to test_serving.py
+
+test/registered/unit/entrypoints/anthropic/test_serving.py
+112870adb0c|2026-11-19|Draft Penny Royal 3.1.7 release notes
+
+RELEASE_NOTES_3.1.7.md
+d3d2bd613ed|2026-11-19|fix(launch): default expandable segments off above TP1 on Flash-Next
+
+CONFIGURATION.md
+configs/pennyroyal/serve-flash-next-dflash2.sh
+configs/pennyroyal/serve-flash-next-frspec.sh
+configs/pennyroyal/serve-flash-next.sh
+docker/pennyroyal/launch/config/start-flash-next-dflash2.sh
+docker/pennyroyal/launch/config/start-flash-next-frspec.sh
+docker/pennyroyal/launch/config/start-flash-next.sh
+test/registered/unit/pennyroyal/test_prebuilt_container_launch.py
+8a7cb0be806|2026-11-19|fix(anthropic): accept thinking.display="updates" on adaptive and enabled
+
+python/sglang/srt/entrypoints/anthropic/protocol.py
+python/sglang/srt/entrypoints/anthropic/serving.py
+test/registered/unit/entrypoints/anthropic/test_serving.py
+### pennyroyal/release/3.1.7-image-source-20261119 2026-11-19 c0f6a537203
+c0f6a537203|2026-11-19|Record reviewed 3.1.7 PRs, credits and release checks
+
+CHANGES.md
+CONFIGURATION.md
+PROVENANCE.md
+README.md
+RELEASE_NOTES_3.1.7.md
+docker/pennyroyal/README.md
+llms.txt
+release-3.1.7.json
+b86f5500f35|2026-11-19|chore(release): prepare Penny Royal 3.1.7 assets and records
+
+CHANGES.md
+CONFIGURATION.md
+PROVENANCE.md
+README.md
+RELEASE_NOTES_3.1.7.md
+configs/pennyroyal/pennyroyal.version
+docker/pennyroyal/.env.example
+docker/pennyroyal/README.md
+docker/pennyroyal/compose.yaml
+docker/pennyroyal/launch/run.sh
+llms.txt
+release-3.1.7.json
+scripts/pennyroyal/penny_config.py
+scripts/pennyroyal/test_penny_recipes.py
+8f8f293064c|2026-11-19|Bring the accepted 3.1.7 release notes into packaging
+8cc86e7957a|2026-11-19|Apply Black formatting to test_prebuilt_container_launch.py
+
+test/registered/unit/pennyroyal/test_prebuilt_container_launch.py
+795bd023582|2026-11-19|Carry the reviewed Anthropic test formatting into the stacked branch
+c65f5962445|2026-11-19|Apply Black formatting to test_serving.py
+
+test/registered/unit/entrypoints/anthropic/test_serving.py
+112870adb0c|2026-11-19|Draft Penny Royal 3.1.7 release notes
+
+RELEASE_NOTES_3.1.7.md
+d3d2bd613ed|2026-11-19|fix(launch): default expandable segments off above TP1 on Flash-Next
+
+CONFIGURATION.md
+configs/pennyroyal/serve-flash-next-dflash2.sh
+configs/pennyroyal/serve-flash-next-frspec.sh
+configs/pennyroyal/serve-flash-next.sh
+docker/pennyroyal/launch/config/start-flash-next-dflash2.sh
+docker/pennyroyal/launch/config/start-flash-next-frspec.sh
+docker/pennyroyal/launch/config/start-flash-next.sh
+test/registered/unit/pennyroyal/test_prebuilt_container_launch.py
+8a7cb0be806|2026-11-19|fix(anthropic): accept thinking.display="updates" on adaptive and enabled
+
+python/sglang/srt/entrypoints/anthropic/protocol.py
+python/sglang/srt/entrypoints/anthropic/serving.py
+test/registered/unit/entrypoints/anthropic/test_serving.py
+### pennyroyal/release/3.1.7-packaging-20261119 2026-11-19 c0f6a537203
+c0f6a537203|2026-11-19|Record reviewed 3.1.7 PRs, credits and release checks
+
+CHANGES.md
+CONFIGURATION.md
+PROVENANCE.md
+README.md
+RELEASE_NOTES_3.1.7.md
+docker/pennyroyal/README.md
+llms.txt
+release-3.1.7.json
+b86f5500f35|2026-11-19|chore(release): prepare Penny Royal 3.1.7 assets and records
+
+CHANGES.md
+CONFIGURATION.md
+PROVENANCE.md
+README.md
+RELEASE_NOTES_3.1.7.md
+configs/pennyroyal/pennyroyal.version
+docker/pennyroyal/.env.example
+docker/pennyroyal/README.md
+docker/pennyroyal/compose.yaml
+docker/pennyroyal/launch/run.sh
+llms.txt
+release-3.1.7.json
+scripts/pennyroyal/penny_config.py
+scripts/pennyroyal/test_penny_recipes.py
+8f8f293064c|2026-11-19|Bring the accepted 3.1.7 release notes into packaging
+8cc86e7957a|2026-11-19|Apply Black formatting to test_prebuilt_container_launch.py
+
+test/registered/unit/pennyroyal/test_prebuilt_container_launch.py
+795bd023582|2026-11-19|Carry the reviewed Anthropic test formatting into the stacked branch
+c65f5962445|2026-11-19|Apply Black formatting to test_serving.py
+
+test/registered/unit/entrypoints/anthropic/test_serving.py
+112870adb0c|2026-11-19|Draft Penny Royal 3.1.7 release notes
+
+RELEASE_NOTES_3.1.7.md
+d3d2bd613ed|2026-11-19|fix(launch): default expandable segments off above TP1 on Flash-Next
+
+CONFIGURATION.md
+configs/pennyroyal/serve-flash-next-dflash2.sh
+configs/pennyroyal/serve-flash-next-frspec.sh
+configs/pennyroyal/serve-flash-next.sh
+docker/pennyroyal/launch/config/start-flash-next-dflash2.sh
+docker/pennyroyal/launch/config/start-flash-next-frspec.sh
+docker/pennyroyal/launch/config/start-flash-next.sh
+test/registered/unit/pennyroyal/test_prebuilt_container_launch.py
+8a7cb0be806|2026-11-19|fix(anthropic): accept thinking.display="updates" on adaptive and enabled
+
+python/sglang/srt/entrypoints/anthropic/protocol.py
+python/sglang/srt/entrypoints/anthropic/serving.py
+test/registered/unit/entrypoints/anthropic/test_serving.py
+### pennyroyal/release/3.1.7-flash-next-allocator 2026-11-19 8cc86e7957a
+8cc86e7957a|2026-11-19|Apply Black formatting to test_prebuilt_container_launch.py
+
+test/registered/unit/pennyroyal/test_prebuilt_container_launch.py
+795bd023582|2026-11-19|Carry the reviewed Anthropic test formatting into the stacked branch
+c65f5962445|2026-11-19|Apply Black formatting to test_serving.py
+
+test/registered/unit/entrypoints/anthropic/test_serving.py
+d3d2bd613ed|2026-11-19|fix(launch): default expandable segments off above TP1 on Flash-Next
+
+CONFIGURATION.md
+configs/pennyroyal/serve-flash-next-dflash2.sh
+configs/pennyroyal/serve-flash-next-frspec.sh
+configs/pennyroyal/serve-flash-next.sh
+docker/pennyroyal/launch/config/start-flash-next-dflash2.sh
+docker/pennyroyal/launch/config/start-flash-next-frspec.sh
+docker/pennyroyal/launch/config/start-flash-next.sh
+test/registered/unit/pennyroyal/test_prebuilt_container_launch.py
+8a7cb0be806|2026-11-19|fix(anthropic): accept thinking.display="updates" on adaptive and enabled
+
+python/sglang/srt/entrypoints/anthropic/protocol.py
+python/sglang/srt/entrypoints/anthropic/serving.py
+test/registered/unit/entrypoints/anthropic/test_serving.py
+### pennyroyal/release/3.1.7-anthropic-display 2026-11-19 c65f5962445
+c65f5962445|2026-11-19|Apply Black formatting to test_serving.py
+
+test/registered/unit/entrypoints/anthropic/test_serving.py
+8a7cb0be806|2026-11-19|fix(anthropic): accept thinking.display="updates" on adaptive and enabled
+
+python/sglang/srt/entrypoints/anthropic/protocol.py
+python/sglang/srt/entrypoints/anthropic/serving.py
+test/registered/unit/entrypoints/anthropic/test_serving.py
+### pennyroyal/release/3.1.6-publication-record-20261106 2026-11-06 eec3c12f338
+### pennyroyal/release/3.1.6-image-source-20261106 2026-11-06 470eada6c67
+### pennyroyal/release/3.1.6-cache-setup-20261106 2026-11-06 e30f0cc47fe
+### pennyroyal/release/3.1.6-ready-20261106 2026-11-06 d2986daae69
+### pennyroyal/release/3.1.6-hybrid-prefetch-20261106 2026-11-06 43e6b71cd29
+### pennyroyal/candidate/3.1.6-validation-20261106 2026-11-05 6c5cf32b51b
+### pennyroyal/release/3.1.6-qsa-prefill-20261106 2026-11-05 d4703ed4173
+### pennyroyal/flash-next-dev 2026-11-03 0ba5e110e80
+### pennyroyal/release/3.1.5-publication-records-20261103 2026-11-03 7e7e192f7f4
+### pennyroyal/release/3.1.5-candidate-image-20261103 2026-11-03 6825003f795
+### pennyroyal/release/3.1.5-reviewed-preparation-20261103 2026-11-03 416356def96
+### pennyroyal/work/3.1.5-mamba-copy-20261103 2026-11-03 e31c7a1d530
+### pennyroyal/release/3.1.4-publication-final-20261029 2026-10-29 d7556f705b2
+### pennyroyal/release/3.1.4-pinned-image-20261029 2026-10-29 d777f943062
+### pennyroyal/release/3.1.4-native-pins-revised-20261029 2026-10-29 84d4f39f0c0
+### pennyroyal/release/3.1.4-final-records-20261029 2026-10-29 46ff6012333
+### pennyroyal/work/flashinfer-build-reuse-20261029 2026-10-29 22f5b99dc6b
+### pennyroyal/work/responses-input-union-20261029 2026-10-29 ab3f41671c8
+### pennyroyal/release/native-dependency-gate-20261029 2026-10-29 8d15c07c7b0
+### pennyroyal/release/3.1.4-final-records 2026-10-28 07fd7ffdf0c
+### pennyroyal/release/3.1.4-responses-image-budget 2026-10-28 4baca38205b
+### pennyroyal/release/3.1.4-responses-tools 2026-10-28 86d3b32e2ff
+### pennyroyal/release/3.1.4-qwen-literal-strings 2026-10-28 45d9a452117
+### pennyroyal/release/3.1.4-qwen-structured-arguments 2026-10-28 a0cbf530915
+### pennyroyal/work/release-3.1.4-responses-20261028 2026-10-28 3a4de81398c
+### pennyroyal/release/3.1.4-preparation-20261028 2026-10-28 3b883309514
+### pennyroyal/docs/release-version-output-gate-20261028 2026-10-28 3558821065a
+### pennyroyal/work/3.1.4-anthropic-tool-reference 2026-10-28 7a5e449cb8b
+### pennyroyal/release/3.1.3-final-publication-20261027 2026-10-27 9e491fc7094
+### pennyroyal/release/3.1.3-published-downloads-20261027 2026-10-27 fb420e0c138
+### pennyroyal/release/3.1.3-merged-records-20261027 2026-10-27 30bdb21150d
+### pennyroyal/release/3.1.3-publication-files-20261027 2026-10-27 278893c317e
+### pennyroyal/release/3.1.3-publication-20261027 2026-10-27 ec1f64e850f
+### pennyroyal/release/3.1.3-empty-batch-admission-20261027 2026-10-27 d17f8b06eda
+### pennyroyal/release/3.1.3-prefill-alignment-20261027 2026-10-27 a524c3a8e8a
+### pennyroyal/release/3.1.3-qsa-fixed-w4-20261027 2026-10-27 5ee31ece97d
+### pennyroyal/release/3.1.3-anthropic-thinking-20261027 2026-10-27 8e72932da98
+### pennyroyal/release/3.1.3-nixl-file-restore-20261027 2026-10-27 23063539ad6
+### pennyroyal/release/3.1.3-responses-effort-20261027 2026-10-27 426cc4895de
+### pennyroyal/release/3.1.2-published-metadata-20261023 2026-10-23 23b736ba499
+### pennyroyal/release/3.1.2-publication-20261023 2026-10-23 0fbcb702637
+### pennyroyal/work/release312-issue115-20261022 2026-10-23 73aa6f602a3
+### pennyroyal/work/release312-mtp-policy-20261022 2026-10-23 601ed2be97d
+### pennyroyal/release/3.1.1-issue111-20261022 2026-10-22 bf04595dd28
+### pennyroyal/work/issue111-source-gate-20261022 2026-10-22 eaf4d0c95f9
+### pennyroyal/release/3.1-published-metadata-20261021 2026-10-21 d4e00a174d5
+### pennyroyal/release/3.1-publication-completion-20261021 2026-10-21 12038e87258
+### pennyroyal/release/3.1-native-results-20261021 2026-10-21 fcbafd4b656
+### pennyroyal/release/3.1-final-docs-20261021 2026-10-21 a0f78efff9c
+### pennyroyal/release/3.1-dflash-flashinfer-20261021 2026-10-21 8d120844fcc
+### pennyroyal/release/3.1-native-widths-20261021 2026-10-21 2aab81eac1c
+### pennyroyal/release/3.1-native-default-20261021 2026-10-21 6add5d0404e
+### pennyroyal/release/3.1-publication-20261021 2026-10-21 b69e41ee55a
+### pennyroyal/codex/rc31-dflash-profile 2026-10-21 6407975420d
+### pennyroyal/codex/rc31-dflash-layer-capture 2026-10-21 f0e46ecc495
+### pennyroyal/codex/rc31-fixed-dflash-widths 2026-10-20 b1479c1836f
+### pennyroyal/codex/rc31-release-identity 2026-10-20 0719d093412
+### pennyroyal/codex/rc31-mixed-logprob 2026-10-20 2fd644dc6c1
+### pennyroyal/codex/rc31-dflash-frspec 2026-10-20 9ab90bfe7a4
+### pennyroyal/codex/rc31-dflash-host-capacity 2026-10-20 0326deb0da0
+### pennyroyal/codex/rc31-dflash-bounded-kv 2026-10-20 865b3044f4d
+### pennyroyal/codex/rc31-held-row-admission 2026-10-20 27ada14a359
+### pennyroyal/codex/rc31-config-release-gate 2026-10-20 8444f425c3c
+### pennyroyal/codex/rc31-dflash-fp8-head 2026-10-20 46b58ea7819
+### pennyroyal/codex/rc31-mtp-memory-headroom 2026-10-20 dfff8ad2759
+### pennyroyal/codex/rc31-spec-stop-regex 2026-10-20 d3b1149464f
+### pennyroyal/codex/rc31-finished-admission 2026-10-20 c789b33b1fc
+### pennyroyal/codex/auto-kv-sizing-20261019 2026-10-19 bd17347adac
+### pennyroyal/john/pennyroyal-container-v3.0.1 2026-10-11 6ade93c1a4c
+### pennyroyal/john/pennyroyal-container-v3.0-repair 2026-10-10 5d33142c1f3
+### pennyroyal/rc/3.0-direct-ports 2026-10-10 6df7c9820fa
+### pennyroyal/work/rc-fp8-kv-store 2026-10-08 33eda2ba3b3
+### pennyroyal/work/direct-donor-draft-moe 2026-10-08 bdea2ce9c54
+### pennyroyal/work/rc-adaptive-feedback 2026-10-08 3139edd25e1
+### pennyroyal/work/rc-draft-step-lengths 2026-10-08 6c9b67480c3
+### pennyroyal/rc/3.0rc2-adaptive 2026-10-08 d68ef0373b8
+### pennyroyal/work/rc-qsa-attention 2026-10-07 74f6c8a1f11
+### pennyroyal/rc/3.0rc2 2026-10-07 4432e9ec525
+### pennyroyal/work/rc-minp-spec-verify 2026-10-06 4a82001d931
+### pennyroyal/work/rc-draft-vocab-alloc 2026-10-06 5d2d0c65cf3
+### pennyroyal/archive/rc1-qsa-ring 2026-10-06 51ec86e0e5c
+### pennyroyal/work/rc-w8-recipes 2026-10-06 bc0035e1cb8
+### pennyroyal/work/rc-nvme-ple-compat 2026-10-06 e1f2e51a985
+### pennyroyal/work/rc-qsa-prefill 2026-10-06 28a71a9e416
+### pennyroyal/work/rc-nvfp4-proposal-head 2026-10-06 3aa03bd484d
+### pennyroyal/rc/next 2026-10-05 529b57c69b6
+### pennyroyal/john/pennyroyal-container-20260914 2026-09-14 b976bb329cf
+## hyperburst
+### hyperburst/main 2026-12-03 e1095c938a8
+e1095c938a8|2026-12-03|README (EN/JA): reference strict-normal fork commit 37afa37
+
+README.ja.md
+README.md
+e341a9b190f|2026-12-03|README (EN/JA): showcase 2026-12-03 4-genre + BetterBench results and add Editions guide
+
+README.ja.md
+README.md
+fad44bee087|2026-12-03|README (EN/JA): lead with public speed results and trim to concise front page
+
+README.ja.md
+README.md
+f4e559dae65|2026-12-01|Fork 7fc255d: GDN prefill warm-up, cold start 31.5 s, BB footnote 2 stall fixed
+
+README.ja.md
+README.md
+docs/ja/updates/2026-11-30.md
+docs/updates/2026-11-30.md
+cb21559ca35|2026-12-01|BB footnote: the mid-run compile is a fused prefill kernel variant, not H4-only
+
+docs/ja/updates/2026-11-30.md
+docs/updates/2026-11-30.md
+0f7de83b0a2|2026-12-01|Hyperpro stock per-genre row: three passes; correct the 0a75869 note
+
+README.ja.md
+README.md
+docs/ja/updates/2026-11-30.md
+docs/updates/2026-11-30.md
+514069da8cb|2026-12-01|H4 BetterBench footnote: warm kernel cache rerun (2026-12-01)
+
+docs/ja/updates/2026-11-30.md
+docs/updates/2026-11-30.md
+4fd24a834bb|2026-12-01|Normal per-genre rows: three passes (2026-12-01)
+
+README.ja.md
+README.md
+docs/ja/updates/2026-11-30.md
+docs/updates/2026-11-30.md
+c8bee9d9575|2026-12-01|All-public BetterBench row: public fork with H4 (normal, 2026-12-01)
+
+README.ja.md
+README.md
+docs/ja/updates/2026-11-30.md
+docs/updates/2026-11-30.md
+8a2fa29595a|2026-12-01|Lenient GSM8K on the public fork (hyperpro, 2026-12-01)
+
+docs/ja/updates/2026-11-30.md
+docs/updates/2026-11-30.md
+3e5f7e7812b|2026-12-01|Two-pass per-genre rows, first start of a fresh install, accuracy on the public fork (2026-12-01)
+
+README.ja.md
+README.md
+docs/ja/updates/2026-11-30.md
+docs/updates/2026-11-30.md
+71bca586bbe|2026-12-01|Per-genre speed with the public H4 head on the fork (normal and hyperpro, 2026-12-01)
+
+README.ja.md
+README.md
+docs/ja/updates/2026-11-30.md
+docs/updates/2026-11-30.md
+40478c1fa94|2026-12-01|The public fork measured on 2026-12-01: speed, per-genre decode, cold start 34.5 s
+
+README.ja.md
+README.md
+docs/ja/updates/2026-11-30.md
+docs/updates/2026-11-30.md
+5b5354d6335|2026-12-01|Review fixes: current fork tip b4dab6f, admin key now passed in env, CONC=8 and trims in the options table, accurate GSM8K defaults and display reserve, JA wording and ranges, safer post_abba.sh, neutral host name
+
+README.ja.md
+README.md
+bench/bench/rs2d/post_abba.sh
+docs/ja/updates/2026-09.md
+docs/ja/updates/2026-10-27.md
+docs/ja/updates/2026-11-30.md
+docs/updates/2026-10-27.md
+docs/updates/2026-11-30.md
+mtp-train/recipes/public-data/README.md
+results/betterbench-1007/results.html
+results/betterbench-1007/results.json
+f78d141c788|2026-11-30|2026-11-30 update: start-up and decode changes are now in the public fork (0a75869); output-changing defaults and what stays out (EN and JA)
+
+README.ja.md
+README.md
+docs/ja/updates/2026-11-30.md
+docs/updates/2026-11-30.md
+96115e6cd8d|2026-11-30|README: put the 2026-11-30 status first; the 2026-10-27 table is the last full release (EN and JA)
+
+README.ja.md
+README.md
+a66865b36ba|2026-11-30|2026-11-30 update: give the start-up time as 34-37 s with the later 37.1 s run (EN and JA)
+
+README.ja.md
+README.md
+docs/ja/updates/2026-11-30.md
+docs/updates/2026-11-30.md
+2f8470aa0f3|2026-11-30|Add the 2026-11-30 update: public MTP head H4 on Hugging Face, start-up, new measurements (EN and JA)
+
+README.ja.md
+README.md
+docs/README.md
+docs/ja/updates/2026-11-30.md
+docs/public-data-mtp-head.md
+docs/updates/2026-11-30.md
+mtp-train/README.md
+## lesilva
+### lesilva/main 2026-12-02 c00360192ab
+c00360192ab|2026-12-02|Add SM120 native FP4 Tensor-Core MoE (qf_moe_tc, bit-exact to CUTLASS) and backport SGLang #50622/#53163 + Penny #176
+
+README.md
+docs/results.md
+examples/run-tested-config.sh
+extras/qfuse/README.md
+extras/qfuse/csrc/bind.cpp
+extras/qfuse/csrc/build.py
+extras/qfuse/csrc/qf_moe_tc.cu
+extras/qfuse/qfuse/moe.py
+overlay/pennyroyal-3.1.7/optional-fused-draft-prefill-eos/python/sglang/srt/function_call/qwen3_coder_detector.py
+overlay/pennyroyal-3.1.7/optional-fused-draft-prefill-eos/python/sglang/srt/layers/attention/qwen_sparse_attn_backend.py
+patches/pennyroyal-3.1.7/0005-optional-fused-draft-prefill-eos.patch
+tests/test_r1_fixes.py
+9a271b93c1a|2026-12-02|Add Pennyroyal 3.1.7 overlays, qfuse D2 (QFUSE_MOE_MAX_T=12), fused draft sampler, sparse GQA / 6-in-1 GDN prefill, and #168 EOS guard
+
+Dockerfile
+README.md
+docs/results.md
+examples/overlay-mounts.sh
+examples/run-tested-config.sh
+extras/qfuse/README.md
+extras/qfuse/csrc/bind.cpp
+extras/qfuse/csrc/qf_moe.cu
+extras/qfuse/qfuse/moe.py
+overlay/pennyroyal-3.1.7/nvfp4-kv/python/sglang/srt/layers/attention/flashinfer_backend.py
+overlay/pennyroyal-3.1.7/nvfp4-kv/python/sglang/srt/layers/attention/qsa/nvfp4_kv.py
+overlay/pennyroyal-3.1.7/nvfp4-kv/python/sglang/srt/layers/attention/qwen_sparse_attn_backend.py
+overlay/pennyroyal-3.1.7/nvfp4-kv/python/sglang/srt/layers/quantization/fp4_kv_cache_quant_method.py
+overlay/pennyroyal-3.1.7/nvfp4-kv/python/sglang/srt/mem_cache/kv_cache_configurator.py
+overlay/pennyroyal-3.1.7/nvfp4-kv/python/sglang/srt/server_args.py
+overlay/pennyroyal-3.1.7/optional-decode-prefill-bv/python/sglang/kernels/ops/attention/fla/layernorm_gated.py
+overlay/pennyroyal-3.1.7/optional-decode-prefill-bv/python/sglang/kernels/ops/attention/triton_gdn_fused_proj.py
+overlay/pennyroyal-3.1.7/optional-decode-prefill-bv/python/sglang/kernels/ops/speculative/block_verify.py
+overlay/pennyroyal-3.1.7/optional-decode-prefill-bv/python/sglang/srt/entrypoints/openai/serving_chat.py
+overlay/pennyroyal-3.1.7/optional-decode-prefill-bv/python/sglang/srt/entrypoints/openai/serving_responses.py
+overlay/pennyroyal-3.1.7/optional-decode-prefill-bv/python/sglang/srt/layers/attention/linear/gdn_backend.py
+overlay/pennyroyal-3.1.7/optional-decode-prefill-bv/python/sglang/srt/layers/attention/linear/kernels/gdn_flashinfer.py
+overlay/pennyroyal-3.1.7/optional-decode-prefill-bv/python/sglang/srt/layers/attention/qsa/mqa.py
+overlay/pennyroyal-3.1.7/optional-decode-prefill-bv/python/sglang/srt/layers/attention/qsa/qsa_indexer.py
+overlay/pennyroyal-3.1.7/optional-decode-prefill-bv/python/sglang/srt/speculative/eagle_draft_cuda_graph_runner.py
+overlay/pennyroyal-3.1.7/optional-decode-prefill-bv/python/sglang/srt/speculative/eagle_utils.py
+overlay/pennyroyal-3.1.7/optional-decode-prefill-bv/python/sglang/srt/speculative/eagle_worker_v2.py
+overlay/pennyroyal-3.1.7/optional-decode-prefill-bv/python/sglang/srt/speculative/spec_utils.py
+overlay/pennyroyal-3.1.7/optional-fused-draft-prefill-eos/python/sglang/kernels/ops/attention/triton_gdn_fused_proj.py
+overlay/pennyroyal-3.1.7/optional-fused-draft-prefill-eos/python/sglang/kernels/ops/speculative/fused_draft_sample.py
+overlay/pennyroyal-3.1.7/optional-fused-draft-prefill-eos/python/sglang/srt/layers/attention/linear/gdn_backend.py
+overlay/pennyroyal-3.1.7/optional-fused-draft-prefill-eos/python/sglang/srt/layers/attention/linear/kernels/gdn_flashinfer.py
+overlay/pennyroyal-3.1.7/optional-fused-draft-prefill-eos/python/sglang/srt/layers/attention/qsa/nvfp4_kv.py
+overlay/pennyroyal-3.1.7/optional-fused-draft-prefill-eos/python/sglang/srt/layers/attention/qsa/sparse_attn.py
+overlay/pennyroyal-3.1.7/optional-fused-draft-prefill-eos/python/sglang/srt/layers/attention/qwen_sparse_attn_backend.py
+overlay/pennyroyal-3.1.7/optional-fused-draft-prefill-eos/python/sglang/srt/managers/schedule_batch.py
+overlay/pennyroyal-3.1.7/optional-fused-draft-prefill-eos/python/sglang/srt/speculative/spec_utils.py
+overlay/pennyroyal-3.1.7/optional-mamba-pingpong-fix/python/sglang/srt/managers/scheduler.py
+overlay/pennyroyal-3.1.7/optional-mamba-pingpong-fix/python/sglang/srt/mem_cache/unified_radix_cache.py
+overlay/pennyroyal-3.1.7/optional-wide-verify/python/sglang/kernels/ops/elementwise/mc_topk.cuh
+overlay/pennyroyal-3.1.7/optional-wide-verify/python/sglang/kernels/ops/elementwise/mc_topk.py
+overlay/pennyroyal-3.1.7/optional-wide-verify/python/sglang/kernels/ops/gemm/hillclimb_wide_gemm.py
+overlay/pennyroyal-3.1.7/optional-wide-verify/python/sglang/kernels/ops/gemm/sm120_online_fp8.py
+overlay/pennyroyal-3.1.7/optional-wide-verify/python/sglang/srt/layers/attention/qsa/qsa_indexer.py
+overlay/pennyroyal-3.1.7/optional-wide-verify/python/sglang/srt/layers/hc_mix2_triton.py
+overlay/pennyroyal-3.1.7/optional-wide-verify/python/sglang/srt/layers/hillclimb_hc_wide.py
+overlay/pennyroyal-3.1.7/optional-wide-verify/python/sglang/srt/models/qwen4_exp.py
+patches/pennyroyal-3.1.7/0001-qsa-nvfp4-kv.patch
+patches/pennyroyal-3.1.7/0002-optional-mamba-pingpong-fix.patch
+patches/pennyroyal-3.1.7/0003-optional-wide-verify.patch
+patches/pennyroyal-3.1.7/0004-optional-decode-prefill-bv.patch
+patches/pennyroyal-3.1.7/0005-optional-fused-draft-prefill-eos.patch
+tests/test_v317_bundle.py
+a6ff917cb6f|2026-11-30|Add optional-decode-prefill-bv (patch 0006): grouped QSA decode MQA, FR-Spec Block Verification & prefill/TTFT
+
+Dockerfile
+NOTICE
+README.md
+docs/results.md
+examples/overlay-mounts.sh
+examples/run-tested-config.sh
+overlay/pennyroyal-3.1.5/optional-decode-prefill-bv/python/sglang/kernels/ops/attention/fla/layernorm_gated.py
+overlay/pennyroyal-3.1.5/optional-decode-prefill-bv/python/sglang/kernels/ops/attention/triton_gdn_fused_proj.py
+overlay/pennyroyal-3.1.5/optional-decode-prefill-bv/python/sglang/kernels/ops/speculative/block_verify.py
+overlay/pennyroyal-3.1.5/optional-decode-prefill-bv/python/sglang/srt/entrypoints/openai/serving_chat.py
+overlay/pennyroyal-3.1.5/optional-decode-prefill-bv/python/sglang/srt/entrypoints/openai/serving_responses.py
+overlay/pennyroyal-3.1.5/optional-decode-prefill-bv/python/sglang/srt/layers/attention/linear/gdn_backend.py
+overlay/pennyroyal-3.1.5/optional-decode-prefill-bv/python/sglang/srt/layers/attention/linear/kernels/gdn_flashinfer.py
+overlay/pennyroyal-3.1.5/optional-decode-prefill-bv/python/sglang/srt/layers/attention/qsa/mqa.py
+overlay/pennyroyal-3.1.5/optional-decode-prefill-bv/python/sglang/srt/layers/attention/qsa/qsa_indexer.py
+overlay/pennyroyal-3.1.5/optional-decode-prefill-bv/python/sglang/srt/speculative/eagle_draft_cuda_graph_runner.py
+overlay/pennyroyal-3.1.5/optional-decode-prefill-bv/python/sglang/srt/speculative/eagle_utils.py
+overlay/pennyroyal-3.1.5/optional-decode-prefill-bv/python/sglang/srt/speculative/eagle_worker_v2.py
+overlay/pennyroyal-3.1.5/optional-decode-prefill-bv/python/sglang/srt/speculative/spec_utils.py
+patches/pennyroyal-3.1.5/0006-optional-decode-prefill-bv.patch
+tests/test_block_verify.py
+tests/test_qsa_mqa_grouped_decode.py
+7ffdc9125b3|2026-11-30|Add optional-qsa-mqa-fused, promote qfuse moe + env flags (+11.7% C1 decode)
+
+Dockerfile
+NOTICE
+README.md
+docs/decode-profile.md
+docs/results.md
+examples/overlay-mounts.sh
+examples/run-tested-config.sh
+extras/qfuse/README.md
+extras/qfuse/boot/sitecustomize.py
+extras/qfuse/csrc/bind.cpp
+extras/qfuse/csrc/build.py
+extras/qfuse/csrc/qf_gemv.cu
+extras/qfuse/csrc/qf_moe.cu
+extras/qfuse/qfuse/__init__.py
+extras/qfuse/qfuse/contracts.json
+extras/qfuse/qfuse/linear.py
+extras/qfuse/qfuse/moe.py
+extras/qfuse/qfuse/selfcheck.py
+extras/qfuse/qfuse/snapshots/sglang.srt.layers.linear__ColumnParallelLinear.forward.py.txt
+extras/qfuse/qfuse/snapshots/sglang.srt.layers.linear__ReplicatedLinear.forward.py.txt
+extras/qfuse/qfuse/snapshots/sglang.srt.layers.moe.moe_runner.flashinfer_cutlass__FlashInferCutlassMoeQuantInfo.py.txt
+extras/qfuse/qfuse/snapshots/sglang.srt.layers.moe.moe_runner.flashinfer_cutlass___prepare_input.py.txt
+extras/qfuse/qfuse/snapshots/sglang.srt.layers.moe.moe_runner.flashinfer_cutlass___run_flashinfer_cutlass.py.txt
+extras/qfuse/qfuse/snapshots/sglang.srt.models.qwen2_moe__Qwen2MoeSparseMoeBlock._forward_router_experts.py.txt
+extras/qfuse/qfuse/snapshots/sglang.srt.models.qwen3_5__Qwen3_5GatedDeltaNet._forward_input_proj.py.txt
+extras/qfuse/tools/check.py
+extras/qfuse/tools/gpu_unit.py
+overlay/pennyroyal-3.1.5/optional-qsa-mqa-fused/python/sglang/srt/layers/attention/qsa/mqa.py
+overlay/pennyroyal-3.1.5/optional-qsa-mqa-fused/python/sglang/srt/layers/attention/qsa/qsa_indexer.py
+patches/pennyroyal-3.1.5/0005-optional-qsa-mqa-fused.patch
+tests/test_qsa_mqa_fused.py
+f40256a0e05|2026-11-24|Add optional-wide-verify set for Pennyroyal 3.1.5 (+31-50% decode at 6-16 streams)
+
+Dockerfile
+NOTICE
+README.md
+docs/results.md
+examples/overlay-mounts.sh
+overlay/pennyroyal-3.1.5/optional-wide-verify/python/sglang/kernels/ops/elementwise/mc_topk.cuh
+overlay/pennyroyal-3.1.5/optional-wide-verify/python/sglang/kernels/ops/elementwise/mc_topk.py
+overlay/pennyroyal-3.1.5/optional-wide-verify/python/sglang/kernels/ops/gemm/hillclimb_wide_gemm.py
+overlay/pennyroyal-3.1.5/optional-wide-verify/python/sglang/kernels/ops/gemm/sm120_online_fp8.py
+overlay/pennyroyal-3.1.5/optional-wide-verify/python/sglang/srt/layers/attention/qsa/qsa_indexer.py
+overlay/pennyroyal-3.1.5/optional-wide-verify/python/sglang/srt/layers/hc_mix2_triton.py
+overlay/pennyroyal-3.1.5/optional-wide-verify/python/sglang/srt/layers/hillclimb_hc_wide.py
+overlay/pennyroyal-3.1.5/optional-wide-verify/python/sglang/srt/models/qwen4_exp.py
+patches/pennyroyal-3.1.5/0004-optional-wide-verify.patch
+tests/test_wide_verify.py
+## hyudryu
+### hyudryu/main 2026-10-29 e833fd69a7e
+### hyudryu/readme-v3-latest 2026-10-29 1a75c26f06d
+### hyudryu/experiment/v3-draft-vocab 2026-10-29 43541bfd4ae
+### hyudryu/experiment/v2-fused-ffn 2026-10-29 6bf5c4ff63c
+### hyudryu/feat/v1-source-optimizations 2026-10-29 6045fc75b59
