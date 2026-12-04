@@ -973,7 +973,10 @@ def finish_done(ticket: dict) -> str:
     retry_model = ticket.get("_retry_model")
     retry_phase = ticket.get("_retry_phase")
     clear_ticket_retry(ticket_id)
-    set_status(ticket_id, "done")
+    # "done" unblocks dependents, so it is set only after review, merge and push succeeded.
+    if ticket.get("reviewer", "none") == "none":
+        ticket = {**ticket, "reviewer": "cheap"}
+    set_status(ticket_id, "awaiting_review")
     review_result = (run_reviewer(ticket, model_override=retry_model)
                      if retry_phase == "review" and retry_model
                      else run_reviewer(ticket)) or {}
@@ -985,10 +988,9 @@ def finish_done(ticket: dict) -> str:
         return "infra"
 
     reviewer_failed = (
-        ticket.get("reviewer", "none") != "none" and
-        (review_result.get("returncode", 1) != 0 or
-         review_result.get("status") in ("blocked", "fail", "failed") or
-         not review_result.get("written", True))
+        review_result.get("returncode", 1) != 0 or
+        review_result.get("status") not in ("pass", "approved") or
+        not review_result.get("written", False)
     )
     if reviewer_failed:
         infra_log_event(ticket_id, "review_failed_done_not_pushed",
@@ -1010,7 +1012,13 @@ def finish_done(ticket: dict) -> str:
         return "hold-rework"
     push_result = git_push_done_ticket(ticket_id)
     infra_log_event(ticket_id, "done_ticket_auto_push", **push_result)
-    return "done"
+    if push_result.get("pushed") is True or push_result.get("reason") == "already current":
+        set_status(ticket_id, "done")
+        render()
+        return "done"
+    set_ticket_status_note(ticket_id, "hold-rework", push_result.get("reason", "push-failed"))
+    render()
+    return "hold-rework"
 
 
 def escalate_task_failure(ticket: dict) -> str:

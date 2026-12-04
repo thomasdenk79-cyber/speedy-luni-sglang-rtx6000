@@ -18,6 +18,7 @@ REPEAT=1
 CACHE_STATE="auto"
 CONTAINER="speedy-8001"
 MOCK_PORT=""
+BENCH_EXPECT_SHA="${BENCH_EXPECT_SHA:-}"
 LEVELS=""
 REQUESTS=""
 
@@ -34,6 +35,8 @@ Options:
   --levels LIST       Override profile levels (default: profile 1,2,4,6,8,10,12)
   --cache-state STATE cold|warm (default: auto; mock=cold, live=explicit cold|warm)
   --container NAME    Podman container for provenance (default: speedy-8001)
+  --expect-sha REV    Required for live runs: engine mount HEAD must equal REV,
+                      be clean and committed before the container started
   --mock [PORT]       Start bench/mock_engine.py locally (default port: 39124)
   --mock-port PORT    Start mock on PORT
   -h, --help          Show this help
@@ -53,6 +56,8 @@ while [[ $# -gt 0 ]]; do
     --levels) LEVELS="$2"; shift 2 ;;
     --cache-state) CACHE_STATE="$2"; shift 2 ;;
     --container) CONTAINER="$2"; shift 2 ;;
+    --expect-sha) BENCH_EXPECT_SHA="$2"; shift 2 ;;
+    --expect-sha=*) BENCH_EXPECT_SHA="${1#*=}"; shift ;;
     --mock)
       if [[ $# -gt 1 && "$2" =~ ^[0-9]+$ ]]; then
         MOCK_PORT="$2"; shift 2
@@ -195,8 +200,9 @@ if [[ -n "$MOCK_PORT" ]]; then
 fi
 
 if [[ -z "$MOCK_PORT" ]]; then
-  python3 - "$CONTAINER" "$RUN_ROOT" "$CACHE_STATE" <<'PY'
+  BENCH_EXPECT_SHA="$BENCH_EXPECT_SHA" python3 - "$CONTAINER" "$RUN_ROOT" "$CACHE_STATE" <<'PY'
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -226,7 +232,7 @@ for item in env_entries:
 image_tag = c.get("ImageName")
 image_id = c.get("Image")
 image_digest = c.get("ImageDigest")
-checkpoint_path = container_env.get("SPEEDY_MODEL_PATH")
+checkpoint_path = container_env.get("SPEEDY_MODEL_PATH") or container_env.get("TARGET_MODEL")
 checkpoint_source = ""
 engine_mount = ""
 
@@ -271,6 +277,36 @@ except (subprocess.CalledProcessError, OSError):
     raise SystemExit(f"live provenance gate: engine mount is not a Git worktree: {engine_mount}")
 if not engine_sha:
     raise SystemExit("live provenance gate: engine commit SHA missing")
+
+# The worktree is mounted live: HEAD or files may differ from what the engine imported.
+expect_sha = os.environ.get("BENCH_EXPECT_SHA", "")
+if not expect_sha:
+    raise SystemExit("live provenance gate: --expect-sha REV is required for live runs")
+try:
+    expect_full = subprocess.check_output(
+        ["env", "-u", "GIT_INDEX_FILE", "git", "-C", engine_mount, "rev-parse", "--verify", expect_sha + "^{commit}"],
+        text=True, stderr=subprocess.DEVNULL,
+    ).strip()
+except (subprocess.CalledProcessError, OSError):
+    raise SystemExit(f"live provenance gate: --expect-sha {expect_sha} unknown in {engine_mount}")
+if expect_full != engine_sha:
+    raise SystemExit(f"live provenance gate: engine mount {engine_mount} is at {engine_sha[:12]}, expected {expect_full[:12]}")
+dirty = subprocess.check_output(
+    ["env", "-u", "GIT_INDEX_FILE", "git", "-C", engine_mount, "status", "--porcelain", "--untracked-files=no"],
+    text=True, stderr=subprocess.DEVNULL,
+).strip()
+if dirty and os.environ.get("BENCH_ALLOW_DIRTY") != "1":
+    raise SystemExit(f"live provenance gate: engine mount is dirty ({len(dirty.splitlines())} files); commit first")
+started = " ".join(c.get("State", {}).get("StartedAt", "").split()[:3])
+commit_ts = int(subprocess.check_output(
+    ["env", "-u", "GIT_INDEX_FILE", "git", "-C", engine_mount, "log", "-1", "--format=%ct", engine_sha], text=True).strip())
+try:
+    start_ts = float(subprocess.check_output(["date", "-d", started, "+%s"], text=True, stderr=subprocess.DEVNULL).strip()) if started else 0
+except (subprocess.CalledProcessError, ValueError):
+    raise SystemExit(f"live provenance gate: cannot parse container StartedAt {started!r}")
+if start_ts and commit_ts > start_ts:
+    raise SystemExit("live provenance gate: engine HEAD was committed after container start; restart the engine")
+
 
 podman_argv = config.get("Cmd") or c.get("Args") or []
 if isinstance(podman_argv, str):
@@ -484,7 +520,7 @@ if engine_source is None:
         engine_source = existing_engine
 
 if container == "mock":
-    checkpoint_path = container_env.get("SPEEDY_MODEL_PATH") or ""
+    checkpoint_path = container_env.get("SPEEDY_MODEL_PATH") or container_env.get("TARGET_MODEL") or ""
     if not checkpoint_path:
         effective = identity.get("engine", {}).get("effective_flags", {})
         checkpoint_path = effective.get("model-path", "")

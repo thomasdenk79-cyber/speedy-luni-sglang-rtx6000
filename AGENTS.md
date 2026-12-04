@@ -41,6 +41,26 @@ any clone with the documented installer:
   --repo /srv/community-repos/speedy-luni-sglang-rtx6000
 ```
 
+## Engine quality gates (judge 2026-12-04, binding)
+
+Introduced after the U1 review (`docs/reviews-2026-12-04/`): mislabelled benchmarks,
+unreviewed `done`, diagnostic commits and premature drops. All are fail-closed:
+
+| Gate | Where | Refuses |
+|---|---|---|
+| Review before `done` | `tools/dispatch.py` | `done` (which unblocks dependents) before independent review PASS + merge + push; state is `awaiting_review` meanwhile; `reviewer: none` is upgraded to `cheap` |
+| Benchmark identity | `tools/bench-run.sh --expect-sha REV` | live runs whose engine mount HEAD differs, is dirty, or was committed after the container started |
+| Family register | `scripts/family_gate.py check`, `patches/families.yaml` | `DROP` unless reason `correctness`/`concept` + judge + evidence; `HOLD-REWORK` without hypothesis + next_proof; `ACCEPT` without identity matching the family head |
+| Engine landing | `speedy-sglang/.git/hooks/pre-push` (copy of `scripts/engine-pre-push`) | pushes to `speedy/next`/`speedy/main` with commits lacking `Family: QFN-...` of an ACCEPT family, diagnostic commits, or `git diff --check` errors |
+
+Rules that go with them:
+- A slow, neutral or OOM result is never a reason to drop a concept: record `HOLD-REWORK`
+  with the missing piece (bug, dependency, fallback that took over) and the cheapest proof.
+- Launch-flag tuning (`mem-fraction`, reserves, disabling a kernel) is not a fix; the root
+  cause goes into a family entry (example: `QFN-R01-MEMACCT`).
+- Never commit a shared-tree file without diffing it against `origin/main` first: the
+  shared checkout may hold stale copies (2026-12-04: `tools/dispatch.py` predated `2522f11`).
+
 ## Provenance of a landing
 
 Because a peer's push can publish your work before you push yourself, the

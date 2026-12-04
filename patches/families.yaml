@@ -1,0 +1,76 @@
+# Patch families: one entry per family (architecture-2026-12.md section 5).
+# Checked by scripts/family_gate.py (CI, engine pre-push hook, dispatcher).
+#
+# status: WIP | HOLD-REWORK | ACCEPT | DROP
+# - HOLD-REWORK needs hypothesis + next_proof (what is missing, cheapest test).
+# - DROP needs reason correctness|concept, judge, and evidence. Speed alone never drops.
+# - ACCEPT needs evidence/benchmark-identity.json whose engine sha equals head.
+families:
+- id: QFN-U1-HC
+  title: Qwen4 hyper-connection fused apply/combine on upstream nightly
+  status: HOLD-REWORK
+  refs: [u1/sm120]
+  commits: [4a885436bda, 090dc4efa8c, 36e6a814bed]
+  hypothesis: Concept fits; three commits are one family and lack route counters and ABBA.
+  next_proof: Squash into one commit; HC route counter fused/mix/fallback; same-image parent ABBA C1/C4/C8.
+- id: QFN-U1-GDN-NVFP4
+  title: GDN qkvz MXFP8->NVFP4 repack, direct split layout, release MXFP8 copy
+  status: HOLD-REWORK
+  refs: [u1/sm120]
+  commits: [30305614d08, b582c3fedf3, 30dcdb17d34, 1a08808c0f3, dab27e44801]
+  drop_from_landing: [a0e6d325d14, ab9da574ad8, 3503f65a1a6, d039f1bbfe4, 88104624b62]
+  hypothesis: >-
+    Direction correct (no duplicate steady-state weight). Missing: non-square width gate
+    consistency (b582c3f), streaming per-layer conversion with bounded peak, atomic install
+    (_nvfp4_prepared set before packing succeeds), state-dict/TP tests.
+  next_proof: Unit tests rollback + non-square gate; load peak memory trace; ABBA vs parent.
+- id: QFN-U1-DENSE-WIDE
+  title: Wide-M NVFP4 dense/split projection for long prefill
+  status: HOLD-REWORK
+  refs: [u1/sm120]
+  commits: [10b8195e963]
+  hypothesis: >-
+    10b8195 replaced bounded dequant+mm with a GEMV loop (512 launches per projection at
+    M=8192, weight re-read per 16 rows) - prefill regression risk; ordinary apply() still
+    hits _wide_m. Real defect was the 160 MiB live scratch. Target is native large-M
+    NVFP4 GEMM (revive P0.2c MIN-M).
+  next_proof: Microbench M=16/32/1024/8192 GEMV-loop vs bounded-chunk vs P0.2c; 8-64K prefill TTFT.
+- id: QFN-U1-SM120-MOE
+  title: SM120 native NVFP4 fused MoE SwiGLU (+ >512-row chunking, NSTG2=5)
+  status: HOLD-REWORK
+  refs: [u1/sm120, u1/sm120-nstg5]
+  commits: [dddafd3294b, 75230500070]
+  hypothesis: >-
+    Never measured (runs labelled sm120/nstg5 ran dab27e4; only real run 0/48 from GDN and
+    >512 fallback OOMs). Fused path bypasses swiglu_alpha/beta/limit; >512 chunking (dirty)
+    allocates partials+workspace per chunk; R01 memory accounting is the root cause of OOMs.
+  next_proof: Guard alpha/beta/limit; numeric oracle M=16/512/513/8192; arena-backed chunks vs CUTLASS by shape; ABBA at actual SHA.
+- id: QFN-R01-MEMACCT
+  title: Reconcile KV/workspace/draft/Mamba/graph memory accounting
+  status: HOLD-REWORK
+  refs: []
+  hypothesis: >-
+    Root cause of repeated OOM and mem-fraction tuning (verdicts.md R01, 2026-11-26).
+    pool_configurator sizes FP4 cells with the generic recipe while allocation uses the QSA
+    recipe; no explicit prefill workspace reserve. Not a verbatim donor port (Astra review).
+  next_proof: Byte ledger after load/pools/capture/autotune/first 8K prefill/C12 at 0.91; no OOM with KV floor 1.2 M.
+- id: QFN-P0-2C-NATIVE-PREFILL
+  title: Native packed NVFP4 large-M dense prefill (MIN-M threshold)
+  status: HOLD-REWORK
+  refs: [archive/donor/donor-nvfp4-kv]
+  hypothesis: Stopped after an incomplete-path NO-GO; fixed variant was faster on prefill and accuracy-neutral but never qualified.
+  next_proof: Port onto T2 dense family; 3-cycle ABBA prefill + decode parity.
+- id: QFN-P0-2B-FP8-CACHE
+  title: Cached FP8 dense weight copy
+  status: DROP
+  reason: concept
+  judge: claude-opus-5.5 2026-12-04
+  evidence: docs/reviews-2026-12-04/dropped-ideas.md#D5
+  note: Persistent duplicate weights (-19 % KV) conflict with native NVFP4 rule.
+- id: QFN-P0-2-FP8-ON-CALL
+  title: Per-call NVFP4->FP8 dequant for large M
+  status: DROP
+  reason: concept
+  judge: claude-opus-5.5 2026-12-04
+  evidence: docs/reviews-2026-12-04/dropped-ideas.md#D4
+  note: Hot-path conversion; superseded by QFN-P0-2C-NATIVE-PREFILL.

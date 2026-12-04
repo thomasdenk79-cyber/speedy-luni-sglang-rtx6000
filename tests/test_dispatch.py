@@ -17,6 +17,25 @@ spec.loader.exec_module(dispatch)
 
 
 class DispatchTests(unittest.TestCase):
+    def setUp(self):
+        # Never let a test write the real tasks/plan.yaml (shared tree, other runs' notes).
+        self._real_plan = dispatch.PLAN
+        self._real_plan_bytes = self._real_plan.read_bytes() if self._real_plan.exists() else None
+        self._plan_dir = tempfile.TemporaryDirectory()
+        sandbox = Path(self._plan_dir.name)
+        (sandbox / "plan.yaml").write_text(yaml.safe_dump({"tasks": [
+            {"id": "T099", "status": "work", "gpu": False, "depends": []},
+        ]}), encoding="utf-8")
+        self._saved_plan = (dispatch.PLAN, dispatch.PLAN_LOCK)
+        dispatch.PLAN, dispatch.PLAN_LOCK = sandbox / "plan.yaml", sandbox / ".plan.lock"
+
+    def tearDown(self):
+        dispatch.PLAN, dispatch.PLAN_LOCK = self._saved_plan
+        self._plan_dir.cleanup()
+        if self._real_plan_bytes is not None:
+            self.assertEqual(self._real_plan.read_bytes(), self._real_plan_bytes,
+                             "test modified the real tasks/plan.yaml")
+
     def test_ready_selection_dependency_blocking(self):
         plan = {"tasks": [
             {"id": "T001", "status": "done", "depends": []},
@@ -431,7 +450,7 @@ class DispatchTests(unittest.TestCase):
             old_merge = dispatch.merge_ticket_done
             old_push = dispatch.git_push_done_ticket
             dispatch.run_reviewer = lambda _ticket: {
-                "reviewed": True, "returncode": 0, "status": "none",
+                "reviewed": True, "returncode": 0, "status": "pass",
                 "written": True, "infra": False
             }
             dispatch.render = lambda: None
@@ -454,6 +473,35 @@ class DispatchTests(unittest.TestCase):
             ticket = next(item for item in plan["tasks"] if item["id"] == "T099")
             self.assertEqual(ticket["status"], "hold-rework")
             self.assertEqual(ticket["note"], "merge-commit-failed")
+
+    def test_done_only_after_review_merge_and_push(self):
+        cases = (("none", {"pushed": True}, "done"),
+                 ("cheap", {"pushed": False, "reason": "rejected"}, "hold-rework"))
+        for reviewer, push, expected in cases:
+            seen, reviewed = [], []
+            names = ("run_reviewer", "set_status", "set_ticket_status_note", "render",
+                     "merge_ticket_done", "git_push_done_ticket")
+            saved = {n: getattr(dispatch, n) for n in names}
+
+            def review(t, **_kw):
+                reviewed.append(t["reviewer"])
+                self.assertNotIn("done", seen, "done must not be visible during review")
+                return {"reviewed": True, "returncode": 0, "status": "pass", "written": True}
+
+            dispatch.run_reviewer = review
+            dispatch.set_status = lambda _id, status: seen.append(status)
+            dispatch.set_ticket_status_note = lambda _id, status, _note: seen.append(status)
+            dispatch.render = lambda: None
+            dispatch.merge_ticket_done = lambda _t: {"merged": True}
+            dispatch.git_push_done_ticket = lambda _id, push=push: push
+            try:
+                self.assertEqual(dispatch.finish_done({"id": "T099", "gpu": False, "reviewer": reviewer}), expected)
+            finally:
+                for n, f in saved.items():
+                    setattr(dispatch, n, f)
+            self.assertEqual(reviewed, ["cheap"])
+            self.assertEqual(seen[0], "awaiting_review")
+            self.assertEqual(seen[-1], expected)
 
     def test_missing_or_unchanged_report_is_not_task_failure(self):
         with tempfile.TemporaryDirectory() as td:
