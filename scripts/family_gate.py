@@ -61,11 +61,33 @@ def git(repo, *args):
 
 def land(families, repo, old, new):
     accepted = {f["id"] for f in families if f.get("status") == "ACCEPT"}
-    rng = new if set(old) == {"0"} else f"{old}..{new}"
     errors = []
-    upstream = ["--not", "refs/remotes/upstream/main"] if git(repo, "rev-parse", "-q", "--verify", "refs/remotes/upstream/main").returncode == 0 else []
-    for sha in git(repo, "rev-list", "--no-merges", rng, *upstream).stdout.split():
-        msg = git(repo, "log", "-1", "--format=%B", sha).stdout
+    new_commit = git(repo, "rev-parse", "--verify", f"{new}^{{commit}}")
+    if new_commit.returncode != 0:
+        return [f"new revision {new!r} does not exist: {new_commit.stderr.strip() or 'git rev-parse failed'}"]
+
+    new_rev = new_commit.stdout.strip()
+    if set(old) == {"0"}:
+        rng = new_rev
+    else:
+        old_commit = git(repo, "rev-parse", "--verify", f"{old}^{{commit}}")
+        if old_commit.returncode != 0:
+            return [f"old revision {old!r} does not exist: {old_commit.stderr.strip() or 'git rev-parse failed'}"]
+        old_rev = old_commit.stdout.strip()
+        rng = f"{old_rev}..{new_rev}"
+
+    upstream_ref = git(repo, "rev-parse", "-q", "--verify", "refs/remotes/upstream/main")
+    upstream = ["--not", "refs/remotes/upstream/main"] if upstream_ref.returncode == 0 else []
+    listed = git(repo, "rev-list", "--no-merges", rng, *upstream)
+    if listed.returncode != 0:
+        return [f"git rev-list failed for {rng}: {listed.stderr.strip() or 'unknown error'}"]
+
+    for sha in listed.stdout.split():
+        message = git(repo, "log", "-1", "--format=%B", sha)
+        if message.returncode != 0:
+            errors.append(f"{sha[:12]}: git log failed: {message.stderr.strip() or 'unknown error'}")
+            continue
+        msg = message.stdout
         subject = msg.splitlines()[0] if msg else ""
         fam = re.findall(r"^Family:\s*(QFN-\S+)\s*$", msg, re.M)
         if not fam:
@@ -74,7 +96,10 @@ def land(families, repo, old, new):
             errors.append(f"{sha[:12]}: family {fam[0]} is not ACCEPT in patches/families.yaml")
         if DEBUG_SUBJECT.search(subject):
             errors.append(f"{sha[:12]} {subject!r}: diagnostic commit must not land")
-        if git(repo, "diff-tree", "--check", "--no-commit-id", "-r", f"{sha}^", sha).stdout.strip():
+        diff_check = git(repo, "diff-tree", "--check", "--no-commit-id", "--root", "-r", sha)
+        if diff_check.returncode != 0:
+            errors.append(f"{sha[:12]}: git diff-tree failed: {diff_check.stderr.strip() or 'unknown error'}")
+        elif diff_check.stdout.strip():
             errors.append(f"{sha[:12]}: git diff --check fails")
     return errors
 

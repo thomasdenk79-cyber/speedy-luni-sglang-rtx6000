@@ -1,10 +1,29 @@
 # v3 idiot-proof task list (2026-12-04)
 
+## Binding execution order (Astra review)
+
+V IDs are stable ticket labels; section numbering is not the dependency graph. Execute in this order and stop before the next milestone on a blocker:
+
+| Order | Tickets | Milestone |
+|---:|---|---|
+| 1 | V01-V06 | gates, edition/oracles, exact launcher, negative tests |
+| 2 | V07, V08 | first explicit NVFP4-target/FP8-draft device-only boot and pinned test baseline |
+| 3 | V10, V16, V11, V14 | FP4-Local loader/shard ownership, NVFP4/QSA capacity/correctness, prioritized firing-path fixes |
+| 4 | V09, V18, V19 | frozen device-only reference, edition isolation, fixed quality plus actual C12 admission |
+| 5 | V12, V13 | CPU format then mixed-format L2 transfer/restore, with disk disabled |
+| 6 | V15 | remaining exact speed work only after correctness baseline and path profiling |
+| 7 | V17, V20 | three-arm kernel A/B and integrated serialized speed campaign |
+| 8 | V21 | file L3 correctness reference |
+| 9 | V24 | NIXL POSIX qualification, separate from file |
+| 10 | V22, V23 | independent review, protected-ref landing and remote read-back |
+
+The dispatcher cannot safely add these V IDs to `tasks/plan.yaml`: `gen_tasks.py` converts `V01` and existing `T001` to the same `task_001.md`, while dispatcher report paths do the same. Keep this list as the v3 dependency graph until IDs/files are namespaced. Do not manually edit the executable T plan to collide with V tickets.
+
 ## Common executor rules
 
 - Worktree: `/srv/community-repos/speedy-wt/judge-gates` for notes; engine: `/srv/community-repos/speedy-wt/V3`.
 - Do not use `/srv/community-repos/speedy-luni-sglang-rtx6000` as a working tree. The shared dirty tree is out of scope.
-- One GPU job at a time. Prefix every launch, smoke or benchmark with `flock -o /srv/llm-cache/speedy/gpu.lock`.
+- One GPU job at a time. Hold one `flock -o /srv/llm-cache/speedy/gpu.lock` over launch, readiness, every request, benchmark and evidence capture; do not release it between detached startup and smoke.
 - `normal` is the only production edition. No `super`, `hyper`, `hyperpro`, `hyperloop`, `minigun`, RadixArk or alternate checkpoint unless the task names a separate experimental lane.
 - Never set `done`: the physical review/merge/push path must transition it after PASS. Reports use `BLOCKED` or `HOLD-REWORK` on any stop condition.
 - Preserve failures and family branches. Never reset, force-push, delete a branch, or turn a speed miss into `DROP`.
@@ -22,7 +41,7 @@
   python3 scripts/family_gate.py check
   ```
 - **Expected output:** `cmp` is silent, `test` exits 0, and `family_gate: OK (N families)`.
-- **Physical gate:** `/srv/community-repos/speedy-sglang/.git/hooks/pre-push` byte-equals `scripts/engine-pre-push`; set `SPEEDY_NOTES_REPO=$PWD` when testing it from this worktree.
+- **Physical gate:** installed hook byte-equals `scripts/engine-pre-push`; it guards `speedy/next`, `speedy/main`, `speedy/v3` and `speedy/v3-*`. A temp-repo negative push proves invalid revisions/missing trailers fail on v3.
 - **Done criteria:** hook present/executable and register valid; evidence records `sha256sum` of source and installed hook.
 - **Stop/escalate:** missing common Git directory, different destination hash, or hook syntax failure. Report `BLOCKED`; do not copy by symlink.
 - **Reviewer:** cheap independent gate reviewer.
@@ -64,7 +83,7 @@
   git diff --check
   ```
 - **Expected output:** help documents every flag; final line `v3-preflight: OK`; tests pass; no shell/diff errors.
-- **Physical gate:** script must fail (nonzero) for: dirty/unpushed SHA; wrong `--expect-sha`; missing assembled FlashInfer tree/manifest; missing rust `.so` or import origin; `MAX_JOBS>2`; less than 12 GiB host RAM headroom; absent held GPU lock; checkpoint source mismatch; edition not `normal`.
+- **Physical gate:** script must fail for dirty/untracked source, wrong `--expect-sha`, missing assembled FlashInfer/Cake/Rust imports, missing worker startup identity, `MAX_JOBS>2`, insufficient peak headroom, checkpoint/edition mismatch, or absent held GPU lock. Candidate runs may use a pushed candidate ref; requiring the candidate already on `origin/speedy/v3` is circular.
 - **Done criteria:** specification becomes executable; negative tests cover every refusal and leave no container running.
 - **Stop/escalate:** any check is observational instead of fail-closed; no "warning-only" path is allowed for the listed fields.
 - **Reviewer:** cheap tooling reviewer plus one manual shell review.
@@ -120,74 +139,86 @@
 - **Stop/escalate:** dry run changes state, starts a container, or omits effective env/argv.
 - **Reviewer:** cheap launch reviewer.
 
-## V07 - Qualify exact normal first boot
+## V07 - Qualify exact normal first boot (device-only)
 
-- **Preconditions:** V01-V06 PASS; GPU lock is available; host RAM headroom >=12 GiB; no `speedy-prod` conflict.
+- **Preconditions:** V01-V06 PASS; candidate port 30001 is unused; exact engine/image/dependency identity is pinned. The 1.2 M device floor is not required to attempt the boot.
 - **Commands:**
   ```bash
-  export SPEEDY_ENGINE=/srv/community-repos/speedy-wt/V3
-  export SPEEDY_EXTRA_ARGS='--quantization modelopt_mixed --moe-runner-backend flashinfer_cutlass --language-model-only'
-  export LAB_KV_DTYPE=nvfp4 SPEEDY_EDITION=normal SPEEDY_MAX_JOBS=2
-  flock -o /srv/llm-cache/speedy/gpu.lock env SPEEDY_GPU_LOCK_HELD=1 \
-    bash -c 'tools/v3-preflight.sh --engine "$SPEEDY_ENGINE" --expect-sha a75b64d10029 && container/run-v3.sh'
   mkdir -p bench/runs/$(date -u +%F)-v3-first-boot
-  curl -fsS -m10 http://127.0.0.1:30000/health
-  curl -fsS -m10 http://127.0.0.1:30000/v1/models >/dev/null
-  flock -o /srv/llm-cache/speedy/gpu.lock \
-    tools/v3-quality-gate.sh --mode smoke --requests 20 --container speedy-prod \
-      --url http://127.0.0.1:30000 --expect-sha a75b64d10029
-  podman logs --tail 500 speedy-prod >bench/runs/$(date -u +%F)-v3-first-boot/server.log
+  flock -o /srv/llm-cache/speedy/gpu.lock env \
+    SPEEDY_ENGINE=/srv/community-repos/speedy-wt/V3 SPEEDY_EXPECT_SHA=a75b64d10029 \
+    SPEEDY_NAME=speedy-v3-candidate SPEEDY_PORT=30001 SPEEDY_EDITION=normal \
+    SPEEDY_MAX_JOBS=2 SPEEDY_HICACHE_GB=0 \
+    LAB_KV_DTYPE=nvfp4 LAB_DRAFT_KV_DTYPE=fp8_e4m3 \
+    bash -c '
+      tools/v3-preflight.sh --engine "$SPEEDY_ENGINE" --expect-sha "$SPEEDY_EXPECT_SHA" \
+        --hicache-host-gib 0 --hicache-file-gib 0 && \
+      container/run-v3.sh && \
+      curl -fsS --retry 60 --retry-delay 2 -m10 http://127.0.0.1:30001/health && \
+      curl -fsS -m10 http://127.0.0.1:30001/v1/models >/dev/null && \
+      tools/v3-quality-gate.sh --mode smoke --requests 20 \
+        --container speedy-v3-candidate --url http://127.0.0.1:30001 \
+        --expect-sha "$SPEEDY_EXPECT_SHA" && \
+      podman logs --tail 1000 speedy-v3-candidate \
+        >bench/runs/'"$(date -u +%F)"'-v3-first-boot/server.log
+    '
   ```
-- **Expected output:** preflight `OK`, launcher prints `speedy-prod <sha12>`, both HTTP checks succeed, log has no traceback/OOM/fallback into a forbidden backend.
-- **Physical gate:** exact SHA/image/checkpoint/argv/edition captured before the first request; lock released only after evidence capture.
-- **Done criteria:** 20 fixed smoke requests finish 20/20; KV pool count >=1.2 M if the exact baseline budget permits it; otherwise hold as memory blocker without changing flags.
-- **Stop/escalate:** preflight fail, OOM, forbidden fallback, wrong edition/checkpoint or any traceback.
+- **Expected output:** one lock covers launch through evidence; launcher prints candidate settings and exits; 20/20 succeeds; log records NVFP4 target, FP8 draft, Cake, no HiCache and no traceback/OOM.
+- **Physical gate:** `container/run-v3.sh` refuses dirty/wrong identity, MAX_JOBS>2, existing candidate name and nonzero NVFP4 HiCache without explicit proof override; full worker identity is captured before requests and after smoke.
+- **Done criteria:** 20 fixed requests finish 20/20. Record actual admitted requests and device KV; a lower capacity/OOM becomes a blocker for V11 repair, not a launch-flag workaround.
+- **Stop/escalate:** preflight fail, compatibility error, OOM, forbidden fallback, wrong edition/checkpoint, lock released before evidence, or any traceback.
 - **Reviewer:** engine owner reviewer; no self-review.
 
-## V08 - Reconfirm unit baseline and environment origin
+## V08 - Reconfirm the pinned unit manifest and environment origin
 
-- **Preconditions:** V07 exact server identity is stored; engine remains clean.
+- **Preconditions:** V07 exact worker identity is stored; owner-approved unit manifest, interpreter and import roots are pinned; engine remains clean.
 - **Commands:**
   ```bash
+  test -s bench/tests/v3-unit-manifest.txt
   git -C /srv/community-repos/speedy-wt/V3 status --porcelain
   python3 scripts/family_gate.py check
   mkdir -p bench/runs/$(date -u +%F)-v3-unit
   set -o pipefail
-  python3 -m pytest -q /srv/community-repos/speedy-wt/V3/test 2>&1 | tee bench/runs/$(date -u +%F)-v3-unit/unit.log
-  grep -E 'passed|failed|error' bench/runs/$(date -u +%F)-v3-unit/unit.log | tail -n 5
+  /opt/speedy/venv/bin/python -m pytest -q \
+    $(sed -e '/^[[:space:]]*#/d' -e '/^[[:space:]]*$/d' bench/tests/v3-unit-manifest.txt) \
+    2>&1 | tee bench/runs/$(date -u +%F)-v3-unit/unit.log
+  /opt/speedy/venv/bin/python -m pytest -q <known-order-dependent-test-id> \
+    >bench/runs/$(date -u +%F)-v3-unit/isolated.log
   ```
-- **Expected output:** 283 pass/9 fail matches the supplied baseline; the previously order-dependent failure passes when run alone; no engine dirtiness.
-- **Physical gate:** eight failures match by test ID and signature to A05; a new failure blocks all later tasks.
-- **Done criteria:** unit report includes runtime/package origins and exact engine SHA.
-- **Stop/escalate:** test count differs unexplained, package import path is outside V3/approved assembly, or new fail appears.
+- **Expected output:** manifest reports the 283/9 owner baseline with exactly 8 known failure IDs/signatures; the ninth order-dependent ID passes isolated; package origins and exact SHA are logged.
+- **Physical gate:** test manifest/interpreter/import roots are immutable; a whole-tree host pytest run is never treated as evidence. Any new or changed failure blocks.
+- **Done criteria:** raw IDs/signatures, isolated result, runtime/package origins and SHA are attached.
+- **Stop/escalate:** manifest or `<known-order-dependent-test-id>` is unresolved, count/signature differs, or package origin is outside V3/the assembled FI tree.
 - **Reviewer:** independent unit reviewer.
 
-## V09 - Establish C1-C12 and public-v3 control
+## V09 - Freeze the device-only reference at C1-C12
 
-- **Preconditions:** V07 server healthy at exact SHA; V08 baseline accepted; GPU lock held for all benchmark invocations.
+- **Preconditions:** V10, V11 and prioritized V14 fixes PASS; V08 baseline is accepted; server is an exact 12-seat preset (or documented 16-seat preset) with graph/adaptive/Mamba slots sufficient for observed concurrency.
 - **Commands:**
   ```bash
   SHA=$(git -C /srv/community-repos/speedy-wt/V3 rev-parse HEAD)
   flock -o /srv/llm-cache/speedy/gpu.lock \
-    tools/bench-run.sh --container speedy-prod --url http://127.0.0.1:30000 \
-      --model qwen3.8-flash-next --label v3-normal-control \
+    tools/bench-run.sh --container speedy-v3-candidate --url http://127.0.0.1:30001 \
+      --model qwen3.8-flash-next --label v3-normal-device-control \
       --levels 1,2,4,6,8,10,12 --repeat 3 --cache-state cold --expect-sha "$SHA"
   ```
-- **Expected output:** each level has 48/48 per repetition; one `benchmark-identity.json`; `engine_sha=$SHA`; summary rows for all seven levels.
-- **Physical gate:** wrapper refuses dirty/mismatched/stale-started engine. `normal` and FP4-Local are present in effective identity.
-- **Done criteria:** cold result committed as v3 normal control; C1/C4/C8 compared with 400/694/825 and donor 6398fe0 normal data in the same-table notation.
-- **Stop/escalate:** any level incomplete, warm/cold mixed, C10/C12 queue cap mismatch, or identity missing. Never label a partial campaign complete.
+- **Expected output:** every one of the seven loads is 48/48 in every repeat (1,008 requests total); C12 records 12 simultaneous admitted requests and no queue/retraction/graph miss; identity matches `$SHA` before and after.
+- **Physical gate:** wrapper rejects dirty/untracked, mismatched, foreign URL, stale-start, hash-drift, mock or partial evidence. `normal`, FP4-Local, NVFP4 target and FP8 draft are in effective worker identity.
+- **Done criteria:** this becomes the frozen v3 device-only exactness reference; T1 on matching assets is a separate whole-stack yardstick, and donor `6398fe0` FP8-KV normal is context only.
+- **Stop/escalate:** any repeat below 48/48, C12 queueing on an 8-slot server, mixed cold/warm state, donor checkpoint mismatch, or identity ambiguity.
 - **Reviewer:** performance gate reviewer.
 
 ## V10 - Land `F-FP4LOCAL` loader hardening
 
-- **Preconditions:** V09 control; family branch from accepted v3 head; source patches for CSF/PLE/`modelopt_mixed` pinned.
+- **Preconditions:** V07/V08 PASS; family branch from the accepted boot head; owner-pinned test manifest and source patches for CSF/PLE/`modelopt_mixed` exist.
 - **Commands:**
   ```bash
+  test -s bench/tests/v3-fp4local-tests.txt
   git switch -c feat/QFN-V3-FP4LOCAL-fp4local
   # implement one PR-shaped family commit here
-  python3 -m pytest -q test/registered/modelopt test/registered/models
-  python3 -m py_compile $(git diff --name-only -- '*.py')
+  /opt/speedy/venv/bin/python -m pytest -q \
+    $(sed -e '/^[[:space:]]*#/d' -e '/^[[:space:]]*$/d' bench/tests/v3-fp4local-tests.txt)
+  CHANGED=$(git diff --name-only -- '*.py'); test -z "$CHANGED" || /opt/speedy/venv/bin/python -m py_compile $CHANGED
   git diff --check
   git -C /srv/community-repos/speedy-wt/V3 status --short
   ```
@@ -199,65 +230,70 @@
 
 ## V11 - Land `F-NVFP4KV` memory and QSA correctness
 
-- **Preconditions:** V10 accepted; `F-NVFP4KV` design reviewed; source SHAs pinned: `#55385`, `b7df0693ff5`, `8bb2512d895`.
+- **Preconditions:** V10/V16 accepted; `F-NVFP4KV` design reviewed; pinned source SHAs and an owner-approved QSA/memory test manifest exist.
 - **Commands:**
   ```bash
+  test -s bench/tests/v3-nvfp4kv-tests.txt
   git switch -c feat/QFN-V3-NVFP4KV-qsa-memory
-  # port the three dependent fixes as the first family commit stack
-  python3 -m pytest -q test/registered/memory test/registered/attention
+  # port #55385, b7df0693ff5 and 8bb2512d895 once in this family
+  /opt/speedy/venv/bin/python -m pytest -q \
+    $(sed -e '/^[[:space:]]*#/d' -e '/^[[:space:]]*$/d' bench/tests/v3-nvfp4kv-tests.txt)
   git diff --check
   git commit -m 'nvfp4: close v3 KV metadata and graph lifetime gaps' \
     -m 'Family: QFN-V3-NVFP4KV'
   ```
 - **Expected output:** targeted tests pass; one family stack commit/trailer; no dequant-full-pool call in the tested metadata route.
 - **Physical gate:** no full value read for `get_v_head_dim`; graph/page-table capacity tests at allocated rows; eager/captured/reused-slot parity.
-- **Done criteria:** byte ledger and startup allocation trace exist; original effective memory profile boots; KV >=1.2 M; quality/ABBA pass.
-- **Stop/escalate:** any scratch lifetime/OOB, NaN, full-pool dequant, capacity below floor, or launch-flag workaround proposed as a fix.
+- **Done criteria:** byte ledger and startup allocation trace exist; the original effective profile boots or records a concrete allocator blocker to continue repairing; 1.2 M is required before V09 LKG, not before fixing the demonstrated boot defect.
+- **Stop/escalate:** scratch lifetime/OOB, NaN, full-pool dequant, or a proposed launch-flag/memory-reserve workaround in place of the ownership fix.
 - **Reviewer:** memory/QSA reviewer.
 
-## V12 - Define and test NVFP4 HiCache record format on CPU
+## V12 - Define and test mixed-format L2 record bytes on CPU
 
-- **Preconditions:** V11 accepted; `5ca80542911` refusal path identified; no GPU required.
+- **Preconditions:** V11 and frozen V09 device-only LKG exist; `5ca80542911` refusal path and owner-approved HiCache test manifest are pinned; no disk backend/GPU required.
 - **Commands:**
   ```bash
-  git switch -c feat/QFN-V3-HICACHE-NVFP4-NIXL-format
-  python3 -m pytest -q test/registered/hicache/test_nvfp4_record.py
-  python3 -m pytest -q test/registered/hicache/test_mamba_loadback.py
-  python3 -m pytest -q test/registered/hicache/test_short_or_corrupt_record.py
+  test -s bench/tests/v3-l2-tests.txt
+  git switch -c feat/QFN-V3-HICACHE-NVFP4-L2-format
+  /opt/speedy/venv/bin/python -m pytest -q \
+    $(sed -e '/^[[:space:]]*#/d' -e '/^[[:space:]]*$/d' bench/tests/v3-l2-tests.txt)
   git diff --check
   ```
-- **Expected output:** round-trip, boundary, sidecar, checksum, truncation, short-write and slot-epoch tests pass.
-- **Physical gate:** K/V/scales/QSA/recurrent/spec/PLE metadata commit atomically; unknown version/checksum is rejected and cold recomputes.
-- **Done criteria:** record layout, quotas and durability state machine are in code/docs; format fixtures have pinned hashes.
-- **Stop/escalate:** record omits one required sidecar/state owner or publishes a partial manifest.
+- **Expected output:** target NVFP4 + scales, independent FP8 draft, QSA, Mamba/GDN, PLE short-conv/n-gram and MTP fixtures round-trip; corrupt/truncated/unknown-layout cases fail.
+- **Physical gate:** no homogeneous-row assumption; typed byte strides/layer mapping; pending keys+MRoPE are slot state; no dequantizing getter. Unknown/missing state is a miss.
+- **Done criteria:** format fixtures have pinned hashes; exact byte/state oracles and 10 GiB peak ledger are defined before GPU tests.
+- **Stop/escalate:** one omitted sidecar/state, generic scale swizzle, pending ring serialized per token, or partial publish.
 - **Reviewer:** storage/state reviewer.
 
-## V13 - Implement 10 GiB host + 200 GiB NIXL/file L3
+## V13 - Qualify 10 GiB mixed-format L2 before disk
 
-- **Preconditions:** V12 CPU format PASS; NIXL/file backend available; GPU and disk quotas reserved.
+- **Preconditions:** V12 CPU proof PASS; V09 exact device-only reference available; file/NIXL variables are zero/unset; GPU quota reserved.
 - **Commands:**
   ```bash
-  export SPEEDY_HICACHE_HOST_GB=10 SPEEDY_HICACHE_FILE_GB=200
-  python3 -m pytest -q test/registered/hicache
+  export SPEEDY_HICACHE_GB=0
+  /opt/speedy/venv/bin/python -m pytest -q \
+    $(sed -e '/^[[:space:]]*#/d' -e '/^[[:space:]]*$/d' bench/tests/v3-l2-tests.txt)
   flock -o /srv/llm-cache/speedy/gpu.lock \
-    tools/v3-preflight.sh --engine /srv/community-repos/speedy-wt/V3 --expect-sha "$ENGINE_SHA" \
-      --hicache-host-gib 10 --hicache-file-gib 200
+    tools/v3-l2-proof.sh --container speedy-v3-l2 --expect-sha "$ENGINE_SHA" \
+      --host-gib 10 --disk-gib 0 --boundaries 3
   ```
-- **Expected output:** quota tests pass; preflight prints exactly 10 GiB host and 200 GiB file limits.
-- **Physical gate:** runtime exposes reserve/publish/durable-ack phases, quota counters and rejected-load metrics; no cache hit before durable ack/validation.
-- **Done criteria:** fault-injected GPU eviction/reload at 3 boundaries matches cold greedy output; metrics prove capacity/latency and restart scan.
-- **Stop/escalate:** partial publish, >10 GiB RSS reservation, >200 GiB usage, false hit, stale Mamba/GDN slot or load-back/admission mismatch.
+- **Expected output:** three eviction/reload boundaries match bytes/state/logits/acceptance/greedy continuation across partial accept, COW, cancel and slot reuse; disk calls are zero.
+- **Physical gate:** actual 10 GiB reservation, page-up and staging ledger stay bounded; pending state is empty/rebuilt or carried to a safe boundary; load failure never enters scheduler admission.
+- **Done criteria:** 10 GiB cap plus PSS/cgroup peak/usable groups and latency counters approved; exact device+L2 rollback milestone exists.
+- **Stop/escalate:** output/state mismatch, >10 GiB tier plus uncharged staging, any disk access, false hit, stale recurrent/PLE slot, or load-back/admission mismatch.
 - **Reviewer:** HiCache reviewer plus state-correctness reviewer.
 
 ## V14 - Port `F-UPSTREAM-FIXES` P1 stack
 
-- **Preconditions:** V11 core NVFP4 stable; exact source SHAs recorded; one large dependency stack branch exists.
+- **Preconditions:** V11 core NVFP4 stable; exact source SHAs and pinned firing-path test manifest recorded; shard filtering remains V16, speed-only ports remain V15.
 - **Commands:**
   ```bash
+  test -s bench/tests/v3-upstream-p1-tests.txt
   git switch -c feat/QFN-V3-UPSTREAM-FIXES-p1
-  # apply FI #10149, loader shard #47377f1de5d, and applicable QSA/GDN fixes
-  python3 -m pytest -q test/registered/moe test/registered/attention test/registered/loader
-  python3 -m py_compile $(git diff --name-only -- '*.py')
+  # apply FI #10149/#10113 plus justified 75d24d/f028528 and approved 9461ed only
+  /opt/speedy/venv/bin/python -m pytest -q \
+    $(sed -e '/^[[:space:]]*#/d' -e '/^[[:space:]]*$/d' bench/tests/v3-upstream-p1-tests.txt)
+  CHANGED=$(git diff --name-only -- '*.py'); test -z "$CHANGED" || /opt/speedy/venv/bin/python -m py_compile $CHANGED
   git diff --check
   git log --format='%h%n%B%n---' -n 8
   ```
@@ -269,13 +305,14 @@
 
 ## V15 - Port P2/P3 exact prefill, verify and startup fixes
 
-- **Preconditions:** V14 accepted; NVFP4/QSA/GDN route counters operational.
+- **Preconditions:** V09 device-only reference and V13 L2 PASS; profile proves a residual path for each deferred speed port; pinned test manifest exists.
 - **Commands:**
   ```bash
+  test -s bench/tests/v3-upstream-p2-tests.txt
   git switch -c feat/QFN-V3-UPSTREAM-FIXES-p2
-  # port: ddc097ae751, 4593b484412, fa7f8c755c2,
-  #       49b9657aba9, aae809debbf, then only proven startup fixes
-  python3 -m pytest -q test/registered/attention test/registered/speculative test/registered/startup
+  # only profile-justified sync/verify/prefill/prewarm ports
+  /opt/speedy/venv/bin/python -m pytest -q \
+    $(sed -e '/^[[:space:]]*#/d' -e '/^[[:space:]]*$/d' bench/tests/v3-upstream-p2-tests.txt)
   git diff --check
   ```
 - **Expected output:** all targeted tests pass; code paths contain counters for prefill/read/verify routes.
@@ -284,15 +321,16 @@
 - **Stop/escalate:** output change, stale JIT key, overlap race, startup OOM or >2 JIT jobs.
 - **Reviewer:** performance reviewer plus QSA/spec reviewer.
 
-## V16 - Qualify MTP shard-only load and optional H4
+## V16 - Qualify MTP shard-only load; isolate optional H4
 
-- **Preconditions:** V14 accepted; MTP tests and shipped draft head known; H4 is not in normal path.
+- **Preconditions:** V07/V08 PASS; actual indexed shard set, existing `1594cd59914`, MTP index plan and `47377f1de5d` are pinned; H4 is not normal.
 - **Commands:**
   ```bash
+  test -s bench/tests/v3-mtp-tests.txt
   git switch -c feat/QFN-V3-H4-MTP-shard-load
-  python3 -m pytest -q test/registered/speculative test/registered/model_loader
-  # normal: shard-only fix with shipped FP4-Local draft head
-  # H4: separate launch/evidence, never normal
+  # compare existing shard selection before porting; keep shipped draft head in normal
+  /opt/speedy/venv/bin/python -m pytest -q \
+    $(sed -e '/^[[:space:]]*#/d' -e '/^[[:space:]]*$/d' bench/tests/v3-mtp-tests.txt)
   ```
 - **Expected output:** selected-shard test proves missing/extra shard handling; normal uses shipped draft head only.
 - **Physical gate:** header/key filter runs before allocation; normal and H4 evidence are separate edition/cache keys.
@@ -300,18 +338,21 @@
 - **Stop/escalate:** missing draft key, accidental H4 normal enablement, graph buffer mismatch or changed output reported as exact.
 - **Reviewer:** MTP loader reviewer.
 
-## V17 - A/B retained own kernels against v3 equivalent
+## V17 - Three-arm A/B for retained own kernels
 
-- **Preconditions:** V11/V14 accepted; candidate contains exactly the four held SM120 commits or reconstructed equivalent; v3 `SGLANG_SM120_LOWM_MOE` control available.
+- **Preconditions:** V09/V13/V15 PASS; pinned retained-kernel inventory includes four held SM120 commits plus dense prefill and other candidates; `SGLANG_SM120_LOWM_MOE` control is available only as an independent arm.
 - **Commands:**
   ```bash
-  git switch -c feat/QFN-V3-OWN-KERNELS-sm120-ab
-  python3 -m pytest -q test/registered/moe test/registered/kernels
-  # Run candidate microbench at M=1,8,16,32,512,513,8192 with route counters.
+  test -s bench/tests/v3-own-kernel-tests.txt
+  git switch -c feat/QFN-V3-OWN-KERNELS-ab
+  /opt/speedy/venv/bin/python -m pytest -q \
+    $(sed -e '/^[[:space:]]*#/d' -e '/^[[:space:]]*$/d' bench/tests/v3-own-kernel-tests.txt)
+  # Three arms: normal CUTLASS, donor low-M alone, own runner.
+  # Sweep M=1,8,16,32,512,513,8192 with expected route counters.
   ```
-- **Expected output:** numeric/lifetime tests pass; candidate and reference route counts are recorded for every M/balanced-skewed-masked case.
-- **Physical gate:** a result with any generic fallback, identity mismatch or 0 candidate invocations is HOLD-REWORK, never ACCEPT.
-- **Done criteria:** same-image control/candidate/candidate/control has exact outputs and a useful C1/C4/C8/C12 result; otherwise family stays HOLD-REWORK with hypothesis/next proof.
+- **Expected output:** numeric/lifetime tests pass; each arm records expected routes by shape, including unsupported/domain-zero counts, for balanced/skewed/masked cases.
+- **Physical gate:** generic fallback or 0 expected-route invocations invalidates only that arm; identity mismatch invalidates the campaign. Donor low-M is alone, off in normal, and never stacked by assumption.
+- **Done criteria:** same-image ABBA gives exact component/end-task parity and useful C1/C4/C8/C12 result; non-winners remain OFF/HOLD-REWORK with hypothesis/next proof.
 - **Stop/escalate:** NaN/Inf, bad routing/finalize scale, OOB/workspace race, >512 failure, or no route proof.
 - **Reviewer:** two kernel reviewers; one checks correctness, one performance identity.
 
@@ -323,7 +364,8 @@
   tools/v3-preflight.sh --engine /srv/community-repos/speedy-wt/V3 \
     --expect-sha "$ENGINE_SHA" --edition normal --dry-run
   python3 -m pytest -q test/test_editions.py
-  grep -R -nE 'PRUNE_TAU|d4_rht|H22|ThinkingCap|MXFP4|hyperloop|minigun' bench/runs/$(date -u +%F)-v3-normal-control || true
+  grep -R -nE 'PRUNE_TAU|d4_rht|H22|ThinkingCap|MXFP4|hyperloop|minigun' \
+    bench/runs/$(date -u +%F)-v3-normal-device-control || true
   ```
 - **Expected output:** normal dry run passes; edition tests pass; grep finds no experimental feature in normal benchmark identity.
 - **Physical gate:** normal allowlist rejects every output/capacity-changing feature and uses a distinct cache/evidence key.
@@ -331,62 +373,81 @@
 - **Stop/escalate:** any experimental flag is active or omitted variables are inferred as an edition.
 - **Reviewer:** configuration reviewer.
 
-## V19 - Run paired quality and CJK/tool-call gate
+## V19 - Run paired quality, CJK and tool-call gates
 
-- **Preconditions:** candidate RC server healthy; V07 smoke and V09 identity policy pass.
+- **Preconditions:** V09 frozen control and V18 edition proof pass; worker startup identity is available before accuracy traffic.
 - **Commands:**
   ```bash
   SHA=$(git -C /srv/community-repos/speedy-wt/V3 rev-parse HEAD)
-  flock -o /srv/llm-cache/speedy/gpu.lock \
-    tools/acc-run.sh --container speedy-prod --url http://127.0.0.1:30000 \
+  flock -o /srv/llm-cache/speedy/gpu.lock bash -c '
+    tools/acc-run.sh --container speedy-v3-candidate --url http://127.0.0.1:30001 \
       --model qwen3.8-flash-next --label v3-rc-accuracy \
       --checkpoint /srv/llm-models/Qwen3.8-Flash-Next-FP4-Local \
-      --gsm8k-n 250 --mmlu-n 250
-  tools/v3-quality-gate.sh --container speedy-prod --expect-sha "$SHA" \
-    --url http://127.0.0.1:30000 --bench-root bench/runs/$(date -u +%F)-v3-rc-accuracy
+      --gsm8k-n 250 --mmlu-n 250 && \
+    tools/v3-quality-gate.sh --container speedy-v3-candidate --expect-sha '"$SHA"' \
+      --url http://127.0.0.1:30001 \
+      --bench-root bench/runs/'"$(date -u +%F)"'-v3-normal-device-control \
+      --accuracy-root bench/runs/'"$(date -u +%F)"'-v3-rc-accuracy
+  '
   ```
-- **Expected output:** paired 250+250 scores, CJK leak count 0, all tool JSON schema-valid, completion 48/48 at every benchmark level, final `v3-quality-gate: OK`.
-- **Physical gate:** wrong SHA, partial level, mock result, malformed JSON or one CJK leak exits nonzero.
-- **Done criteria:** raw fixed prompts/outputs and accuracy identity are retained; independent reviewer approves exactness.
+- **Expected output:** paired per-item 250+250 results, CJK forbidden-prompt count 0, all required tool name/args/schema valid, NIAH/long-prefill/mixed-load gates pass, and V09 has 48/48 in every repeat; final `v3-quality-gate: OK`.
+- **Physical gate:** worker/endpoint identity is checked before and after; engine SHA, not notes SHA, binds accuracy. Wrong/foreign URL, hash drift, mock, partial level, malformed tool call or CJK leak exits nonzero.
+- **Done criteria:** raw fixed prompts/outputs, paired item IDs/errors, speed linkage and thresholds are retained; independent reviewer approves exactness.
 - **Stop/escalate:** any quality failure. No post-processing, prompt weakening or tolerance change in the same task.
 - **Reviewer:** quality reviewer independent from accuracy executor.
 
 ## V20 - Prove speed, startup and capacity
 
-- **Preconditions:** V11/V14/V15 and V19 PASS; no known blocker; exact normal server.
+- **Preconditions:** V09/V13/V15/V17/V19 PASS; no known blocker; exact normal candidate, same-image parent, and actual 12/16-seat concurrency preset are pinned.
 - **Commands:**
   ```bash
   SHA=$(git -C /srv/community-repos/speedy-wt/V3 rev-parse HEAD)
   flock -o /srv/llm-cache/speedy/gpu.lock \
-    tools/bench-run.sh --container speedy-prod --url http://127.0.0.1:30000 \
+    tools/bench-run.sh --container speedy-v3-candidate --url http://127.0.0.1:30001 \
       --model qwen3.8-flash-next --label v3-rc-speed \
       --levels 1,2,4,6,8,10,12 --repeat 3 --cache-state cold --expect-sha "$SHA"
   ```
-- **Expected output:** 48/48 at every level; report includes cold/warm, cold startup, peak RAM/VRAM, KV token count, route counters and same-day T1/control comparison.
-- **Physical gate:** C1/C4/C8 >=98% of corresponding measured same-day T1, target 400/694/825; KV >=1,200,000.
+- **Expected output:** 48/48 for all seven loads in every repeat, observed C12 admission and no queueing; report includes cold/warm, startup, predicted/allocated device RAM/VRAM, route counters and same-day A/A plus parent ABBA.
+- **Physical gate:** C1/C4/C8 >=98% of corresponding same-day matching-asset T1, target 400/694/825; device KV >=1,200,000; donor-v3 numbers remain separate context.
 - **Done criteria:** one metric miss creates HOLD-REWORK with a profile/root-cause hypothesis; all metrics and identity approved by reviewer.
 - **Stop/escalate:** below 98%, queueing masquerading as C10/C12, OOM, fallback, missing route, or host free memory below safe headroom.
 - **Reviewer:** performance reviewer plus architecture judge.
 
-## V21 - Prove HiCache capacity and restart
+## V21 - Qualify file L3 as the durable correctness reference
 
-- **Preconditions:** V13 and V20 PASS; exact normal engine; 200 GiB free quota and host 10 GiB cap configured.
+- **Preconditions:** V13 L2 and V20 PASS; exact normal engine; 200 GiB backend footprint reserve; NIXL disabled.
 - **Commands:**
   ```bash
   SHA=$(git -C /srv/community-repos/speedy-wt/V3 rev-parse HEAD)
   flock -o /srv/llm-cache/speedy/gpu.lock \
-    tools/v3-hicache-proof.sh --container speedy-prod --expect-sha "$SHA" \
+    tools/v3-hicache-file-proof.sh --container speedy-v3-file --expect-sha "$SHA" \
       --host-gib 10 --file-gib 200 --pressure-minutes 120 --restart-count 1
   ```
-- **Expected output:** eviction/hit/miss counters advance, durable records are acknowledged, restart reload succeeds, cold-vs-hit continuation is identical, final `hicache-proof: OK`.
-- **Physical gate:** quotas are hard; host RSS cap 10 GiB for the tier; no false hit/partial record; disk never exceeds 200 GiB.
-- **Done criteria:** 2-hour pressure evidence, quota metrics, durable-record checksums and post-restart equivalence are independently approved.
-- **Stop/escalate:** output difference, interrupted durable write, corrupt/truncated record admitted, over-quota, or restart miss treated as hit.
-- **Reviewer:** HiCache/state reviewer.
+- **Expected output:** grouped records publish manifest last, flush+file/directory fsync before ACK, durable restart hit and cold recompute parity; final `hicache-file-proof: OK`.
+- **Physical gate:** 200 GiB footprint/usable payload are separate; hard tests for ENOSPC, duplicate writer, eviction while read and kill before/after commit pass with no false hit.
+- **Done criteria:** 2-hour pressure, checksums, quota, orphan cleanup, host/GPU-cold reads and restart equivalence are independently approved.
+- **Stop/escalate:** output difference, interrupted/undurable write, corrupt/partial record admitted, over-quota, or restart miss treated as hit.
+- **Reviewer:** file-backend/storage reviewer.
+
+## V24 - Qualify NIXL POSIX separately
+
+- **Preconditions:** V21 file reference PASS; NIXL POSIX volume, registration/4 KiB O_DIRECT geometry and 200 GiB quota are explicit; file backend can be selected as control only.
+- **Commands:**
+  ```bash
+  SHA=$(git -C /srv/community-repos/speedy-wt/V3 rev-parse HEAD)
+  flock -o /srv/llm-cache/speedy/gpu.lock \
+    tools/v3-hicache-nixl-proof.sh --container speedy-v3-nixl --expect-sha "$SHA" \
+      --host-gib 10 --file-gib 200 --pressure-minutes 120 --restart-count 1
+  ```
+- **Expected output:** NIXL registered-pointer/alignment checks pass; timeout/late-DMA/short-transfer cases fail closed; durable NIXL restart hit matches cold recompute; final `hicache-nixl-proof: OK`.
+- **Physical gate:** polling `DONE` is insufficient: timeout and durability barrier are required. File PASS cannot satisfy this task; quota includes registered/bounce buffers.
+- **Done criteria:** separate NIXL payload/latency/footprint counters, cancellation/duplicate-write tests and GPU+host-cold restart proof pass.
+- **Stop/escalate:** timeout, late DMA after cancel, unregistered/misaligned pointer, O_DIRECT fallback without charged bounce, false hit, over-quota or recompute mismatch.
+- **Reviewer:** NIXL/state reviewer independent from V21 reviewer.
 
 ## V22 - Independent RC review and merge
 
-- **Preconditions:** V01-V21 relevant tasks PASS; every landed family is `ACCEPT` only with matching evidence SHA; working tree clean.
+- **Preconditions:** V01-V21 and V24 relevant tasks PASS; every landed family is `ACCEPT` only with matching measured full SHA/raw artifact hashes; engine and notes worktrees are clean.
 - **Commands:**
   ```bash
   git status --short --branch
@@ -397,8 +458,8 @@
   git diff origin/speedy/v3..HEAD --check
   ```
 - **Expected output:** clean branch; every commit has accepted family trailer; both family checks and diff check pass.
-- **Physical gate:** `tools/dispatch.py` state remains `awaiting_review` until PASS report exists, merge succeeds and remote ref is verified.
-- **Done criteria:** reviewer reports `TASK: <Vnn> REVIEW: PASS` with paths/evidence, then integration fast-forwards through approved process.
+- **Physical gate:** notes state remains `awaiting_review` until PASS exists and the **engine** candidate/integration ref plus exact tested SHA are read back remotely. A notes `main` push or “already current” result is insufficient.
+- **Done criteria:** reviewer reports `TASK: <Vnn> REVIEW: PASS` with full engine SHA, raw artifact hashes and correct remote ref; dependents unblock only after engine read-back.
 - **Stop/escalate:** diagnostic commit, non-ACCEPT family, missing evidence/SHA, review missing/fail, merge conflict or non-fast-forward.
 - **Reviewer:** independent RC judge plus cheap cross-check.
 

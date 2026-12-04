@@ -7,7 +7,9 @@ This document expands `docs/plan-v3-2026-12.md`. Engine paths are relative to `/
 | Contract | Required implementation |
 |---|---|
 | Exact normal | edition `normal` may not enable `super`/`hyper` math changes or `hyperpro`/`hyperloop`/`minigun` state |
-| No fallback verdict | a run that takes BF16/FP8/generic fallback is diagnostic, not evidence for the candidate kernel |
+| Exactness reference | A05/T1 on matching FP4-Local assets is the yardstick; freeze the first qualified v3 device-only release as the normal reference. Donor `normal` uses FP8 KV on another checkpoint and is context only |
+| Three parity classes | require component byte parity where bytes are defined, bounded numerical parity with thresholds fixed before A/B, and end-task non-inferiority with a frozen prompt/acceptance definition |
+| No false fallback verdict | BF16 activations and valid FP8 draft/scratch are not automatically fallback. Count the intended route; unsupported/generic fallback invalidates only the candidate-domain claim |
 | Packed ownership | K/V, scales, QSA index, PLE and recurrent/spec state each have one declared owner/lifetime |
 | Fail closed | unknown layout/version/backend, incomplete sidecars, stale SHA, dirty engine, or over-quota tier rejects startup/load |
 | Identity | evidence records full engine SHA, branch, clean state, image digest, checkpoint, edition, argv/env, overlay manifest and container start time |
@@ -28,6 +30,8 @@ This document expands `docs/plan-v3-2026-12.md`. Engine paths are relative to `/
 - Assemble FlashInfer overlays into a SHA-keyed directory from pinned `0.6.17` inputs; no in-place partial overwrite.
 - Build the rust extension before launch and record its `.so` path, hash and import origin.
 - Use `MAX_JOBS=2`, a SHA-keyed cache, UUID GPU selection and the normal edition allowlist.
+- Put preflight before `mkdir`/`podman` side effects: validate clean full SHA, expected SHA, model, edition, jobs, host/NVFP4 HiCache guard, existing container name and resolved arguments. Launch candidates under `SPEEDY_NAME`/port without removing production.
+- One UUID lock spans launch, readiness, qualification and evidence. A detached launcher cannot claim to own the lock after it returns.
 
 **Invariants**
 - donor commit `6398fe0a08c` is ancestor of `a75b64d10029`;
@@ -60,6 +64,7 @@ This document expands `docs/plan-v3-2026-12.md`. Engine paths are relative to `/
 - Keep CSF/NVFP4 scale metadata associated with the exact packed tensor and shard rank.
 - Pin only the intended PLE tensors. Refuse shard/table mismatches before CUDA allocation.
 - Require `--language-model-only`; draft/target paths must not silently select a different checkpoint.
+- Before porting `47377f1de5d`, compare existing `1594cd59914`, the MTP index plan and the actual indexed shards. Keep H4 head replacement as a separate experiment, not loader-family scope.
 
 **Invariants**
 - no model-wide BF16 or FP8 duplicate weights remain resident after successful load;
@@ -88,9 +93,10 @@ This document expands `docs/plan-v3-2026-12.md`. Engine paths are relative to `/
 - `python/sglang/srt/server_args.py` and memory diagnostics.
 
 **Design**
-- SGLang `#55385`: read V-head metadata without reading/dequantizing the full value pool.
+- SGLang `#55385`: read V-head metadata without reading/dequantizing the full value pool. The known v3 method calls a value accessor for shape; on this recipe it may raise on a plain read rather than allocate 38 GiB, so the oracle is compatibility with the read-free metadata API.
 - `#53163`/`b7df0693ff5`: own graph scratch for its full capture lifetime.
 - Pennyroyal `8bb2512d895`: size graph page-table and packed scratch from allocated row capacity.
+- Port these three once in `F-NVFP4KV`; do not split duplicate copies into FP4LOCAL or upstream-speed families.
 - Build a single shape/byte ledger for token data, scales, compressed index, QSA pending ring, draft/Mamba aliases, graph workspaces and request state. Sum overlapping lifetimes; take max only for proven sequential reuse.
 
 **Invariants**
@@ -112,56 +118,67 @@ This document expands `docs/plan-v3-2026-12.md`. Engine paths are relative to `/
 
 ## F-HICACHE-NVFP4-NIXL
 
-**Scope:** implement the host/L3 paths that commit `5ca80542911` intentionally refuses for QSA NVFP4 device pools.
+**Scope:** implement mixed-format L2 first, then qualify file and NIXL POSIX independently. This closes the refusal introduced by `5ca80542911`; disk success never substitutes for a byte-exact L2 proof.
 
 **Files/modules touched**
-- HiCache host pool, scheduler admission, radix/backup and load-back ordering;
-- `python/sglang/srt/mem_cache/` NVFP4 K/V serializers and device transfer paths;
-- QSA compressed index and scale sidecar serializers;
-- Mamba/GDN recurrent state, PLE metadata and MTP/speculative state;
-- NIXL/file backend, durable completion acknowledgement, restart scanner and metrics;
-- notes launcher/env/volume contract.
+- `pool_host/mha.py`, `HostPoolGroup`, `QSACompressedPoolHost`, `MambaPoolHost` and scheduler admission;
+- NVFP4 target K/V and scale sidecars; independent FP8 draft KV/index geometry;
+- QSA compressed keys, pending ring and MRoPE request-slot state;
+- GDN temporal/conv state, registered PLE short-conv/n-gram slot tensors and MTP/spec state;
+- `hicache_storage.py` file adapter and `hicache_nixl.py` transfer/wait path, restart scanner and metrics;
+- `ple_state_pool.py`, cancellation/fencing, quota and notes launcher/volume contract.
 
 **Design**
-Use a versioned, checksummed block record:
+Use a versioned typed record. Never copy a page through a dequantizing getter.
 
 | Component | Required bytes/metadata |
 |---|---|
-| K/V | packed NVFP4 payload plus shape, stride, token range |
-| scale sidecars | packed K/V scale payloads, block shape, swizzle, endian/version |
-| QSA | compressed keys/index, head layout, pending/producer metadata |
-| recurrent | Mamba/GDN state and slot epoch |
-| speculative | MTP accept/verification state only when it affects continuation |
-| PLE | exact table/owner identity or deterministic rebuild marker |
-| commit record | family format version, source/candidate SHA, checksum, lengths, fsync/durable state |
+| target K/V | packed E2M1 payload, real byte stride, token range, layer ID |
+| target scales | token-linear E4M3 scale bytes (one/16) and calibrated per-model-layer global scale; no generic FP4 byte swizzle |
+| QSA | compressed key/index, head layout; full pages at ratio 4 |
+| pending | uncompressed pending keys and MRoPE for request slot, 20 ring rows at D=16; not a per-token disk pool |
+| draft | FP8 K/V and compressed keys or a deterministic rebuild contract before first verify |
+| recurrent/PLE | Mamba/GDN temporal+conv, PLE short-conv/n-gram slots and fresh slot epoch; static table remains process-wide |
+| speculative | live MTP/accept/verify state required for continuation, or explicit safe rebuild boundary |
+| commit record | prefix key, checkpoint/PLE/scales/tokenizer/draft/layout/page/engine/edition IDs, checksums, lengths, durable state |
 
-Allocation and transfer sequence:
-1. host quota is 10 GiB; file backend quota is 200 GiB;
-2. reserve complete record capacity, not only K/V payload;
-3. copy/serialize all components into private staging;
-4. checksum and atomically publish the manifest;
-5. emit a durable acknowledgement after NIXL/file completion;
-6. on load, validate every sidecar and epoch before returning a slot to scheduler;
-7. on any gap/corruption, reject load and cold-recompute without publishing a cache hit.
+L2 proof sequence:
+1. Start at committed, page/compression-aligned prefix boundaries with matching recurrent checkpoint and an empty pending ring; otherwise carry the live suffix or recompute to the safe boundary.
+2. Use typed anchors/sidecars with actual strides and layer mapping. `pool_host/mha.py`'s homogeneous logical-row model is insufficient for mixed target/draft formats.
+3. Fence D2H/H2D, verify accept/reject and cancellation; publish into a fresh slot epoch only after all components validate. Free reservations on failure.
+4. Compare bytes, per-step state/logits, acceptance and greedy continuation at partial acceptance, eviction, concurrent COW, cancel and slot reuse.
+
+Durable L3 sequence:
+1. Qualify `HiCacheFile` first: private temp write, payload flush, manifest last, file `fsync`, directory `fsync`, then durable ACK. Add whole-group publish semantics; current per-file LRU/replace is not a group commit.
+2. Qualify NIXL POSIX separately: 4 KiB O_DIRECT alignment, registered pointers, bounded bounce paths, timeout/late-DMA handling and a durability barrier. Polling `DONE` alone is insufficient.
+3. Key records by prefix chain and all asset/layout compatibility fields. Reserve staging, manifests, directory blocks and concurrent writes inside the 200 GiB footprint quota.
+4. Reconcile orphan generations after kill/restart. Stale, corrupt or incomplete components are misses and recompute cold; they never reach scheduler admission.
+
+**Peak ledger**
+- 10 GiB host flag plus `GB×1e9` rounding, CLI page-up behavior, launcher reserve, pin rounding and transfer/staging copies are charged separately.
+- Packed PLE already contributes about 26.82 GiB; 10 GiB L2 commits about 36.8 GiB before Python/engine/weights in flight/JIT/page cache/OS.
+- Report PSS, cgroup peak/events, available RAM, pinned bytes and swap. Round down to complete typed groups and useful checkpoint slots.
 
 **Invariants**
-- K/V, scales and QSA state commit and restore as one unit;
-- no scheduler admission after a rejected/incomplete load-back;
-- a durable hit has the same greedy continuation as cold recompute;
-- host and disk quotas include metadata; overflow cannot partially admit a block;
-- flags-off/device-only mode retains behavior of the qualified baseline.
+- byte-identical packed payload/sidecars where serialization is defined; state/logit bounds are frozen before transfer tests;
+- target NVFP4 and draft FP8 geometry remain independent;
+- K/V, scales, QSA, recurrent, PLE and required spec state restore as one epoch;
+- no scheduler admission after rejected/incomplete load-back; `7faafd6fcc4` rollback and `7652dec4522` wakeup are HiCache acceptance dependencies;
+- a hit has the same acceptance and greedy continuation as cold recompute;
+- host and disk quotas include metadata/staging; file PASS is not NIXL PASS;
+- device-only mode remains a successful fallback milestone.
 
 **Tests/evidence**
-- CPU round-trip for aligned/non-aligned layouts, scale swizzle and corrupt/truncated/trailing records;
-- mocked NIXL failure: timeout, short write, reordered completion, restart after publish-before-fsync;
-- slot rollback and Mamba/GDN epoch tests;
-- GPU eviction/reload at 3 deterministic boundaries, including prefix boundary and reused slot;
-- Prometheus hit/miss/bytes/latency proof; 10 GiB RSS cap; 200 GiB disk quota;
-- 2-hour pressure/restart test and cold-recompute equivalence.
+- CPU round-trip/fault tests for aligned/non-aligned mixed formats, token-linear scales, corrupt/truncated/trailing records;
+- file faults: ENOSPC, duplicate writer, eviction while read, kill before/after manifest/dir fsync, orphan recovery;
+- NIXL faults: timeout, late DMA, short transfer, cancellation and registered-pointer/alignment proof;
+- GPU L2 eviction/reload first, at 3 boundaries including partial accept, reused slot and COW; no disk enabled for this milestone;
+- file then NIXL campaigns with 10 GiB RSS cap, 200 GiB footprint/usable payload, hit/miss/latency and restart proof;
+- 2-hour pressure/restart and cold-recompute equivalence with GPU and host cold on a disk-read arm.
 
-**Exactness class:** exact state restoration. A cache hit with different output is a correctness failure.
+**Exactness class:** exact state restoration at L2; durable file and NIXL are separate exact-backend qualifications.
 
-**Rollback:** keep device-only mode enabled; reject the new L3 records by format version, remove/retain candidate files under an archive key, and rebuild cold state.
+**Rollback:** disable the failed tier, retain records by format/backend version, and resume from the last lower milestone: device-only after L2 failure, device-only+L2 after file/NIXL failure.
 
 ## F-UPSTREAM-FIXES
 
@@ -173,11 +190,11 @@ Allocation and transfer sequence:
 - regression/unit files adjacent to every port.
 
 **Design/order**
-1. correctness: `#55385`, `b7df0693ff5` / `#53163`, `8bb2512d895`, FI `#10149`;
-2. loader: Pennyroyal `47377f1de5d`;
-3. GDN/QSA: FI `#10402`, `#10113`; `9461ed19030`, `f0285287b57`, `75d24d4133a`;
-4. exact speed: `ddc097ae751`, `4593b484412`, `fa7f8c755c2`, `49b9657aba9`, `aae809debbf`;
-5. startup/prewarm and other P2/P3 work only if the integrated stack remains exact.
+1. keep `#55385`, `b7df0693ff5` / `#53163`, and `8bb2512d895` in `F-NVFP4KV`; keep shard filtering in FP4LOCAL/H4-MTP after existing-shard comparison;
+2. prioritize FI `#10149` scale stride and `#10113` cross-sequence GDN NaN on both firing overlay variants, plus `75d24d4133a` clone tests and `f0285287b57` tracked dtype;
+3. allow `9461ed19030` only with an approved corrected reference because checkpoint numerics change;
+4. treat FI `#10402` as an ABI/numeric alternative to Cake, not a prerequisite;
+5. defer grouped verify, sync removal, prewarm and MoE speed ports until profiling proves the route on a correct baseline.
 
 **Invariants**
 - every commit retains source SHA/PR in message or patch card;
@@ -205,10 +222,11 @@ Allocation and transfer sequence:
 - PLE/dense/GEMV/QSA kernels only when v3 lacks an equivalent and the route is proven.
 
 **Design**
-- Build one clean family branch from current accepted `speedy/v3`.
-- Compare candidate and v3 equivalent at identical shapes, with route counters and numeric oracles.
-- Sweep `M=1,8,16,32,512,513,8192`; balanced/skewed/masked experts; decode and prefill; captured and eager execution.
-- Reject a kernel only on correctness or concept. A slow, neutral, OOM or non-firing result remains HOLD-REWORK with the missing dependency/fallback.
+- Build one clean family branch from the qualified device-only `speedy/v3` LKG.
+- Use three arms: normal CUTLASS, donor `SGLANG_SM120_LOWM_MOE` toggled alone (off in normal and bounded to its supported low-M domain), then own runner.
+- Compare identical shapes with expected route counters and component/state numeric oracles. Keep large-M native dense prefill and every other retained kernel in the inventory, not only the four MoE commits.
+- Sweep `M=1,8,16,32,512,513,8192`; balanced/skewed/masked experts; activation-quantized and reference paths; alpha/beta/limit, routed scale, tails, workspace and capture.
+- Reject a kernel only on correctness or concept. A slow, neutral, OOM or non-firing result remains OFF/HOLD-REWORK with the missing dependency/fallback.
 
 **Invariants**
 - `swiglu_alpha/beta/limit`, routing scale and finalize behavior match reference;
@@ -262,17 +280,19 @@ Allocation and transfer sequence:
 
 | Edition | Intended behavior | Production use |
 |---|---|---|
-| `normal` | exact owner decisions; most new v3 kernels off | yes |
-| `super` / `hyper` | `PRUNE_TAU`, `d4_rht` dense, H22 `lm_head` | no; output-changing |
-| `hyperpro` | ThinkingCap overlay | no; later separate edition |
-| `hyperloop` | looped execution + MXFP4 KV | no; output/capacity-changing |
-| `minigun` | expert tiering, roughly 1.7 M KV claim | no; not an NVFP4 normal route |
+| `normal` | exact FP4-Local/NVFP4 device route; retain only proven BF16/QSA/Cake/layout/speed changes | yes, after device-only LKG |
+| `super` | `PRUNE_TAU=0.08`, `d4_rht`, H22 and FP8 HC | no; output-changing |
+| `hyper` | adds low-M W4A16 MoE, draft/fused paths and L-OEA to `super` | no; output-changing |
+| `hyperpro` | `hyper` stack plus ThinkingCap assets | no; assets and flags both identify the edition |
+| `hyperloop` | loop/adapters plus packed MXFP4 | no; output/capacity-changing |
+| `minigun` / `minigun32` | profiles, not editions: 416/368 resident experts; `minigun32` defaults to 1,703,936 tokens + MXFP4 | no; tier placement alone need not change math, but capacity/assets still differ |
 
 **Files/modules touched:** edition manifest, `serve-fast.sh`, kernel/feature allowlists, launcher, benchmark identity.
 
 **Invariants**
-- edition is explicit, never inferred from omitted environment variables;
-- `normal` fails on any forbidden experimental feature flag;
+- edition is explicit, never inferred from omitted environment variables; resolve flags and required assets together (for example, a GDN comment and edition case can disagree);
+- `normal` permits legitimate BF16 activations and proven exact QSA/layout/startup speedups, but excludes relative QSA prefill, approximation knobs, head replacement, low-M/MXFP4 bundles and unqualified kernel sets;
+- `normal` fails on any forbidden experimental feature flag or asset;
 - caches and evidence directories include edition and full identity;
 - no output-changing edition can write accepted normal state or benchmark records.
 
@@ -301,13 +321,15 @@ Allocation and transfer sequence:
 **Invariants**
 - no output text is substituted or post-processed to hide leakage;
 - tool-call output parses as JSON and validates against the fixed schema;
-- benchmark run identity is expected SHA and benchmark completion is 48/48 at every level;
-- a mock run is explicitly unqualified and never satisfies P8/ACCEPT.
+- benchmark run identity is expected SHA and completion is 48/48 at C1/2/4/6/8/10/12 in **each repeat**, with before/after endpoint identity and no hash drift;
+- C12 is observed at 12 admitted requests (or a documented 16-seat preset), not merely 12 clients queued on an 8-slot server;
+- a mock, partial, stale, foreign-URL or declared-but-unproven cache run is unqualified and never satisfies P8/ACCEPT.
 
 **Tests/evidence**
-- script negative tests for CJK leak, malformed JSON, 47/48, wrong engine SHA, missing evidence and dirty source;
+- script negative tests for CJK leak, malformed JSON, 47/48, wrong engine SHA, missing startup identity, hash drift and dirty source;
 - positive fixture run;
-- 250+250 paired score delta, fixed prompt results, all 336 concurrency requests complete;
+- paired 250+250 per-item IDs/errors, CJK checks only where forbidden, tool name/arguments/schema, NIAH, long prefill and mixed-load stability;
+- every seven-load repeat has 48/48; C12 admission/observed concurrency evidence is linked separately from client count;
 - independent reviewer checks generated summary and raw evidence.
 
 **Exactness class:** detects and blocks output regression; itself has no model-output path.
