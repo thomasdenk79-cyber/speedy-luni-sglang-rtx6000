@@ -74,3 +74,59 @@ families:
   judge: claude-opus-5.5 2026-12-04
   evidence: docs/reviews-2026-12-04/dropped-ideas.md#D4
   note: Hot-path conversion; superseded by QFN-P0-2C-NATIVE-PREFILL.
+- id: QFN-V3-BASE
+  title: Freeze HyperBurst v3 base, 32 T1/A05 picks, build identity and exact normal launcher
+  status: WIP
+  refs: [speedy/v3]
+  commits: [a75b64d10029]
+  hypothesis: The donor 6398fe0a08c lineage plus the 32 retained picks is the stable exact production base.
+  next_proof: Prove clean/pushed SHA, assembled FlashInfer, rust extension, MAX_JOBS=2, cold boot and 20/20 smoke.
+- id: QFN-V3-FP4LOCAL
+  title: FP4-Local QAD loader, modelopt_mixed scales, packed PLE and host table
+  status: WIP
+  refs: [speedy/v3]
+  hypothesis: The T1/A05 loader family preserves exact FP4-Local behavior without duplicate steady-state weights.
+  next_proof: Loader rollback/TP tests, packed-shape and route counters, 20/20 smoke, paired quality and ABBA.
+- id: QFN-V3-NVFP4KV
+  title: NVFP4 KV metadata, QSA graph/page-table lifetime and byte ledger
+  status: WIP
+  refs: [speedy/v3]
+  hypothesis: v3 lacks metadata, graph-lifetime and page-capacity fixes but its packed QSA NVFP4 route remains usable.
+  next_proof: No full-pool read, D=16 eager/captured/state parity, 1.2M KV and no OOM at the original effective profile.
+- id: QFN-V3-HICACHE-NVFP4-NIXL
+  title: QSA NVFP4 host/file HiCache with scale sidecars and NIXL durable completion
+  status: WIP
+  refs: [speedy/v3]
+  hypothesis: A versioned atomic record for packed K/V, scales, QSA index, Mamba/PLE and spec state can unlock 10 GiB host plus 200 GiB file tiers.
+  next_proof: Corrupt/truncated fault tests, 3 eviction boundaries, durable restart equivalence, quota and latency counters.
+- id: QFN-V3-UPSTREAM-FIXES
+  title: Ranked donor-v3 upstream/FI/Pennyroyal correctness and exact-speed gap stack
+  status: WIP
+  refs: [speedy/v3]
+  hypothesis: The ranked P1/P2 ports close known correctness and startup/QSA/GDN gaps without changing normal outputs.
+  next_proof: Source-pinned per-fix tests, route counters, paired quality and integrated C1-C12 ABBA.
+- id: QFN-V3-OWN-KERNELS
+  title: Own kernels versus v3 equivalents, including skipped SM120 low-M MoE family
+  status: HOLD-REWORK
+  refs: [speedy/v3]
+  commits: [995d232be87, 4a01a0e930e, d08961465fc, 4780ef89c26]
+  hypothesis: The skipped four-commit SwiGLU MoE concept may still beat or complement v3 SGLANG_SM120_LOWM_MOE after workspace/route and shape gaps are repaired.
+  next_proof: Rebuild on accepted v3; numeric/lifetime tests; M=1/8/16/32/512/513/8192 route counters; actual-SHA ABBA vs v3 equivalent.
+- id: QFN-V3-H4-MTP
+  title: MTP shard-only load and separately qualified optional H4 draft head
+  status: WIP
+  refs: [speedy/v3]
+  hypothesis: Header-selected shard loading reduces startup/RAM while preserving the shipped FP4-Local draft route; H4 remains experimental.
+  next_proof: Missing/extra shard tests, per-key state coverage, normal acceptance parity and separate H4 quality/ABBA.
+- id: QFN-V3-EDITIONS
+  title: Exact normal edition and isolated output-changing v3 editions
+  status: WIP
+  refs: [speedy/v3]
+  hypothesis: A hard normal allowlist prevents PRUNE_TAU, H22, ThinkingCap, MXFP4 and expert-tiering experiments from leaking into production evidence.
+  next_proof: Manifest unit tests reject forbidden flags and give every edition distinct cache and evidence identity.
+- id: QFN-V3-QUALITY
+  title: Fixed prompts, CJK/tool JSON, paired accuracy, 48/48 completion and review gate
+  status: WIP
+  refs: [speedy/v3]
+  hypothesis: A fixed fail-closed quality fixture can prevent partial or output-changing runs from becoming ACCEPT evidence.
+  next_proof: Self-tests reject CJK leak, malformed JSON, 47/48, dirty/wrong SHA and missing identity; positive live fixture passes.

@@ -1,3 +1,5 @@
+> **DEPRECATED as production route on 2026-12-04, superseded by `docs/plan-v3-2026-12.md`; kept as the long-term upstream track.**
+
 # Speedy architecture 2026-12 (binding for all agents)
 
 Owner of this file: flagship judge (Opus). Executors (`github-copilot/mai-code-2-flash`) follow it
