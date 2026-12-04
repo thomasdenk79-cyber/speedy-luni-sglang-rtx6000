@@ -260,8 +260,9 @@ tasks:
   - tools/dispatch.py
   - tests/test_dispatch.py
   - tasks/README.md
+  status: done
   note: merge-conflict
-  status: hold-rework
+  _escalation_index: 1
 - id: T010
   title: Boot donor + FP4-Local (A0.5b)
   phase: P1
@@ -468,7 +469,7 @@ tasks:
   - VRAM budget table
   tests:
   - L2
-  status: work
+  status: blocked
   _escalation_index: 1
 - id: T012
   title: MTP acceptance diagnosis on FP4-Local
@@ -1010,7 +1011,7 @@ tasks:
   title: 'Patch watch proposal: [Perf] [NVIDIA] muse-spark: Add a Hopper (H200) serving
     path with W4A16 MoE, fused attention and pre'
   phase: P9
-  status: hold-rework
+  status: blocked
   proposed: true
   candidate_status: hold-rework
   watch_key: git:90d13ce5d801b2625b979219d08453aa86a93eea
@@ -1038,11 +1039,12 @@ tasks:
   gpu: false
   outputs:
   - docs/patch-watch/2026-12-03.md
+  _escalation_index: 1
 - id: T098
   title: 'Patch watch proposal: [ROCm][Qwen4Exp] Declare and test UMBP KV offloading
     support for Qwen3.8-Flash-Next (#70114)'
   phase: P9
-  status: hold-rework
+  status: blocked
   proposed: true
   candidate_status: hold-rework
   watch_key: git:653a5d1dbb870618117a5476da413d5b8308c7e1
@@ -1070,11 +1072,12 @@ tasks:
   gpu: false
   outputs:
   - docs/patch-watch/2026-12-03.md
+  _escalation_index: 1
 - id: T099
   title: 'Patch watch proposal: Revert "[Fix] moe: Skip swap-AB tactics with a static
     2-CTA GEMM1 (SGLANG_DISABLE_CUTEDSL_MOE_SWAPAB'
   phase: P9
-  status: hold-rework
+  status: blocked
   proposed: true
   candidate_status: hold-rework
   watch_key: git:0e097fc3b12f0dda85d59ef73fa059668d5f2501
@@ -1102,7 +1105,9 @@ tasks:
   gpu: false
   outputs:
   - docs/patch-watch/2026-12-03.md
-  note: dependency/fix-lineage is branch-scoped; re-entry needs SM103 PDL/FlashInfer 0.7.5.post1 proof
+  note: dependency/fix-lineage is branch-scoped; re-entry needs SM103 PDL/FlashInfer
+    0.7.5.post1 proof
+  _escalation_index: 1
 - id: T100
   title: 'Patch watch proposal: [Fix] moe: Skip swap-AB tactics with a static 2-CTA
     GEMM1 (SGLANG_DISABLE_CUTEDSL_MOE_SWAPAB_STATIC_'
@@ -1135,19 +1140,23 @@ tasks:
   gpu: false
   outputs:
   - docs/patch-watch/2026-12-03.md
+  _escalation_index: 1
 - id: T101
   title: 'Patch watch proposal: [37/88] [sglang-miles] Quantized weight-update fixes:
     Qwen3.5 draft KV budget, UE8M0 partial blocks,'
   phase: P9
-  status: todo
+  status: blocked
   proposed: true
-  candidate_status: proposed
+  candidate_status: hold-rework
   watch_key: git:7b392dae18189ff5a7af65d816faea7a7c952441
   watch_source: W2 git upstream/jiajun/r3-row-pin-1-row-pool
   discovered: '2026-12-03'
   watch_url: https://github.com/sgl-project/sglang/commit/7b392dae18189ff5a7af65d816faea7a7c952441
   watch_family: mtp-spec-decode
   watch_risk: high
+  note: six correctness hunks remain branch-scoped; re-entry needs isolated nightly
+    backport, CPU/AST gates and SM120 NVFP4/weight-update smoke
+  _escalation_index: 1
   goal: 'Evaluate patch-watch candidate [37/88] [sglang-miles] Quantized weight-update
     fixes: Qwen3.5 draft KV budget, UE8M0 partial blocks, mxfp8 fused indexer, NVFP4
     input scales (#43251). Verify line-level coverage, native-NVFP4 impact, portability,
@@ -1198,6 +1207,7 @@ tasks:
   gpu: false
   outputs:
   - docs/patch-watch/2026-12-03.md
+  _escalation_index: 1
 - id: T103
   title: 'Patch watch proposal: Select a draft''s MoE choices with one draft scope'
   phase: P9
@@ -1296,7 +1306,7 @@ tasks:
   title: 'Patch watch proposal: Default SM100 GDN decode to FlashInfer only for --mamba-ssm-dtype
     bfloat16'
   phase: P9
-  status: todo
+  status: hold-rework
   proposed: true
   candidate_status: proposed
   watch_key: git:03a395e967954c22c5a3b8e78483b21d8e69fd88
@@ -1324,6 +1334,8 @@ tasks:
   gpu: false
   outputs:
   - docs/patch-watch/2026-12-03.md
+  note: 'judge 2026-12-04: out of SM120 scope (SM100 only); re-enter only with an
+    SM120 call site'
 - id: T107
   title: 'Patch watch proposal: Admit FlashInfer GDN decode and verify by the SSM
     state dtype'
@@ -1359,7 +1371,7 @@ tasks:
   title: 'Patch watch proposal: Default SM100 GDN decode to FlashInfer by the SSM
     state dtype'
   phase: P9
-  status: todo
+  status: hold-rework
   proposed: true
   candidate_status: proposed
   watch_key: git:70ecf240334d0df6c84a3772600887e8b17d082b
@@ -1386,6 +1398,8 @@ tasks:
   gpu: false
   outputs:
   - docs/patch-watch/2026-12-03.md
+  note: 'judge 2026-12-04: out of SM120 scope (SM100 only); re-enter only with an
+    SM120 call site'
 - id: T109
   title: 'Patch watch proposal: Size and autotune a draft''s graphs for the MoE backends
     it runs with'
@@ -1580,7 +1594,7 @@ tasks:
   title: 'Patch watch proposal: [1/88] [sglang-miles] True on-policy training and
     tuple-aware row-parallel math (#18639, #30742)'
   phase: P9
-  status: todo
+  status: hold-rework
   proposed: true
   candidate_status: proposed
   watch_key: git:f014ccf65fb406f052d8e10fba6b167e5a4921c6
@@ -1608,11 +1622,13 @@ tasks:
   gpu: false
   outputs:
   - docs/patch-watch/2026-12-03.md
+  note: 'judge 2026-12-04: out of SM120 scope (sglang-miles training); re-enter only
+    with an SM120 call site'
 - id: T116
   title: 'Patch watch proposal: [25/88] [sglang-miles] Kimi K3 LoRA, fused shared
     experts and in-place MXFP4 reload (#37704, #41074,'
   phase: P9
-  status: todo
+  status: hold-rework
   proposed: true
   candidate_status: proposed
   watch_key: git:f0fcd19c15c88c7ffd6497488909a42a837ac006
@@ -1640,6 +1656,8 @@ tasks:
   gpu: false
   outputs:
   - docs/patch-watch/2026-12-03.md
+  note: 'judge 2026-12-04: out of SM120 scope (Kimi LoRA training); re-enter only
+    with an SM120 call site'
 - id: T117
   title: 'Patch watch proposal: [Chore] deps: Bump FlashInfer to 0.7.5.post1 (#51964)'
   phase: P9
@@ -1704,7 +1722,7 @@ tasks:
 - id: T119
   title: 'Patch watch proposal: [4/88] [sglang-miles] MTP related fix (#18647)'
   phase: P9
-  status: todo
+  status: hold-rework
   proposed: true
   candidate_status: proposed
   watch_key: git:f93b25744d389e3b6ddba37309a27be8ef5549f9
@@ -1731,11 +1749,13 @@ tasks:
   gpu: false
   outputs:
   - docs/patch-watch/2026-12-03.md
+  note: 'judge 2026-12-04: out of SM120 scope (sglang-miles); re-enter only with an
+    SM120 call site'
 - id: T120
   title: 'Patch watch proposal: [46/88] [sglang-miles] [Fix] true-on-policy: Allocate
     the graph logits buffer in the logits dtype (#'
   phase: P9
-  status: todo
+  status: hold-rework
   proposed: true
   candidate_status: proposed
   watch_key: git:5b7881c61f6b3c3d210029e21cd922a38ef15c7f
@@ -1763,6 +1783,8 @@ tasks:
   gpu: false
   outputs:
   - docs/patch-watch/2026-12-03.md
+  note: 'judge 2026-12-04: out of SM120 scope (sglang-miles); re-enter only with an
+    SM120 call site'
 - id: T121
   title: 'Patch watch proposal: IngeniousIdiocy/pennyroyal-qwen38-flash-optimized:
     Fastest SM120 inference stack for Qwen3.8-Flash-N'
@@ -1796,6 +1818,173 @@ tasks:
   gpu: false
   outputs:
   - docs/patch-watch/2026-12-03.md
+- id: T130
+  title: Freeze identities and split U1 into families
+  phase: P3
+  status: todo
+  reviewer: cheap
+  depends: []
+  gpu: false
+  goal: 'Pin T1/upstream/checkpoint/image/driver; preserve dirty F05-F08 and U1-sm120
+    deltas as commits on wip branches; map every U1 hunk to a QFN family (patches/families.yaml);
+    designate the T2 integration parent without resetting shared refs. Source: docs/reviews-2026-12-04/astra-review.md'
+  steps:
+  - Follow docs/reviews-2026-12-04/astra-review.md corrected DAG step for this item.
+  - 'Gates: AGENTS.md "Engine quality gates"; bench-run --expect-sha; patches/families.yaml
+    entry; no DROP except correctness/concept.'
+  accept:
+  - Each U1 commit and dirty hunk listed in families.yaml with family id
+  - diagnostic commits marked drop_from_landing
+  - dirty worktrees committed to wip/* and pushed
+  tests:
+  - L2
+  outputs:
+  - patches/families.yaml
+  - tasks/reports/
+- id: T131
+  title: T1 boot fix + T028/T022 profile (B1/4/8/12, 8K prefill)
+  phase: P3
+  status: todo
+  reviewer: cheap
+  depends:
+  - T130
+  gpu: 'yes'
+  goal: 'Fix the draft-context-vocab LM-head guard (no SGLANG_RND_DRAFT_CTX_VOCAB=0
+    workaround), then run T028/T022 on T1: per-step host/GPU critical path, per-kernel
+    SM120 coverage, bytes and ms per committed token, acceptance, C12 admission. Source:
+    docs/reviews-2026-12-04/astra-review.md'
+  steps:
+  - Follow docs/reviews-2026-12-04/astra-review.md corrected DAG step for this item.
+  - 'Gates: AGENTS.md "Engine quality gates"; bench-run --expect-sha; patches/families.yaml
+    entry; no DROP except correctness/concept.'
+  accept:
+  - T1 boots with intended draft vocab route
+  - profile report with ranked brakes committed
+  tests:
+  - L2
+  outputs:
+  - patches/families.yaml
+  - tasks/reports/
+- id: T132
+  title: R01 memory accounting reconciliation (QFN-R01-MEMACCT)
+  phase: P3
+  status: todo
+  reviewer: cheap
+  depends:
+  - T130
+  gpu: 'yes'
+  goal: 'Byte ledger: packed KV + scale sidecars, rings, target/draft aliases, Mamba,
+    graphs, per-lane workspace. Reconcile pool_configurator generic FP4 recipe vs
+    QSA allocation recipe; add explicit prefill workspace reserve. No mem-fraction
+    tuning as fix. Source: docs/reviews-2026-12-04/astra-review.md'
+  steps:
+  - Follow docs/reviews-2026-12-04/astra-review.md corrected DAG step for this item.
+  - 'Gates: AGENTS.md "Engine quality gates"; bench-run --expect-sha; patches/families.yaml
+    entry; no DROP except correctness/concept.'
+  accept:
+  - ledger after load/pools/capture/autotune/8K prefill/C12 at 0.91
+  - 60k prefill without OOM with KV >= 1.2 M
+  - unit tests for recipe parity
+  tests:
+  - L2
+  outputs:
+  - patches/families.yaml
+  - tasks/reports/
+- id: T133
+  title: 'Wide-M dense: replace 10b8195 GEMV loop (QFN-U1-DENSE-WIDE)'
+  phase: P3
+  status: todo
+  reviewer: cheap
+  depends:
+  - T132
+  gpu: 'yes'
+  goal: 'Microbench GEMV-loop vs bounded-scratch dequant+mm vs native P0.2c MIN-M
+    large-M kernel at M=16/32/1024/8192, both apply() and apply_into_split(); keep
+    skinny GEMV for decode; land the fastest native-compatible path. Source: docs/reviews-2026-12-04/astra-review.md'
+  steps:
+  - Follow docs/reviews-2026-12-04/astra-review.md corrected DAG step for this item.
+  - 'Gates: AGENTS.md "Engine quality gates"; bench-run --expect-sha; patches/families.yaml
+    entry; no DROP except correctness/concept.'
+  accept:
+  - numerics vs reference at all M
+  - 8-64K prefill TTFT not worse than pre-10b8195
+  - ABBA vs parent same image
+  tests:
+  - L2
+  outputs:
+  - patches/families.yaml
+  - tasks/reports/
+- id: T134
+  title: SM120 MoE SwiGLU qualification (QFN-U1-SM120-MOE)
+  phase: P3
+  status: todo
+  reviewer: cheap
+  depends:
+  - T132
+  gpu: 'yes'
+  goal: 'Guard or implement swiglu_alpha/beta/limit in fused path; arena-backed >512
+    chunking vs native grouped CUTLASS by shape; numeric oracle M=16/512/513/8192
+    incl. masks, routed scaling once; NSTG5 only on its own binary. Source: docs/reviews-2026-12-04/astra-review.md'
+  steps:
+  - Follow docs/reviews-2026-12-04/astra-review.md corrected DAG step for this item.
+  - 'Gates: AGENTS.md "Engine quality gates"; bench-run --expect-sha; patches/families.yaml
+    entry; no DROP except correctness/concept.'
+  accept:
+  - 0 fallbacks counted where native expected
+  - 48/48 at C1-C12
+  - ABBA at actual SHA via --expect-sha
+  tests:
+  - L2
+  outputs:
+  - patches/families.yaml
+  - tasks/reports/
+- id: T135
+  title: Hybrid state F03/F04/F09 joint qualification
+  phase: P3
+  status: todo
+  reviewer: cheap
+  depends:
+  - T132
+  gpu: 'yes'
+  goal: 'QSA NVFP4/Cake prefill/decode/verify, GDN commit/rollback, D=16 ring and
+    graph scratch lifetime together; compare FlashInfer #10402 vs Cake on identical
+    rows; revive single Cake workspace owner with lifetime proof. Source: docs/reviews-2026-12-04/astra-review.md'
+  steps:
+  - Follow docs/reviews-2026-12-04/astra-review.md corrected DAG step for this item.
+  - 'Gates: AGENTS.md "Engine quality gates"; bench-run --expect-sha; patches/families.yaml
+    entry; no DROP except correctness/concept.'
+  accept:
+  - joint gate report
+  - route counters
+  - no regression vs T1 at C1/C4/C8
+  tests:
+  - L2
+  outputs:
+  - patches/families.yaml
+  - tasks/reports/
+- id: T136
+  title: Revive F04 MTP stack (H4 trims, adaptive, embed, HotRS, token map)
+  phase: P3
+  status: todo
+  reviewer: cheap
+  depends:
+  - T135
+  gpu: 'yes'
+  goal: 'Reassemble the five stale f04/* branches onto the T2 parent one family at
+    a time; line-level port of H4 trims; acceptance check on code/prose/tool JSON.
+    Source: docs/reviews-2026-12-04/astra-review.md'
+  steps:
+  - Follow docs/reviews-2026-12-04/astra-review.md corrected DAG step for this item.
+  - 'Gates: AGENTS.md "Engine quality gates"; bench-run --expect-sha; patches/families.yaml
+    entry; no DROP except correctness/concept.'
+  accept:
+  - acceptance length >= T1
+  - each family has families.yaml entry
+  tests:
+  - L2
+  outputs:
+  - patches/families.yaml
+  - tasks/reports/
 _infra_state:
   paused: false
   failures: 0
