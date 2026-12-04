@@ -1,0 +1,1390 @@
+diff --git a/tests/test_dispatch.py b/tests/test_dispatch.py
+index 794f123..e4da9fe 100644
+--- a/tests/test_dispatch.py
++++ b/tests/test_dispatch.py
+@@ -65,7 +65,7 @@ class DispatchTests(unittest.TestCase):
+         dispatch.set_status = lambda i, s: None
+         dispatch.render = lambda: None
+         dispatch.clear_ticket_retry = lambda i: None
+-        dispatch.reset_infra_state = lambda: None
++        dispatch.reset_infra_state = lambda *args, **kwargs: None
+         dispatch.git_push_done_ticket = lambda i: {"pushed": True}
+         with tempfile.TemporaryDirectory() as td:
+             old_root = dispatch.ROOT
+@@ -143,334 +143,170 @@ class DispatchTests(unittest.TestCase):
+         self.assertEqual(gpu[:3], ["flock", "-o", dispatch.GPU_LOCK])
+         self.assertEqual(cpu[0], "opencode")
+ 
+-    def test_dry_run_command_includes_ticket_worktree_and_no_shared_root(self):
+-        old_root = dispatch.WORKTREES_ROOT
++    def test_missing_or_unchanged_report_is_not_task_failure(self):
+         with tempfile.TemporaryDirectory() as td:
+-            dispatch.WORKTREES_ROOT = Path(td)
++            td = Path(td)
++            old_root = dispatch.ROOT
++            dispatch.ROOT = td
+             try:
+-                command = dispatch.build_command(
+-                    {"id": "T099", "gpu": False}, "model", dry_run=True)
++                snapshot = dispatch.report_snapshot("T099")
++                self.assertFalse(dispatch.report_written_since("T099", snapshot))
++                report = td / "tasks" / "reports" / "task_099.md"
++                report.parent.mkdir(parents=True)
++                report.write_text("TASK: T099  STATUS: BLOCKED\n")
++                new_snapshot = dispatch.report_snapshot("T099")
++                self.assertTrue(dispatch.report_written_since("T099", snapshot))
++                self.assertFalse(dispatch.report_written_since("T099", new_snapshot))
+             finally:
+-                dispatch.WORKTREES_ROOT = old_root
+-        rendered = " ".join(command)
+-        self.assertIn("/tkt-T099", rendered)
+-        self.assertIn("Do not edit tasks/plan.yaml", rendered)
+-        self.assertNotIn("Working directory: " + str(dispatch.ROOT), rendered)
+-
+-    def test_ticket_worktree_created_and_reused_in_temp_repo(self):
+-        def git(cwd, *args):
+-            return subprocess.run(["git", *args], cwd=cwd,
+-                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+-                                  text=True, check=False)
++                dispatch.ROOT = old_root
+ 
++    def test_wrong_ticket_report_and_touch_only_are_not_written_changes(self):
+         with tempfile.TemporaryDirectory() as td:
+             td = Path(td)
+-            repo = td / "repo"
+-            worktrees = td / "worktrees"
+-            repo.mkdir()
+-            git(repo, "init", "-q", "-b", "main")
+-            git(repo, "config", "user.name", "Thomas Denk")
+-            git(repo, "config", "user.email", "thomas.denk@siemens.com")
+-            (repo / "notes.txt").write_text("base\n")
+-            git(repo, "add", "--", "notes.txt")
+-            git(repo, "commit", "-q", "-m", "base")
+-            git(repo, "remote", "add", "origin", str(td / "origin.git"))
+-
+-            bare = td / "origin.git"
+-            subprocess.run(["git", "init", "--bare", "-q", str(bare)], check=True)
+-            git(repo, "push", "-q", "-u", "origin", "main")
+-
+-            old_root, old_worktrees = dispatch.ROOT, dispatch.WORKTREES_ROOT
+-            dispatch.ROOT = repo
+-            dispatch.WORKTREES_ROOT = worktrees
++            old_root = dispatch.ROOT
++            dispatch.ROOT = td
+             try:
+-                first = dispatch.ensure_ticket_worktree({"id": "T099"}, repo=repo)
+-                second = dispatch.ensure_ticket_worktree({"id": "T099"}, repo=repo)
+-                branch = git(worktrees / "tkt-T099", "symbolic-ref", "--short", "HEAD")
+-                self.assertTrue(first["created"])
+-                self.assertFalse(second["created"])
+-                self.assertEqual(branch.stdout.strip(), "tkt/T099")
+-            finally:
+-                dispatch.ROOT, dispatch.WORKTREES_ROOT = old_root, old_worktrees
++                snapshot = dispatch.report_snapshot("T099")
++                report = td / "tasks" / "reports" / "task_099.md"
++                report.parent.mkdir(parents=True)
++                report.write_text("TASK: T098  STATUS: BLOCKED\n", encoding="utf-8")
++                self.assertFalse(dispatch.report_written_since("T099", snapshot))
+ 
+-    def test_foreign_staged_deletion_is_not_in_ticket_commit(self):
+-        def git(cwd, *args):
+-            run_env = dict(os.environ)
+-            run_env.pop("GIT_INDEX_FILE", None)
+-            return subprocess.run(["git", *args], cwd=cwd, env=run_env,
+-                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+-                                  text=True, check=False)
++                report.write_text("TASK: T099  STATUS: BLOCKED\n", encoding="utf-8")
++                first = dispatch.report_snapshot("T099")
++                report.touch()
++                self.assertFalse(dispatch.report_written_since("T099", first))
++            finally:
++                dispatch.ROOT = old_root
+ 
++    def test_split_line_report_status_and_review_are_rejected(self):
+         with tempfile.TemporaryDirectory() as td:
+             td = Path(td)
+-            main = td / "main"
+-            main.mkdir()
+-            git(main, "init", "-q", "-b", "main")
+-            git(main, "config", "user.name", "Thomas Denk")
+-            git(main, "config", "user.email", "thomas.denk@siemens.com")
+-            (main / "foreign.txt").write_text("foreign\n")
+-            git(main, "add", "--", "foreign.txt")
+-            git(main, "commit", "-q", "-m", "base")
+-
+-            git(main, "worktree", "add", "-q", "-b", "tkt/T099", str(td / "wt-T099"), "main")
+-            wt = td / "wt-T099"
+-            (wt / "ticket.txt").write_text("ticket\n")
+-            git(wt, "add", "--", "ticket.txt")
+-            git(wt, "-c", "user.name=Thomas Denk", "-c", "user.email=thomas.denk@siemens.com",
+-                "commit", "-q", "-m", "T099 ticket")
+-
+-            (main / "foreign.txt").unlink()
+-            git(main, "add", "--", "foreign.txt")
+-            staged = git(main, "diff", "--cached", "--name-status")
+-            self.assertIn("D\tforeign.txt", staged.stdout)
+-
+-            merge_tree = git(main, "merge-tree", "--write-tree", "main", "tkt/T099")
+-            self.assertEqual(merge_tree.returncode, 0)
+-            result_tree = merge_tree.stdout.splitlines()[0].strip()
+-            commit = git(main, "-c", "user.name=Thomas Denk",
+-                         "-c", "user.email=thomas.denk@siemens.com",
+-                         "commit-tree", result_tree,
+-                         "-p", git(main, "rev-parse", "main").stdout.strip(),
+-                         "-p", git(main, "rev-parse", "tkt/T099").stdout.strip())
+-            self.assertEqual(commit.returncode, 0)
+-            ticket_delta = git(main, "diff-tree", "--no-commit-id", "--name-status", "-r",
+-                               git(main, "rev-parse", "tkt/T099").stdout.strip(),
+-                               commit.stdout.strip())
+-            self.assertNotIn("foreign.txt", ticket_delta.stdout)
+-
+-    def test_foreign_staged_deletion_survives_done_merge_without_ticket_delta(self):
+-        def git(cwd, *args):
+-            run_env = dict(os.environ)
+-            run_env.pop("GIT_INDEX_FILE", None)
+-            return subprocess.run(["git", *args], cwd=cwd, env=run_env,
+-                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+-                                  text=True, check=False)
++            old_root = dispatch.ROOT
++            dispatch.ROOT = td
++            try:
++                report = td / "tasks" / "reports" / "task_099.md"
++                report.parent.mkdir(parents=True)
++                report.write_text("TASK:\nT099 STATUS: DONE\n", encoding="utf-8")
++                self.assertEqual(dispatch.valid_task_report_status("T099"), "none")
++
++                review = td / "tasks" / "reports" / "task_099.review.md"
++                review.write_text("TASK: T099\nREVIEW: PASS\n", encoding="utf-8")
++                self.assertEqual(dispatch.valid_reviewer_status("T099"), "none")
++                review.write_text("STATUS:\nPASS\n", encoding="utf-8")
++                self.assertEqual(dispatch.valid_reviewer_status("T099"), "none")
++            finally:
++                dispatch.ROOT = old_root
+ 
++    def test_wrong_ticket_status_only_review_is_rejected(self):
+         with tempfile.TemporaryDirectory() as td:
+             td = Path(td)
+-            repo = td / "repo"
+-            worktrees = td / "worktrees"
+-            repo.mkdir()
+-            git(repo, "init", "-q", "-b", "main")
+-            git(repo, "config", "user.name", "Thomas Denk")
+-            git(repo, "config", "user.email", "thomas.denk@siemens.com")
+-            (repo / "foreign.txt").write_text("foreign\n")
+-            git(repo, "add", "--", "foreign.txt")
+-            git(repo, "commit", "-q", "-m", "base")
+-
+-            bare = td / "origin.git"
+-            subprocess.run(["git", "init", "--bare", "-q", str(bare)], check=True)
+-            git(repo, "remote", "add", "origin", str(bare))
+-            git(repo, "push", "-q", "-u", "origin", "main")
+-
+-            worktrees.mkdir()
+-            git(repo, "worktree", "add", "-q", "-b", "tkt/T099", str(worktrees / "tkt-T099"), "main")
+-            wt = worktrees / "tkt-T099"
+-            (wt / "ticket.txt").write_text("ticket\n")
+-            git(wt, "add", "--", "ticket.txt")
+-            git(wt, "-c", "user.name=Thomas Denk", "-c", "user.email=thomas.denk@siemens.com",
+-                "commit", "-q", "-m", "T099 ticket")
+-
+-            (repo / "foreign.txt").unlink()
+-            git(repo, "add", "--", "foreign.txt")
+-
+-            tasks_dir = repo / "tasks"
+-            tasks_dir.mkdir()
+-            plan_path = tasks_dir / "plan.yaml"
+-            plan_path.write_text(yaml.safe_dump({"tasks": [{
+-                "id": "T099", "status": "done", "depends": [], "reviewer": "none"
+-            }]} , sort_keys=False), encoding="utf-8")
+-
+             old_root = dispatch.ROOT
+-            old_plan = dispatch.PLAN
+-            old_lock = dispatch.PLAN_LOCK
+-            old_worktrees = dispatch.WORKTREES_ROOT
+-            dispatch.ROOT = repo
+-            dispatch.PLAN = plan_path
+-            dispatch.PLAN_LOCK = tasks_dir / ".plan.lock"
+-            dispatch.WORKTREES_ROOT = worktrees
++            dispatch.ROOT = td
+             try:
+-                result = dispatch.merge_ticket_done({"id": "T099"})
++                review = td / "tasks" / "reports" / "task_099.review.md"
++                review.parent.mkdir(parents=True)
++                review.write_text("TASK: T098\nSTATUS: APPROVED\n", encoding="utf-8")
++                self.assertEqual(dispatch.valid_reviewer_status("T099"), "none")
++                review.write_text("STATUS: APPROVED\n", encoding="utf-8")
++                self.assertEqual(dispatch.valid_reviewer_status("T099"), "approved")
+             finally:
+                 dispatch.ROOT = old_root
+-                dispatch.PLAN = old_plan
+-                dispatch.PLAN_LOCK = old_lock
+-                dispatch.WORKTREES_ROOT = old_worktrees
+-
+-            self.assertTrue(result["merged"])
+-            self.assertFalse((worktrees / "tkt-T099").exists())
+-            branch = git(repo, "show-ref", "--verify", "refs/heads/tkt/T099")
+-            self.assertEqual(branch.returncode, 0)
+-            staged = git(repo, "diff", "--cached", "--name-status")
+-            self.assertIn("D\tforeign.txt", staged.stdout)
+-            head_delta = git(repo, "diff", "--name-status", "HEAD^1", "HEAD")
+-            self.assertIn("A\tticket.txt", head_delta.stdout)
+-            self.assertNotIn("foreign.txt", head_delta.stdout)
+-
+-    def test_merge_conflict_marks_ticket_hold_rework_with_note(self):
+-        def git(cwd, *args):
+-            run_env = dict(os.environ)
+-            run_env.pop("GIT_INDEX_FILE", None)
+-            return subprocess.run(["git", *args], cwd=cwd, env=run_env,
+-                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+-                                  text=True, check=False)
+ 
++    def test_malformed_status_suffixes_are_rejected(self):
+         with tempfile.TemporaryDirectory() as td:
+             td = Path(td)
+-            repo = td / "repo"
+-            worktrees = td / "worktrees"
+-            repo.mkdir()
+-            git(repo, "init", "-q", "-b", "main")
+-            git(repo, "config", "user.name", "Thomas Denk")
+-            git(repo, "config", "user.email", "thomas.denk@siemens.com")
+-            (repo / "same.txt").write_text("base\n")
+-            git(repo, "add", "--", "same.txt")
+-            git(repo, "commit", "-q", "-m", "base")
+-            worktrees.mkdir()
+-            git(repo, "worktree", "add", "-q", "-b", "tkt/T099", str(worktrees / "tkt-T099"), "main")
+-            wt = worktrees / "tkt-T099"
+-            (repo / "same.txt").write_text("main\n")
+-            git(repo, "add", "--", "same.txt")
+-            git(repo, "commit", "-q", "-m", "main change")
+-            (wt / "same.txt").write_text("ticket\n")
+-            git(wt, "add", "--", "same.txt")
+-            git(wt, "-c", "user.name=Thomas Denk", "-c", "user.email=thomas.denk@siemens.com",
+-                "commit", "-q", "-m", "ticket change")
+-
+-            tasks_dir = repo / "tasks"
+-            tasks_dir.mkdir()
+-            plan_path = tasks_dir / "plan.yaml"
+-            plan_path.write_text(yaml.safe_dump({"tasks": [{
+-                "id": "T099", "status": "done", "depends": [], "reviewer": "none"
+-            }]} , sort_keys=False), encoding="utf-8")
+-
+             old_root = dispatch.ROOT
+-            old_plan = dispatch.PLAN
+-            old_lock = dispatch.PLAN_LOCK
+-            old_worktrees = dispatch.WORKTREES_ROOT
+-            dispatch.ROOT = repo
+-            dispatch.PLAN = plan_path
+-            dispatch.PLAN_LOCK = tasks_dir / ".plan.lock"
+-            dispatch.WORKTREES_ROOT = worktrees
++            dispatch.ROOT = td
+             try:
+-                result = dispatch.merge_ticket_done({"id": "T099"})
++                report = td / "tasks" / "reports" / "task_099.md"
++                report.parent.mkdir(parents=True)
++                report.write_text("TASK: T099  STATUS: DONEgarbage\n", encoding="utf-8")
++                self.assertEqual(dispatch.valid_task_report_status("T099"), "none")
++                report.write_text("TASK: T099  STATUS: DONE\n", encoding="utf-8")
++                self.assertEqual(dispatch.valid_task_report_status("T099"), "done")
++
++                review = td / "tasks" / "reports" / "task_099.review.md"
++                review.write_text("TASK: T098  REVIEW: PASS\n", encoding="utf-8")
++                self.assertEqual(dispatch.valid_reviewer_status("T099"), "none")
++                review.write_text("TASK: T099  REVIEW: PASSED\n", encoding="utf-8")
++                self.assertEqual(dispatch.valid_reviewer_status("T099"), "none")
++                review.write_text("TASK: T099  REVIEW: PASS\n", encoding="utf-8")
++                self.assertEqual(dispatch.valid_reviewer_status("T099"), "pass")
+             finally:
+                 dispatch.ROOT = old_root
+-                dispatch.PLAN = old_plan
+-                dispatch.PLAN_LOCK = old_lock
+-                dispatch.WORKTREES_ROOT = old_worktrees
+-
+-            self.assertFalse(result["merged"])
+-            self.assertEqual(result["reason"], "merge-conflict")
+-            plan = yaml.safe_load(plan_path.read_text())
+-            ticket = next(item for item in plan["tasks"] if item["id"] == "T099")
+-            self.assertEqual(ticket["status"], "hold-rework")
+-            self.assertEqual(ticket["note"], "merge-conflict")
+-            branch = git(repo, "show-ref", "--verify", "refs/heads/tkt/T099")
+-            self.assertEqual(branch.returncode, 0)
+-            self.assertTrue((worktrees / "tkt-T099").exists())
+-
+-    def test_missing_worktree_is_hold_rework_not_merged(self):
+-        with tempfile.TemporaryDirectory() as td:
+-            td = Path(td)
+-            repo = td / "repo"
+-            worktrees = td / "worktrees"
+-            repo.mkdir()
+-
+-            subprocess.run(["git", "init", "-q", "-b", "main", str(repo)], check=True)
+-            subprocess.run(["git", "-C", str(repo), "config", "user.name", "Thomas Denk"], check=True)
+-            subprocess.run(["git", "-C", str(repo), "config", "user.email", "thomas.denk@siemens.com"], check=True)
+-            (repo / "base.txt").write_text("base\n")
+-            subprocess.run(["git", "-C", str(repo), "add", "--", "base.txt"], check=True)
+-            subprocess.run(["git", "-C", str(repo), "commit", "-q", "-m", "base"], check=True)
+ 
+-            tasks_dir = repo / "tasks"
+-            tasks_dir.mkdir()
+-            plan_path = tasks_dir / "plan.yaml"
+-            plan_path.write_text(yaml.safe_dump({"tasks": [{
+-                "id": "T099", "status": "done", "depends": [], "reviewer": "none"
+-            }]} , sort_keys=False), encoding="utf-8")
++    def test_unknown_reviewer_status_is_fail_closed(self):
++        ticket = {"id": "T099", "gpu": False, "reviewer": "cheap"}
++        old_reviewer = dispatch.run_reviewer
++        old_set_status = dispatch.set_status
++        old_render = dispatch.render
++        old_push = dispatch.git_push_done_ticket
++        dispatch.run_reviewer = lambda _ticket: {"reviewed": True, "returncode": 0,
++                                                  "status": "none", "written": True}
++        dispatch.set_status = lambda _ticket_id, _status: None
++        dispatch.render = lambda: None
++        dispatch.git_push_done_ticket = lambda _ticket_id: self.fail("unknown review must not push")
++        try:
++            result = dispatch.finish_done(ticket)
++            self.assertEqual(result, "hold-rework")
++        finally:
++            dispatch.run_reviewer = old_reviewer
++            dispatch.set_status = old_set_status
++            dispatch.render = old_render
++            dispatch.git_push_done_ticket = old_push
+ 
+-            old_root = dispatch.ROOT
+-            old_plan = dispatch.PLAN
+-            old_lock = dispatch.PLAN_LOCK
+-            old_worktrees = dispatch.WORKTREES_ROOT
+-            dispatch.ROOT = repo
+-            dispatch.PLAN = plan_path
+-            dispatch.PLAN_LOCK = tasks_dir / ".plan.lock"
+-            dispatch.WORKTREES_ROOT = worktrees
++    def test_done_only_after_review_and_push(self):
++        for reviewer, pushed, expected in (("none", True, "done"), ("cheap", False, "hold-rework")):
++            seen = []
++            reviewed = []
++            ticket = {"id": "T099", "gpu": False, "reviewer": reviewer}
++            saved = (dispatch.run_reviewer, dispatch.set_status, dispatch.render,
++                     dispatch.git_push_done_ticket, dispatch.reset_infra_state)
++
++            def review(t, **_kw):
++                reviewed.append(t["reviewer"])
++                self.assertNotIn("done", seen, "done must not be visible during review")
++                return {"reviewed": True, "returncode": 0, "status": "pass", "written": True}
++
++            dispatch.run_reviewer = review
++            dispatch.set_status = lambda _id, status: seen.append(status)
++            dispatch.render = lambda: None
++            dispatch.git_push_done_ticket = lambda _id: {"pushed": pushed}
++            dispatch.reset_infra_state = lambda **_kw: None
+             try:
+-                result = dispatch.merge_ticket_done({"id": "T099"})
++                self.assertEqual(dispatch.finish_done(ticket), expected)
++                self.assertEqual(reviewed, ["cheap"])
++                self.assertEqual(seen[0], "awaiting_review")
++                self.assertEqual(seen[-1], expected)
+             finally:
+-                dispatch.ROOT = old_root
+-                dispatch.PLAN = old_plan
+-                dispatch.PLAN_LOCK = old_lock
+-                dispatch.WORKTREES_ROOT = old_worktrees
+-
+-            self.assertFalse(result["merged"])
+-            self.assertEqual(result["reason"], "worktree-missing")
+-            plan = yaml.safe_load(plan_path.read_text())
+-            ticket = next(item for item in plan["tasks"] if item["id"] == "T099")
+-            self.assertEqual(ticket["status"], "hold-rework")
+-            self.assertEqual(ticket["note"], "worktree-missing")
+-
+-    def test_finish_done_preserves_specific_merge_reason(self):
++                (dispatch.run_reviewer, dispatch.set_status, dispatch.render,
++                 dispatch.git_push_done_ticket, dispatch.reset_infra_state) = saved
++
++    def test_retry_model_wins_over_direct_run_override(self):
+         with tempfile.TemporaryDirectory() as td:
+             td = Path(td)
+             plan_path = td / "plan.yaml"
+-            plan_path.write_text(yaml.safe_dump({"tasks": [{
+-                "id": "T099", "status": "work", "depends": [], "reviewer": "none"
+-            }]} , sort_keys=False), encoding="utf-8")
+-
++            plan_path.write_text(yaml.safe_dump({
++                "tasks": [{"id": "T099", "status": "todo", "depends": [],
++                           "_retry_model": "same-model", "_retry_phase": "execute",
++                           "_retry_at": "2099-01-01T00:00:00Z"}],
++            }, sort_keys=False))
+             old_plan, old_lock = dispatch.PLAN, dispatch.PLAN_LOCK
+             dispatch.PLAN = plan_path
+             dispatch.PLAN_LOCK = td / ".plan.lock"
+-
+-            old_reviewer = dispatch.run_reviewer
++            old_handle = dispatch.handle_result
+             old_render = dispatch.render
+-            old_merge = dispatch.merge_ticket_done
+-            old_push = dispatch.git_push_done_ticket
+-            dispatch.run_reviewer = lambda _ticket: {
+-                "reviewed": True, "returncode": 0, "status": "none",
+-                "written": True, "infra": False
+-            }
+             dispatch.render = lambda: None
+-            dispatch.merge_ticket_done = lambda _ticket: {
+-                "ticket": "T099", "merged": False,
+-                "reason": "merge-commit-failed", "error": "simulated"
+-            }
+-            dispatch.git_push_done_ticket = lambda _ticket_id: self.fail("merge failure must not push")
++            dispatch.handle_result = lambda ticket, model: model
+             try:
+-                result = dispatch.finish_done({"id": "T099", "gpu": False, "reviewer": "none"})
++                model = dispatch.run_claimed_ticket({"id": "T099", "model": "ticket-model"},
++                                                    model_override="caller-model")
++                self.assertEqual(model, "same-model")
+             finally:
+                 dispatch.PLAN, dispatch.PLAN_LOCK = old_plan, old_lock
+-                dispatch.run_reviewer = old_reviewer
++                dispatch.handle_result = old_handle
+                 dispatch.render = old_render
+-                dispatch.merge_ticket_done = old_merge
+-                dispatch.git_push_done_ticket = old_push
+-
+-            self.assertEqual(result, "hold-rework")
+-            plan = yaml.safe_load(plan_path.read_text())
+-            ticket = next(item for item in plan["tasks"] if item["id"] == "T099")
+-            self.assertEqual(ticket["status"], "hold-rework")
+-            self.assertEqual(ticket["note"], "merge-commit-failed")
+-
+-    def test_missing_or_unchanged_report_is_not_task_failure(self):
+-        with tempfile.TemporaryDirectory() as td:
+-            td = Path(td)
+-            old_root = dispatch.ROOT
+-            dispatch.ROOT = td
+-            try:
+-                snapshot = dispatch.report_snapshot("T099")
+-                self.assertFalse(dispatch.report_written_since("T099", snapshot))
+-                report = td / "tasks" / "reports" / "task_099.md"
+-                report.parent.mkdir(parents=True)
+-                report.write_text("TASK: T099  STATUS: BLOCKED\n")
+-                new_snapshot = dispatch.report_snapshot("T099")
+-                self.assertTrue(dispatch.report_written_since("T099", snapshot))
+-                self.assertFalse(dispatch.report_written_since("T099", new_snapshot))
+-            finally:
+-                dispatch.ROOT = old_root
+ 
+     def test_infra_classification_503_and_no_report(self):
+         self.assertTrue(dispatch.is_infra_failure('{"error":"HTTP 503"}', 1, report_written=False))
+@@ -660,6 +496,28 @@ class DispatchTests(unittest.TestCase):
+             remote_main = git(repo, "rev-parse", "origin/main")
+             self.assertEqual(remote_main.stdout.strip(), git(repo, "rev-parse", "main").stdout.strip())
+ 
++    def test_push_failure_does_not_remain_done(self):
++        ticket = {"id": "T099", "gpu": False, "reviewer": "none"}
++        old_reviewer = dispatch.run_reviewer
++        old_set_status = dispatch.set_status
++        old_render = dispatch.render
++        old_push = dispatch.git_push_done_ticket
++        dispatch.run_reviewer = lambda _ticket: {"reviewed": True, "returncode": 0,
++                                                  "status": "none", "written": True}
++        dispatch.set_status = lambda _ticket_id, _status: None
++        dispatch.render = lambda: None
++        dispatch.git_push_done_ticket = lambda _ticket_id: {"pushed": False,
++                                                              "reason": "push_failed",
++                                                              "error": "simulated failure"}
++        try:
++            result = dispatch.finish_done(ticket)
++            self.assertEqual(result, "hold-rework")
++        finally:
++            dispatch.run_reviewer = old_reviewer
++            dispatch.set_status = old_set_status
++            dispatch.render = old_render
++            dispatch.git_push_done_ticket = old_push
++
+     def test_non_fast_forward_pull_rebase_once_then_retry(self):
+         with tempfile.TemporaryDirectory() as td:
+             td = Path(td)
+diff --git a/tools/bench-run.sh b/tools/bench-run.sh
+index cc47957..6d13fd1 100755
+--- a/tools/bench-run.sh
++++ b/tools/bench-run.sh
+@@ -18,6 +18,7 @@ REPEAT=1
+ CACHE_STATE="auto"
+ CONTAINER="speedy-8001"
+ MOCK_PORT=""
++BENCH_EXPECT_SHA="${BENCH_EXPECT_SHA:-}"
+ LEVELS=""
+ REQUESTS=""
+ 
+@@ -34,6 +35,8 @@ Options:
+   --levels LIST       Override profile levels (default: profile 1,2,4,6,8,10,12)
+   --cache-state STATE cold|warm (default: auto; mock=cold, live=explicit cold|warm)
+   --container NAME    Podman container for provenance (default: speedy-8001)
++  --expect-sha REV    Required for live runs: engine mount HEAD must equal REV,
++                      be clean and committed before the container started
+   --mock [PORT]       Start bench/mock_engine.py locally (default port: 39124)
+   --mock-port PORT    Start mock on PORT
+   -h, --help          Show this help
+@@ -53,6 +56,8 @@ while [[ $# -gt 0 ]]; do
+     --levels) LEVELS="$2"; shift 2 ;;
+     --cache-state) CACHE_STATE="$2"; shift 2 ;;
+     --container) CONTAINER="$2"; shift 2 ;;
++    --expect-sha) BENCH_EXPECT_SHA="$2"; shift 2 ;;
++    --expect-sha=*) BENCH_EXPECT_SHA="${1#*=}"; shift ;;
+     --mock)
+       if [[ $# -gt 1 && "$2" =~ ^[0-9]+$ ]]; then
+         MOCK_PORT="$2"; shift 2
+@@ -195,8 +200,9 @@ if [[ -n "$MOCK_PORT" ]]; then
+ fi
+ 
+ if [[ -z "$MOCK_PORT" ]]; then
+-  python3 - "$CONTAINER" "$RUN_ROOT" "$CACHE_STATE" <<'PY'
++  BENCH_EXPECT_SHA="$BENCH_EXPECT_SHA" python3 - "$CONTAINER" "$RUN_ROOT" "$CACHE_STATE" <<'PY'
+ import json
++import os
+ import subprocess
+ import sys
+ from pathlib import Path
+@@ -226,7 +232,7 @@ for item in env_entries:
+ image_tag = c.get("ImageName")
+ image_id = c.get("Image")
+ image_digest = c.get("ImageDigest")
+-checkpoint_path = container_env.get("SPEEDY_MODEL_PATH")
++checkpoint_path = container_env.get("SPEEDY_MODEL_PATH") or container_env.get("TARGET_MODEL")
+ checkpoint_source = ""
+ engine_mount = ""
+ 
+@@ -272,6 +278,35 @@ except (subprocess.CalledProcessError, OSError):
+ if not engine_sha:
+     raise SystemExit("live provenance gate: engine commit SHA missing")
+ 
++# The worktree is mounted live: HEAD or files may differ from what the engine imported.
++expect_sha = os.environ.get("BENCH_EXPECT_SHA", "")
++if not expect_sha:
++    raise SystemExit("live provenance gate: --expect-sha REV is required for live runs")
++try:
++    expect_full = subprocess.check_output(
++        ["env", "-u", "GIT_INDEX_FILE", "git", "-C", engine_mount, "rev-parse", "--verify", expect_sha + "^{commit}"],
++        text=True, stderr=subprocess.DEVNULL,
++    ).strip()
++except (subprocess.CalledProcessError, OSError):
++    raise SystemExit(f"live provenance gate: --expect-sha {expect_sha} unknown in {engine_mount}")
++if expect_full != engine_sha:
++    raise SystemExit(f"live provenance gate: engine mount {engine_mount} is at {engine_sha[:12]}, expected {expect_full[:12]}")
++dirty = subprocess.check_output(
++    ["env", "-u", "GIT_INDEX_FILE", "git", "-C", engine_mount, "status", "--porcelain", "--untracked-files=no"],
++    text=True, stderr=subprocess.DEVNULL,
++).strip()
++if dirty and os.environ.get("BENCH_ALLOW_DIRTY") != "1":
++    raise SystemExit(f"live provenance gate: engine mount is dirty ({len(dirty.splitlines())} files); commit first")
++started = " ".join(c.get("State", {}).get("StartedAt", "").split()[:3])
++commit_ts = int(subprocess.check_output(
++    ["env", "-u", "GIT_INDEX_FILE", "git", "-C", engine_mount, "log", "-1", "--format=%ct", engine_sha], text=True).strip())
++try:
++    start_ts = float(subprocess.check_output(["date", "-d", started, "+%s"], text=True, stderr=subprocess.DEVNULL).strip()) if started else 0
++except (subprocess.CalledProcessError, ValueError):
++    raise SystemExit(f"live provenance gate: cannot parse container StartedAt {started!r}")
++if start_ts and commit_ts > start_ts:
++    raise SystemExit("live provenance gate: engine HEAD was committed after container start; restart the engine")
++
+ podman_argv = config.get("Cmd") or c.get("Args") or []
+ if isinstance(podman_argv, str):
+     podman_argv = [podman_argv]
+@@ -484,7 +519,7 @@ if engine_source is None:
+         engine_source = existing_engine
+ 
+ if container == "mock":
+-    checkpoint_path = container_env.get("SPEEDY_MODEL_PATH") or ""
++    checkpoint_path = container_env.get("SPEEDY_MODEL_PATH") or container_env.get("TARGET_MODEL") or ""
+     if not checkpoint_path:
+         effective = identity.get("engine", {}).get("effective_flags", {})
+         checkpoint_path = effective.get("model-path", "")
+@@ -539,13 +574,6 @@ identity.setdefault("mock_run", container == "mock")
+ identity["url"] = url
+ identity["model_served"] = model
+ 
+-if container == "mock":
+-    identity.setdefault("qualification", {})
+-    identity["qualification"] = {
+-        "status": "unqualified",
+-        "reason": "mock engine: pipeline test only; no GPU performance reference",
+-    }
+-
+ result_paths = sorted(root.rglob("results.json"), key=lambda p: p.stat().st_mtime)
+ result = None
+ if result_paths:
+@@ -554,6 +582,48 @@ if result_paths:
+     except Exception:
+         result = None
+ 
++if container == "mock":
++    identity.setdefault("qualification", {})
++    identity["qualification"] = {
++        "status": "unqualified",
++        "reason": "mock engine: pipeline test only; no GPU performance reference",
++    }
++else:
++    identity.setdefault("qualification", {})
++    if not isinstance(result, dict):
++        identity["qualification"] = {
++            "status": "invalid",
++            "reason": "live run: no valid BetterBench results.json",
++        }
++    else:
++        levels = [int(x) for x in levels_text.split(",") if x.strip()]
++        by_level = {item.get("level"): item for item in result.get("concurrency", []) if isinstance(item, dict)}
++        failures = []
++        for level in levels:
++            item = by_level.get(level)
++            if not isinstance(item, dict):
++                failures.append(f"C{level}:missing")
++                continue
++            ok = item.get("ok")
++            requested = item.get("requests")
++            aggregate = item.get("aggregate_tps")
++            if not isinstance(ok, int) or not isinstance(requested, int):
++                failures.append(f"C{level}:invalid-count")
++            elif ok != requested:
++                failures.append(f"C{level}:{ok}/{requested}")
++            if not isinstance(aggregate, (int, float)) or aggregate <= 0:
++                failures.append(f"C{level}:aggregate-tps<=0")
++        if failures:
++            identity["qualification"] = {
++                "status": "invalid",
++                "reason": "live C-level gate failed: " + ", ".join(failures),
++            }
++        else:
++            identity["qualification"] = {
++                "status": "qualified",
++                "reason": "all configured C levels passed 48/48 with positive aggregate throughput",
++            }
++
+ lines = [
+     "# Benchmark Summary",
+     "",
+diff --git a/tools/dispatch.py b/tools/dispatch.py
+index b5f7571..6d8caad 100644
+--- a/tools/dispatch.py
++++ b/tools/dispatch.py
+@@ -14,7 +14,6 @@ import shlex
+ import signal
+ import subprocess
+ import sys
+-import tempfile
+ import time
+ from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
+ 
+@@ -24,12 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
+ PLAN = ROOT / "tasks" / "plan.yaml"
+ MODELS = ROOT / "tasks" / "models.yaml"
+ PLAN_LOCK = ROOT / "tasks" / ".plan.lock"
+-_DEFAULT_PLAN = PLAN
+-_DEFAULT_PLAN_LOCK = PLAN_LOCK
+ GPU_LOCK = "/srv/llm-cache/speedy/gpu.lock"
+-WORKTREES_ROOT = Path(os.environ.get(
+-    "SPEEDY_WORKTREES_ROOT", "/srv/community-repos/speedy-wt"
+-))
+ 
+ INFRA_BACKOFF_SECONDS = (60, 120, 300, 600, 1200)
+ INFRA_BACKOFF_MINUTES = (1, 2, 5, 10, 20)
+@@ -130,14 +124,9 @@ classify_infra_failure = is_infra_failure
+ infra_failure = is_infra_failure
+ 
+ 
+-def report_path(ticket_id: str, repo: Path | None = None) -> Path:
++def report_path(ticket_id: str) -> Path:
+     num = int(ticket_id[1:])
+-    if repo is not None:
+-        base = Path(repo)
+-    else:
+-        worktree = ticket_worktree({"id": ticket_id})
+-        base = worktree if worktree.exists() else ROOT
+-    return base / "tasks" / "reports" / f"task_{num:03d}.md"
++    return ROOT / "tasks" / "reports" / f"task_{num:03d}.md"
+ 
+ 
+ def file_snapshot(path: Path) -> dict:
+@@ -157,8 +146,7 @@ def file_written_since(path: Path, snapshot: dict) -> bool:
+         return False
+     if not before_exists:
+         return True
+-    return (after.get("sha256") != snapshot.get("sha256") or
+-            after.get("mtime_ns") != snapshot.get("mtime_ns"))
++    return after.get("sha256") != snapshot.get("sha256")
+ 
+ 
+ def report_snapshot(ticket_id: str) -> dict:
+@@ -170,10 +158,18 @@ def valid_task_report_status(ticket_id: str) -> str:
+     if not path.exists():
+         return "none"
+     text = path.read_text(encoding="utf-8", errors="replace")
+-    match = re.search(r"(?:^TASK:\s*\S+\s+)?^STATUS:\s*(DONE|BLOCKED|PARTIAL|HOLD-REWORK)", text, re.M)
+-    if not match:
+-        match = re.search(r"^TASK:\s*\S+\s+STATUS:\s*(DONE|BLOCKED|PARTIAL|HOLD-REWORK)", text, re.M)
+-    return match.group(1).lower() if match else "none"
++    status_match = None
++    for line in text.splitlines():
++        match = re.fullmatch(r"TASK:[ \t]*(\S+)[ \t]+STATUS:[ \t]*(DONE|BLOCKED|PARTIAL|HOLD-REWORK)[ \t]*", line)
++        if match:
++            status_match = match
++            break
++    if not status_match:
++        return "none"
++    report_id = status_match.group(1).upper()
++    if report_id != ticket_id.upper():
++        return "none"
++    return status_match.group(2).lower()
+ 
+ 
+ def report_written_since(ticket_id: str, snapshot: dict) -> bool:
+@@ -183,13 +179,12 @@ def report_written_since(ticket_id: str, snapshot: dict) -> bool:
+         return False
+     after = report_snapshot(ticket_id)
+     changed = (not before_exists or
+-               after.get("sha256") != snapshot.get("sha256") or
+-               after.get("mtime_ns") != snapshot.get("mtime_ns"))
++               after.get("sha256") != snapshot.get("sha256"))
+     return changed and valid_task_report_status(ticket_id) != "none"
+ 
+ 
+ def infra_log_event(ticket_id: str, event: str, **details) -> None:
+-    logdir = status_repo() / "tasks" / "logs"
++    logdir = ROOT / "tasks" / "logs"
+     logdir.mkdir(parents=True, exist_ok=True)
+     row = {"ts": utc_timestamp(), "ticket": ticket_id, "event": event}
+     row.update(details)
+@@ -208,79 +203,20 @@ def loop_paused(plan: dict) -> bool:
+ 
+ is_infra_loop_paused = infra_loop_paused
+ 
+-def find_main_checkout(repo: Path | None = None) -> Path:
+-    """Return the checkout whose HEAD is main, or the supplied checkout fallback."""
+-    repo = Path(repo) if repo is not None else ROOT
+-    override = os.environ.get("SPEEDY_MAIN_REPO")
+-    if override:
+-        candidate = Path(override).resolve()
+-        if candidate.exists():
+-            return candidate
+-
+-    try:
+-        proc = subprocess.run(
+-            ["git", "-C", str(repo), "worktree", "list", "--porcelain"],
+-            cwd=repo,
+-            env={key: value for key, value in os.environ.items() if key != "GIT_INDEX_FILE"},
+-            stdout=subprocess.PIPE,
+-            stderr=subprocess.STDOUT,
+-            text=True,
+-            timeout=60,
+-        )
+-        current = None
+-        if proc.returncode == 0:
+-            for line in proc.stdout.splitlines():
+-                if line.startswith("worktree "):
+-                    current = Path(line[len("worktree "):]).resolve()
+-                elif line == "branch refs/heads/main" and current is not None:
+-                    return current
+-    except (OSError, subprocess.TimeoutExpired):
+-        pass
+-    return repo.resolve()
+-
+-
+-main_checkout = find_main_checkout
+-
+-
+-def status_repo() -> Path:
+-    return find_main_checkout(ROOT)
+-
+-
+-def status_plan_path() -> Path:
+-    if PLAN != _DEFAULT_PLAN:
+-        return PLAN
+-    main = status_repo()
+-    if main != ROOT.resolve():
+-        return main / "tasks" / "plan.yaml"
+-    return PLAN
+-
+-
+-def status_lock_path() -> Path:
+-    if PLAN_LOCK != _DEFAULT_PLAN_LOCK:
+-        return PLAN_LOCK
+-    main = status_repo()
+-    if main != ROOT.resolve():
+-        return main / "tasks" / ".plan.lock"
+-    return PLAN_LOCK
+-
+-
+ def load_plan():
+-    plan_path = status_plan_path()
+-    return yaml.safe_load(plan_path.read_text(encoding="utf-8") or "{}")
++    return yaml.safe_load(PLAN.read_text(encoding="utf-8") or "{}")
+ 
+ 
+ def update_plan(modify):
+     """Exclusive flock, reload, modify plan, and atomically rename plan.yaml."""
+-    plan_path = status_plan_path()
+-    lock_path = status_lock_path()
+-    lock_path.parent.mkdir(parents=True, exist_ok=True)
+-    with lock_path.open("a+") as lock:
++    PLAN_LOCK.parent.mkdir(parents=True, exist_ok=True)
++    with PLAN_LOCK.open("a+") as lock:
+         fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+-        plan = yaml.safe_load(plan_path.read_text(encoding="utf-8") or "{}")
++        plan = yaml.safe_load(PLAN.read_text(encoding="utf-8") or "{}")
+         modify(plan)
+-        tmp = plan_path.with_suffix(".yaml.tmp")
++        tmp = PLAN.with_suffix(".yaml.tmp")
+         tmp.write_text(yaml.safe_dump(plan, sort_keys=False, allow_unicode=True), encoding="utf-8")
+-        os.replace(tmp, plan_path)
++        os.replace(tmp, PLAN)
+         fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
+ 
+ 
+@@ -385,7 +321,7 @@ def ticket_model(ticket: dict, data: dict):
+ 
+ 
+ def next_log(ticket_id: str):
+-    logdir = status_repo() / "tasks" / "logs"
++    logdir = ROOT / "tasks" / "logs"
+     logdir.mkdir(parents=True, exist_ok=True)
+     nums = []
+     pat = re.compile(rf"{re.escape(ticket_id)}-(\d+)\.jsonl$")
+@@ -397,81 +333,12 @@ def next_log(ticket_id: str):
+     return logdir / f"{ticket_id}-{n}.jsonl"
+ 
+ 
+-def ticket_worktree(ticket: dict, repo: Path | None = None) -> Path:
+-    """Return the isolated notes checkout path for a ticket."""
+-    return WORKTREES_ROOT / f"tkt-{ticket['id']}"
+-
+-
+-def ensure_ticket_worktree(ticket: dict, repo: Path | None = None) -> dict:
+-    """Create or reuse a ticket worktree/branch, never on the main checkout."""
+-    repo = Path(repo) if repo is not None else find_main_checkout(ROOT)
+-    ticket_id = ticket["id"]
+-    branch = f"tkt/{ticket_id}"
+-    worktree = ticket_worktree(ticket)
+-    worktree.parent.mkdir(parents=True, exist_ok=True)
+-
+-    if worktree.exists():
+-        wt_branch = git_git(worktree, "symbolic-ref", "--short", "HEAD")
+-        if wt_branch.returncode == 0:
+-            actual = wt_branch.stdout.strip()
+-            if actual != branch:
+-                return {"ticket": ticket_id, "worktree": str(worktree),
+-                        "branch": branch, "created": False,
+-                        "error": f"worktree branch mismatch: {actual}"}
+-        elif wt_branch.returncode != 0:
+-            return {"ticket": ticket_id, "worktree": str(worktree),
+-                    "branch": branch, "created": False,
+-                    "error": "existing worktree is not on a branch"}
+-        fetched = git_git(worktree, "fetch", "origin", "--prune")
+-        return {"ticket": ticket_id, "worktree": str(worktree),
+-                "branch": branch, "created": False,
+-                "fetch": fetched.returncode}
+-
+-    fetched = git_git(repo, "fetch", "origin", "--prune")
+-
+-    existing = git_git(repo, "rev-parse", "--verify", f"refs/heads/{branch}")
+-    remote = git_git(repo, "rev-parse", "--verify", f"refs/remotes/origin/{branch}")
+-    if existing.returncode == 0:
+-        added = git_git(repo, "worktree", "add", str(worktree), branch)
+-    elif remote.returncode == 0:
+-        added = git_git(repo, "worktree", "add", "-b", branch,
+-                        str(worktree), f"refs/remotes/origin/{branch}")
+-    else:
+-        origin_main = git_git(repo, "rev-parse", "--verify", "origin/main")
+-        if origin_main.returncode == 0:
+-            base = "origin/main"
+-        else:
+-            base_ref = git_git(repo, "rev-parse", "--verify", "refs/heads/main")
+-            if base_ref.returncode != 0:
+-                return {"ticket": ticket_id, "worktree": str(worktree),
+-                        "branch": branch, "created": False,
+-                        "error": fetched.stdout.strip() or "origin/main and main are missing"}
+-            base = "main"
+-        added = git_git(repo, "worktree", "add", "-b", branch,
+-                        str(worktree), base)
+-    if added.returncode != 0:
+-        return {"ticket": ticket_id, "worktree": str(worktree),
+-                "branch": branch, "created": False,
+-                "error": added.stdout.strip()}
+-    return {"ticket": ticket_id, "worktree": str(worktree),
+-            "branch": branch, "created": True}
+-
+-
+ def build_command(ticket: dict, model: str, dry_run: bool = False):
+-    ticket_num = int(ticket["id"][1:])
+-    worktree = ticket_worktree(ticket)
+-    task_file = worktree / "tasks" / f"task_{ticket_num:03d}.md"
+-    report = worktree / "tasks" / "reports" / f"task_{ticket_num:03d}.md"
+-    prompt = (
+-        f"Execute {task_file} exactly. Working directory: {worktree}. "
+-        f"Write the final report to {report}. Do not dispatch real tickets. "
+-        f"This is a private ticket worktree on branch tkt/{ticket['id']}. "
+-        f"Commit only files for this ticket in {worktree}; do not use git add -A. "
+-        f"Use commit identity -c user.name=\"Thomas Denk\" -c user.email=\"thomas.denk@siemens.com\" "
+-        f"and trailer Co-authored-by: github-copilot/mai-code-2-flash. "
+-        f"Status writes stay in the MAIN checkout plan.yaml through the dispatcher "
+-        f"locked helper. Do not edit tasks/plan.yaml in this worktree."
+-    )
++    task_num = int(ticket["id"][1:])
++    task_file = ROOT / "tasks" / f"task_{task_num:03d}.md"
++    report = ROOT / "tasks" / "reports" / f"task_{task_num:03d}.md"
++    prompt = (f"Execute {task_file} exactly. Working directory: {ROOT}. "
++              f"Write the final report to {report}. Do not dispatch real tickets.")
+     cmd = ["opencode", "run", "--model", model, "--format", "json", prompt]
+     if is_gpu_ticket(ticket):
+         cmd = ["flock", "-o", GPU_LOCK, *cmd]  # -o: children (servers) must not inherit the lock
+@@ -479,8 +346,7 @@ def build_command(ticket: dict, model: str, dry_run: bool = False):
+ 
+ 
+ def render():
+-    main = find_main_checkout(ROOT)
+-    subprocess.run([sys.executable, str(main / "tools" / "gen_tasks.py")], cwd=main, check=True)
++    subprocess.run([sys.executable, str(ROOT / "tools" / "gen_tasks.py")], cwd=ROOT, check=True)
+ 
+ 
+ def report_status(ticket_id: str):
+@@ -488,7 +354,7 @@ def report_status(ticket_id: str):
+ 
+ 
+ def latest_log(ticket_id: str) -> Path | None:
+-    logdir = status_repo() / "tasks" / "logs"
++    logdir = ROOT / "tasks" / "logs"
+     pat = re.compile(rf"{re.escape(ticket_id)}-(\d+)\.jsonl$")
+     matches = []
+     for path in logdir.glob("*.jsonl") if logdir.exists() else ():
+@@ -526,9 +392,7 @@ def read_latest_attempt_returncode(ticket_id: str) -> int | None:
+ 
+ def review_report_path(ticket_id: str) -> Path:
+     num = int(ticket_id[1:])
+-    worktree = ticket_worktree({"id": ticket_id})
+-    base = worktree if worktree.exists() else ROOT
+-    return base / "tasks" / "reports" / f"task_{num:03d}.review.md"
++    return ROOT / "tasks" / "reports" / f"task_{num:03d}.review.md"
+ 
+ 
+ def valid_reviewer_status(ticket_id: str) -> str:
+@@ -570,32 +434,16 @@ def run_reviewer(ticket: dict, model_override: str | None = None):
+     if reviewer == "none":
+         return {"reviewed": True, "returncode": 0, "status": "none", "report": None}
+     num = int(ticket["id"][1:])
+-    ensure = ensure_ticket_worktree(ticket)
+-    if ensure.get("error"):
+-        return {"reviewed": True, "returncode": 1, "status": "none",
+-                "report": str(review_report_path(ticket["id"])), "written": False,
+-                "infra": False, "model": model_override or "", "output": ensure["error"]}
+-    worktree = ticket_worktree(ticket)
+-    review_report = worktree / "tasks" / "reports" / f"task_{num:03d}.review.md"
++    review_report = ROOT / "tasks" / "reports" / f"task_{num:03d}.review.md"
+     model = model_override or model_for("cheap" if reviewer == "cheap" else reviewer, data)
+-    prompt = (
+-        f"Review {ticket['id']} in {worktree}. Read its rendered ticket and implementation diff. "
+-        f"Write concise review findings to {review_report}. Do not edit tasks/plan.yaml."
+-    )
++    prompt = (f"Review {ticket['id']} in {ROOT}. Read its rendered ticket and implementation diff. "
++              f"Write concise review findings to {review_report}.")
+     before = file_snapshot(review_report)
+     proc = subprocess.run(["opencode", "run", "--model", model, "--format", "json", prompt],
+-                          cwd=worktree, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
++                          cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+     output = proc.stdout.decode("utf-8", errors="replace")
+     written = file_written_since(review_report, before)
+-    status = "none"
+-    if review_report.exists():
+-        text = review_report.read_text(encoding="utf-8", errors="replace")
+-        match = re.search(r"^TASK:\s*\S+\s+REVIEW:\s*(PASS|FAIL)|^STATUS:\s*(APPROVED|BLOCKED|PASS|FAIL)", text, re.M)
+-        if match:
+-            status = (match.group(1) or match.group(2)).lower()
+-        elif re.search(r"(?im)^\s*(APPROVE|APPROVED|PASS|FAIL|BLOCKED)\s*$", text):
+-            match = re.search(r"(?im)^\s*(APPROVE|APPROVED|PASS|FAIL|BLOCKED)\s*$", text)
+-            status = match.group(1).lower()
++    status = valid_reviewer_status(ticket["id"])
+     infra = is_infra_failure(output, proc.returncode, report_written=written)
+     result = {"reviewed": True, "returncode": proc.returncode,
+               "status": status, "report": str(review_report),
+@@ -605,13 +453,9 @@ def run_reviewer(ticket: dict, model_override: str | None = None):
+ 
+ 
+ def execute_attempt(ticket: dict, model: str):
+-    ensure = ensure_ticket_worktree(ticket)
+-    if ensure.get("error"):
+-        raise RuntimeError(ensure["error"])
+-    worktree = ticket_worktree(ticket)
+     cmd = build_command(ticket, model)
+     log = next_log(ticket["id"])
+-    proc = subprocess.run(cmd, cwd=worktree, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
++    proc = subprocess.run(cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+     output = proc.stdout.decode("utf-8", errors="replace")
+     log.write_text(output, encoding="utf-8")
+     globals()["_last_attempt_output"] = {ticket["id"]: output}
+@@ -681,14 +525,15 @@ def schedule_infra_retry(ticket_id: str, now: datetime | str | None = None,
+ schedule_infra = schedule_infra_retry
+ 
+ 
+-def reset_infra_state(now: datetime | str | None = None) -> None:
++def reset_infra_state(now: datetime | str | None = None, resume_paused: bool = False) -> None:
+     now_dt = parse_utc(now) or datetime.now(timezone.utc)
+ 
+     def modify(plan):
+         state = plan.setdefault("_infra_state", {})
+-        if not state.get("paused", False):
+-            state.update({"failures": 0, "started_at": None,
+-                          "last_at": utc_timestamp(now_dt)})
++        state.update({"failures": 0, "started_at": None,
++                      "last_at": utc_timestamp(now_dt)})
++        if resume_paused:
++            state["paused"] = False
+ 
+     update_plan(modify)
+ 
+@@ -703,7 +548,7 @@ def clear_ticket_retry(ticket_id: str) -> None:
+ 
+ 
+ def push_log_event(ticket_id: str, event: str, **details) -> None:
+-    logdir = status_repo() / "tasks" / "logs"
++    logdir = ROOT / "tasks" / "logs"
+     logdir.mkdir(parents=True, exist_ok=True)
+     row = {"ts": utc_timestamp(), "ticket": ticket_id, "event": event}
+     row.update(details)
+@@ -712,14 +557,12 @@ def push_log_event(ticket_id: str, event: str, **details) -> None:
+ 
+ 
+ def git_git(repo: Path, *args: str, timeout: int = 60,
+-            env: dict | None = None,
+-            input_text: str | None = None) -> subprocess.CompletedProcess:
++            env: dict | None = None) -> subprocess.CompletedProcess:
+     git_env = dict(os.environ if env is None else env)
+     git_env.pop("GIT_INDEX_FILE", None)
+     return subprocess.run(["git", "-C", str(repo), *args], cwd=repo,
+                           env=git_env, stdout=subprocess.PIPE,
+-                          stderr=subprocess.STDOUT, text=True, timeout=timeout,
+-                          input=input_text)
++                          stderr=subprocess.STDOUT, text=True, timeout=timeout)
+ 
+ 
+ def auto_push_done_ticket(ticket_id: str, repo: Path | None = None,
+@@ -730,7 +573,7 @@ def auto_push_done_ticket(ticket_id: str, repo: Path | None = None,
+ def git_push_done_ticket(ticket_id: str, repo: Path | None = None,
+                          now: datetime | str | None = None) -> dict:
+     """Push committed main to origin only after fetch and fast-forward checks."""
+-    repo = Path(repo) if repo is not None else find_main_checkout(ROOT)
++    repo = Path(repo) if repo is not None else ROOT
+     now_dt = parse_utc(now) or datetime.now(timezone.utc)
+     timestamp = utc_timestamp(now_dt)
+     result = {"ticket": ticket_id, "timestamp": timestamp, "pushed": False,
+@@ -778,6 +621,7 @@ def git_push_done_ticket(ticket_id: str, repo: Path | None = None,
+         result["rebase_attempted"] = True
+         result["rebase_output"] = rebased.stdout.strip()
+         if rebased.returncode != 0:
++            git_git(repo, "rebase", "--abort")
+             result["error"] = "pull --rebase failed"
+             push_log_event(ticket_id, "push_failed", **result)
+             return result
+@@ -799,7 +643,9 @@ def git_push_done_ticket(ticket_id: str, repo: Path | None = None,
+         rebased = git_git(repo, "pull", "--rebase", "origin", "main")
+         result["rebase_attempted"] = True
+         result["rebase_output"] = rebased.stdout.strip()
+-        if rebased.returncode == 0:
++        if rebased.returncode != 0:
++            git_git(repo, "rebase", "--abort")
++        elif rebased.returncode == 0:
+             pushed = git_git(repo, "push", "origin", "main", env=env)
+             if pushed.returncode == 0:
+                 result["pushed"] = True
+@@ -818,162 +664,15 @@ push_done_ticket = git_push_done_ticket
+ auto_push = git_push_done_ticket
+ 
+ 
+-def set_ticket_note(ticket_id: str, note: str) -> None:
+-    def modify(ticket, _plan):
+-        ticket["note"] = note
+-    update_ticket(ticket_id, modify)
+-
+-
+-def set_ticket_status_note(ticket_id: str, status: str, note: str) -> None:
+-    def modify(ticket, _plan):
+-        ticket["status"] = status
+-        ticket["note"] = note
+-    update_ticket(ticket_id, modify)
+-
+-
+-def merge_in_conflict(repo: Path) -> bool:
+-    unmerged = git_git(repo, "ls-files", "-u")
+-    return unmerged.returncode == 0 and bool(unmerged.stdout.strip())
+-
+-
+-def merge_ticket_done(ticket: dict) -> dict:
+-    """Merge a ticket branch through a detached worktree, preserving main's foreign index state."""
+-    ticket_id = ticket["id"]
+-    branch = f"tkt/{ticket_id}"
+-    worktree = ticket_worktree(ticket)
+-    main = find_main_checkout(ROOT)
+-
+-    if not worktree.exists():
+-        set_ticket_status_note(ticket_id, "hold-rework", "worktree-missing")
+-        return {"ticket": ticket_id, "merged": False,
+-                "reason": "worktree-missing"}
+-
+-    fetched = git_git(main, "fetch", "origin", "--prune")
+-
+-    branch_ref = git_git(main, "rev-parse", "--verify", f"refs/heads/{branch}")
+-    if branch_ref.returncode != 0:
+-        branch_ref = git_git(main, "rev-parse", "--verify", f"refs/remotes/origin/{branch}")
+-    if branch_ref.returncode != 0:
+-        reason = "fetch-failed" if fetched.returncode != 0 else "branch-missing"
+-        set_ticket_status_note(ticket_id, "hold-rework", reason)
+-        return {"ticket": ticket_id, "merged": False,
+-                "reason": reason, "error": branch_ref.stdout.strip()}
+-
+-    symbolic = git_git(main, "symbolic-ref", "--short", "HEAD")
+-    if symbolic.returncode != 0 or symbolic.stdout.strip() != "main":
+-        set_ticket_status_note(ticket_id, "hold-rework", "main-checkout-required")
+-        return {"ticket": ticket_id, "merged": False,
+-                "reason": "main-checkout-required", "error": symbolic.stdout.strip()}
+-
+-    branch_sha = branch_ref.stdout.strip()
+-    main_sha = git_git(main, "rev-parse", "--verify", "refs/heads/main").stdout.strip()
+-
+-    if worktree.exists():
+-        wt_branch = git_git(worktree, "symbolic-ref", "--short", "HEAD")
+-        if wt_branch.returncode != 0 or wt_branch.stdout.strip() != branch:
+-            set_ticket_status_note(ticket_id, "hold-rework", "worktree-branch-mismatch")
+-            return {"ticket": ticket_id, "merged": False,
+-                    "reason": "worktree-branch-mismatch"}
+-
+-    already_merged = git_git(main, "merge-base", "--is-ancestor", branch_sha, "main")
+-    if already_merged.returncode == 0:
+-        if worktree.exists():
+-            clean = git_git(worktree, "status", "--porcelain=v1")
+-            if clean.returncode == 0 and not clean.stdout.strip():
+-                removed = git_git(main, "worktree", "remove", "--force", str(worktree))
+-                if removed.returncode != 0:
+-                    set_ticket_status_note(ticket_id, "hold-rework", "worktree-remove-failed")
+-                    return {"ticket": ticket_id, "merged": False,
+-                            "reason": "worktree-remove-failed", "error": removed.stdout.strip()}
+-        return {"ticket": ticket_id, "merged": True,
+-                "merge_sha": main_sha, "reason": "already-merged"}
+-
+-    merge_base = git_git(main, "merge-base", "main", branch_sha)
+-    if merge_base.returncode != 0:
+-        set_ticket_status_note(ticket_id, "hold-rework", "merge-conflict")
+-        return {"ticket": ticket_id, "merged": False,
+-                "reason": "merge-conflict", "error": merge_base.stdout.strip()}
+-
+-    WORKTREES_ROOT.mkdir(parents=True, exist_ok=True)
+-    temp_name = tempfile.mkdtemp(prefix=f".merge-{ticket_id}-", dir=str(WORKTREES_ROOT))
+-    temp_path = Path(temp_name)
+-    temp_path.rmdir()
+-
+-    try:
+-        added = git_git(main, "worktree", "add", "--detach", str(temp_path), main_sha)
+-        if added.returncode != 0:
+-            set_ticket_status_note(ticket_id, "hold-rework", "merge-worktree-failed")
+-            return {"ticket": ticket_id, "merged": False,
+-                    "reason": "merge-worktree-failed", "error": added.stdout.strip()}
+-
+-        merged = git_git(temp_path, "merge", "--no-ff", "--no-commit", branch_sha)
+-        if merged.returncode != 0:
+-            was_conflict = merge_in_conflict(temp_path)
+-            git_git(temp_path, "merge", "--abort")
+-            git_git(main, "worktree", "remove", "--force", str(temp_path))
+-            note = "merge-conflict" if was_conflict else "merge-failed"
+-            set_ticket_status_note(ticket_id, "hold-rework", note)
+-            return {"ticket": ticket_id, "merged": False,
+-                    "reason": note, "error": merged.stdout.strip()}
+-
+-        commit_message = f"Merge ticket {ticket_id}: {branch}"
+-        committed = git_git(
+-            temp_path,
+-            "-c", "user.name=Thomas Denk",
+-            "-c", "user.email=thomas.denk@siemens.com",
+-            "commit", "--no-verify", "-m", commit_message,
+-            "-m", "Co-authored-by: github-copilot/mai-code-2-flash",
+-        )
+-        if committed.returncode != 0:
+-            git_git(temp_path, "merge", "--abort")
+-            git_git(main, "worktree", "remove", "--force", str(temp_path))
+-            set_ticket_status_note(ticket_id, "hold-rework", "merge-commit-failed")
+-            return {"ticket": ticket_id, "merged": False,
+-                    "reason": "merge-commit-failed", "error": committed.stdout.strip()}
+-
+-        merge_sha = git_git(temp_path, "rev-parse", "--verify", "HEAD").stdout.strip()
+-        removed = git_git(main, "worktree", "remove", "--force", str(temp_path))
+-        if removed.returncode != 0:
+-            set_ticket_status_note(ticket_id, "hold-rework", "merge-worktree-remove-failed")
+-            return {"ticket": ticket_id, "merged": False,
+-                    "reason": "merge-worktree-remove-failed", "error": removed.stdout.strip()}
+-
+-        read_tree = git_git(main, "read-tree", "-m", "-u", main_sha, merge_sha)
+-        if read_tree.returncode != 0:
+-            set_ticket_status_note(ticket_id, "hold-rework", "main-index-update-failed")
+-            return {"ticket": ticket_id, "merged": False,
+-                    "reason": "main-index-update-failed", "error": read_tree.stdout.strip()}
+-
+-        update_ref = git_git(main, "update-ref", "refs/heads/main", merge_sha, main_sha)
+-        if update_ref.returncode != 0:
+-            set_ticket_status_note(ticket_id, "hold-rework", "main-ref-update-failed")
+-            return {"ticket": ticket_id, "merged": False,
+-                    "reason": "main-ref-update-failed", "error": update_ref.stdout.strip()}
+-
+-    finally:
+-        if temp_path.exists():
+-            git_git(main, "worktree", "remove", "--force", str(temp_path))
+-
+-    if worktree.exists():
+-        clean = git_git(worktree, "status", "--porcelain=v1")
+-        if clean.returncode == 0 and not clean.stdout.strip():
+-            removed = git_git(main, "worktree", "remove", "--force", str(worktree))
+-            if removed.returncode != 0:
+-                set_ticket_status_note(ticket_id, "hold-rework", "worktree-remove-failed")
+-                return {"ticket": ticket_id, "merged": False,
+-                        "merge_sha": merge_sha,
+-                        "reason": "worktree-remove-failed",
+-                        "error": removed.stdout.strip()}
+-    return {"ticket": ticket_id, "merged": True,
+-            "merge_sha": merge_sha}
+-
+-
+ def finish_done(ticket: dict) -> str:
+     ticket_id = ticket["id"]
+     retry_model = ticket.get("_retry_model")
+     retry_phase = ticket.get("_retry_phase")
+     clear_ticket_retry(ticket_id)
+-    set_status(ticket_id, "done")
++    # "done" unblocks dependents, so it is set only after review and push succeeded.
++    if ticket.get("reviewer", "none") == "none":
++        ticket = {**ticket, "reviewer": "cheap"}
++    set_status(ticket_id, "awaiting_review")
+     review_result = (run_reviewer(ticket, model_override=retry_model)
+                      if retry_phase == "review" and retry_model
+                      else run_reviewer(ticket)) or {}
+@@ -985,12 +684,12 @@ def finish_done(ticket: dict) -> str:
+         return "infra"
+ 
+     reviewer_failed = (
+-        ticket.get("reviewer", "none") != "none" and
+-        (review_result.get("returncode", 1) != 0 or
+-         review_result.get("status") in ("blocked", "fail", "failed") or
+-         not review_result.get("written", True))
++        review_result.get("returncode", 1) != 0 or
++        review_result.get("status") not in ("pass", "approved") or
++        not review_result.get("written", False)
+     )
+     if reviewer_failed:
++        clear_ticket_retry(ticket_id)
+         infra_log_event(ticket_id, "review_failed_done_not_pushed",
+                         review=review_result)
+         set_status(ticket_id, "hold-rework")
+@@ -998,19 +697,17 @@ def finish_done(ticket: dict) -> str:
+         return "hold-rework"
+ 
+     render()
+-    merge_result = merge_ticket_done(ticket)
+-    infra_log_event(ticket_id, "done_ticket_merge", **merge_result)
+-    if merge_result.get("merged") is not True:
+-        set_ticket_status_note(
+-            ticket_id,
+-            "hold-rework",
+-            merge_result.get("reason", "merge-conflict"),
+-        )
+-        render()
+-        return "hold-rework"
+     push_result = git_push_done_ticket(ticket_id)
+     infra_log_event(ticket_id, "done_ticket_auto_push", **push_result)
+-    return "done"
++    if push_result.get("pushed") is True or push_result.get("reason") == "already current":
++        set_status(ticket_id, "done")
++        render()
++        reset_infra_state(resume_paused=True)
++        return "done"
++    clear_ticket_retry(ticket_id)
++    set_status(ticket_id, "hold-rework")
++    render()
++    return "hold-rework"
+ 
+ 
+ def escalate_task_failure(ticket: dict) -> str:
+@@ -1030,6 +727,7 @@ def escalate_task_failure(ticket: dict) -> str:
+         update_ticket(ticket_id, advance)
+     else:
+         set_status(ticket_id, "blocked")
++    clear_ticket_retry(ticket_id)
+     render()
+     return "blocked"
+ 
+@@ -1069,12 +767,14 @@ def handle_result(ticket: dict, model: str):
+         if status == "done" and written:
+             return finish_done(ticket)
+         if status == "hold-rework" and written:
++            clear_ticket_retry(ticket_id)
+             set_status(ticket_id, "hold-rework")
+             render()
+             return "hold-rework"
+         if status in ("blocked", "partial") and written:
+             return escalate_task_failure(ticket)
+         # A rerun with no written task report is neither infra nor task escalation.
++        clear_ticket_retry(ticket_id)
+         set_status(ticket_id, "todo")
+         infra_log_event(ticket_id, "no_task_report_after_partial_retry",
+                         returncode=rc, status=status)
+@@ -1085,12 +785,14 @@ def handle_result(ticket: dict, model: str):
+         return escalate_task_failure(ticket)
+ 
+     if status == "hold-rework" and written:
++        clear_ticket_retry(ticket_id)
+         set_status(ticket_id, "hold-rework")
+         render()
+         return "hold-rework"
+ 
+     # Missing reports, unchanged reports and unrecognized report text do not
+     # advance the model escalation chain.
++    clear_ticket_retry(ticket_id)
+     set_status(ticket_id, "todo")
+     infra_log_event(ticket_id, "no_task_failure_report",
+                     returncode=rc, status=status)
+@@ -1106,15 +808,38 @@ def run_claimed_ticket(ticket: dict, model_override: str | None = None):
+     index = int(current.get("_escalation_index", 0))
+     retry_model = current.get("_retry_model")
+     retry_phase = current.get("_retry_phase")
+-    if model_override:
+-        model = model_override
+-    elif retry_model:
++    if retry_model:
+         model = retry_model
+         if retry_phase == "review":
+             retry_ticket = dict(current)
+             retry_ticket["_retry_model"] = retry_model
+             retry_ticket["_retry_phase"] = "review"
+             return finish_done(retry_ticket)
++        if retry_phase == "partial_retry":
++            snapshot = report_snapshot(ticket["id"])
++            rc, status = execute_attempt(current, model)
++            written, infra = (report_written_since(ticket["id"], snapshot),
++                              is_infra_failure(read_latest_attempt_output(ticket["id"]),
++                                               read_latest_attempt_returncode(ticket["id"]),
++                                               report_written=report_written_since(ticket["id"], snapshot)))
++            if infra:
++                schedule_infra_retry(ticket["id"], model=model, phase="partial_retry")
++                render()
++                return "infra"
++            clear_ticket_retry(ticket["id"])
++            if status == "done" and written:
++                return finish_done(current)
++            if status == "hold-rework" and written:
++                set_status(ticket["id"], "hold-rework")
++                render()
++                return "hold-rework"
++            if status in ("blocked", "partial") and written:
++                return escalate_task_failure(current)
++            set_status(ticket["id"], "todo")
++            render()
++            return "no-report"
++    elif model_override:
++        model = model_override
+     elif index == 0:
+         model = ticket_model(current, data)
+     else:
+@@ -1162,7 +887,7 @@ def main():
+         else:
+             model = escalation_model(ticket, args.escalation_index)
+         if args.dry_run:
+-            print(" ".join(shlex.quote(x) for x in build_command(ticket, model, dry_run=True)))
++            print(" ".join(shlex.quote(x) for x in build_command(ticket, model)))
+             return
+         run_ticket(ticket, model)
+         return
