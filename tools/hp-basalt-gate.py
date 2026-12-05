@@ -30,7 +30,9 @@ def main() -> int:
     live = metrics.get("live") or {}
     engine = metrics.get("engine") or {}
     requests = metrics.get("requests") or []
-    recent_errors = sum(r.get("finish") in {"error", "cancel", "cancelled", "disconnect"} for r in requests[-3:])
+    # Basalt returns newest requests first. Client cancellations are expected during
+    # agent interruption; only engine/API errors and disconnects poison the tail.
+    recent_errors = sum(r.get("finish") in {"error", "disconnect"} for r in requests[:3])
 
     result = {
         "base_url": base,
