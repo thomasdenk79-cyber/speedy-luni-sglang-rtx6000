@@ -1,7 +1,7 @@
 # U2 orchestrator runbook (main session on mai-code-2)
 
 ## 0. Operating cycle (owner rule, binding)
-The orchestrator is the main OpenCode session on **MAI Code 2 (`mai-code-2`) with normal/default reasoning**. It owns decisions, status, GPU, and integration. The actual implementation work, when the engine is up, is delegated to **`local/qwen3.8`** agents on the candidate (free). A separate RTX PRO 4000 / Qwen4-35B orchestrator is optional future work, not a dependency and not needed for the U2 plan.
+The orchestrator is the main OpenCode session on **MAI Code 2 (`mai-code-2#medium`)**. It owns decisions, status, GPU, and integration. Use `#high` only after a failed card/boot or a specific ABI/scope ambiguity; do not use `xhigh/max` routinely. The actual implementation work, when the engine is up, is delegated to **`local/qwen3.8`** agents on the candidate (free). A separate RTX PRO 4000 / Qwen4-35B orchestrator is optional future work, not a dependency and not needed for the U2 plan.
 ```
  ┌─ ENGINE DOWN ────────────────────────────────────────────────┐
  │ boot the next candidate (newest u2/wip head) on :30000       │

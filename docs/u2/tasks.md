@@ -1,6 +1,6 @@
 # U2 task cards — executor-proof plan (v2, after Astra review)
 
-Architect: Opus. Orchestrator: main OpenCode session on **`mai-code-2`**, normal/default reasoning (current default; it owns decisions, status, GPU and integration) (see `runbook-orchestrator.md` §0 cycle). Executors: **`local/qwen3.8`** while an engine is up; otherwise `mai-code-2-flash` for mechanical work and `mai-code-2` for semantic work. Rationale: `plan.md`. Review basis: `reviews-2026-12-05/astra-u2-review.md` (GO-WITH-CHANGES, all required changes folded in here; this file wins over older text in `master-plan-review.md` and `u2-merge.md`).
+Architect: Opus. Orchestrator: main OpenCode session on **`mai-code-2#medium`** by default (use `#high` only after a failed card/boot or for a specific integration ambiguity; it owns decisions, status, GPU and integration) (see `runbook-orchestrator.md` §0 cycle). Executors: **`local/qwen3.8`** while an engine is up; otherwise `mai-code-2-flash` for mechanical work and `mai-code-2` for semantic work. Rationale: `plan.md`. Review basis: `reviews-2026-12-05/astra-u2-review.md` (GO-WITH-CHANGES, all required changes folded in here; this file wins over older text in `master-plan-review.md` and `u2-merge.md`).
 
 ## Contents
 - [0. Rules every executor must follow](#0-rules-every-executor-must-follow)

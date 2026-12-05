@@ -24,7 +24,8 @@ worktree on ONE branch (`main`). Two consequences are binding for every run.
   for each card), `docs/u2/status.md` (card state), `docs/u2/runbook-orchestrator.md` (main-session
   loop, GPU procedure, escalation). Reports go in `docs/u2/reports/`.
 - **Operating cycle:** orchestrator = the main OpenCode session on **MAI Code 2** (`mai-code-2`),
-  normal/default reasoning. MAI orchestrates the whole loop; the separate 4000/Qwen4-35B setup is
+  reasoning **`medium`** by default; use `high` only for a failed card/boot root-cause diagnosis, never
+  `xhigh/max` for routine orchestration. MAI executes the deterministic task lifecycle; the separate 4000/Qwen4-35B setup is
   future optional research and is **not required**. Flash is delegated, not the orchestrator. Boot the newest candidate → measure (no agent
   traffic) → while it stays up, `local/qwen3.8` agents implement/test/review the next cards → stop,
   boot the next candidate. Engine down → mai-code-2 fixes. Opus on demand, Astra only for release candidates.
