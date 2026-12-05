@@ -1,0 +1,147 @@
+# =============================================================================
+# U2 GPU test-release / bundle manifest — TEMPLATE (copy to BLN-NNNN.yaml)
+# Schema + validation rules: docs/u2/test-release-manifest.schema.md  (V1–V10)
+# Lifecycle: draft -> reviewed -> cleared (2x PASS) -> measured -> terminal
+# Rules: fill `expected`, cpu_gates and reviews BEFORE boot; fill `observed`,
+# abba.runs and metrics.observed ONLY from committed bench/runs/ dirs.
+# Never edit a measured bundle in place: create a new BLN id + `supersedes`.
+# Values shown are placeholders; N/A / PENDING / false are the fail-closed defaults.
+# =============================================================================
+
+id: BLN-NNNN                      # unique, never reused (V1); also in bundles-u2.yaml index
+title: N/A                        # short label, e.g. "u2-bundle-1: fp4-local + nvfp4-kv"
+date: N/A                         # YYYY-MM-DD UTC the bundle was drafted
+state: draft                      # draft | reviewed | cleared | measured (V6/§6)
+content_hash: N/A                 # sha256 over commits+engine+image+container+kernels+cpu_gates
+                                  # sections; reviews must cite this exact hash (V5)
+supersedes: N/A                   # BLN-… of the bundle this rework replaces, else N/A
+
+# -----------------------------------------------------------------------------
+# Immutable commit list (frozen when state leaves draft; V2/V3)
+# -----------------------------------------------------------------------------
+commits:
+  - sha: N/A                      # 7-40 hex, resolves in engine repo (V3)
+    family: N/A                   # QFN-… with status ACCEPT in patches/families.yaml
+    card: N/A                     # card id from docs/u2/tasks.md / status.md
+    paths: []                     # explicit path list; must match log/actions.log record
+excluded: []                      # DEFER'd ACCEPT-family heads: [{family, reason, successor: BLN-…}] (V3)
+
+# -----------------------------------------------------------------------------
+# Per-family records (one entry per member family)
+# -----------------------------------------------------------------------------
+families:
+  - id: N/A                       # QFN-… (register is SSOT for the verdict)
+    hypothesis: N/A               # verbatim from patches/families.yaml (link check, V3)
+    status_at_bundle: N/A         # register status when the bundle was frozen
+    expected: N/A                 # metric=num[unit];… fixed BEFORE boot
+    observed: PENDING             # same metric names; set only from runs (V8)
+    exactness: N/A                # bitwise | tolerance:<oracle+bound> | n/a
+    next_proof: N/A               # required when status_at_bundle is HOLD-REWORK
+
+# -----------------------------------------------------------------------------
+# Per-kernel records (numerics/kernels get own exactness + microbench evidence)
+# -----------------------------------------------------------------------------
+kernels:
+  - name: N/A                     # kernel/projection id, e.g. nvfp4_wide_m_gemm
+    family: N/A                   # owning QFN-…
+    learning: N/A                 # U2L-… row in docs/u2/learnings-u2.tsv (or NONE, to be created)
+    shape_dtype_profile: N/A      # K=V pairs, e.g. M=16/512/8192;bfloat16;prefill-8-64K
+    cpu_gates: []                 # pytest node ids proving the kernel before GPU
+    microbench_runs: []           # bench/runs/<dir> per shape/stride, committed (V8/V10)
+    exactness: N/A                # bitwise | tolerance:<spec> | n/a
+    baseline: N/A                 # metric=num[unit];… control arm, same method
+    current: N/A                  # candidate arm; metric set must match baseline (V8)
+
+# -----------------------------------------------------------------------------
+# CPU gates — all must pass BEFORE any GPU boot of this bundle (V4)
+# -----------------------------------------------------------------------------
+cpu_gates:
+  - name: unit-tests
+    command: N/A                  # e.g. pytest test/registered/unit/... -q
+    result: pending               # pass | fail | pending
+    evidence: N/A                 # committed log path or bench/runs/<dir>
+  - name: import-smoke
+    command: N/A
+    result: pending
+    evidence: N/A
+  - name: static-diff-check
+    command: git diff --check
+    result: pending
+    evidence: N/A
+  - name: family-gate
+    command: scripts/family_gate.py check
+    result: pending
+    evidence: N/A
+
+# -----------------------------------------------------------------------------
+# Engine / image / container identity (frozen; V7)
+# -----------------------------------------------------------------------------
+engine:
+  source_repo: N/A                # e.g. /srv/community-repos/speedy-sglang (u2/next worktree)
+  sha: N/A                        # must equal tip of commits[] and every run identity file
+  boot_ts: N/A                    # UTC timestamp of the boot this bundle was measured on
+  boot_fingerprint: N/A           # sha256 of argv+env (secrets redacted), or serialized argv/env
+image:
+  id: N/A                         # docker image id, e.g. 13a05020f335
+  digest: N/A                     # sha256:… matching id
+container:
+  name: speedy-prod               # historical single-GPU container name (V7)
+  port: 30000                     # only ever 30000 (AGENTS.md binding)
+
+# -----------------------------------------------------------------------------
+# Dual independent review — same immutable content_hash, PASS/PASS to boot (V5)
+# Executor of a member commit may never review. No boot outside PASS/PASS.
+# -----------------------------------------------------------------------------
+reviews:
+  - reviewer: N/A                 # orchestrator: mai-code-2
+    role: orchestrator
+    content_hash: N/A             # must equal top-level content_hash
+    verdict: PENDING              # PASS | REWORK
+    date: N/A
+    record: N/A                   # docs/u2/reviews-*/… artifact path
+  - reviewer: local/qwen3.8
+    role: independent
+    content_hash: N/A
+    verdict: PENDING
+    date: N/A
+    record: N/A
+
+# -----------------------------------------------------------------------------
+# Traffic-quiet evidence (V6) — recorded, not assumed
+# -----------------------------------------------------------------------------
+traffic_quiet:
+  lock: N/A                       # GPU lock path + holder + acquisition timestamp
+  agent_sessions_stopped: false   # true only with timestamps BEFORE engine.boot_ts
+  stopped_ts: []                  # UTC timestamps of stopped agent sessions/subagents
+  monitor_snapshot: N/A           # bench/runs/<dir> or docs/u2/reports/U2-live-monitor-current.tsv
+                                  # row proving no foreign traffic during the full suite
+
+# -----------------------------------------------------------------------------
+# ABBA design (V8) — >=1 complete A,B,B,A per headline metric used for ACCEPT claims
+# -----------------------------------------------------------------------------
+abba:
+  control_sha: N/A                # parent/control engine SHA (arm A)
+  candidate_sha: N/A              # this bundle's engine SHA (arm B)
+  arms: []                        # ordered list, exactly [A, B, B, A]
+  concurrencies: N/A              # e.g. C1;C4;C8 or 1-12
+  runs: []                        # >=2 bench/runs/<dir> per arm, same image/env both arms
+
+# -----------------------------------------------------------------------------
+# Expected vs observed metrics (V8/V9) — expected fixed pre-boot, observed from runs only
+# -----------------------------------------------------------------------------
+metrics:
+  - metric: N/A                   # name must match families[].expected
+    arm: N/A                      # baseline | candidate | abba-A | abba-B
+    expected: N/A                 # num[unit] set before boot
+    observed: PENDING             # only from a committed run dir
+    delta: N/A                    # recomputed by the gate from expected/observed
+    verdict: PENDING              # improve | neutral | regression | n/a
+    run: N/A                      # bench/runs/<dir> backing the observation
+
+# -----------------------------------------------------------------------------
+# Decision (terminal; V9)
+# -----------------------------------------------------------------------------
+decision: draft                   # PASS-DEPLOY | HOLD-REWORK | ROLLBACK | draft
+decision_by: N/A                  # <model-or-person> YYYY-MM-DD (judge = orchestrator)
+next_proof: N/A                   # cheapest concrete next test; required for HOLD-REWORK/ROLLBACK
+notes: N/A                        # <=200 chars, links to docs/u2/reports/…; no free numbers without run links
