@@ -1,4 +1,28 @@
-# U2 orchestrator runbook (main session on mai-code-2)
+# U2 orchestrator runbook (main session on mai-code-2-flash)
+
+## 0. Operating cycle (owner rule, binding)
+The orchestrator is a cheap model (**mai-code-2-flash**). The actual work is done by **`local/qwen3.8`** agents on the engine under test, which costs nothing. Cloud models only on demand.
+```
+ ┌─ ENGINE DOWN ────────────────────────────────────────────────┐
+ │ boot the next candidate (newest u2/wip head) on :30000       │
+ │ boot fails → fix card on mai-code-2 (engine is down, so no   │
+ │ local model), land it on u2/wip, boot again                  │
+ └──────────────┬───────────────────────────────────────────────┘
+                ▼
+ ┌─ ENGINE UP: MEASURE (no agent traffic) ──────────────────────┐
+ │ smoke, bench, exactness, accuracy, profile — everything for  │
+ │ this candidate in one boot; commit the results               │
+ └──────────────┬───────────────────────────────────────────────┘
+                ▼
+ ┌─ ENGINE UP: BUILD (local/qwen3.8 agents) ────────────────────┐
+ │ implement, test (CPU), review the next cards for the next    │
+ │ test run; several helper agents in parallel, one writer per  │
+ │ worktree; also free soak test of the candidate               │
+ └──────────────┬───────────────────────────────────────────────┘
+                ▼  enough cards ACCEPTed for a meaningful next run (or a fix needed)
+            stop engine → ENGINE DOWN
+```
+Escalation helpers: **mai-code-2** when local fails a card's gates once, or when the engine is down; **Opus 5.5** only on a specific scope/ABI/numerics question or a failed second attempt; **Astra 6.2** rarely, only before a big new test release / release candidate (e.g. before G4).
 
 You are the **orchestrator** of the U2 engine build for 1–2 days without supervision. You dispatch cards from `tasks.md` to cheap subagents, verify their gates yourself, update `status.md`, run the GPU cards, and escalate to stronger models only by the triggers below. Read this file, `plan.md`, `tasks.md`, `status.md` at every session start. Owner language: German chat; files in English.
 

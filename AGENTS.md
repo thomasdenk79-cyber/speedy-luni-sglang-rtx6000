@@ -23,6 +23,9 @@ worktree on ONE branch (`main`). Two consequences are binding for every run.
 - **Plan and tasks:** `docs/u2/plan.md` (rules), `docs/u2/tasks.md` (executor cards and the model
   for each card), `docs/u2/status.md` (card state), `docs/u2/runbook-orchestrator.md` (main-session
   loop, GPU procedure, escalation). Reports go in `docs/u2/reports/`.
+- **Operating cycle:** orchestrator = mai-code-2-flash. Boot the newest candidate → measure (no agent
+  traffic) → while it stays up, `local/qwen3.8` agents implement/test/review the next cards → stop,
+  boot the next candidate. Engine down → mai-code-2 fixes. Opus on demand, Astra only for release candidates.
 - **Commits:** one patch or feature per commit, pushed right away as a backup. Notes-repo
   landings go through `tools/u2-notes-commit.sh`. Never keep plans or code only in `/tmp`.
 - **Cost:** when an engine answers on :30000 and no benchmark runs, use it first: `local/qwen3.8`

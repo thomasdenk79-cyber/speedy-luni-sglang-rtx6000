@@ -1,6 +1,6 @@
 # U2 task cards — executor-proof plan (v2, after Astra review)
 
-Architect: Opus. Orchestrator: main session on `mai-code-2` (see `runbook-orchestrator.md`). Executors: cheap subagents. Rationale: `plan.md`. Review basis: `reviews-2026-12-05/astra-u2-review.md` (GO-WITH-CHANGES, all required changes folded in here; this file wins over older text in `master-plan-review.md` and `u2-merge.md`).
+Architect: Opus. Orchestrator: main session on **`mai-code-2-flash`** (see `runbook-orchestrator.md` §0 cycle). Executors: **`local/qwen3.8`** while an engine is up; cloud model from the table below otherwise. Rationale: `plan.md`. Review basis: `reviews-2026-12-05/astra-u2-review.md` (GO-WITH-CHANGES, all required changes folded in here; this file wins over older text in `master-plan-review.md` and `u2-merge.md`).
 
 ## Contents
 - [0. Rules every executor must follow](#0-rules-every-executor-must-follow)
@@ -48,7 +48,7 @@ Cheapest capable model. Escalate one step only after a documented failure or a *
 | B01–B06 | mai-code-2 | mai-code-2-flash | verify-then-port |
 | C01, C02, C03, C04, C06 | mai-code-2 | mai-code-2-flash | launcher/loader/cache semantics |
 | C05 presence audit | mai-code-2-flash | — | grep + report |
-| G1–G4 | orchestrator (mai-code-2) | Opus only on runbook §4 triggers | GPU serialization |
+| G1–G4 | orchestrator (mai-code-2-flash) | Opus only on runbook §4 triggers; Astra before G4/RC | GPU serialization |
 | D new kernels | Opus writes card + exactness test, mai-code-2 implements | Opus judge | numerics |
 
 ## 1. Key refs
