@@ -36,7 +36,7 @@ You are the **orchestrator** of the U2 engine build for 1–2 days without super
 - [7. Dispatch prompt template](#7-dispatch-prompt-template)
 
 ## 0a. MAI as main session handover
-Start/switch OpenCode's main session to provider/model **`github-copilot/mai-code-2`** with normal/default reasoning. It reads only `AGENTS.md` then this runbook, `tasks.md`, and `status.md`; it does not need the 4000 setup. If MAI Flash cannot finish a specific card after two documented attempts, escalate only that card per §4.
+Start/switch OpenCode's main session to provider/model **`github-copilot/mai-code-2#medium`**. It reads `AGENTS.md`, then this runbook, `tasks.md`, and `status.md`; it does not need the 4000 setup. After two documented failures of a delegated agent on the same gate, escalate only that card per §4.
 
 ## 1. Session start
 ```bash
@@ -116,7 +116,7 @@ Leave the newest working U2 candidate running on :30000 (or nothing, if it does 
 After every successful boot, **finish every planned measurement first** (smoke, C1–C8 bench, exactness, accuracy, profile). Only when the measurement phase is fully committed do local agents use the running candidate; concurrent agent traffic during a benchmark is forbidden. Between commits, the running candidate is the cheapest worker: dispatch the next CPU cards and helper/review tasks on `local/qwen3.8`. Stop local agent traffic before any measurement starts and record that the engine was idle.
 
 ## 6. Hard stops
-- Never edit `luni-base`, `workstation-setup`, frozen tags, branches other than `u2/next` and notes `main`.
+- Never edit `luni-base`, `workstation-setup`, or frozen tags. Engine writers use only `u2/wip`; the orchestrator fast-forwards `u2/next` after ACCEPT. Notes writers use `tools/u2-notes-commit.sh` to land on `main`.
 - Never force-push, rebase, reset --hard, clean, `git add -A` in any shared tree.
 - No fallback/restore of old engines; boot failures are fixed and retried promptly. G4 (LKG tag) needs the owner.
 - Never delete or disable a family because of OOM/slowness → `HOLD-REWORK` with cause.
