@@ -33,6 +33,7 @@ Architect: Opus. Orchestrator: main session on `mai-code-2` (see `runbook-orches
 11. Memory: never remove/disable a path because it allocates a lot; list it as "memory hotspot" with shape/size.
 
 ## 0a. Model per card (cost-binding)
+**Local engine first (owner rule, free):** whenever an engine answers on :30000 (`curl -sf localhost:30000/v1/models`) and no benchmark is running, cards marked mai-code-2-flash or mai-code-2 go first to **`local/qwen3.8`** (OpenCode provider "Local Qwen", `http://127.0.0.1:30000/v1`). This also serves as a free soak test of the candidate. Fall back to the cloud model when the engine is down, a bench/G-card measurement is running (agent load would distort it), or the local run failed the card's gates once.
 Cheapest capable model. Escalate one step only after a documented failure or a **specific** scope/ABI/numerics question (not because of file counts): `mai-code-2-flash` → `mai-code-2` → `claude-opus-5.5`. Astra/Fable: not for routine gates (one more Astra review only before G4 if the owner wants).
 | Card | Executor | Reviewer | Why |
 |---|---|---|---|

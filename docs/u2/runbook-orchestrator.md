@@ -26,7 +26,7 @@ If not 200: that is fine (newest candidate may be down); check the last log unde
 ## 2. Card loop
 1. Take the first `todo` card in `status.md` whose "Needs" (tasks.md) are all `ACCEPT`.
 2. Set it `running` (commit status.md, §2.6).
-3. Dispatch **one** subagent with the model from tasks.md §0a and the template §7. Run independent CPU-only cards in parallel only if their path sets do not overlap (A01 alone; A03–A09 strictly sequential — same worktree!; B and C cards sequential). Never two agents writing to the U2 worktree at the same time.
+3. Pick the model: if `curl -sf localhost:30000/v1/models` works and no G card/bench is running → `local/qwen3.8` (free); else the model from tasks.md §0a. Use the engine for helper work too (summaries, log triage, report checks, test-failure analysis) — it is free; keep several local agents busy while the engine is up. Dispatch **one** writing subagent and the template §7. Run independent CPU-only cards in parallel only if their path sets do not overlap (A01 alone; A03–A09 strictly sequential — same worktree!; B and C cards sequential). Never two agents writing to the U2 worktree at the same time.
 4. When the agent returns: run §3 yourself. Do not trust the report alone.
 5. Decide: all gates pass → `ACCEPT`. Gate fails with a clear fix → re-dispatch same model once with the failure output (`REWORK`). Second failure → escalate one model step (§4).
 6. On ACCEPT: fast-forward integration: `git -C /srv/community-repos/speedy-wt/U2 push origin u2/wip:u2/next` (must succeed without force; the engine pre-push hook gates it after A13). Then commit the report + status: `tools/u2-notes-commit.sh "docs(u2): <card> <state>" docs/u2/status.md docs/u2/reports/U2-<card>.md`.
@@ -84,6 +84,9 @@ tools/bench-run.sh --url http://127.0.0.1:30000 --model qwen3.8-flash-next --con
 Labels must **not** contain a date (bench-run adds it). G2: order **A B B A A B B A**, each letter its own boot (A = A05, B = U2); A arm = `SPEEDY_ENGINE=/srv/community-repos/speedy-wt/A05 container/run-fast.sh` with `SPEEDY_EXTRA_ENV` carrying the canonical exact env above. Exact profile on both arms via canonical env (`SGLANG_MOE_PRUNE_SINGLETON_TAU=0 SGLANG_MOE_PRUNE_IN_PROLOGUE=0 SGLANG_GDN_QKVZ_NVFP4=0 SGLANG_HC_MIX2_FP8=0`), verified in each server log. Accept per tasks.md G2 (ratio ≥ 0.99 with lower CI ≥ 0.99, 48/48 per level, accuracy ≤4 fewer per suite); otherwise inconclusive → repeat, or escalate to Opus. Commit run dirs: `tools/u2-notes-commit.sh "bench(u2): <card>" bench/runs/<dirs>` (check `wrapper.env` has no secrets).
 ### 5.4 End of window
 Leave the newest working U2 candidate running on :30000 (or nothing, if it does not boot yet), `flock -u 9`. The A05 arm of G2 is a measurement control, not a fallback.
+
+### 5.5 Engine is up → use it
+After every successful boot (and between benches) the running candidate is the cheapest worker: dispatch the next CPU cards and helper/review tasks on `local/qwen3.8`. Stop local agent traffic before any measurement starts and record that the engine was idle.
 
 ## 6. Hard stops
 - Never edit `luni-base`, `workstation-setup`, frozen tags, branches other than `u2/next` and notes `main`.

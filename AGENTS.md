@@ -25,8 +25,9 @@ worktree on ONE branch (`main`). Two consequences are binding for every run.
   loop, GPU procedure, escalation). Reports go in `docs/u2/reports/`.
 - **Commits:** one patch or feature per commit, pushed right away as a backup. Notes-repo
   landings go through `tools/u2-notes-commit.sh`. Never keep plans or code only in `/tmp`.
-- **Cost:** each card runs on the cheapest model that can do it (mai-code-2-flash, then
-  mai-code-2, then Opus 5.5). Astra or Fable only for architecture or destructive special cases.
+- **Cost:** when an engine answers on :30000 and no benchmark runs, use it first: `local/qwen3.8`
+  is free (also a soak test). Otherwise use the cheapest cloud model that can do the job:
+  mai-code-2-flash, then mai-code-2, then Opus 5.5. Astra or Fable only for architecture or destructive special cases.
 - **Deprecated, read-only (do not continue):** T1 line (`t1/*`), donor v3 base (`speedy/v3`,
   `plan-v3`, `concept-v3-detail`, `v3-tasklist`), T2/upstream-nightly plan
   (`docs/architecture-2026-12.md`, `docs/agent-taskpack-2026-12.md`, plan.yaml T030–T056),
