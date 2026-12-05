@@ -1,0 +1,5 @@
+source_sha	status	path	unit	disposition	family	test_node_ids	reason
+23274b37674	M	python/sglang/srt/layers/attention/triton_backend.py	A04	PORT	QSA-KV	test/registered/unit/mem_cache/test_kv_pool_v_head_dim.py	Avoid dequantized/packed NVFP4 KV values; upstream SGLang #55385 is absent from BASE and REF.
+23274b37674	M	python/sglang/srt/mem_cache/memory_pool.py	A04	PORT	QSA-KV	test/registered/unit/mem_cache/test_kv_pool_v_head_dim.py	Add MLATokenToKVPool.get_v_head_dim and stop packed-pool tail reads.
+23274b37674	M	python/sglang/srt/mem_cache/swa_memory_pool.py	A04	PORT	QSA-KV	test/registered/unit/mem_cache/test_kv_pool_v_head_dim.py	Use logical v_head_dim for SWA NVFP4 KV pool accounting.
+23274b37674	A	test/registered/unit/mem_cache/test_kv_pool_v_head_dim.py	A04	COPY	QSA-KV	test/registered/unit/mem_cache/test_kv_pool_v_head_dim.py	Regression fails whenever packed-pool values are read as logical values.
