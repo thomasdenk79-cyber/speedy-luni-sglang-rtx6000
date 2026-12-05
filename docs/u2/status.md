@@ -10,7 +10,7 @@ Refs: `u2/wip` = executor backup (every commit), CPU-reviewed work and GPU candi
 | A01 | ACCEPT | local/qwen3.8 | 09ce273be2d | reports/U2-A01.md | 444 = 296A+143M+5D; DIFF 9; SAME 11; self-verified |
 | A02 | ACCEPT | mai-code-2 draft + Opus signed | 09ce273be2d | reports/U2-A02-draft.md | OPUS SIGN-OFF ACCEPT; 444 paths |
 | A13 | ACCEPT | mai-code-2 | n/a | reports/U2-A13.md | 21 families; 4 tests; hook source updated |
-| A03 | ESCALATED | local/qwen3.8 → Opus | 09ce273be2d | reports/U2-A03.md | hunk ownership + test-scope decision |
+| A03 | running | mai-code-2#medium | 09ce273be2d | reports/U2-A03.md | Opus ruled hunk/unit ownership; retries after local scope block |
 | A04 | todo | mai-code-2 | | | QSA-KV incl. #55385 |
 | A05 | todo | mai-code-2 | | | MODEL |
 | A06 | todo | mai-code-2 | | | RUNTIME |
