@@ -25,11 +25,11 @@ an OpenCode alias. The HP endpoint is accessed directly over the trusted lab LAN
    when the servers are healthy and no measurement/GPU-quiet window is active. Use
    `local/qwen3.8` first for high-throughput implementation; use `hp/qwen4-35b` for a non-overlapping
    architecture, long-context, SWE-heavy review or second writer only when it owns distinct paths.
-4. With two local zero-cost endpoints available, run at most 1–2 total local sessions while useful.
-   Keep at most one HP Qwen4 request active because its endpoint is serialized. Alternate roles:
-   Qwen3.8 implements or edits, then Qwen4-35B tests/reviews the resulting immutable tree. Do not
-   duplicate the same task across Qwen3.8 and Qwen4.35B; do not send a second HP request merely to
-   increase concurrency.
+4. With two local zero-cost endpoints available, use 1–2 useful concurrent HP Qwen4 requests only
+   when their contexts and expected output preserve available cache/KV headroom. The endpoint is
+   **not serialized**, but it does not scale well: 262,144 context/KV budget is often enough for one
+   implementer or two carefully scoped sessions. Prefer an implementation/review handoff unless
+   parallel jobs are small, cache-friendly, and non-overlapping. Never duplicate the same task.
 5. Use the runbook-mandated MAI orchestrator for DAG decisions, status, independent verification,
    and final acceptance. This is a separation-of-responsibility rule, not proof that MAI has a
    higher intelligence index.
@@ -46,7 +46,8 @@ an OpenCode alias. The HP endpoint is accessed directly over the trusted lab LAN
 - After the implementation has landed, `hp/qwen4-35b` reruns/assesses its gates and performs the
   independent code review on the immutable head; it never edits the writer's worktree.
 - Subsequent cards use the same handoff: zero-cost Qwen3.8 implementer → zero-cost Qwen4-35B tester /
-  reviewer → MAI gate. The HP endpoint's one-request serialization takes precedence over parallelism.
+  reviewer → MAI gate. HP capacity/KV headroom takes precedence over parallelism; the endpoint is
+  concurrent but poorly scaling, so use two sessions only for clearly bounded, non-overlapping work.
 - A06 acceptance: MAI reruns gates and considers the HP review; the implementer never self-approves.
 - GPU release: MAI + local PASS/PASS on the same immutable bundle, as required by the runbook.
 - If benchmark identity is uncertain, stop routing by that benchmark and use task evidence until
