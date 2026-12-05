@@ -1,0 +1,61 @@
+Für deine sechs bis acht parallelen Coding-Agenten würde ich momentan Pennyroyal oder einen optimierten vLLM-Fork gegenüber Basalt bevorzugen. Basalt ist insbesondere bei C1 interessant, aber seine Überlegenheit bei höherer Parallelität ist bisher nicht belegt.
+
+Ich habe zudem eine neue Pennyroyal-Version 3.2 vom 3. Dezember 2026 gefunden, die bei parallelen Anfragen erhebliche Fortschritte macht.
+1. Pennyroyal 3.2 – ganz neue Benchmarks
+Gemessen auf einer einzelnen RTX PRO 6000 Blackwell mit 96 GB, Qwen3.8-Flash-Next NVFP4 und nativem MTP.
+Parallelität	Durchschnitt	Spitzenwert
+C1	218 t/s	356 t/s
+C4	562 t/s	721 t/s
+C6	676 t/s	825 t/s
+C6 mit warmem 128K-Kontext	743 t/s	906 t/s
+C1 realer Coding-Agent	265 t/s	566 t/s
+
+Dazu kommen 1.134.720 GPU-KV-Cache-Tokens. Die neue Wide-Verification-Implementierung mit gruppiertem QSA-Scoring erhöhte den C6-Durchsatz bei warmem 128K-Kontext von 526 auf 743 Tokens/s – rund 41 % mehr.
+GitHub+1
+
+
+Neue Pennyroyal-Benchmarks und Konfigurationen
+2. Hyperburst / Flash-Next-Fast – heute nochmals deutlich schneller!
+Hier habe ich die spannendste Neuerung gefunden. Der SGLang-Fork von aiueo52, der auf Pennyroyal basiert, wurde heute, am 4. Dezember, aktualisiert.
+HyperPro – C1 Code Editing1.065 t/s
+
+
+HyperPro – C1 Agenten561 t/s
+
+
+HyperPro – C4 aggregiert910 t/s
+
+
+HyperPro – C8 aggregiert903 t/s
+
+
+
+Und das auf einer RTX PRO 6000 Max-Q mit nur 300–325 Watt.
+C1 Workload	Normal (Strict)	HyperPro
+Code Editing	742	1.065
+Englischer Fließtext	289	434
+Japanischer Fließtext	317	507
+Agenten	445	561
+BetterBench	425	575
+
+Allerdings verwendet HyperPro einen ThinkingCap-Checkpoint, einen speziell trainierten MTP-Head und teilweise approximative Optimierungen. Das ist nicht vollständig identisch mit deinem ursprünglichen Modell. Die hohen Code-Editing-Werte lassen sich auch nicht auf beliebige Aufgaben übertragen.
+
+Mit ausschließlich öffentlich verfügbaren Komponenten wurden am 30. November bereits 446 t/s bei C1 und 734 t/s bei C4 erreicht.
+GitHub+1
+
+
+Hyperburst GitHub · Lauffähiger SGLang-Fork
+3. Gesamtvergleich aller Engines
+Ausschließlich Messungen für Qwen3.8-Flash-Next auf einer einzelnen RTX PRO 6000 beziehungsweise Max-Q mit 96 GB.
+Engine / Version	C1	C2	C4	C6	C8
+Hyperburst HyperPro (04.12.)	575	–	910	–	903
+Hyperburst Normal (04.12.)	425	–	665	–	–
+Hyperburst Public (30.11.)	446	–	734	–	–
+vLLM optimiert (30.10.)	287	–	–	–	965
+vLLM Karmic Kraken	230	–	–	–	925
+Pennyroyal 3.2	218	–	562	676–743	–
+Basalt	300	–	–	–	–
+ExLlamaV3 + DFlash2	234	–	–	–	468
+Strata	223	–	–	–	–
+Pennyroyal (30.08.)	147	253	416	–	632
+SGLang Stock¹	139	–	351	–	–

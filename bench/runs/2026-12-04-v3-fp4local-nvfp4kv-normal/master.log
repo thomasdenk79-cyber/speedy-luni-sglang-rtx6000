@@ -1,0 +1,41 @@
+00:26:11 START url=http://127.0.0.1:30000 model=flash-next modes=bb label=2026-12-04-v3-fp4local-nvfp4kv-normal
+00:26:11 DETECT pid=1738761 hicache_gb=0 hicache_metrics=0  hicache_on=0 max_running=4 max_total_tokens=1.461376e+06
+00:26:11 CAP: HiCache off -> default sessions=4
+00:26:11 RAMP levels=1,2,3,4 duration=180s each
+00:26:11 MODE START bb -> bb-002611
+00:26:11 BB levels=1,4,8 config=/srv/community-repos/speedy-wt/judge-gates/bench/runs/2026-12-04-v3-fp4local-nvfp4kv-normal/bb-002611/bb-levels.json (greedy via CLI overrides template)
+00:26:11 BB repeat 1/1
+## Concurrency sweep
+
+| level | ok/req | aggregate t/s | TTFT p50 | TTFT p99 | per-req decode t/s (med) |
+|--:|--:|--:|--:|--:|--:|
+| 1 | 48/48 | 260.9 | 148.8 | 1012.0† | 317.7 |
+| 4 | 48/48 | 485.7 | 168.0 | 4948.8† | 165.7 |
+| 8 | 48/48 | 554.0 | 184.8 | 551.6† | 103.9 |
+
+BB run=1 c=1 ok=48/48 aggregate_tps=260.9 decode_tps_med=317.7 ttft_p50_ms=148.8
+BB run=1 c=4 ok=48/48 aggregate_tps=485.7 decode_tps_med=165.7 ttft_p50_ms=168.0
+BB run=1 c=8 ok=48/48 aggregate_tps=554.0 decode_tps_med=103.9 ttft_p50_ms=184.8
+BB run=1 PREFILL depth=2000 n=8 pp_tps min/med/max=6337/6507/10282
+BB run=1 PREFILL depth=8000 n=8 pp_tps min/med/max=10807/10999/12577
+BB run=1 PREFILL depth=16000 n=8 pp_tps min/med/max=2000/8275/13071
+BB run=1 PREFILL depth=32000 n=8 pp_tps min/med/max=12527/12567/12591
+BB run=1 PREFILL depth=64000 n=8 pp_tps min/med/max=6141/12730/12789
+BB-AGG runs=1 levels=[1, 4, 8]
+BB-AGG c=1 runs=1 aggregate_tps min/med/max=260.9/260.9/260.9
+BB-AGG c=4 runs=1 aggregate_tps min/med/max=485.7/485.7/485.7
+BB-AGG c=8 runs=1 aggregate_tps min/med/max=554.0/554.0/554.0
+BB-AGG PREFILL depth=2000 n=8 pp_tps min/med/max=6337/6507/10282
+BB-AGG PREFILL depth=8000 n=8 pp_tps min/med/max=10807/10999/12577
+BB-AGG PREFILL depth=16000 n=8 pp_tps min/med/max=2000/8275/13071
+BB-AGG PREFILL depth=32000 n=8 pp_tps min/med/max=12527/12567/12591
+BB-AGG PREFILL depth=64000 n=8 pp_tps min/med/max=6141/12730/12789
+00:35:16 MODE END bb rc=0 dir=/srv/community-repos/speedy-wt/judge-gates/bench/runs/2026-12-04-v3-fp4local-nvfp4kv-normal/bb-002611
+{
+  "identity": "/srv/community-repos/speedy-wt/judge-gates/bench/runs/2026-12-04-v3-fp4local-nvfp4kv-normal/benchmark-identity.json",
+  "status": "qualified",
+  "tool_sha": "04a0121c34322014eedce444e491b6df432d801b",
+  "engine_sha": "unknown",
+  "artifacts": 7
+}
+00:35:16 DONE fail=0 root=/srv/community-repos/speedy-wt/judge-gates/bench/runs/2026-12-04-v3-fp4local-nvfp4kv-normal
