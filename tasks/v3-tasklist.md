@@ -30,6 +30,23 @@ The dispatcher cannot safely add these V IDs to `tasks/plan.yaml`: `gen_tasks.py
 - Engine commits carry one `Family: QFN-...` trailer. Diagnostic-only commits are forbidden from `speedy/next`/`speedy/main`.
 - Commit identity for task implementation: `Thomas Denk <thomas.denk@siemens.com>` plus `Co-authored-by: mai-code-2 <noreply@github.com>`.
 
+## V-PTXAS - NVFP4 GEMV PTX assembler compatibility
+
+- CPU repro and dump: `tools/repro/ptx_e2m1x2_repro.py`. Triton 3.7.1 emits
+  `.target sm_120a` and uses the Blackwell assembler knob
+  `TRITON_PTXAS_BLACKWELL_PATH`; `TRITON_PTXAS_PATH` alone is not consulted for SM120.
+- The image's bundled ptxas 12.8.93 rejects Triton's PTX 9.0 as unsupported, and CUDA
+  13.0.88 rejects `cvt.rn.bf16x2.e2m1x2` with `Unexpected instruction types specified for 'cvt'`.
+- `tools/fetch-ptxas.sh` pins `nvidia_cuda_nvcc==13.5.37` wheel SHA-256
+  `f5c4f7ead5d964fb4af42bbf1e6d3ec3c1e6e9d83b53749f691d387e7fcaa3a7` and
+  idempotently extracts `/srv/llm-cache/speedy/toolchain/cuda-13.x/bin/ptxas`.
+  With that Blackwell assembler, Triton emits PTX 9.5 and compiles the repro to a cubin.
+  Offline matrix: PTX 9.2 is accepted for `sm_120a` and `sm_120f`, but not `sm_120`.
+- GPU numeric MATCH is pending: the host currently has an NVML driver/library mismatch
+  (kernel 595.99.02, userspace 595.112), so no new GPU container can be used. `run-v3.sh`
+  remains unchanged until a locked, <5-minute launch proves PTX and software dequant are
+  bitwise equal with max absolute difference zero.
+
 ## V01 - Install and prove the engine pre-push hook
 
 - **Preconditions:** `/srv/community-repos/speedy-sglang` exists; hook source is tracked; executor has no engine changes in this task.
