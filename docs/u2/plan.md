@@ -14,9 +14,15 @@ Porting source priority: **U1 (already adapted to upstream, 250 commits; merged 
 - Until U2-4: run with a **reduced, fixed `--mem-fraction-static`** (headroom) so benches measure speed, not memory pressure. Same value for all A/B arms; record it in the bench identity. Memory accounting/KV capacity is tuned back up as its own task (QFN-R01-MEMACCT) after U2-4.
 
 ## Test cadence (owner 2026-12-05, binding)
-- **No live restart per patch.** Patches were tested individually before; port them in bulk per layer (F1 ours, F2 HyperBurst, F3 Penny) with CPU/unit tests only.
-- **Live GPU test once per bulk** (boot + smoke + C1–C8 bench). Only on regression: bisect by family flags (env toggles, no rebuild) — not per commit.
-- **Startup first:** port HyperBurst/A05 startup optimizations (GDN AOT/WY CuTe cache, warm JIT/compile caches, shard-only MTP load, fast CSF decode, THP PLE, skip redundant clones/graph warmup) early in F2 so each live cycle is short. Measure boot time per bulk.
+Test depth is a **per-case decision** by risk and novelty, not a fixed per-patch ritual:
+| Change type | Test depth |
+|---|---|
+| Port of existing, already-tested patches (family takeover) | CPU/unit tests per commit; **one live test per family/bulk** |
+| New kernel or new numerics (own SM120/NVFP4/MXFP8 kernel, fusion) | Microbench + exactness test, then its **own** live A/B |
+| Lossy / output-changing | Own labelled A/B + accuracy check |
+| Config/launcher/startup-only | Boot-time + smoke; no full bench unless it touches the hot path |
+- No restart per ported commit. On a bulk regression: bisect via family env flags (no rebuild), not per commit.
+- **Startup first:** port startup optimizations early in F2 (see `reports/u2-startup.md`) so each live cycle is short; record boot time per live test; always keep the server log.
 
 ## Ground rules
 - **Only dev stream:** `u2/next` (worktree `speedy-wt/U2`) = U1 (`u1/sm120` 54268da) + upstream/main merges. Upstream merged regularly (merge commits, no rebase).
