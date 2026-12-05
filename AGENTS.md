@@ -38,7 +38,13 @@ worktree on ONE branch (`main`). Two consequences are binding for every run.
   503/retraction/OOM signal, a real benchmark/boot quiet window, or pressure that threatens correctness; use live metrics and
   an adaptive dispatch policy rather than a fixed-concurrency guess. Treat separately available KV and Mamba capacity: for
   this hybrid model, low Mamba headroom with ample KV can be the radix-cache/parallelism bottleneck, and the resulting
-  eviction/prefill compute/cache-hit evidence must be retained for the next test release. Engine down → mai-code-2 fixes.
+  eviction/prefill compute/cache-hit evidence must be retained for the next test release. The active serving goal is a
+  tiered reuse cache, not FIFO-only admission: device VRAM is cache tier 1, host RAM/HiCache tier 2, SSD/NIXL tier 3,
+  uncached data last. Completed/wait-complete sessions leave their usable KV+Mamba prefix resident as evictable radix
+  state where possible; waiting continuations are admitted by deepest reusable cached prefix with ordering
+  **device-hit first → host-hit → storage-hit → uncached**, with bounded-age/fairness protection against starvation.
+  Scheduling, exactness, cache-hit/TTFT, recompute, Mamba eviction and fairness must be measured together. Engine down →
+  mai-code-2 fixes.
   Opus on demand only for a hard unresolved
   architecture/conflict, Astra only for release candidates.
 - **Test releases and evidence:** work uses classic incremental delivery plus patch-level proof.
