@@ -33,7 +33,13 @@ worktree on ONE branch (`main`). Two consequences are binding for every run.
   boot the newest candidate. Use one shared-tree writer per time, while read-only preflights/reviews may run in parallel;
   independent CPU tests and scratch analysis should also be parallelized when safe. Local Qwen is free and has
   first priority for execution: do not idle it after measurement solely to reserve cloud capacity, and do not use paid/cloud
-  models while sensible local-agent work remains. Engine down → mai-code-2 fixes. Opus on demand only for a hard unresolved
+  models while sensible local-agent work remains. Keep accepted local-agent work running through ordinary queueing: the queue
+  is useful capacity evidence, not a reason to stop sessions. Stop or throttle work only for a documented hang, repeated
+  503/retraction/OOM signal, a real benchmark/boot quiet window, or pressure that threatens correctness; use live metrics and
+  an adaptive dispatch policy rather than a fixed-concurrency guess. Treat separately available KV and Mamba capacity: for
+  this hybrid model, low Mamba headroom with ample KV can be the radix-cache/parallelism bottleneck, and the resulting
+  eviction/prefill compute/cache-hit evidence must be retained for the next test release. Engine down → mai-code-2 fixes.
+  Opus on demand only for a hard unresolved
   architecture/conflict, Astra only for release candidates.
 - **Test releases and evidence:** work uses classic incremental delivery plus patch-level proof.
   Every commit first passes its CPU/unit/import/static gates. New or critical numerics/kernels get
