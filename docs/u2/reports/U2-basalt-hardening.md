@@ -80,3 +80,14 @@ Status: **HOLD-QUALIFY**. Connectivity, identity, restart ownership, and home-su
 stability, OpenCode tool flow, and network-boundary hardening remain unqualified. Small HP tasks may
 resume after the failed request drains and health is stable; 40k+ OpenCode prompts stay blocked until
 a resident-memory profile or smaller prompt discipline is proven.
+
+## Bounded direct-API qualification after recovery
+
+- A 27-token smoke returned HTTP 200 after restart; prompt 21.0 s, decode about 17 tok/s for an
+  8-token reasoning fragment. The first request remains cold/slow and must not be used as the
+  throughput baseline.
+- A 1,537-token FC-1 code-review request completed with 6.1 s prompt and 70.3 output tok/s.
+  A second 430-token focused review completed with 0.9 s prompt and 81.3 output tok/s.
+- Result: **qualified for small/medium read-only code/test review through direct OpenAI API**,
+  while OpenCode tool-agent sessions and 40k-token prompts remain HOLD. Direct API reviews below
+  a few thousand tokens can use the endpoint now, provided `hp-basalt-gate.py` is PASS.
