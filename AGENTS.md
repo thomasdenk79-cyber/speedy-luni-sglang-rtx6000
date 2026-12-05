@@ -10,6 +10,27 @@ navigation. Then return to this file for shared-tree rules.
 This fork is worked on by several concurrent agent runs in ONE shared
 worktree on ONE branch (`main`). Two consequences are binding for every run.
 
+## Current work (owner decision 2026-12-05, binding)
+
+- **Only engine dev stream:** `u2/next` in `/srv/community-repos/speedy-sglang`
+  (worktree `/srv/community-repos/speedy-wt/U2`): a clean family stack on upstream/main
+  `2b71d22` (2026-12-05). Order: ours (FP4-Local, NVFP4-KV) → HyperBurst → Pennyroyal → speed
+  → lossy opt-ins → HiCache/NIXL.
+- **Production:** T1/A05 (`speedy-wt/A05`, `071fe46`) on port 30000 until the U2 gates pass
+  and the owner approves the switch.
+- **Plan and tasks:** `docs/u2/plan.md` (rules), `docs/u2/tasks.md` (executor cards and the model
+  for each card), `docs/u2/status.md` (card state), `docs/u2/runbook-orchestrator.md` (main-session
+  loop, GPU procedure, escalation). Reports go in `docs/u2/reports/`.
+- **Commits:** one patch or feature per commit, pushed right away as a backup. Notes-repo
+  landings go through `tools/u2-notes-commit.sh`. Never keep plans or code only in `/tmp`.
+- **Cost:** each card runs on the cheapest model that can do it (mai-code-2-flash, then
+  mai-code-2, then Opus 5.5). Astra or Fable only for architecture or destructive special cases.
+- **Deprecated, read-only (do not continue):** T1 line (`t1/*`), donor v3 base (`speedy/v3`,
+  `plan-v3`, `concept-v3-detail`, `v3-tasklist`), T2/upstream-nightly plan
+  (`docs/architecture-2026-12.md`, `docs/agent-taskpack-2026-12.md`, plan.yaml T030–T056),
+  U1 branches (`u1/*`; reference merge `u1/merge-20261205`), F0x worktrees. Their code is
+  frozen as `freeze-20261205/*` tags and may be used only as a source for ports.
+
 ## Push is team state, not run state
 
 A peer's `git push` publishes the commits of ALL runs sharing this tree,

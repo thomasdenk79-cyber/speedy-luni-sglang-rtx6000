@@ -15,7 +15,7 @@ Architect/judge: Opus (parent session). Executor: cheap agent (`mai-code-2`). Pl
 2. **Never:** `git push --force`, `git rebase`, `git reset --hard`, `git clean`, `git checkout .`, `git add -A`, `git add .`, edit another worktree, touch tags `freeze-20261205/*`, touch branches other than `u2/next`.
 3. **Never** start/stop/restart containers, use the GPU, or touch port 30000 / `speedy-prod`. GPU cards (section 4) are parent-only.
 4. Stage only paths named in your card: `git add -- <path> ...`. Before each commit: `git diff --cached --check` must be empty and `git diff --cached --stat` must list only your card's paths.
-5. Commit subject: `U2-<card>: <what>` in English. Body: source ref/SHA per file group. Push after every card: `git push origin u2/next` (plain push; if rejected: `git pull --ff-only` then push again; if that fails stop and report).
+5. **One patch/feature = one commit** (owner rule). Never bundle unrelated features. Commit subject: `U2-<card>: <feature>` in English. Body: source ref/SHA. **Push after every commit** (backup): `git push origin u2/next` (plain push; if rejected: `git pull --ff-only` then push again; if that fails stop and report).
 6. CPU tests: run with the engine image, no GPU, no network:
    ```bash
    podman run --rm --network none -v /srv/community-repos/speedy-wt/U2:/w:ro -w /w \
@@ -38,6 +38,7 @@ Every card runs on the **cheapest model that can do it reliably**. Escalate only
 | A03–A09 Method R families | mai-code-2-flash | mai-code-2 (diff-vs-REF check) | `git checkout REF -- paths`, mechanical, self-verifying |
 | A10 exact defaults | mai-code-2-flash | mai-code-2 | small shell edit |
 | A11 boot timing + bench log | mai-code-2 | mai-code-2-flash | touches runtime code + bench tool |
+| A12 protected fixes over REF | mai-code-2 | Opus if hunks do not fit | semantic re-port |
 | B01–B06 cherry-picks | mai-code-2 | mai-code-2-flash | possible conflicts; >30 conflict lines → Opus |
 | C01 launcher/caches | mai-code-2-flash | mai-code-2 | config |
 | C02 shard filter (dedupe) | mai-code-2 | Opus spot-check | loader semantics |
@@ -71,7 +72,12 @@ git add -- <same path list>
 ```
 Verification per family: `git diff 0bacb363cf5 -- <path list>` must be **empty**. Files deleted in REF vs base: `git rm -- <path>` only if the card lists it.
 Excluded from U2 (never copy): `.github/**`, root-level `*.md` of the donor (`FLASH_NEXT_FAST.md`, `RESULTS.md`, …), generated FlashInfer artifacts that fail `git diff --check`, anything the family map marks `EXCLUDE`.
-Lossy switches stay in the code but **default OFF** (card U2-A05 fixes defaults).
+Lossy switches stay in the code but **default OFF** (card U2-A10 fixes defaults).
+
+**Protected U2 fixes (Method R would undo them; found in A00):** REF lacks two boot/memory fixes that exist on u2/next `09ce273be2d`:
+1. `python/sglang/srt/arg_groups/kv_cache_hook.py`: QSA exemption for `--kv-cache-dtype nvfp4` (upstream moved the KV4 check; U1 lost it → most likely cause of U1's 0/48 no-log boot failure).
+2. `python/sglang/srt/model_executor/pool_configurator.py`: QSA-specific NVFP4 pool sizing (REF over-counts dequant workspace/scales → likely OOM source).
+Method R overwrites them; card **A12** re-applies them on top of REF. Never skip A12 before G1.
 
 ## 3. Task cards
 Order is binding. A card starts only when its "Needs" are done (report exists and parent marked it ACCEPT in `docs/u2/status.md`).
@@ -99,7 +105,7 @@ Order is binding. A card starts only when its "Needs" are done (report exists an
 | LAUNCHER | `serve-fast.sh`, `docker/**`, `scripts/**` |
 | TEST-<family> | `test/**`: assign to the family whose source it imports (grep the import); if unclear `TEST-UNSURE` |
 | UNSURE | anything else |
-- Output: `docs/u2/families-u2.tsv` in the **notes repo** working tree (columns: `status<TAB>path<TAB>family<TAB>reason`) + report with counts per family and the full UNSURE list.
+- Output: `docs/u2/families-u2.tsv` in the **notes repo** working tree (columns: `status<TAB>path<TAB>family<TAB>feature<TAB>reason`; `feature` = short slug of the U1 feature the file belongs to, suggested from `git log --format=%s 2b71d22d6a0..0bacb363cf5 -- <path> | grep -v '^Merge' | head -3` (QFN/T0xx tags, subject keywords). A file touched by several features goes to the feature of its **largest** change; note the others in `reason`) + report with counts per family and the full UNSURE list.
 - Done: every delta path appears exactly once (`wc -l` equals delta line count).
 
 ### U2-A02 Architect review of the map (parent)
@@ -115,9 +121,14 @@ Order is binding. A card starts only when its "Needs" are done (report exists an
 | A07 | F2-MOE + F2-KERNELS + tests | `U2-A07: SM120 NVFP4 MoE + kernels (from U1 REF)` |
 | A08 | F2-OVERLAY | `U2-A08: FlashInfer overlays vt/vtoea (from U1 REF)` |
 | A09 | F2-SPEC + LAUNCHER + tests | `U2-A09: adaptive MTP/spec + serve-fast (from U1 REF)` |
-- For each: Method R with exactly the paths of that family from `families-u2.tsv`; compileall; CPU tests of that family; push.
+- For each family: **one commit per `feature`** of that family (Method R on that feature's paths only; subject `U2-A0x: <feature>`), compileall, push after each commit; CPU tests of the family at the end.
 - Intermediate cards may not import cleanly (cross-family deps) — that is expected; record import errors, do not fix by editing code. After A09 the whole tree must import.
 - Done (after A09): `git diff --stat 0bacb363cf5 u2/next -- python test sgl-kernel flashinfer-overlays` lists only EXCLUDE paths. CPU test suite `test/registered/unit/models/test_qwen4_exp*.py test/registered/unit/layers test/registered/unit/spec test/registered/unit/mem_cache` result recorded.
+
+### U2-A12 Re-apply protected U2 fixes (executor: mai-code-2; Opus if hunks don't fit)
+- Needs: A09
+- Do: `git -C /srv/community-repos/speedy-sglang diff 0bacb363cf5 09ce273be2d -- python/sglang/srt/arg_groups/kv_cache_hook.py python/sglang/srt/model_executor/pool_configurator.py` → read it; port **only** the QSA-NVFP4 exemption and the QSA-specific pool sizing into the current files (now equal to REF, with more U1 code). Do not revert other REF content. Two commits (one per fix). Add/keep unit tests: arg parsing with QSA config + `--kv-cache-dtype nvfp4` does not raise; QSA NVFP4 pool sizing uses the QSA method.
+- Done: CPU tests pass; report shows final hunks.
 
 ### U2-A10 Exact defaults + single mem-fraction (executor)
 - Needs: A09
@@ -158,7 +169,7 @@ Penny 3.2 rest (#189/#190/#197 loader, mamba guards, EOS guard flag), Lesilva 00
 Executed by the parent, one GPU window each; prod is stopped only for the window and restored to T1/A05 afterwards (`/health` 200 check).
 | Card | Needs | What | Gate |
 |---|---|---|---|
-| G1 | A11, C01 | Boot `u2/next` via `run-u2.sh` (port 30001, prod stopped), FP4-Local, NVFP4 KV, MTP, graphs, `WA_MEM_FRACTION=0.85`. On failure: fix root cause from `server.log` (new executor card) and retry | `/health` 200, 20-request smoke, boot.tsv |
+| G1 | A11, A12, C01 | Boot `u2/next` via `run-u2.sh` (port 30001, prod stopped), FP4-Local, NVFP4 KV, MTP, graphs, `WA_MEM_FRACTION=0.85`. On failure: fix root cause from `server.log` (new executor card) and retry | `/health` 200, 20-request smoke, boot.tsv |
 | G2 | G1 | Same boot: exact T1 ref ×3 (T1 with PRUNE_TAU=0, GDN_QKVZ_NVFP4=0, HC_MIX2_FP8=0, mem 0.85) and U2 ×3, ABBA order, C1–C8, accuracy (GSM8K subset), exactness diff | U2 ≥ T1 −1 %, no output diff beyond E1, CV recorded |
 | G3 | B-cards, C-cards | one bulk live test of all B+C cards; bisect via flags on regression | no regression, boot time ↓ |
 | G4 | G3 + owner OK | switch prod to U2 LKG tag `lkg/u2-<date>` | owner |
