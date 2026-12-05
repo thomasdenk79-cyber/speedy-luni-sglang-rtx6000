@@ -9,8 +9,9 @@ product name, or model role is not evidence of a capability ranking.
 
 | OpenCode route | Exact configured endpoint model | Verified properties | Cost in config | Evidence |
 |---|---|---|---:|---|
-| `local/qwen3.8` | `qwen3.8-flash-next` | 176B MoE, 6B active; reasoning; 256k context; Artificial Analysis Intelligence Index 28 | input/output 0 | `~/.config/opencode/opencode.jsonc`; local `/v1/models`; Artificial Analysis model page |
-| `github-copilot/mai-code-2#medium` | `mai-code-2` | orchestrator session identity; no published Artificial Analysis Intelligence Index value found | not established in local config | OpenCode session record; Artificial Analysis MAI searches returned no numeric index |
+| `local/qwen3.8` | `qwen3.8-flash-next` | 176B MoE, 6B active; reasoning; 256k context; Artificial Analysis Intelligence Index 28; owner-assigned strong local implementer/reviewer | input/output 0 | `~/.config/opencode/opencode.jsonc`; local `/v1/models`; Artificial Analysis model page; owner comparison decision |
+| `hp/qwen4-35b` | `Qwen4-35B-A3B` | 35B A3B; reasoning endpoint; 262,144 context; owner reports stronger code/SWE capability than Qwen3.8 Flash Next in some tasks and lower general intelligence than the newest model | input/output 0 | HP host `basalt`, SSH-forwarded endpoint `127.0.0.1:18080/v1/models`; owner comparison decision |
+| `github-copilot/mai-code-2#medium` | `mai-code-2` | owner-assigned slight advantage in broad reasoning over the local implementer; no published Artificial Analysis Intelligence Index value found | non-zero/unknown | OpenCode session record; owner comparison decision |
 
 The model used for local work is **not** Qwen3 8B or a general 8B model. The `qwen3.8` token is
 an OpenCode alias.
@@ -19,22 +20,28 @@ an OpenCode alias.
 
 1. Do not rank models by alias, parameter-name fragments, vendor, or claimed reasoning ability.
 2. Use an exact model ID and record the source of its identity before assigning work.
-3. Prefer the zero-cost local endpoint for bounded, reproducible implementation and review tasks
-   when the server is healthy and no measurement/GPU-quiet window is active.
-4. Use the runbook-mandated MAI orchestrator for DAG decisions, status, independent verification,
+3. Prefer zero-cost local endpoints for bounded, reproducible implementation and review tasks
+   when the servers are healthy and no measurement/GPU-quiet window is active. Use
+   `local/qwen3.8` first for high-throughput implementation; use `hp/qwen4-35b` for a non-overlapping
+   architecture, long-context, SWE-heavy review or second writer only when it owns distinct paths.
+4. With two local zero-cost endpoints available, 1–2 HP Qwen4 sessions are allowed when each has a
+   distinct task; do not duplicate the same task across Qwen3.8 and Qwen4.35B.
+5. Use the runbook-mandated MAI orchestrator for DAG decisions, status, independent verification,
    and final acceptance. This is a separation-of-responsibility rule, not proof that MAI has a
    higher intelligence index.
-5. A delegated model must have explicit paths, tests, stop conditions, and no overlapping writer.
-6. Judge task suitability from observed outcomes on this workload: scope violations, gate failures,
+6. A delegated model must have explicit paths, tests, stop conditions, and no overlapping writer.
+7. Judge task suitability from observed outcomes on this workload: scope violations, gate failures,
    independent review findings, correction count, latency, and cost per accepted commit.
-7. Escalate only after the documented trigger, because a larger or costlier model is not presumed
+8. Escalate only after the documented trigger, because a larger or costlier model is not presumed
    to be correct.
-8. Record unknown benchmark values as `unknown`; never infer zero, a ranking, or superiority.
+9. Record unknown benchmark values as `unknown`; never infer zero, a ranking, or superiority.
 
 ## Immediate U2 policy
 
 - A06 implementation: `local/qwen3.8` (`qwen3.8-flash-next`), one writer, CPU only.
-- A06 acceptance: MAI reruns gates and independent review; local reviewer does not self-approve.
+- A06 independent code/architecture review: `hp/qwen4-35b` on the immutable landed A06 head, read-only;
+  it may not overlap the MAI gate and never edits the writer's worktree.
+- A06 acceptance: MAI reruns gates and considers the HP review; the implementer never self-approves.
 - GPU release: MAI + local PASS/PASS on the same immutable bundle, as required by the runbook.
 - If benchmark identity is uncertain, stop routing by that benchmark and use task evidence until
   an exact comparable score is available.
