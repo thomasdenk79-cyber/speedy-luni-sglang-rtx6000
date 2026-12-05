@@ -35,6 +35,20 @@ worktree on ONE branch (`main`). Two consequences are binding for every run.
   first priority for execution: do not idle it after measurement solely to reserve cloud capacity, and do not use paid/cloud
   models while sensible local-agent work remains. Engine down → mai-code-2 fixes. Opus on demand only for a hard unresolved
   architecture/conflict, Astra only for release candidates.
+- **Test releases and evidence:** work uses classic incremental delivery plus patch-level proof.
+  Every commit first passes its CPU/unit/import/static gates. New or critical numerics/kernels get
+  their own exactness and microbenchmark evidence per relevant shape/stride before integration;
+  keep the stock/reference fallback testable. Batch multiple accepted commits/families into a
+  labelled GPU **test release/bundle** to amortize each reboot, while retaining per-commit,
+  per-family, and per-kernel attribution in the manifest and evidence. Every bundle record must
+  capture hypothesis, source hunk/commit, shape/dtype/profile, baseline/current metrics,
+  uncertainty/confidence, exactness, failure mode, decision, next proof, and reviewer. Before
+  every GPU test-release switch, independently review the same immutable bundle twice: once by
+  the MAI orchestrator and once by `local/qwen3.8`. Switch/boot only on **PASS/PASS**; otherwise
+  HOLD-REWORK. After PASS/PASS, stop all agent traffic, acquire the GPU lock, stop the old
+  engine, boot only the newest candidate, run the complete planned smoke/kernel/bundle/accuracy
+  suite, and then resume maximal parallel local-agent work. On regression, isolate by family or
+  runtime flag first and bisect only if needed; never drop a patch solely for slow/OOM behavior.
 - **Commits:** one patch or feature per commit, pushed right away as a backup. Notes-repo
   landings go through `tools/u2-notes-commit.sh`. Never keep plans or code only in `/tmp`.
 - **Cost:** when an engine answers on :30000 and no benchmark runs, use it first: `local/qwen3.8`
