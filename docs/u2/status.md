@@ -26,4 +26,4 @@ Refs: `u2/wip` = executor backup (every commit), CPU-reviewed work and GPU candi
 | B01, B03–B06 | todo | mai-code-2 | | | verify-then-port |
 | C02–C06 | todo | see tasks.md | | | |
 | G3 | todo | orchestrator | | | bulk |
-| G4 | todo | owner | | | U2 LKG idle default |
+| G4 | todo | owner | | | tag measured U2 LKG; newest candidate remains :30000 regardless |
