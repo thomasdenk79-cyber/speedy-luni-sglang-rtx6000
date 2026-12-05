@@ -146,9 +146,7 @@ Current `f018` already contains the A00 CSF imports and nested-index helper use.
 | `@@ -1176,0 +1797,5 @@` | **DEFER A06** | HBN post-load timing. |
 | `@@ -1184,0 +1810,2 @@` | **DEFER A06** | Timing reporting fields. |
 | `@@ -1186,0 +1814,12 @@` | **DEFER A06** | `_log_load_checksum` diagnostic. |
-| `@@ -1300,8 +1939,3 @@` | **DEFER/other loader refactor** | `QuantizedRLModelLoader._resolve_source`; preserve current base/U2 behavior, port only if an A03 API refactor makes the method uncompilable. This is not an A03 feature. |
-| `@@ -1309,9 +1943,3 @@` | **DEFER/other** | Same quantized-RL source rebasing. |
-| `@@ -1318,0 +1947,2 @@` | **DEFER/other** | Same quantized-RL temporary loader call. |
+| `@@ -1300,8 +1939,3 @@` through `@@ -1318,0 +1947,2 @@` | **PORT A03b, one structural refactor** | `QuantizedRLModelLoader` changes from `_prepare_weights(...)` to `_resolve_source(source)` and returns `temp_loader._resolve_source(source)`. The temporary loader receives `draft_model_idx`. Port these three contiguous hunks atomically with the A03b `_prepare_weights`→`_resolve_source` bridge; otherwise the quantized-RL subclass becomes incompatible. |
 
 ## Manual-split rules (binding for executor)
 
