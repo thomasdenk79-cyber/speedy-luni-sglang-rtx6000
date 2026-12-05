@@ -42,10 +42,26 @@ The dispatcher cannot safely add these V IDs to `tasks/plan.yaml`: `gen_tasks.py
   idempotently extracts `/srv/llm-cache/speedy/toolchain/cuda-13.x/bin/ptxas`.
   With that Blackwell assembler, Triton emits PTX 9.5 and compiles the repro to a cubin.
   Offline matrix: PTX 9.2 is accepted for `sm_120a` and `sm_120f`, but not `sm_120`.
-- GPU numeric MATCH is pending: the host currently has an NVML driver/library mismatch
-  (kernel 595.99.02, userspace 595.112), so no new GPU container can be used. `run-v3.sh`
-  remains unchanged until a locked, <5-minute launch proves PTX and software dequant are
-  bitwise equal with max absolute difference zero.
+- GPU numeric proof passed with the 13.5.37 Blackwell assembler:
+  `MATCH: max_abs_diff=0 bitwise=True`.
+- `tools/fetch-cuda-toolchain.sh` assembles the same compiler line 13.5.37 into
+  `/srv/llm-cache/speedy/toolchain/cuda-13.5` from SHA-256-pinned NVIDIA wheels:
+  `nvidia-cuda-nvcc`, `nvidia-cuda-runtime`, `nvidia-cuda-crt`, `nvidia-nvvm`,
+  and the current `nvidia-cuda-cccl` 13.3.5.0.6 headers. It provides the standard
+  `bin/nvcc`, `bin/ptxas`, `nvvm/bin/cicc`, `include/`, `lib64/`, and CUDA target
+  symlinks needed by nvcc.
+- CPU-only proof inside `speedy-sglang-base:latest` with g++ 13.3 built the low-M MoE
+  extension to a 3,243,160-byte `.so`; the compiler emitted `sm_120a` cubins without
+  the PTX 9.2 error. `readelf` showed no direct cudart dependency: the extension links
+  PyTorch/`c10`, while those existing torch 2.13+cu130 libraries resolve `libcudart.so.13`.
+  The GPU unit test exists at `test/srt/layers/test_sm120_lowm_moe.py`; its large tensor
+  path and the short route-only GPU check remain pending because another owner session
+  now operates the shared production/benchmark GPU.
+- `container/run-v3.sh` mounts the complete toolchain read-only when present and sets
+  `CUDA_HOME`, `CUDACXX`, `PATH`, and `TRITON_PTXAS_BLACKWELL_PATH`. CUDA_HOME is also
+  intentional for FlashInfer/SGLang C++ and Triton-adjacent JIT builds, not only low-M MoE.
+  With either `SGLANG_SM120_LOWM_MOE` enabled or `SGLANG_NVFP4_GEMV_PTX` not explicitly
+  disabled, startup fails closed if any required toolchain component is absent.
 
 ## V01 - Install and prove the engine pre-push hook
 

@@ -16,6 +16,7 @@ DRAFT_KV_DTYPE=${LAB_DRAFT_KV_DTYPE:-fp8_e4m3}
 DECODE_BACKEND=${SGLANG_QSA_NVFP4_DECODE:-cake}
 SCRATCH_DTYPE=${SGLANG_QSA_NVFP4_SCRATCH:-bf16}
 PLE_META=${SGLANG_RND_PLE_META:-1}
+CUDA_TOOLCHAIN=${SPEEDY_CUDA_TOOLCHAIN:-/srv/llm-cache/speedy/toolchain/cuda-13.5}
 
 command -v podman >/dev/null || { echo "run-v3: podman is missing" >&2; exit 1; }
 [[ -d "$ENGINE/.git" || -f "$ENGINE/.git" ]] || { echo "run-v3: not a Git worktree: $ENGINE" >&2; exit 1; }
@@ -68,6 +69,38 @@ for arg in "${EXTRA_ARGS[@]}"; do
 done
 read -r -a EXTRA_ENV <<< "${SPEEDY_EXTRA_ENV:-}"
 
+effective_env() {
+  local name=$1 default=${2:-} value item
+  value=$default
+  for item in "${EXTRA_ENV[@]}"; do
+    if [[ "$item" == "$name="* ]]; then
+      value=${item#*=}
+    fi
+  done
+  printf '%s' "$value"
+}
+
+LOWM_MOE=$(effective_env SGLANG_SM120_LOWM_MOE 0)
+NVFP4_PTX=$(effective_env SGLANG_NVFP4_GEMV_PTX 1)
+requires_toolchain=0
+case "${LOWM_MOE,,}" in 1|true|yes|on) requires_toolchain=1 ;; esac
+case "${NVFP4_PTX,,}" in 0|false|no|off) ;; *) requires_toolchain=1 ;; esac
+TOOLCHAIN_ARGS=()
+if [[ -x "$CUDA_TOOLCHAIN/bin/nvcc" && -x "$CUDA_TOOLCHAIN/bin/ptxas" &&
+      -x "$CUDA_TOOLCHAIN/nvvm/bin/cicc" && -f "$CUDA_TOOLCHAIN/include/cuda_runtime.h" ]]; then
+  TOOLCHAIN_ARGS=(
+    -v "$CUDA_TOOLCHAIN:$CUDA_TOOLCHAIN:ro"
+    -e "CUDA_HOME=$CUDA_TOOLCHAIN"
+    -e "CUDACXX=$CUDA_TOOLCHAIN/bin/nvcc"
+    -e "PATH=$CUDA_TOOLCHAIN/bin:/opt/speedy/venv/bin:/root/.cargo/bin:/root/.local/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    -e "TRITON_PTXAS_BLACKWELL_PATH=$CUDA_TOOLCHAIN/bin/ptxas"
+  )
+elif (( requires_toolchain )); then
+  echo "run-v3: CUDA 13.5 toolchain is required for SGLANG_SM120_LOWM_MOE=$LOWM_MOE or SGLANG_NVFP4_GEMV_PTX=$NVFP4_PTX but is missing/incomplete: $CUDA_TOOLCHAIN" >&2
+  echo "run-v3: run tools/fetch-cuda-toolchain.sh first, or explicitly disable both features" >&2
+  exit 1
+fi
+
 SHA=${SHA_FULL:0:12}
 CACHE=/srv/llm-cache/speedy/${SPEEDY_CACHE_KEY:-$SHA}
 CAKE_PATH=${SGLANG_QSA_CAKE_PATH:-$CACHE/cake}
@@ -79,10 +112,13 @@ printf 'run-v3: quantization=modelopt_mixed moe=flashinfer_cutlass language-mode
 printf 'run-v3: kv=%s draft-kv=%s decode=%s scratch=%s ple-meta=%s hicache-gb=%s max-jobs=%s\n' \
   "$KV_DTYPE" "$DRAFT_KV_DTYPE" "$DECODE_BACKEND" "$SCRATCH_DTYPE" "$PLE_META" "$HICACHE_GB" "$MAX_JOBS_VALUE"
 printf 'run-v3: cake=%s cache=%s extra-args=%q\n' "$CAKE_PATH" "$CACHE" "${SPEEDY_EXTRA_ARGS:-}"
+printf 'run-v3: lowm-moe=%s nvfp4-ptx=%s cuda-toolchain=%s\n' \
+  "$LOWM_MOE" "$NVFP4_PTX" "${TOOLCHAIN_ARGS:+present}"
 
 podman run --name "$NAME" -d 9>&- -w /opt/sglang --network host --security-opt label=disable \
   --device nvidia.com/gpu=GPU-780d3589-9811-40ec-db66-93a9146697f3 \
   -v "$ENGINE:/opt/sglang:ro" -v "$MODEL:$MODEL:ro" -v "$CACHE:$CACHE:rw" \
+  ${TOOLCHAIN_ARGS[@]+"${TOOLCHAIN_ARGS[@]}"} \
   -e HOME="$CACHE/home" -e XDG_CACHE_HOME="$CACHE/xdg" -e TMPDIR="$CACHE/tmp" \
   -e TARGET_MODEL="$MODEL" -e PORT="$PORT" -e PYTHON=/opt/speedy/venv/bin/python \
   -e FLASH_NEXT_EDITION="$EDITION" -e CONC="${SPEEDY_CONC:-8}" \
