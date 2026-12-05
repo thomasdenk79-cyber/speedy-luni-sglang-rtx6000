@@ -2,7 +2,7 @@
 
 Single source of truth for card state. Only the orchestrator edits this file (via `tools/u2-notes-commit.sh`).
 States: `todo` → `running` → `review` → `ACCEPT` | `REWORK` | `ESCALATED` | `HOLD-REWORK`.
-Refs: `u2/wip` = executor backup (every commit), `u2/next` = orchestrator fast-forwards after ACCEPT.
+Refs: `u2/wip` = executor backup (every commit), CPU-reviewed work and GPU candidate; `u2/next` = measured integration/LKG only, fast-forwarded at G4.
 
 | Card | State | Model | u2/wip SHA | Report | Note |
 |---|---|---|---|---|---|

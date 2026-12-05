@@ -13,7 +13,7 @@ Architect: Opus. Orchestrator: main OpenCode session on **`mai-code-2#medium`** 
 
 ## 0. Rules every executor must follow
 1. Work **only** in `/srv/community-repos/speedy-wt/U2` on branch **`u2/wip`**. Check first: `git -C /srv/community-repos/speedy-wt/U2 branch --show-current` prints `u2/wip`, and `git status --short` is empty. Otherwise stop and report.
-2. **Branches:** you commit to `u2/wip` and push it after **every** commit as backup: `git push origin u2/wip`. Rejected push → stop and report (no `pull`, no force). `u2/next` is moved **only by the orchestrator** after a card is ACCEPTed (`git push origin u2/wip:u2/next`, fast-forward only).
+2. **Branches:** you commit to `u2/wip` and push it after **every** commit as backup: `git push origin u2/wip`. Rejected push → stop and report (no `pull`, no force). CPU/card ACCEPT does not move `u2/next`. That measured integration/LKG ref is moved only at G4 after the final measured RC; the strict hook may reject it until all constituent family rows are ACCEPT.
 3. **Never:** `--force`, `rebase`, `reset --hard`, `clean`, `checkout .`, `add -A`, `add .`, edits in another worktree or repo (except your report file), touching tags `freeze-20261205/*`.
 4. **Never** start/stop containers, use the GPU, or touch port 30000. Only exception: the CPU test container of rule 7.
 5. **One patch/feature = one commit.** Subject `U2-<card>: <feature>`; body: `Source: <sha> <path>` lines and a trailer `Family: QFN-U2-<FAMILY>` (ids from card A13). Inseparable producer+consumer go into one commit; never commit something that cannot import if a later card is needed to fix it.
