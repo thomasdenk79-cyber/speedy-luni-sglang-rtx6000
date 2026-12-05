@@ -24,6 +24,11 @@
 
 ## Verdict
 
-FC-1 initial review: **REWORK** for the 0/negative `eagle_topk` hole. All other HP concerns are
-resolved by existing evidence. Add a scoped follow-up commit and re-run
-`test_gdn_mtp_cache_mode` plus `test_server_args`; do not rewrite the append-only history.
+FC-1 initial review: **REWORK** for the 0/negative `eagle_topk` hole. All other HP concerns were
+resolved by existing evidence. Follow-up `02bf06016fc` changed the guard to accept exactly
+`None`/`1`, added 0/negative tests, and landed on `origin/u2/wip`.
+
+Focused re-review of immutable `02bf06016fc` plus the `f0bb89a0c02` sizing-test commit returned
+**PASS** (no blockers). Combined focused execution ran 27 tests in 0.052 s, `OK`; protected U2
+blobs stayed identical to `09ce273be2d`, and `git diff --check` passed. Append-only history was
+retained.
