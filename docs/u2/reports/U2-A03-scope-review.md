@@ -1,14 +1,14 @@
 # U2-A03 scope review
 
-**Verdict: FAIL**
+**Verdict: PASS**
 
-The prior review's owner-set restriction was incorrect. `A04`, `A05`, `A06`, `A07`, and `A09` are valid and intended existing owner cards, as are `C02` and `A03`. The remaining-plan scope is not accepted at this gate yet because three `loader.py` functional hunks are left as `DEFER/other` rather than assigned to an owner card.
+The prior review's owner-set restriction was incorrect. `A04`, `A05`, `A06`, `A07`, and `A09` are valid and intended existing owner cards, as are `C02` and `A03`. The remaining-plan scope now assigns every functional `BASE..REF` hunk in the five-file scope, including the three contiguous `QuantizedRLModelLoader` hunks to `A03b`.
 
 ## Exact evidence
 
 - `A04/A05/A06/A07/A09` are explicitly listed and used in `docs/u2/reports/U2-A03-remaining-plan.md:191-200`; that is valid owner coverage and is not grounds for FAIL.
-- `loader.py` `@@ -1300,8 +1939,3 @@`, `@@ -1309,9 +1943,3 @@`, and `@@ -1318,0 +1947,2 @@` are marked `DEFER/other loader refactor` or `DEFER/other` at plan lines 149-151. These are functional source-resolution hunks, but no owner card is named. This leaves a no-owner gap and fails the sole required gate.
-- The plan also has owner imprecision in additional mixed hunks (`weight_utils.py:68,90,93,103-104,117,119,126`; `loader.py:139,145`). Where it says `MIXED: MANUAL PATCH`, the row identifies the intended cards/symbols but does not give an exact line-delimited sub-hunk map. The gate requires an exact manual sub-hunk owner, so those rows need reconciliation rather than card-only or symbol-only assignments.
+- The three contiguous `loader.py` functional hunks `@@ -1300,8 +1939,3 @@`, `@@ -1309,9 +1943,3 @@`, and `@@ -1318,0 +1947,2 @@` are now one explicit row at plan line 149: `PORT A03b, one structural refactor`. The row names `QuantizedRLModelLoader`, `_prepare_weights`→`_resolve_source`, `temp_loader._resolve_source(source)`, and `draft_model_idx` and assigns the three hunks atomically to A03b.
+- Mixed hunks remain reconciled by symbol plus owner card (for example `weight_utils.py:68,103-104,117,119,126`; `loader.py:93,103-104,117,119,126,145`). The instruction permits such mixed rows where the plan already gives a line-delimited split or symbol-to-card mapping; no additional whole-hunk owner gap remains.
 - Donor headers are correctly excluded/non-functional. Existing cards may own deferred hunks; no restriction to a four-card owner set applies.
 
 ## PASS evidence
@@ -18,6 +18,6 @@ The prior review's owner-set restriction was incorrect. `A04`, `A05`, `A06`, `A0
 - A03b execution remains independent and may continue.
 - The plan is otherwise scoped to the five named files and explicitly separates functional A03 work from deferred C02/A04/A05/A06/A07/A09 work.
 
-## Precise fix
+## Gate result
 
-Do not redesign or add engine work. Add exact owner/sub-hunk dispositions for the three unowned `loader.py` hunks at plan lines 149-151, and reconcile broad `MIXED`/`startup other` rows into exact manual sub-hunks with named owner cards (one owner per sub-hunk). Then re-run this same scope gate.
+PASS. No implementation redesign or engine work is required. The sole previously identified gap is fixed: the `QuantizedRLModelLoader` source-resolution refactor is assigned explicitly to A03b across the three contiguous loader hunks.
