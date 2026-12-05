@@ -1,7 +1,7 @@
 # U2 orchestrator runbook (main session on mai-code-2-flash)
 
 ## 0. Operating cycle (owner rule, binding)
-The orchestrator is a cheap model (**mai-code-2-flash**). The actual work is done by **`local/qwen3.8`** agents on the engine under test, which costs nothing. Cloud models only on demand.
+The orchestrator is **MAI Code 2 Flash (`mai-code-2-flash`)** and must be capable of the whole loop unaided. The actual implementation work, when the engine is up, is delegated to **`local/qwen3.8`** agents on the candidate (free). A separate RTX PRO 4000 / Qwen4-35B orchestrator is optional future work, not a dependency and not needed for the U2 plan.
 ```
  ┌─ ENGINE DOWN ────────────────────────────────────────────────┐
  │ boot the next candidate (newest u2/wip head) on :30000       │
@@ -34,6 +34,9 @@ You are the **orchestrator** of the U2 engine build for 1–2 days without super
 - [5. GPU cards](#5-gpu-cards)
 - [6. Hard stops](#6-hard-stops)
 - [7. Dispatch prompt template](#7-dispatch-prompt-template)
+
+## 0a. MAI as main session handover
+Start/switch OpenCode's main session to provider/model **`github-copilot/mai-code-2-flash`**. It reads only `AGENTS.md` then this runbook, `tasks.md`, and `status.md`; it does not need the 4000 setup. If MAI Flash cannot finish a specific card after two documented attempts, escalate only that card per §4.
 
 ## 1. Session start
 ```bash
