@@ -14,7 +14,8 @@ product name, or model role is not evidence of a capability ranking.
 | `github-copilot/mai-code-2#medium` | `mai-code-2` | owner-assigned slight advantage in broad reasoning over the local implementer; no published Artificial Analysis Intelligence Index value found | non-zero/unknown | OpenCode session record; owner comparison decision |
 
 The model used for local work is **not** Qwen3 8B or a general 8B model. The `qwen3.8` token is
-an OpenCode alias.
+an OpenCode alias. The HP endpoint is permanently forwarded by the enabled user unit
+`hp-qwen4-tunnel.service` from `127.0.0.1:18080` to `hp:127.0.0.1:8080`.
 
 ## Routing rules
 
@@ -24,8 +25,11 @@ an OpenCode alias.
    when the servers are healthy and no measurement/GPU-quiet window is active. Use
    `local/qwen3.8` first for high-throughput implementation; use `hp/qwen4-35b` for a non-overlapping
    architecture, long-context, SWE-heavy review or second writer only when it owns distinct paths.
-4. With two local zero-cost endpoints available, 1–2 HP Qwen4 sessions are allowed when each has a
-   distinct task; do not duplicate the same task across Qwen3.8 and Qwen4.35B.
+4. With two local zero-cost endpoints available, run at most 1–2 total local sessions while useful.
+   Keep at most one HP Qwen4 request active because its endpoint is serialized. Alternate roles:
+   Qwen3.8 implements or edits, then Qwen4-35B tests/reviews the resulting immutable tree. Do not
+   duplicate the same task across Qwen3.8 and Qwen4.35B; do not send a second HP request merely to
+   increase concurrency.
 5. Use the runbook-mandated MAI orchestrator for DAG decisions, status, independent verification,
    and final acceptance. This is a separation-of-responsibility rule, not proof that MAI has a
    higher intelligence index.
@@ -39,8 +43,10 @@ an OpenCode alias.
 ## Immediate U2 policy
 
 - A06 implementation: `local/qwen3.8` (`qwen3.8-flash-next`), one writer, CPU only.
-- A06 independent code/architecture review: `hp/qwen4-35b` on the immutable landed A06 head, read-only;
-  it may not overlap the MAI gate and never edits the writer's worktree.
+- After the implementation has landed, `hp/qwen4-35b` reruns/assesses its gates and performs the
+  independent code review on the immutable head; it never edits the writer's worktree.
+- Subsequent cards use the same handoff: zero-cost Qwen3.8 implementer → zero-cost Qwen4-35B tester /
+  reviewer → MAI gate. The HP endpoint's one-request serialization takes precedence over parallelism.
 - A06 acceptance: MAI reruns gates and considers the HP review; the implementer never self-approves.
 - GPU release: MAI + local PASS/PASS on the same immutable bundle, as required by the runbook.
 - If benchmark identity is uncertain, stop routing by that benchmark and use task evidence until
