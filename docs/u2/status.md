@@ -14,7 +14,7 @@ Refs: `u2/wip` = executor backup (every commit), CPU-reviewed work and GPU candi
 | A03b | ACCEPT | mai-code-2#medium | 4055fbae1a6 | reports/U2-A03b-final.md | 3 commits; direct CPU tests and static gates PASS; G1 boot pending |
 | A04 | ACCEPT | mai-code-2#medium | 0e21d33605c | reports/U2-A04.md | 16 pushed commits; B02 PASS; Opus hunk audit; GPU boot at G1 |
 | A05 | ACCEPT | local/qwen3.8 | 7fc644bbf98 | reports/U2-A05.md; reports/U2-A05-C5-review.md | MODEL; Qwen PASS + MAI PASS; 108 CPU tests |
-| A06 | running | local/qwen3.8 (MAI orchestrates) | 7fc644bbf98 | reports/U2-A06-parallel-preflight.md | RUNTIME |
+| A06 | review | local/qwen3.8 (MAI orchestrates) | eed7f5813c3 | reports/U2-A06.md | R0–R6 landed; independent re-review after evidence/map closure |
 | A07 | todo | mai-code-2 | | | MOE (route off) |
 | A08 | todo | Opus card → mai-code-2 | | | FlashInfer 0.7.5 contract |
 | A09 | todo | mai-code-2 | | | SPEC |
