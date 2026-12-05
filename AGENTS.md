@@ -36,7 +36,9 @@ worktree on ONE branch (`main`). Two consequences are binding for every run.
   models while sensible local-agent work remains. Dispatch by critical path and dependencies, not by maximizing agent count:
   **P0** blocks the current release/boot/measurement or a live correctness defect, **P1** is required for the next DAG card,
   **P2** improves later throughput/evidence, and **P3** is optional planning. Prefer one P0/P1 writer plus its independent
-  reviewer; only fill genuinely free capacity with non-overlapping P2 work. The orchestrator may interrupt, suspend, or deprioritize
+  reviewer; only fill genuinely free capacity with non-overlapping P2 work. A target of 3–4 active model requests is sensible
+  only when each has a distinct dependency-free task and live cache/prefill/queue evidence is healthy; never add work merely to
+  reach a concurrency target. The orchestrator may interrupt, suspend, or deprioritize
   accepted work when it duplicates another task, loses dependency ordering, or consumes prefill/decode capacity needed by the
   critical path. Resource-empty-but-plan-full is not utilization; useful completion rate and cache-hit-preserving throughput win.
   Keep accepted critical-path local-agent work running through ordinary queueing: the queue
