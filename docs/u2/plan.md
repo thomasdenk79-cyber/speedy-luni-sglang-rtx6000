@@ -29,7 +29,7 @@ Test depth is a **per-case decision** by risk and novelty, not a fixed per-patch
 ## Ground rules
 - **Only dev stream:** `u2/next` (worktree `speedy-wt/U2`) = U1 (`u1/sm120` 54268da) + upstream/main merges. Upstream merged regularly (merge commits, no rebase).
 - **Frozen reference code (read/port only):** tags `freeze-20261205/*` — A05/T1, t1/f-*, speedy/v3, speedy/next, feat/v3-upstream-fixes, u1/*, T1-hc-exact, T1-mxfp8. Plus remotes donor, pennyroyal, lesilva, rc2 archive. No new commits there.
-- **Production:** T1/A05 on :30000 until U2 passes U2-G gates. One GPU owner, serialized bench queue.
+- **Lab engine:** no production; every engine runs on port 30000, one at a time. Idle default = best known-good (T1/A05 now, U2 LKG later). One GPU owner, serialized bench queue.
 - **Family rule:** one task = one commit (or small series) on `u2/next`, env flag + stock fallback, test, `families.yaml` entry keyed `QFN-U2-*`. Exact first; lossy only as labelled opt-in.
 - **Accept rule:** ABBA ×2 vs current U2 ref, gain > 2× CV, exactness pass, CUDA graphs ok. Neutral/slow → HOLD-REWORK with cause.
 
@@ -50,14 +50,14 @@ Test depth is a **per-case decision** by risk and novelty, not a fixed per-patch
 - Open U1 review defects: non-square gate mismatch, ~80 MiB transient per-layer conversion, non-atomic install, wide-M GEMV prefill hazard → U2-11/U2-24 fix list.
 - Canonical sources: FP4-Local/PLE = A05; SM120 SwiGLU qualified route = A05 donor (135a7a0/995d232 + fixes), most complete new-line = u1/sm120; MTP embed = f04/embed; HotRS = f04/hotrs. F05/F06/F07/F08, gate/embed, f04/mtp23/56 = duplicates/abandoned.
 
-## Phase U2-1 — Boot + baseline (GPU window ~2 h, prod restored after)
+## Phase U2-1 — Boot + baseline (GPU window ~2 h, known-good engine left on :30000 after)
 | ID | Task | Gate |
 |---|---|---|
 | U2-10 | Boot u2/next with FP4-Local ckpt, NVFP4 KV, CUDA graphs, MTP; fix boot blockers | /health + 48/48 smoke |
 | U2-11 | Resolve memory accounting / OOM root cause (QFN-R01-MEMACCT, dddafd3 OOM) | no OOM at C8, KV capacity ≥ T1 |
 | U2-12 | Exact T1 ref ×3 (PRUNE_TAU=0, GDN_QKVZ_NVFP4=0) → noise floor | median/CV |
 | U2-13 | U2 exact ×3 + output exactness vs T1 | U2 ≥ T1 −1 %, no output diffs beyond E1 |
-| U2-14 | **Switch prod to U2 LKG** if U2-13 passes (tag `lkg/u2-…`) | owner OK |
+| U2-14 | **Make U2 LKG the idle default on :30000** if U2-13 passes (tag `lkg/u2-…`) | owner OK |
 
 ## Phase U2-2 — Port gaps (order fixed by `u2-gap.md`; expected)
 | ID | Family | Source |

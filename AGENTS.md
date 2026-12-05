@@ -16,8 +16,10 @@ worktree on ONE branch (`main`). Two consequences are binding for every run.
   (worktree `/srv/community-repos/speedy-wt/U2`): a clean family stack on upstream/main
   `2b71d22` (2026-12-05). Order: ours (FP4-Local, NVFP4-KV) → HyperBurst → Pennyroyal → speed
   → lossy opt-ins → HiCache/NIXL.
-- **Production:** T1/A05 (`speedy-wt/A05`, `071fe46`) on port 30000 until the U2 gates pass
-  and the owner approves the switch.
+- **Lab, not production:** there is no production. Every engine (tests, benches, daily use) runs on
+  **port 30000**, one at a time (single GPU; container name `speedy-prod` is historical). When idle,
+  leave the best known-good engine running there (now T1/A05 `071fe46`; later the U2 LKG). Never use
+  other ports.
 - **Plan and tasks:** `docs/u2/plan.md` (rules), `docs/u2/tasks.md` (executor cards and the model
   for each card), `docs/u2/status.md` (card state), `docs/u2/runbook-orchestrator.md` (main-session
   loop, GPU procedure, escalation). Reports go in `docs/u2/reports/`.

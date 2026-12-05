@@ -2,26 +2,28 @@
 
 Single source of truth for card state. Only the orchestrator edits this file (via `tools/u2-notes-commit.sh`).
 States: `todo` → `running` → `review` → `ACCEPT` | `REWORK` | `ESCALATED` | `HOLD-REWORK`.
+Refs: `u2/wip` = executor backup (every commit), `u2/next` = orchestrator fast-forwards after ACCEPT.
 
-| Card | State | Model | Engine SHA | Report | Note |
+| Card | State | Model | u2/wip SHA | Report | Note |
 |---|---|---|---|---|---|
-| A00 | ACCEPT | (Opus-launched agent) | 09ce273be2d | reports/U2-A00.md | 4 hand-port commits kept; Method R overwrites, A12 restores fixes |
-| A01 | todo | mai-code-2-flash | | | |
-| A02 | todo | orchestrator (mai-code-2); Opus if >20 UNSURE | | | |
-| A03 | todo | mai-code-2-flash | | | |
-| A04 | todo | mai-code-2-flash | | | |
-| A05 | todo | mai-code-2-flash | | | |
-| A06 | todo | mai-code-2-flash | | | |
-| A07 | todo | mai-code-2-flash | | | |
-| A08 | todo | mai-code-2-flash | | | |
-| A09 | todo | mai-code-2-flash | | | |
-| A10 | todo | mai-code-2-flash | | | |
-| A11 | todo | mai-code-2 | | | |
-| A12 | todo | mai-code-2 | | | re-apply protected fixes; required before G1 |
-| C01 | todo | mai-code-2-flash | | | |
+| A00 | ACCEPT | Opus-launched agent | 09ce273be2d | reports/U2-A00.md | 4 hand-port commits kept |
+| A01 | todo | mai-code-2-flash | | | delta-u2.tsv |
+| A02 | todo | mai-code-2 → Opus signs | | | families-u2.tsv |
+| A13 | todo | mai-code-2 | | | family register + u2/next hook |
+| A03 | todo | mai-code-2 | | | LOADER |
+| A04 | todo | mai-code-2 | | | QSA-KV incl. #55385 |
+| A05 | todo | mai-code-2 | | | MODEL |
+| A06 | todo | mai-code-2 | | | RUNTIME |
+| A07 | todo | mai-code-2 | | | MOE (route off) |
+| A08 | todo | Opus card → mai-code-2 | | | FlashInfer 0.7.5 contract |
+| A09 | todo | mai-code-2 | | | SPEC |
+| A12 | todo | mai-code-2 | | | protected fixes check |
+| A10 | todo | mai-code-2 | | | exact profile + fraction |
+| A11 | todo | mai-code-2 | | | boot logging |
+| C01 | todo | mai-code-2 | | | run-u2.sh |
 | G1 | todo | orchestrator | | | first boot |
-| B01–B06 | todo | mai-code-2 | | | |
+| G2 | todo | orchestrator | | | ABBA non-inferiority |
+| B01, B03–B06 | todo | mai-code-2 | | | verify-then-port |
 | C02–C06 | todo | see tasks.md | | | |
-| G2 | todo | orchestrator | | | exact ABBA gate |
-| G3 | todo | orchestrator | | | bulk B+C |
-| G4 | todo | owner | | | prod switch |
+| G3 | todo | orchestrator | | | bulk |
+| G4 | todo | owner | | | U2 LKG idle default |

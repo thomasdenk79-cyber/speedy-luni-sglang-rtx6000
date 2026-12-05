@@ -1,188 +1,177 @@
-# U2 task cards — executor-proof plan
+# U2 task cards — executor-proof plan (v2, after Astra review)
 
-Architect/judge: Opus (parent session). Executor: cheap agent (`mai-code-2`). Plan rationale: `plan.md`. Sources: `reports/u2-gap.md`, `reports/u2-startup.md`, `reviews-2026-12-05/*`.
+Architect: Opus. Orchestrator: main session on `mai-code-2` (see `runbook-orchestrator.md`). Executors: cheap subagents. Rationale: `plan.md`. Review basis: `reviews-2026-12-05/astra-u2-review.md` (GO-WITH-CHANGES, all required changes folded in here; this file wins over older text in `master-plan-review.md` and `u2-merge.md`).
 
 ## Contents
 - [0. Rules every executor must follow](#0-rules-every-executor-must-follow)
+- [0a. Model per card](#0a-model-per-card-cost-binding)
 - [1. Key refs](#1-key-refs)
-- [2. Method R: reference checkout](#2-method-r-reference-checkout)
+- [2. Method R2: reference-guided port](#2-method-r2-reference-guided-port)
 - [3. Task cards](#3-task-cards)
-- [4. Parent-only GPU cards](#4-parent-only-gpu-cards)
+- [4. GPU cards (orchestrator)](#4-gpu-cards-orchestrator)
 - [5. Report template](#5-report-template)
 
 ## 0. Rules every executor must follow
-1. Work **only** in `/srv/community-repos/speedy-wt/U2` on branch `u2/next`. Check first: `git -C /srv/community-repos/speedy-wt/U2 branch --show-current` must print `u2/next`. Otherwise stop and report.
-2. **Never:** `git push --force`, `git rebase`, `git reset --hard`, `git clean`, `git checkout .`, `git add -A`, `git add .`, edit another worktree, touch tags `freeze-20261205/*`, touch branches other than `u2/next`.
-3. **Never** start/stop/restart containers, use the GPU, or touch port 30000 / `speedy-prod`. GPU cards (section 4) are parent-only.
-4. Stage only paths named in your card: `git add -- <path> ...`. Before each commit: `git diff --cached --check` must be empty and `git diff --cached --stat` must list only your card's paths.
-5. **One patch/feature = one commit** (owner rule). Never bundle unrelated features. Commit subject: `U2-<card>: <feature>` in English. Body: source ref/SHA. **Push after every commit** (backup): `git push origin u2/next` (plain push; if rejected: `git pull --ff-only` then push again; if that fails stop and report).
-6. CPU tests: run with the engine image, no GPU, no network:
+1. Work **only** in `/srv/community-repos/speedy-wt/U2` on branch **`u2/wip`**. Check first: `git -C /srv/community-repos/speedy-wt/U2 branch --show-current` prints `u2/wip`, and `git status --short` is empty. Otherwise stop and report.
+2. **Branches:** you commit to `u2/wip` and push it after **every** commit as backup: `git push origin u2/wip`. Rejected push → stop and report (no `pull`, no force). `u2/next` is moved **only by the orchestrator** after a card is ACCEPTed (`git push origin u2/wip:u2/next`, fast-forward only).
+3. **Never:** `--force`, `rebase`, `reset --hard`, `clean`, `checkout .`, `add -A`, `add .`, edits in another worktree or repo (except your report file), touching tags `freeze-20261205/*`.
+4. **Never** start/stop containers, use the GPU, or touch port 30000. Only exception: the CPU test container of rule 7.
+5. **One patch/feature = one commit.** Subject `U2-<card>: <feature>`; body: `Source: <sha> <path>` lines and a trailer `Family: QFN-U2-<FAMILY>` (ids from card A13). Inseparable producer+consumer go into one commit; never commit something that cannot import if a later card is needed to fix it.
+6. Stage only paths named in your card/map row: `git add -- <paths>`. Before each commit: `git diff --cached --check` empty; `git diff --cached --name-only` = exactly the intended paths.
+7. **CPU tests** (no GPU, no network, read-only mount):
    ```bash
-   podman run --rm --network none -v /srv/community-repos/speedy-wt/U2:/w:ro -w /w \
-     -e PYTHONPATH=/w/python localhost/speedy-nightly-base:47c790c8 \
-     python -m pytest -q -x -p no:cacheprovider <test paths>
+   IMG=13a05020f335   # localhost/speedy-nightly-base:47c790c8 (image ID is binding; if missing: stop and report)
+   podman run --rm --network none -v /srv/community-repos/speedy-wt/U2:/opt/sglang:ro -w /opt/sglang \
+     -e PYTHONPATH=/opt/sglang/python $IMG bash -c \
+     'python -c "import sglang,sys; assert sglang.__file__.startswith(\"/opt/sglang/python\"), sglang.__file__" && \
+      python -m pytest -q -p no:cacheprovider <node ids>'
    ```
-   If the image tag is missing: `podman images | grep speedy` and use the nightly base image; note it in the report. Tests needing CUDA: skip them (`-m "not gpu"` or `-k`), list them in the report as "GPU-pending".
-7. Static gate for every card: `python3 -m compileall -q python/sglang` (no output = pass) and `ruff check --select F821,F401 <changed .py files>` if ruff exists.
-8. Unclear? **Do not guess.** Write the question into the report under "Open questions", finish what is unambiguous, stop.
-9. Report file: `/srv/community-repos/speedy-luni-sglang-rtx6000/docs/u2/reports/<card>.md` (template section 5). Do not commit it; the parent commits reports. Nothing in `/tmp` except throwaway files.
-10. OOM/memory: never remove or disable a path because it allocates a lot; note it as "memory hotspot" in the report.
+   First run with `--collect-only` and list the node IDs. **Not PASS:** collection/import errors, missing test files, or all tests skipped. Tests that need CUDA: list their node IDs under "GPU-pending".
+8. Static gate per commit: `python3 -m compileall -q <changed .py files>`; lint relative to base: `ruff check --select F821 <changed .py>` (F401 only if not already present at the base).
+9. Unclear? **Do not guess.** Write it under "Open questions", finish only what is unambiguous, stop.
+10. Report: `/srv/community-repos/speedy-luni-sglang-rtx6000/docs/u2/reports/U2-<card>.md` (template §5). Do not commit it (orchestrator does). No plans/results in `/tmp`.
+11. Memory: never remove/disable a path because it allocates a lot; list it as "memory hotspot" with shape/size.
 
 ## 0a. Model per card (cost-binding)
-Every card runs on the **cheapest model that can do it reliably**. Escalate only after a documented failure (report "Open questions" / failed gate), one step at a time: `mai-code-2-flash` → `mai-code-2` → `claude-opus-5.5` → (`gpt-6.2-astra` / Fable 5.2 only for architecture or destructive special cases, never for routine gates).
-| Card | Executor model | Reviewer | Why |
+Cheapest capable model. Escalate one step only after a documented failure or a **specific** scope/ABI/numerics question (not because of file counts): `mai-code-2-flash` → `mai-code-2` → `claude-opus-5.5`. Astra/Fable: not for routine gates (one more Astra review only before G4 if the owner wants).
+| Card | Executor | Reviewer | Why |
 |---|---|---|---|
-| A00 inventory | mai-code-2-flash | — | read + list |
-| A01 path map | mai-code-2-flash | Opus judges in A02 | rule table, mechanical |
-| A02 map review | **claude-opus-5.5** (parent) | — | architecture decision |
-| A03–A09 Method R families | mai-code-2-flash | mai-code-2 (diff-vs-REF check) | `git checkout REF -- paths`, mechanical, self-verifying |
-| A10 exact defaults | mai-code-2-flash | mai-code-2 | small shell edit |
-| A11 boot timing + bench log | mai-code-2 | mai-code-2-flash | touches runtime code + bench tool |
-| A12 protected fixes over REF | mai-code-2 | Opus if hunks do not fit | semantic re-port |
-| B01–B06 cherry-picks | mai-code-2 | mai-code-2-flash | possible conflicts; >30 conflict lines → Opus |
-| C01 launcher/caches | mai-code-2-flash | mai-code-2 | config |
-| C02 shard filter (dedupe) | mai-code-2 | Opus spot-check | loader semantics |
-| C03, C04, C06 | mai-code-2-flash | mai-code-2 | cherry-pick / grep |
-| C05 GC hunks | mai-code-2 | mai-code-2-flash | partial hunk port |
-| G1–G4 GPU/prod | **claude-opus-5.5** (parent) | — | prod ownership, judgment |
-| D: ports of existing patches | mai-code-2 | mai-code-2-flash | |
-| D: new kernels (wide-verify, small-M MXFP8, low-M MoE split from squash, qfuse) | **claude-opus-5.5** designs card + exactness test; mai-code-2 implements | Opus judge | numerics risk |
-| Concept/plan review | **gpt-6.2-astra** (once per phase, not per card) | — | architecture only |
+| A01 enumerate delta | mai-code-2-flash | orchestrator | mechanical |
+| A02 semantic map draft | mai-code-2 | **Opus signs** (one call) | shared-file decisions |
+| A03–A07, A09 vertical ports | mai-code-2 | mai-code-2-flash (mechanical checks) | shared files need hunk-level porting |
+| A08 FlashInfer nightly contract | mai-code-2 | **Opus** designs the card first | ABI/version |
+| A10 exact profile + fraction | mai-code-2 | mai-code-2-flash | argv/env tests |
+| A11 boot timing + logs | mai-code-2 | mai-code-2-flash | multi-process lifecycle |
+| A12 protected fixes | mai-code-2 | — | semantic re-port |
+| A13 family register + hook | mai-code-2 | mai-code-2-flash | gate tooling |
+| B01–B06 | mai-code-2 | mai-code-2-flash | verify-then-port |
+| C01, C02, C03, C04, C06 | mai-code-2 | mai-code-2-flash | launcher/loader/cache semantics |
+| C05 presence audit | mai-code-2-flash | — | grep + report |
+| G1–G4 | orchestrator (mai-code-2) | Opus only on runbook §4 triggers | GPU serialization |
+| D new kernels | Opus writes card + exactness test, mai-code-2 implements | Opus judge | numerics |
 
 ## 1. Key refs
 | Name | SHA | Meaning |
 |---|---|---|
-| `upstream/main` base | `2b71d22d6a0` | U2 base (2026-12-05) |
-| `REF` = `u1/merge-20261205` | `0bacb363cf5` | U1 merged onto 2b71d22; the **tree to reproduce** for F1/F2-U1 parts |
-| `freeze-20261205/u1-sm120` | `54268da20e0` | U1 tip (history/blame only) |
-| `freeze-20261205/t1-next` | `8230dfbfb6f` | T1: 4 Penny QSA/min_p commits |
+| BASE `upstream/main` | `2b71d22d6a0` | U2 base (2026-12-05) |
+| REF `u1/merge-20261205` | `0bacb363cf5` | **read-only integration reference**: shows how U1 code fits upstream. Not booted, not qualified, never merged into U2 |
+| U2 start | `09ce273be2d` | 4 hand-port commits (A00): NVFP4 KV, Cake, FP4-Local loader, NVFP4 PLE |
+| T1 control | A05 `071fe46a3c5` | lab known-good engine; G2 control arm (not `8230dfbfb6f`) |
+| `freeze-20261205/t1-next` | `8230dfbfb6f` | 4 Penny QSA/min_p commits (B01 source) |
 | `freeze-20261205/t1-f-hyperboost-v3-exact` | `643e21d998f` | GDN AOT `6c0ed8d1bdc`, clone gate `643e21d998f` |
-| `freeze-20261205/t1-f-wide-verify` | `82f68d91f50` | wide-verify |
-| `freeze-20261205/t1-f-qfuse` | `35214f13171` | qfuse |
-| `freeze-20261205/feat-v3-upstream-fixes` | `3982efcf070` | contains #55385 `23274b37674` |
+| `freeze-20261205/feat-v3-upstream-fixes` | `3982efcf070` | #55385 `23274b37674` |
 | donor v3 | `6398fe0a08c`, squash `1e281be60db` | HyperBurst 04.12 |
-| Penny 3.2 | `pennyroyal/pennyroyal-main-sm120-final` | Penny |
+| Penny 3.2 | `pennyroyal/pennyroyal-main-sm120-final` (`4742b8e40e2`) | |
+| Image | `13a05020f335` = `speedy-nightly-base:47c790c8` | torch 2.14.1, FlashInfer **0.7.5.post1**, sglang-kernel 0.4.11, Triton 3.8.0 (`container/lock-nightly.txt`) |
 
-## 2. Method R: reference checkout
-U1 code is already adapted to upstream inside `REF`. Instead of re-porting by hand, family commits copy **whole files** from `REF`:
-```bash
-cd /srv/community-repos/speedy-wt/U2
-git checkout 0bacb363cf5 -- <path list of the family>
-git add -- <same path list>
-```
-Verification per family: `git diff 0bacb363cf5 -- <path list>` must be **empty**. Files deleted in REF vs base: `git rm -- <path>` only if the card lists it.
-Excluded from U2 (never copy): `.github/**`, root-level `*.md` of the donor (`FLASH_NEXT_FAST.md`, `RESULTS.md`, …), generated FlashInfer artifacts that fail `git diff --check`, anything the family map marks `EXCLUDE`.
-Lossy switches stay in the code but **default OFF** (card U2-A10 fixes defaults).
+## 2. Method R2: reference-guided port
+Inventory: `git diff --no-renames --name-status -z 2b71d22d6a0 0bacb363cf5` (444 paths: 296 A, 143 M, 5 D). Every path gets exactly one **disposition**:
+| Disposition | Meaning | How to apply | Verify |
+|---|---|---|---|
+| `COPY` | single-purpose file, deps verified | `git checkout 0bacb363cf5 -- <path>` | `git diff --exit-code 0bacb363cf5 -- <path>` |
+| `PORT` | shared file (several features or upstream changes) | apply only the listed hunks/symbols; source = `git diff 2b71d22d6a0 0bacb363cf5 -- <path>`, context = `git show 0bacb363cf5:<path>` | hunk present + its test runs |
+| `ALREADY` | U2 already has an equivalent (e.g. A00 hand-ports) | nothing | name the U2 commit |
+| `KEEP-BASE` | unrelated to us (CI, other models) | nothing | — |
+| `DEFER` | unqualified or later feature (e.g. SM120 SwiGLU route, lossy, HiCache) | nothing now; D card later | — |
+| `DROP` | donor results, CI, diagnostic dumps, `*_patched_backup`, generated patch diffs | nothing | — |
+Binding: keep upstream `.github/` and the **5 deletions** (MUSA RMSNorm + 4 diffusion rasterizer/mesh files) = `KEEP-BASE`. Keep `MODIFICATIONS.md`, `THIRD_PARTY_NOTICES.md`, `third_party_licenses/` with retained code. `git diff --check` is a formatting gate (fix whitespace in your hunks), **never** a reason to exclude a file (`nvfp4_dense.py`, `moe/expert_tier/kernels.py` are functional). Launcher chain is one unit: `serve-fast.sh` → `serve-local.sh` → `server.py` → `tr_compat.py`, `adaptive/w16_c8.json`, `tokenmaps/public_{32768,49152}.pt`, `_front_timing.py`.
+The final tree need **not** equal REF.
 
-**Protected U2 fixes (Method R would undo them; found in A00):** REF lacks two boot/memory fixes that exist on u2/next `09ce273be2d`:
-1. `python/sglang/srt/arg_groups/kv_cache_hook.py`: QSA exemption for `--kv-cache-dtype nvfp4` (upstream moved the KV4 check; U1 lost it → most likely cause of U1's 0/48 no-log boot failure).
-2. `python/sglang/srt/model_executor/pool_configurator.py`: QSA-specific NVFP4 pool sizing (REF over-counts dequant workspace/scales → likely OOM source).
-Method R overwrites them; card **A12** re-applies them on top of REF. Never skip A12 before G1.
+**Protected U2 fixes** (in U2, missing in REF; never overwrite with REF): `arg_groups/kv_cache_hook.py` QSA exemption for `--kv-cache-dtype nvfp4` (likely cause of U1's no-log boot failure) and `model_executor/pool_configurator.py` QSA-specific NVFP4 pool sizing (REF over-counts → OOM). Any card touching these files ports REF hunks **into** the U2 version (A12 verifies).
 
 ## 3. Task cards
-Order is binding. A card starts only when its "Needs" are done (report exists and parent marked it ACCEPT in `docs/u2/status.md`).
+Order binding. A card starts when all "Needs" are ACCEPT in `status.md`.
 
-### U2-A00 Stop hand-port, inventory current state (executor)
-- Needs: —
-- Do: `git log --oneline 2b71d22d6a0..u2/next`; for each commit list files. `git status --short`. Commit+push any already-made, compile-clean work as is; do not continue hand-porting.
-- Done: report lists commits on u2/next and whether each file equals REF (`git diff --quiet 0bacb363cf5 -- <file> && echo SAME`).
+### U2-A01 Enumerate delta (mai-code-2-flash, read-only)
+- Do: parse the `-z` inventory (§2). For each path write a row: `status, path, U1 commits touching it` (`git log --format='%h %s' 2b71d22d6a0..0bacb363cf5 -- <path> | grep -v '^.\{11\} Merge' | head -5`), `lines +/-` (`git diff --numstat`), `in U2 start already?` (`git diff --quiet 09ce273be2d 0bacb363cf5 -- <path>` → SAME/DIFF; and whether `09ce273be2d` touched it vs BASE).
+- Output: `docs/u2/delta-u2.tsv` (notes repo) + report with counts.
+- Done: set of paths in TSV == set from `-z` inventory (check with `sort | comm -3` → empty), 444 rows, no duplicates.
 
-### U2-A01 Family path map (executor, read-only)
-- Needs: A00
-- Do: `git diff --name-status 2b71d22d6a0 0bacb363cf5 > /tmp/opencode/u2-delta.txt` (throwaway). Classify **every** path into exactly one family by these rules (first match wins):
+### U2-A02 Semantic map (mai-code-2 draft → Opus signs)
+- Needs: A01
+- Do: add columns to `delta-u2.tsv` → `docs/u2/families-u2.tsv`: `disposition, family, feature, unit(card), hunks/symbols (PORT only), prerequisite paths, test node IDs, reason`. Families (A13 ids): `LOADER` (CSF, ModelOpt mixed, PLE loader), `QSA-KV` (NVFP4 KV, Cake, scratch, budget, #55385), `MODEL` (qwen4_exp PLE/HC/GDN paths), `RUNTIME` (args/env/runner/scheduler hunks, model scopes), `MOE` (SM120 MoE dispatch/kernels — DEFER route enablement), `FI-OVERLAY`, `SPEC` (adaptive NEXTN, draft), `LAUNCHER`, `STARTUP`, `LOSSY` (DEFER), `HICACHE` (DEFER).
+- Runtime/args/env hunks belong to the unit of their **first consumer**. `loader.py`, `qwen4_exp.py`, `environ.py`, `model_runner.py`, `eagle_worker_v2.py` are always `PORT`, split by hunk.
+- Done: every row has a disposition; every COPY/PORT row has a unit and a test (or "no test possible" + reason); Opus sign-off line at top of the report.
 
-| Family | Path rules |
-|---|---|
-| EXCLUDE | `.github/**`; root `*.md`; `docs/**` of donor; files failing `git diff --check` in REF (`git diff --check 2b71d22d6a0 0bacb363cf5 -- <f>`) |
-| F2-OVERLAY | `flashinfer-overlays/**` |
-| F2-KERNELS | `python/sglang/kernels/**`, `sgl-kernel/**`, `python/sglang/jit*/**`, `**/csrc/**` |
-| F2-MOE | `python/sglang/srt/layers/moe/**` |
-| F2-SPEC | `python/sglang/srt/speculative/**` |
-| F1-ATTN-KV | `python/sglang/srt/layers/attention/**`, `python/sglang/srt/mem_cache/**` |
-| F1-LOADER | `python/sglang/srt/model_loader/**`, `python/sglang/srt/layers/quantization/**` |
-| F1-MODEL | `python/sglang/srt/models/**`, `python/sglang/srt/configs/**`, other `python/sglang/srt/layers/**` |
-| F1-RUNTIME | `python/sglang/srt/managers/**`, `model_executor/**`, `arg_groups/**`, `environ.py`, `server_args*.py`, `entrypoints/**`, `disaggregation/**`, `multimodal/**`, `utils/**`, other `python/sglang/srt/*` |
-| LAUNCHER | `serve-fast.sh`, `docker/**`, `scripts/**` |
-| TEST-<family> | `test/**`: assign to the family whose source it imports (grep the import); if unclear `TEST-UNSURE` |
-| UNSURE | anything else |
-- Output: `docs/u2/families-u2.tsv` in the **notes repo** working tree (columns: `status<TAB>path<TAB>family<TAB>feature<TAB>reason`; `feature` = short slug of the U1 feature the file belongs to, suggested from `git log --format=%s 2b71d22d6a0..0bacb363cf5 -- <path> | grep -v '^Merge' | head -3` (QFN/T0xx tags, subject keywords). A file touched by several features goes to the feature of its **largest** change; note the others in `reason`) + report with counts per family and the full UNSURE list.
-- Done: every delta path appears exactly once (`wc -l` equals delta line count).
+### U2-A13 Family register + engine hook for u2 (mai-code-2)
+- Needs: A02. Notes repo changes go to the report as a patch; orchestrator lands them.
+- Do: add `QFN-U2-<FAMILY>` rows to `patches/families.yaml` (state `HOLD-REWORK` until measured, hypothesis + next_proof filled); extend `scripts/engine-pre-push` to cover `refs/heads/u2/next` (accept commits with a known `Family: QFN-U2-*` trailer, reject diagnostic commits and `diff --check` errors); install it into `/srv/community-repos/speedy-sglang/.git/hooks/pre-push`. Tests in `tests/test_family_gate.py`: unknown family, diagnostic commit, non-fast-forward are rejected.
+- Note: `u2/wip` is a backup ref and is **not** gated; `u2/next` is.
 
-### U2-A02 Architect review of the map (parent)
-- Parent resolves UNSURE/TEST-UNSURE, moves shared cross-cutting files, sets ACCEPT in `status.md`.
-
-### U2-A03..A09 Apply families via Method R (executor, one card per family)
-| Card | Family | Commit subject |
-|---|---|---|
-| A03 | F1-LOADER + its tests | `U2-A03: FP4-Local/ModelOpt mixed loader, CSF, PLE (from U1 REF)` |
-| A04 | F1-ATTN-KV + tests | `U2-A04: QSA NVFP4 KV, Cake decode, FP8 scratch (from U1 REF)` |
-| A05 | F1-MODEL + tests | `U2-A05: Qwen4Exp model paths, HC/GDN/PLE layers (from U1 REF)` |
-| A06 | F1-RUNTIME + tests | `U2-A06: scheduler/runner/args/env (from U1 REF)` |
-| A07 | F2-MOE + F2-KERNELS + tests | `U2-A07: SM120 NVFP4 MoE + kernels (from U1 REF)` |
-| A08 | F2-OVERLAY | `U2-A08: FlashInfer overlays vt/vtoea (from U1 REF)` |
-| A09 | F2-SPEC + LAUNCHER + tests | `U2-A09: adaptive MTP/spec + serve-fast (from U1 REF)` |
-- For each family: **one commit per `feature`** of that family (Method R on that feature's paths only; subject `U2-A0x: <feature>`), compileall, push after each commit; CPU tests of the family at the end.
-- Intermediate cards may not import cleanly (cross-family deps) — that is expected; record import errors, do not fix by editing code. After A09 the whole tree must import.
-- Done (after A09): `git diff --stat 0bacb363cf5 u2/next -- python test sgl-kernel flashinfer-overlays` lists only EXCLUDE paths. CPU test suite `test/registered/unit/models/test_qwen4_exp*.py test/registered/unit/layers test/registered/unit/spec test/registered/unit/mem_cache` result recorded.
-
-### U2-A12 Re-apply protected U2 fixes (executor: mai-code-2; Opus if hunks don't fit)
-- Needs: A09
-- Do: `git -C /srv/community-repos/speedy-sglang diff 0bacb363cf5 09ce273be2d -- python/sglang/srt/arg_groups/kv_cache_hook.py python/sglang/srt/model_executor/pool_configurator.py` → read it; port **only** the QSA-NVFP4 exemption and the QSA-specific pool sizing into the current files (now equal to REF, with more U1 code). Do not revert other REF content. Two commits (one per fix). Add/keep unit tests: arg parsing with QSA config + `--kv-cache-dtype nvfp4` does not raise; QSA NVFP4 pool sizing uses the QSA method.
-- Done: CPU tests pass; report shows final hunks.
-
-### U2-A10 Exact defaults + single mem-fraction (executor)
-- Needs: A09
-- Do in `serve-fast.sh` (path from A09): defaults `SGLANG_MOE_PRUNE_SINGLETON_TAU=${PRUNE_TAU:-0}`, `SGLANG_GDN_QKVZ_NVFP4=${GDN_QKVZ_NVFP4:-0}`, `SGLANG_HC_MIX2_FP8=${HC_MIX2_FP8:-0}`, `SGLANG_MOE_PRUNE_IN_PROLOGUE=${PRUNE_IN_PROLOGUE:-0}`. Mem fraction: one variable `WA_MEM_FRACTION`, default `0.85` (reduced test value until U2-4), no other `--mem-fraction-static` anywhere (grep and list). Print effective values at startup (`echo` of each to stderr).
-- Reference for the lossy switch names: donor `37afa37` / `6398fe0` serve-fast `normal` edition (`git show 6398fe0a08c:<path to serve-fast.sh>`).
-- Done: `grep -n 'PRUNE_SINGLETON_TAU\|GDN_QKVZ_NVFP4\|HC_MIX2_FP8\|mem-fraction' serve-fast.sh` shows only the new defaults; `bash -n serve-fast.sh` passes.
-
-### U2-A11 Boot-phase timing + server log (executor)
-- Needs: A10
-- Do: ensure startup logs carry timestamps for: process start, target weights loaded, draft loaded, KV alloc, graph capture end, ready. Reuse donor `SGLANG_FRONT_TIMING` (`b3048f4361e`) if present in REF; else add `logger.info("U2-BOOT <phase> t=%.1f", time.monotonic()-T0)` at those points (one line each, no other change). In the notes repo `tools/bench-run.sh`: copy the server log into the run dir (`server.log`) and extract `U2-BOOT` lines into `boot.tsv`.
-- Done: unit/grep proof of 6 marks; bench-run dry-run (`bash -n`).
-
-### U2-B01..B06 Missing exact ports (executor; small, cherry-pick first)
-For each: `git cherry-pick -x <sha>`; on conflict: resolve **only** by keeping both sides' intent, run tests; if conflict touches more than 30 lines → `git cherry-pick --abort`, report "needs architect".
-| Card | Commit(s) | What |
-|---|---|---|
-| B01 | `356404c066b`, `3a07b99ff3b`, `2e7434e33d9`, `8230dfbfb6f` (in this order) | Penny 3.2 QSA syncs, graph page table, grouped MQA (flag), NEXTN min_p |
-| B02 | `23274b37674` | #55385 NVFP4 KV no pool dequant |
-| B03 | `d63dd6dd154` | FlashInfer #10149 scale stride (overlay) |
-| B04 | `237ed6bc109`, `d1fb9784809` | adaptive MTP 3..15 fixes |
-| B05 | `16d021db95d`..`0f562b16668` (4 commits, `git log --reverse --format=%H 16d021db95d^..0f562b16668`) | MTP embed table mapping fixes |
-| B06 | `0248b5a15ec` | donor mixed draft-head LRU |
-
-### U2-C01..C06 Startup (executor; exact, S)
-| Card | Source | What | Note |
+### U2-A03..A09 Vertical units (mai-code-2, one card each, strictly sequential)
+Each unit applies its rows from `families-u2.tsv` (COPY/PORT), one commit per feature, must import and pass its tests at the end of the card.
+| Card | Unit | Must include | Key tests |
 |---|---|---|---|
-| C01 | launcher only | persistent cache mounts: `SGLANG_JIT_CACHE_DIR`, FlashInfer, Triton, `CUTE_DSL_CACHE_DIR`, inductor → `/srv/llm-cache/speedy/u2/` ; `--cuda-graph-bs` = 1..8 | in notes repo `container/run-u2.sh` (copy of `run-fast.sh`, engine `speedy-wt/U2`, container name `speedy-u2`, **port 30001**, never 30000) |
-| C02 | Penny `47377f1` | MTP draft header-based shard filter | if A-cards already have `SGLANG_STARTUP_WEIGHT_SHARD_FILTER`, keep one implementation: Penny's, behind the same env name; report |
-| C03 | `6c0ed8d1bdc` | GDN WY CuTe AOT cache | cherry-pick |
-| C04 | `643e21d998f` | MoE shared-input clone gate | cherry-pick (runtime, exact) |
-| C05 | HB `b3048f4361e` GC parts only | `SGLANG_LOAD_GC_FREEZE`, `SGLANG_IMPORT_GC_OFF`, `SGLANG_GRAPH_GC_COLLECT=once` | copy only GC hunks; list them |
-| C06 | check presence | `SGLANG_STARTUP_CSF_FAST_DECODE`, `SGLANG_STARTUP_MTP_EMBED_TABLE_CACHE`, `SGLANG_STARTUP_AUTOTUNE_REPLAY` enabled in serve-fast | grep only; enable defaults =1 |
+| A03 | LOADER | CSF/mixed loader + config/env declarations + packing; reconcile with U2 `3f3def8be31` | `test/registered/unit/layers/quantization/test_modelopt_nvfp4_csf.py`, `unit/model_loader/*` |
+| A04 | QSA-KV | QSA recipe, budget/sidecars, eager + captured metadata, Cake route, **B02 (#55385)**; reconcile with `be9012ade57`, `7f16c2d2cdb` | `unit/layers/attention/test_qsa_nvfp4_kv.py`, `test_qsa_cake_nvfp4_decode.py`, new `unit/mem_cache/test_kv_pool_v_head_dim.py` (fails on any packed-pool value read) |
+| A05 | MODEL | PLE model + `python/sglang/kernels/ops/qwen4_ple.py` + masked wide gather; HC and GDN as separate flag-gated commits; reconcile with `09ce273be2d` | `unit/models/test_qwen4_exp*.py`, PLE gather test |
+| A06 | RUNTIME | remaining runtime/args hunks; target `model_context()` vs `draft_model_scope()` at MTP prefetch, adaptive-state activation, GDN graph capture (see `reviews-2026-12-05/u2-merge.md`) | scope unit tests |
+| A07 | MOE | SM120 MoE dispatch + kernel + eligibility/fallback tests; route **disabled by default** until its own numeric proof (D card) | `unit/layers/moe/*` |
+| A08 | FI-OVERLAY | see card below | |
+| A09 | SPEC | adaptive NEXTN + scheduler/graph deps | `unit/spec/test_adaptive_{runtime_state,spec_params}.py`, `unit/speculative/*` |
 
-### U2-D cards (after first live bulk passes; parent writes them then)
-Penny 3.2 rest (#189/#190/#197 loader, mamba guards, EOS guard flag), Lesilva 0005/0006 exact parts, HotRS, dynamic draft vocab, wide-verify, small-M MXFP8, low-M MoE from squash, qfuse, Penny SM12x runner, FI 0.7.5 bump, then lossy editions, then HiCache. Each new kernel gets its own microbench+exactness card.
+### U2-A08 FlashInfer nightly contract (Opus designs, mai-code-2 executes)
+- Fact: image has FlashInfer **0.7.5.post1**; REF `tools/assemble_flashinfer.py` + `flashinfer-overlays/MANIFEST.json` require **0.6.17** (wheel RECORD hashes). U1 ran on this image — first find out how (assembler skipped? stock used?) and record it.
+- Do: per overlay file (vt, vtoea) decide: stock 0.7.5 already equivalent / port delta against 0.7.5 / required. Generate a new manifest for 0.7.5.post1; do not loosen version checks; do not borrow ignored trees from other worktrees. Prepare artifacts (`container/prebuild.sh "$ENGINE" 13a05020f335`) keyed by image ID + overlay hash + SM.
+- Done: CPU container imports both variants (paths + digests in report); list of GPU-pending binding checks for G1.
 
-## 4. Parent-only GPU cards
-Executed by the parent, one GPU window each; prod is stopped only for the window and restored to T1/A05 afterwards (`/health` 200 check).
+### U2-A12 Protected fixes check (mai-code-2)
+- Needs: A04, A06. Verify both protected fixes are present after the A cards (`git diff 09ce273be2d -- <file>` shows only intended REF hunks added). Tests: QSA config + `--kv-cache-dtype nvfp4` parses; QSA NVFP4 pool sizing uses the QSA method.
+
+### U2-A10 Exact profile + single fraction (mai-code-2)
+- Needs: A09, LAUNCHER unit applied.
+- Exact profile = canonical env, set explicitly: `SGLANG_MOE_PRUNE_SINGLETON_TAU=0 SGLANG_MOE_PRUNE_IN_PROLOGUE=0 SGLANG_GDN_QKVZ_NVFP4=0 SGLANG_HC_MIX2_FP8=0 FLASH_NEXT_EDITION=normal OEA=0`; no FR-Spec, no target-head requant. Audit and list `SGLANG_MTP_LMHEAD_NVFP4`, draft shortlist/token maps (draft-side approximations are allowed only if target verification stays exact — state the proof).
+- Fraction: one source. `serve-local.sh` emits `--mem-fraction-static` from `MEM_FRACTION`; display reserve (`DISPLAY_RESERVE_GB` 4.2 / 95.6 GB) is subtracted **once**. Test value: resolved effective fraction ≈ 0.80. Refuse extra CLI overrides in WA.
+- Done: `TARGET_MODEL=/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local CONC=8 bash serve-fast.sh wa --print` JSON (in CPU container) shows exactly one fraction flag, exact env values, graph sizes, KV/draft dtypes; test asserts it.
+
+### U2-A11 Boot logging (mai-code-2)
+- Needs: A10
+- Do: `container/run-u2.sh` (notes repo, see C01) creates the run dir **before** launch and keeps stdout/stderr, `podman inspect` exit/OOM state even if `/health` never answers. Phase marks: use REF `_front_timing.py` (`[sglang-front] pid=… seconds=… phase=…`); normalize to one wall-clock origin (launch time) in `boot.tsv`: launch, target-load, draft-load, KV alloc, graph capture, HTTP ready, **first successful inference**.
+- Done: extractor tested on a success log and a pre-ready failure log (fixtures).
+
+### U2-B cards (mai-code-2) — verify first, then port
+For each source: `git show --stat <sha>`, `git diff <sha>^ <sha> -- <path>`; check whether U2 already has the postcondition. Report one of: `present + test`, `missing + scoped port`, `conflict + semantic decision (Opus)`. No empty cherry-picks, no whole-file conflict resolution.
+| Card | Source | Acceptance |
+|---|---|---|
+| B01 | `356404c066b`, `3a07b99ff3b`, `2e7434e33d9`, `8230dfbfb6f` | keep order/intents; no second #53163; test captured scratch lifetime, grouped scorer flag off/on with adaptive widths, NEXTN `min_p` (`test_spec_verify_min_p.py`) |
+| B02 | (merged into A04) | — |
+| B03 | `d63dd6dd154` (FI #10149) | resolve on the **0.7.5** source; if stock has it: no patch. Test unaligned linear-scale stride, finite vs oracle |
+| B04 | `237ed6bc109`, `d1fb9784809` | keep upstream scopes + ring stride; tests: 3↔15 activation success/failure, rollback, partial rejection, slot reuse |
+| B05 | `16d021db95d 3238f400399 4067427eec8 0f562b16668` | REF already builds the table; port only missing mapping/delegation + tests in `unit/models/test_qwen4_exp_mtp.py` |
+| B06 | `0248b5a15ec` | expected `present` (REF wires `DonorLRUVocab`); verify call site + tests |
+
+### U2-C cards — startup
+| Card | Model | What | Acceptance |
+|---|---|---|---|
+| C01 | mai-code-2 | `container/run-u2.sh` (notes repo): engine `speedy-wt/U2`, container `speedy-prod`, **port 30000**, image ID `13a05020f335`, cache namespace `/srv/llm-cache/speedy/u2/<sha>` with persistent JIT/FI/Triton/CuTe/inductor dirs, explicit env array (exact profile from A10), **no** `SGLANG_DONOR_SM120_SWIGLU=1`; reuse WA's 1..CONC decode graph list | `--print` diff vs A05 launcher documented |
+| C02 | mai-code-2 | reconcile 3 shard selectors (index filter, `SGLANG_MTP_INDEX_PLAN`, Penny `47377f1` headers) → one; draft only; stale index/unreadable header → full scan or explicit error, never silent omission | `unit/model_loader/test_mtp_shard_selection.py`: misleading index, shared shards, target unchanged, key-set equality |
+| C03 | mai-code-2 | `6c0ed8d1bdc` GDN WY AOT cache adapted to FI 0.7.5 (after A08) | `test/test_gdn_wy_dsl_object_cache.py`, cold miss/warm hit/invalid key |
+| C04 | mai-code-2 | `643e21d998f` clone gate (runtime) | `unit/layers/moe/test_skip_shared_clone_gate.py`; show the model hits the branch |
+| C05 | flash | GC knobs already in REF/serve-fast: presence audit only | report |
+| C06 | mai-code-2 | CSF fast decode, embed-table cache, autotune replay: verify consumers, then enable | bytewise CSF check, cache key/corrupt fallback, replay hit vs miss |
+
+### U2-D cards (Opus writes them after G3)
+Penny rest (#189/#190/#197, mamba guards, EOS flag), Lesilva 0005/0006 exact parts, HotRS, dynamic draft vocab, wide-verify, small-M MXFP8, low-M MoE from squash, SM120 SwiGLU route qualification, qfuse, Penny SM12x runner, `QFN-R01-MEMACCT` capacity, lossy editions, HiCache.
+
+## 4. GPU cards (orchestrator)
+Lab: one engine at a time, always **port 30000**, container `speedy-prod`. Procedure and restore trap: `runbook-orchestrator.md` §5.
+DAG: A01→A02→A13→A03…A09 (+A08)→A12→A10→A11→C01 → **G1** → **G2** (same U2 head) → B/C cards → **G3** → G4.
 | Card | Needs | What | Gate |
 |---|---|---|---|
-| G1 | A11, A12, C01 | Boot `u2/next` via `run-u2.sh` (port 30001, prod stopped), FP4-Local, NVFP4 KV, MTP, graphs, `WA_MEM_FRACTION=0.85`. On failure: fix root cause from `server.log` (new executor card) and retry | `/health` 200, 20-request smoke, boot.tsv |
-| G2 | G1 | Same boot: exact T1 ref ×3 (T1 with PRUNE_TAU=0, GDN_QKVZ_NVFP4=0, HC_MIX2_FP8=0, mem 0.85) and U2 ×3, ABBA order, C1–C8, accuracy (GSM8K subset), exactness diff | U2 ≥ T1 −1 %, no output diff beyond E1, CV recorded |
-| G3 | B-cards, C-cards | one bulk live test of all B+C cards; bisect via flags on regression | no regression, boot time ↓ |
-| G4 | G3 + owner OK | switch prod to U2 LKG tag `lkg/u2-<date>` | owner |
+| G1 | A11, A12, A08, C01 | boot U2 head via `run-u2.sh`; on failure keep logs, restore known-good, dispatch fix card | `/health` 200, 20-request smoke incl. long prefill, verify, slot reuse; `boot.tsv` |
+| G2 | G1 | whole-stack non-inferiority U2 vs A05 (both exact profile, same fraction; A05 image differs → label as product comparison). Order **A B B A A B B A** (each letter = one boot), C1,2,4,6,8, 48/48 each; accuracy 250 GSM8K + 250 MMLU, U2 ≤4 fewer correct per suite; greedy fixed prompts for token equality | per-level median U2/A05 ≥ 0.99 with lower CI bound ≥ 0.99; crossing = inconclusive → repeat |
+| G3 | B, C cards | one bulk boot of new U2 head vs G2 U2 numbers; restart-bisect only if regression | no regression; boot time recorded |
+| G4 | G3 + owner | tag `lkg/u2-<date>`; becomes idle default on :30000 | owner OK, C8 long-prefill soak |
 
 ## 5. Report template
 ```markdown
 # U2-<card> report
 - Executor/model:
-- Start/end SHA on u2/next:
-- Commits: <sha> <subject> (source sha)
-- Paths changed (count + list or tsv ref):
-- Gates: diff --check / compileall / ruff / pytest (cmd + result)
-- GPU-pending tests:
+- u2/wip start → end SHA (pushed: `git ls-remote origin u2/wip`):
+- Commits: <sha> <subject> | Source: <sha> | Family:
+- Paths (count; rows of families-u2.tsv applied):
+- Gates: diff --check / compileall / ruff / pytest --collect-only count / pytest result (exact commands)
+- GPU-pending node IDs:
 - Memory hotspots:
 - Open questions (did not guess):
 ```
