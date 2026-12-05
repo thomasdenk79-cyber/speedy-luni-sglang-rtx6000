@@ -159,14 +159,22 @@ REF hunk source per row: `git diff 2b71d22d6a0 0bacb363cf5 -- <path>`; REF conte
 ## 6. CPU tests (executor, pinned image, no GPU)
 
 Known blocker (A03/A05 precedent): **pytest is not importable in the image venv** (verified:
-`No module named pytest`); use the A05-proven pattern instead of tasks.md rule 7 verbatim:
+`No module named pytest`); use the A05-proven `python -m unittest` pattern instead of tasks.md
+rule 7 verbatim. **Verified this session** on the current head (variant with the full
+PYTHONPATH): 394/394 OK, 626 s, `test_server_args`:
 
 ```bash
 podman run --rm --network none -v /srv/community-repos/speedy-wt/U2:/opt/sglang:ro \
-  -w /opt/sglang -e PYTHONPATH=/work/python 13a05020f335 \
-  bash -c 'python -c "import sglang; assert sglang.__file__.startswith(\"/opt/sglang/python\")" && \
-           python -m unittest -v test.registered.unit.<path>.<module>'
+  -w /opt/sglang 13a05020f335 \
+  bash -c 'PYTHONPATH=/opt/sglang/python:/work/python:/opt/sglang python -c \
+           "import sglang; assert sglang.__file__.startswith(\"/opt/sglang/python\")" && \
+           PYTHONPATH=/opt/sglang/python:/work/python:/opt/sglang python -m unittest -v \
+           test.registered.unit.<path>.<module>'
 ```
+
+(`PYTHONPATH=/work/python` alone fails to import the test package; the three-entry path above
+is the working recipe. Budget ~10 min for `test_server_args`; run the per-commit gate set as
+one container invocation.)
 
 Per-commit CPU gate set: static gates (§1) + the per-R node listed above; regression set that
 must stay green across A06: A05 C1/C2 suites (`test_qwen4_exp_ple_table` 34/3skipped,
