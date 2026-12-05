@@ -74,59 +74,82 @@ families:
   judge: claude-opus-5.5 2026-12-04
   evidence: docs/reviews-2026-12-04/dropped-ideas.md#D4
   note: Hot-path conversion; superseded by QFN-P0-2C-NATIVE-PREFILL.
-- id: QFN-V3-BASE
-  title: Freeze HyperBurst v3 base, 32 T1/A05 picks, build identity and exact normal launcher
-  status: WIP
-  refs: [speedy/v3]
-  commits: [a75b64d10029]
-  hypothesis: The donor 6398fe0a08c lineage plus the 32 retained picks is the stable exact production base.
-  next_proof: Prove clean/pushed SHA, assembled FlashInfer, rust extension, MAX_JOBS=2, cold boot and 20/20 smoke.
-- id: QFN-V3-FP4LOCAL
-  title: FP4-Local QAD loader, modelopt_mixed scales, packed PLE and host table
-  status: WIP
-  refs: [speedy/v3]
-  hypothesis: The T1/A05 loader family preserves exact FP4-Local behavior without duplicate steady-state weights.
-  next_proof: Loader rollback/TP tests, packed-shape and route counters, 20/20 smoke, paired quality and ABBA.
-- id: QFN-V3-NVFP4KV
-  title: NVFP4 KV metadata, QSA graph/page-table lifetime and byte ledger
-  status: WIP
-  refs: [speedy/v3]
-  hypothesis: v3 lacks metadata, graph-lifetime and page-capacity fixes but its packed QSA NVFP4 route remains usable.
-  next_proof: No full-pool read, D=16 eager/captured/state parity, 1.2M KV and no OOM at the original effective profile.
-- id: QFN-V3-HICACHE-NVFP4-NIXL
-  title: QSA NVFP4 host/file HiCache with scale sidecars and NIXL durable completion
-  status: WIP
-  refs: [speedy/v3]
-  hypothesis: A versioned atomic record for packed K/V, scales, QSA index, Mamba/PLE and spec state can unlock 10 GiB host plus 200 GiB file tiers.
-  next_proof: Corrupt/truncated fault tests, 3 eviction boundaries, durable restart equivalence, quota and latency counters.
-- id: QFN-V3-UPSTREAM-FIXES
-  title: Ranked donor-v3 upstream/FI/Pennyroyal correctness and exact-speed gap stack
-  status: WIP
-  refs: [speedy/v3]
-  hypothesis: The ranked P1/P2 ports close known correctness and startup/QSA/GDN gaps without changing normal outputs.
-  next_proof: Source-pinned per-fix tests, route counters, paired quality and integrated C1-C12 ABBA.
-- id: QFN-V3-OWN-KERNELS
-  title: Own kernels versus v3 equivalents, including skipped SM120 low-M MoE family
+- id: QFN-U2-F1
+  title: U2 base family stack from A00
   status: HOLD-REWORK
-  refs: [speedy/v3]
-  commits: [995d232be87, 4a01a0e930e, d08961465fc, 4780ef89c26]
-  hypothesis: The skipped four-commit SwiGLU MoE concept may still beat or complement v3 SGLANG_SM120_LOWM_MOE after workspace/route and shape gaps are repaired.
-  next_proof: Rebuild on accepted v3; numeric/lifetime tests; M=1/8/16/32/512/513/8192 route counters; actual-SHA ABBA vs v3 equivalent.
-- id: QFN-V3-H4-MTP
-  title: MTP shard-only load and separately qualified optional H4 draft head
-  status: WIP
-  refs: [speedy/v3]
-  hypothesis: Header-selected shard loading reduces startup/RAM while preserving the shipped FP4-Local draft route; H4 remains experimental.
-  next_proof: Missing/extra shard tests, per-key state coverage, normal acceptance parity and separate H4 quality/ABBA.
-- id: QFN-V3-EDITIONS
-  title: Exact normal edition and isolated output-changing v3 editions
-  status: WIP
-  refs: [speedy/v3]
-  hypothesis: A hard normal allowlist prevents PRUNE_TAU, H22, ThinkingCap, MXFP4 and expert-tiering experiments from leaking into production evidence.
-  next_proof: Manifest unit tests reject forbidden flags and give every edition distinct cache and evidence identity.
-- id: QFN-V3-QUALITY
-  title: Fixed prompts, CJK/tool JSON, paired accuracy, 48/48 completion and review gate
-  status: WIP
-  refs: [speedy/v3]
-  hypothesis: A fixed fail-closed quality fixture can prevent partial or output-changing runs from becoming ACCEPT evidence.
-  next_proof: Self-tests reject CJK leak, malformed JSON, 47/48, dirty/wrong SHA and missing identity; positive live fixture passes.
+  refs: [u2/wip]
+  hypothesis: The four A00 commits form the clean U2 base stack but were not yet measured together at a current U2 head.
+  next_proof: Preserve the four-commit ancestry on u2/wip, run the mapped CPU checks, and qualify the assembled stack with G1/G2 actual-SHA evidence before moving it to u2/next.
+  evidence_plan: Capture exact constituent SHAs, CPU test results, startup/smoke identity, and G1/G2 benchmark-identity evidence for the measured u2/next head.
+- id: QFN-U2-LOADER
+  title: U2 FP4-Local, ModelOpt mixed and PLE loader
+  status: HOLD-REWORK
+  refs: [u2/next]
+  hypothesis: The mapped loader, quantization, packing and shard-selection changes preserve FP4-Local behavior while avoiding duplicate steady-state weights; the assembled U2 path is not yet measured.
+  next_proof: Port A03 CPU rollback/TP/shape tests, then boot and verify route counters plus packed-model smoke and paired quality.
+- id: QFN-U2-QSA-KV
+  title: U2 NVFP4 QSA/Cake KV, metadata and memory budget
+  status: HOLD-REWORK
+  refs: [u2/next]
+  hypothesis: The A04 mapped QSA NVFP4-Cake recipe closes packed-KV metadata and #55385 gaps, but lifetime, capacity and graph replay interactions remain unqualified.
+  next_proof: Pass eager/captured/D16 metadata, packed-pool read and state-sharing unit tests; then prove no OOM and required KV capacity at the fixed U2 profile.
+- id: QFN-U2-MODEL
+  title: U2 Qwen4 experimental PLE, hyper-connection and GDN model paths
+  status: HOLD-REWORK
+  refs: [u2/next]
+  hypothesis: The A05 model paths can be composed on upstream Qwen4 code with stock fallbacks and separate flags, but cross-path numerics and model-scope compatibility are unmeasured.
+  next_proof: Pass qwen4_exp, PLE gather and HC/GDN route tests; verify exact outputs per fallback mode before live qualification.
+- id: QFN-U2-RUNTIME
+  title: U2 runtime arguments, environments, scopes, runners and scheduler hooks
+  status: HOLD-REWORK
+  refs: [u2/next]
+  hypothesis: Assigning each shared runtime hunk to its first consumer avoids orphan flags, but adaptive, graph-capture and MTP scope interactions are still unproven on U2.
+  next_proof: Pass A06 scope/import/config tests and the protected-fix check; verify CUDA-graph, MTP and adaptive-state routes during G1/G2.
+- id: QFN-U2-MOE
+  title: U2 SM120 MoE dispatch and kernels, disabled by default
+  status: HOLD-REWORK
+  refs: [u2/next]
+  hypothesis: The SM120 MoE route can coexist with stock fallback if eligibility and shape routing are strict; prior OOM and numeric behavior require repair and proof.
+  next_proof: Pass route/fallback and numeric oracles at M=1/16/512/513/8192, then qualify the enabled route with bounded workspace and actual-SHA ABBA.
+- id: QFN-U2-FI-OVERLAY
+  title: U2 FlashInfer 0.7.5 overlay and nightly ABI contract
+  status: HOLD-REWORK
+  refs: [u2/next]
+  hypothesis: A reconciled overlay/assembler can preserve the pinned FlashInfer nightly contract, but source and ABI equivalence to stock FlashInfer 0.7.5.post1 is not established.
+  next_proof: Complete A08 source reconciliation, assembler/import tests and stock-vs-overlay ABI comparison before enabling the affected kernels.
+- id: QFN-U2-SPEC
+  title: U2 adaptive NEXTN and speculative runtime
+  status: HOLD-REWORK
+  refs: [u2/next]
+  hypothesis: Adaptive speculative state and draft configuration can be ported without changing default behavior, but graph state sizing and runtime transitions remain unqualified.
+  next_proof: Pass A09 adaptive-state, spec-parameter and graph-runner tests; then verify fixed-profile acceptance parity and state switches live.
+- id: QFN-U2-STARTUP
+  title: U2 startup cache, bulk load and front timing
+  status: HOLD-REWORK
+  refs: [u2/next]
+  hypothesis: Startup caching and bulk-load timing can reduce cold start without altering inference output, but cache identity and fallback behavior are not measured on U2.
+  next_proof: Pass C-card startup/import behavior tests, validate cold/warm cache ownership, and measure identical-model boot and smoke results.
+- id: QFN-U2-LAUNCHER
+  title: U2 launcher chain and exact-profile selection
+  status: HOLD-REWORK
+  refs: [u2/next]
+  hypothesis: The mapped launcher chain preserves exact defaults and secrets while selecting the intended U2 runtime, but its end-to-end argument and dependency contract is unqualified.
+  next_proof: Pass A10 launcher dry-run, argv-redaction and dependency tests; boot the exact profile and verify recorded flags, model and cache identity.
+- id: QFN-U2-MEMACCT
+  title: U2 KV, workspace, draft, Mamba and graph memory accounting
+  status: HOLD-REWORK
+  refs: [u2/next]
+  hypothesis: Generic versus QSA pool recipes and missing transient reserves can explain U1 OOMs; the complete U2 byte ledger is not yet proven.
+  next_proof: Record bytes after load, pools, capture, autotune and 8K/C12 prefill; verify no OOM and the required KV floor without launch-flag tuning.
+- id: QFN-U2-LOSSY
+  title: U2 output-changing opt-ins
+  status: HOLD-REWORK
+  refs: [u2/next]
+  hypothesis: Lossy OEA and related output-changing paths can remain isolated behind explicit opt-ins, but exact-default exclusion and quality impact are not yet proven.
+  next_proof: Add opt-in manifest/default tests and run separately labelled exactness, accuracy and ABBA evidence before any ACCEPT.
+- id: QFN-U2-HICACHE
+  title: U2 HiCache and NIXL durable offload
+  status: HOLD-REWORK
+  refs: [u2/next]
+  hypothesis: Versioned packed-state HiCache/NIXL transfers can extend QSA capacity, but mixed-state encoding, ordering, corruption and durable completion remain unqualified.
+  next_proof: Pass fault-injection and eviction-boundary tests after the late port; verify durable restart equivalence, quota and transfer latency.

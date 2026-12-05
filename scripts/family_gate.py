@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gate for patches/families.yaml and for commits landing on speedy/next|main.
+"""Gate for patches/families.yaml and for commits landing on speedy/next|main|u2/next.
 
   family_gate.py check                       validate the register
   family_gate.py land --engine REPO OLD NEW  every commit in OLD..NEW must carry a
@@ -65,8 +65,8 @@ def land(families, repo, old, new):
     new_commit = git(repo, "rev-parse", "--verify", f"{new}^{{commit}}")
     if new_commit.returncode != 0:
         return [f"new revision {new!r} does not exist: {new_commit.stderr.strip() or 'git rev-parse failed'}"]
-
     new_rev = new_commit.stdout.strip()
+
     if set(old) == {"0"}:
         rng = new_rev
     else:
@@ -74,6 +74,8 @@ def land(families, repo, old, new):
         if old_commit.returncode != 0:
             return [f"old revision {old!r} does not exist: {old_commit.stderr.strip() or 'git rev-parse failed'}"]
         old_rev = old_commit.stdout.strip()
+        if git(repo, "merge-base", "--is-ancestor", old_rev, new_rev).returncode != 0:
+            return [f"non-fast-forward: {old_rev[:12]} is not an ancestor of {new_rev[:12]}"]
         rng = f"{old_rev}..{new_rev}"
 
     upstream_ref = git(repo, "rev-parse", "-q", "--verify", "refs/remotes/upstream/main")
