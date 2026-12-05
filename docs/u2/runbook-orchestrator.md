@@ -113,7 +113,7 @@ Labels must **not** contain a date (bench-run adds it). G2: order **A B B A A B 
 Leave the newest working U2 candidate running on :30000 (or nothing, if it does not boot yet), `flock -u 9`. The A05 arm of G2 is a measurement control, not a fallback.
 
 ### 5.5 Engine is up → use it
-After every successful boot (and between benches) the running candidate is the cheapest worker: dispatch the next CPU cards and helper/review tasks on `local/qwen3.8`. Stop local agent traffic before any measurement starts and record that the engine was idle.
+After every successful boot, **finish every planned measurement first** (smoke, C1–C8 bench, exactness, accuracy, profile). Only when the measurement phase is fully committed do local agents use the running candidate; concurrent agent traffic during a benchmark is forbidden. Between commits, the running candidate is the cheapest worker: dispatch the next CPU cards and helper/review tasks on `local/qwen3.8`. Stop local agent traffic before any measurement starts and record that the engine was idle.
 
 ## 6. Hard stops
 - Never edit `luni-base`, `workstation-setup`, frozen tags, branches other than `u2/next` and notes `main`.
