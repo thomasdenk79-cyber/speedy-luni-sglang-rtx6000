@@ -154,14 +154,14 @@ For each source: `git show --stat <sha>`, `git diff <sha>^ <sha> -- <path>`; che
 Penny rest (#189/#190/#197, mamba guards, EOS flag), Lesilva 0005/0006 exact parts, HotRS, dynamic draft vocab, wide-verify, small-M MXFP8, low-M MoE from squash, SM120 SwiGLU route qualification, qfuse, Penny SM12x runner, `QFN-R01-MEMACCT` capacity, lossy editions, HiCache.
 
 ## 4. GPU cards (orchestrator)
-Lab: one engine at a time, always **port 30000**, container `speedy-prod`. Procedure and restore trap: `runbook-orchestrator.md` §5.
+Lab: one engine at a time, always **port 30000**, container `speedy-prod`, always the **newest** candidate; no restore of old engines. Procedure: `runbook-orchestrator.md` §5.
 DAG: A01→A02→A13→A03…A09 (+A08)→A12→A10→A11→C01 → **G1** → **G2** (same U2 head) → B/C cards → **G3** → G4.
 | Card | Needs | What | Gate |
 |---|---|---|---|
-| G1 | A11, A12, A08, C01 | boot U2 head via `run-u2.sh`; on failure keep logs, restore known-good, dispatch fix card | `/health` 200, 20-request smoke incl. long prefill, verify, slot reuse; `boot.tsv` |
+| G1 | A11, A12, A08, C01 | boot U2 head via `run-u2.sh`; on failure keep logs, dispatch fix card, boot again (no fallback engine) | `/health` 200, 20-request smoke incl. long prefill, verify, slot reuse; `boot.tsv` |
 | G2 | G1 | whole-stack non-inferiority U2 vs A05 (both exact profile, same fraction; A05 image differs → label as product comparison). Order **A B B A A B B A** (each letter = one boot), C1,2,4,6,8, 48/48 each; accuracy 250 GSM8K + 250 MMLU, U2 ≤4 fewer correct per suite; greedy fixed prompts for token equality | per-level median U2/A05 ≥ 0.99 with lower CI bound ≥ 0.99; crossing = inconclusive → repeat |
 | G3 | B, C cards | one bulk boot of new U2 head vs G2 U2 numbers; restart-bisect only if regression | no regression; boot time recorded |
-| G4 | G3 + owner | tag `lkg/u2-<date>`; becomes idle default on :30000 | owner OK, C8 long-prefill soak |
+| G4 | G3 + owner | tag `lkg/u2-<date>` as a reference point | owner OK, C8 long-prefill soak |
 
 ## 5. Report template
 ```markdown

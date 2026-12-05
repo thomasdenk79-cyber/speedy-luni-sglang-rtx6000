@@ -18,10 +18,10 @@ git show origin/main:docs/u2/status.md            # current card states (origin 
 git -C /srv/community-repos/speedy-wt/U2 status -sb  # must be u2/wip, clean unless a card is running
 git ls-remote origin u2/wip u2/next                   # remote truth
 git -C /srv/community-repos/speedy-sglang fetch -q origin && git -C /srv/community-repos/speedy-sglang log --oneline -5 origin/u2/next
-curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:30000/health   # lab engine; 200 expected unless a G card is running
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:30000/health   # newest candidate; may be down
 podman ps --format '{{.Names}} {{.Status}}'
 ```
-If not 200 and no G card is running: start the known-good engine (§5.4), then continue.
+If not 200: that is fine (newest candidate may be down); check the last log under `/srv/llm-cache/speedy/u2-logs/` and the G card state.
 
 ## 2. Card loop
 1. Take the first `todo` card in `status.md` whose "Needs" (tasks.md) are all `ACCEPT`.
@@ -53,21 +53,16 @@ Escalate one step at a time; write the reason into `status.md` Note.
 | mai-code-2-flash fails a card twice | mai-code-2 |
 | mai-code-2 fails twice; a **specific** scope/ABI/numerics question; A02 sign-off; A08 card design | `github-copilot/claude-opus-5.5` (subagent; give it the card + failure reports; ask one concrete question) |
 | G1 boot fails twice after mai-code-2 fix attempts; G2 result inside ±2 % or exactness diff; any OOM root cause | `claude-opus-5.5` |
-| Opus says architecture must change; destructive/irreversible step (branch deletion, changing the known-good default) | stop, ask owner; `gpt-6.2-astra` only if owner agrees |
+| Opus says architecture must change; destructive/irreversible step (branch deletion) | stop, ask owner; `gpt-6.2-astra` only if owner agrees |
 Never escalate "to be safe". Never use Astra/Fable for routine gates.
 
 ## 5. GPU cards
 **Lab, no production.** Every engine runs on **port 30000**, container name `speedy-prod` (historical name), one at a time. Never use another port.
-### 5.1 Lock, record known-good, set restore trap, stop current engine
+### 5.1 Lock, stop whatever runs
+No "known-good restore": we always test the **newest** U2 head. Whatever runs on :30000 is just the last candidate.
 ```bash
 exec 9>/srv/llm-cache/speedy/gpu.lock; flock -n 9 || { echo "GPU busy"; exit 1; }
-podman inspect speedy-prod > /srv/llm-cache/speedy/u2-logs/known-good-$(date +%Y%m%d-%H%M).json 2>/dev/null
-restore() { podman logs speedy-prod > /srv/llm-cache/speedy/u2-logs/last-$(date +%H%M).log 2>&1; podman rm -f speedy-prod
-  (cd /srv/community-repos/speedy-luni-sglang-rtx6000 && container/run-fast.sh)
-  for i in $(seq 1 180); do curl -sf localhost:30000/health >/dev/null && break; sleep 10; done
-  curl -sf localhost:30000/v1/models >/dev/null && echo KNOWN-GOOD-OK || echo "RESTORE FAILED - tell owner"; }
-trap restore EXIT INT TERM
-podman stop -t 60 speedy-prod; podman rm -f speedy-prod; nvidia-smi --query-gpu=memory.used --format=csv
+podman stop -t 60 speedy-prod 2>/dev/null; podman rm -f speedy-prod 2>/dev/null; nvidia-smi --query-gpu=memory.used --format=csv
 ```
 ### 5.2 Start the engine under test (port 30000)
 ```bash
@@ -79,7 +74,7 @@ echo boot_s=$(( $(date +%s)-t0 ))
 podman logs speedy-prod > /srv/llm-cache/speedy/u2-logs/server-$(date +%Y%m%d-%H%M).log 2>&1
 ```
 If image `13a05020f335` is missing: stop, tell the owner (no other image).
-Boot failure: save the log, start the known-good engine (§5.4), then dispatch a fix card (mai-code-2) with the last 200 log lines.
+Boot failure: save the log, dispatch a fix card right away (mai-code-2, last 200 log lines + `podman inspect` state), land the fix on `u2/wip`, boot again. GPU stays idle meanwhile — no fallback engine.
 ### 5.3 Measure (all tests in one boot)
 ```bash
 REV=$(git -C /srv/community-repos/speedy-wt/U2 rev-parse HEAD)
@@ -88,12 +83,12 @@ tools/bench-run.sh --url http://127.0.0.1:30000 --model qwen3.8-flash-next --con
 ```
 Labels must **not** contain a date (bench-run adds it). G2: order **A B B A A B B A**, each letter its own boot (A = A05, B = U2); A arm = `SPEEDY_ENGINE=/srv/community-repos/speedy-wt/A05 container/run-fast.sh` with `SPEEDY_EXTRA_ENV` carrying the canonical exact env above. Exact profile on both arms via canonical env (`SGLANG_MOE_PRUNE_SINGLETON_TAU=0 SGLANG_MOE_PRUNE_IN_PROLOGUE=0 SGLANG_GDN_QKVZ_NVFP4=0 SGLANG_HC_MIX2_FP8=0`), verified in each server log. Accept per tasks.md G2 (ratio ≥ 0.99 with lower CI ≥ 0.99, 48/48 per level, accuracy ≤4 fewer per suite); otherwise inconclusive → repeat, or escalate to Opus. Commit run dirs: `tools/u2-notes-commit.sh "bench(u2): <card>" bench/runs/<dirs>` (check `wrapper.env` has no secrets).
 ### 5.4 End of window
-The `restore` trap starts the known-good engine (A05 until a U2 LKG exists) and checks `/health` and `/v1/models` with a 30-minute limit. Run `restore; trap - EXIT; flock -u 9` explicitly at the end. If it prints RESTORE FAILED: tell the owner immediately.
+Leave the newest working U2 candidate running on :30000 (or nothing, if it does not boot yet), `flock -u 9`. The A05 arm of G2 is a measurement control, not a fallback.
 
 ## 6. Hard stops
 - Never edit `luni-base`, `workstation-setup`, frozen tags, branches other than `u2/next` and notes `main`.
 - Never force-push, rebase, reset --hard, clean, `git add -A` in any shared tree.
-- Always leave a known-good engine on :30000 after a G card; changing the known-good default to U2 needs the owner (G4).
+- No fallback/restore of old engines; boot failures are fixed and retried promptly. G4 (LKG tag) needs the owner.
 - Never delete or disable a family because of OOM/slowness → `HOLD-REWORK` with cause.
 - Plans/reports never in `/tmp`; everything lands via `tools/u2-notes-commit.sh` or `git push origin u2/next`.
 - Unsure about anything destructive → ask the owner.
