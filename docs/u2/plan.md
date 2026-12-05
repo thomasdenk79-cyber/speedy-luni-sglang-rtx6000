@@ -21,6 +21,8 @@ Test depth is a **per-case decision** by risk and novelty, not a fixed per-patch
 | New kernel or new numerics (own SM120/NVFP4/MXFP8 kernel, fusion) | Microbench + exactness test, then its **own** live A/B |
 | Lossy / output-changing | Own labelled A/B + accuracy check |
 | Config/launcher/startup-only | Boot-time + smoke; no full bench unless it touches the hot path |
+- **CPU is plentiful:** run CPU/unit tests freely and in parallel with everything else (agents may run them anytime).
+- **GPU restart is the expensive unit:** per engine boot, run as many tests as possible (smoke, C1–C8 bench, exactness, accuracy, profile, runtime-toggleable flag A/Bs). Prefer runtime toggles over restart-only flags when designing new families.
 - No restart per ported commit. On a bulk regression: bisect via family env flags (no rebuild), not per commit.
 - **Startup first:** port startup optimizations early in F2 (see `reports/u2-startup.md`) so each live cycle is short; record boot time per live test; always keep the server log.
 
