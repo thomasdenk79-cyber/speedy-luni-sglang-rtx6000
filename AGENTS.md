@@ -41,8 +41,9 @@ worktree on ONE branch (`main`). Two consequences are binding for every run.
   no queue/stall, enough host RAM/KV, and the current request remains cache-friendly. Never send 40k+ context merely because
   256k is advertised: the first 42,614-token review stalled for 60 seconds when 0.5 GiB RAM plus 7.3 GiB SSD expert reads
   replaced resident experts under HP memory pressure. During qualification, give HP small/medium immutable test-review
-  prompts, watch `live.queued`, finish/error/disconnect, RAM, D-state disk waits, and restart count. If it stalls, stop HP
-  agent dispatch, let the accepted request drain/reload, harden the launch or reduce prompt scope, and keep A-card progress on
+  prompts. Before every HP dispatch run `tools/hp-basalt-gate.py`; only PASS may start a request. Watch `live.queued`,
+  finish/error/disconnect, RAM, D-state disk waits, and restart count. If it stalls, stop HP agent dispatch, let the
+  accepted request drain/reload, harden the launch or reduce prompt scope, and keep A-card progress on
   `local/qwen3.8`; do not pile retries onto Basalt.
 
   Local Qwen has first execution priority and HP Qwen is the zero-cost tester/reviewer. Do not idle `local/qwen3.8` while a
