@@ -1,0 +1,157 @@
+#!/usr/bin/env bash
+# U2 test-release launcher. One engine, one container, port 30000.
+# Usage: flock -o /srv/llm-cache/speedy/gpu.lock container/run-u2.sh [--print]
+set -euo pipefail
+
+ENGINE=${SPEEDY_ENGINE:-/srv/community-repos/speedy-wt/U2}
+MODEL=${SPEEDY_MODEL:-/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local}
+NAME=${SPEEDY_NAME:-speedy-prod}
+PORT=30000
+IMAGE=13a05020f335
+DEVICE=${SPEEDY_DEVICE:-nvidia.com/gpu=GPU-780d3589-9811-40ec-db66-93a9146697f3}
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+
+[ "${SPEEDY_PORT:-30000}" = "$PORT" ] || {
+  echo "run-u2: port is pinned to 30000" >&2
+  exit 2
+}
+[ "$NAME" = speedy-prod ] || {
+  echo "run-u2: container name is pinned to speedy-prod" >&2
+  exit 2
+}
+IMAGE_ID=$(podman image inspect --format '{{.Id}}' "$IMAGE" 2>/dev/null) || {
+  echo "run-u2: required image $IMAGE is missing; no fallback is allowed" >&2
+  exit 2
+}
+[[ "${IMAGE_ID#sha256:}" == 13a05020f335* ]] || {
+  echo "run-u2: image $IMAGE has unexpected identity $IMAGE_ID" >&2
+  exit 2
+}
+
+SHA=$(git -C "$ENGINE" rev-parse --short=12 HEAD)
+CACHE=/srv/llm-cache/speedy/u2/$SHA
+RUNDIR=/srv/llm-cache/speedy/u2-logs/run-$SHA-$(date -u +%Y%m%dT%H%M%SZ)
+mkdir -p "$RUNDIR" "$CACHE"/{home,tmp,logs,cake,jit,fi,triton,triton-home,inductor,cute-dsl,cuda,extensions,numba,hf,xdg,sglang,nvfp4}
+LAUNCH_TIME=$(date -u +%Y-%m-%dT%H:%M:%S%z)
+printf 'launch_time=%s\nsha=%s\nimage=%s\n' "$LAUNCH_TIME" "$SHA" "$IMAGE" > "$RUNDIR/launch.env"
+
+ENV_ARR=(
+  SPEEDY_SKIP_EXT_CHECK=0
+  HOME="$CACHE/home" TMPDIR="$CACHE/tmp" TMP="$CACHE/tmp" TEMP="$CACHE/tmp"
+  XDG_CACHE_HOME="$CACHE/xdg" HF_HOME="$CACHE/hf" HF_HUB_CACHE="$CACHE/hf/hub"
+  HUGGINGFACE_HUB_CACHE="$CACHE/hf/hub" TRANSFORMERS_CACHE="$CACHE/hf/hub"
+  SGLANG_JIT_CACHE_DIR="$CACHE/jit" FLASHINFER_WORKSPACE_BASE="$CACHE/fi"
+  TRITON_CACHE_DIR="$CACHE/triton" TRITON_HOME="$CACHE/triton-home"
+  TORCHINDUCTOR_CACHE_DIR="$CACHE/inductor" CUDA_CACHE_PATH="$CACHE/cuda"
+  TORCH_EXTENSIONS_DIR="$CACHE/extensions" NUMBA_CACHE_DIR="$CACHE/numba"
+  SGLANG_NVFP4_CACHE_DIR="$CACHE/nvfp4" SGLANG_CACHE_DIR="$CACHE/sglang"
+  CUTE_DSL_CACHE_DIR="$CACHE/cute-dsl"
+  TARGET_MODEL="$MODEL" PORT="$PORT" CONC="${SPEEDY_CONC:-8}" PYTHON=/opt/speedy/venv/bin/python
+  DISPLAY_RESERVE_GB="${SPEEDY_DISPLAY_RESERVE_GB:-4.2}" GPU_MEMORY_GB=95.6
+  WA_MEM_FRACTION="${SPEEDY_WA_MEM_FRACTION:-0.85}" FLASH_NEXT_HICACHE_GB=0
+  FLASH_NEXT_EDITION=normal OEA=0
+  SGLANG_MOE_PRUNE_SINGLETON_TAU=0 SGLANG_MOE_PRUNE_IN_PROLOGUE=0
+  SGLANG_GDN_QKVZ_NVFP4=0 SGLANG_HC_MIX2_FP8=0 SGLANG_HC_MIX2=0
+  SGLANG_LMHEAD_NVFP4=0 SGLANG_FRONT_TIMING=1
+  SGLANG_CUTE_DSL_PERSIST=1 SGLANG_DONOR_SM120_SWIGLU=0
+  SGLANG_BOOT_GC_TRACE="${SPEEDY_BOOT_GC_TRACE:-0}"
+  LAB_KV_DTYPE=nvfp4 LAB_DRAFT_KV_DTYPE=fp8_e4m3
+  SGLANG_QSA_NVFP4_DECODE=cake SGLANG_QSA_NVFP4_SCRATCH=bf16
+  SGLANG_QSA_CAKE_PATH="$CACHE/cake" SGLANG_FLASHINFER_MOE_FUSED_FINALIZE=0
+  SGLANG_RND_PLE_META=1 MAX_JOBS="${SPEEDY_MAX_JOBS:-2}"
+  FLASHINFER_NINJA_JOBS="${SPEEDY_MAX_JOBS:-2}"
+)
+PODMAN_ENV=()
+for item in "${ENV_ARR[@]}"; do PODMAN_ENV+=(-e "$item"); done
+
+if [ "${1:-}" = --print ]; then
+  [ "$#" -eq 1 ] || { echo "run-u2: --print accepts no extra arguments" >&2; exit 2; }
+  podman run --rm --network none --security-opt label=disable \
+    -v "$ENGINE:/opt/sglang:ro" -w /opt/sglang \
+    "${PODMAN_ENV[@]}" "$IMAGE" \
+    bash /opt/sglang/serve-fast.sh wa --print --language-model-only --enable-metrics \
+      --served-model-name "${SPEEDY_SERVED_NAME:-qwen3.8-flash-next}" \
+      --qwen4-exp-dense-fp8 "${SPEEDY_DENSE_FP8:-shared_expert,attn,linear_attn,lm_head,mtp_dense}" \
+      > "$RUNDIR/print.json"
+  cat "$RUNDIR/print.json"
+  exit 0
+fi
+[ "$#" -eq 0 ] || { echo "run-u2: usage: container/run-u2.sh [--print]" >&2; exit 2; }
+
+EXCLUDE=$(git -C "$ENGINE" rev-parse --git-path info/exclude)
+mkdir -p "$(dirname "$EXCLUDE")"
+touch "$EXCLUDE"
+for pattern in /flashinfer-vt/ /flashinfer-vtoea/; do
+  grep -qxF "$pattern" "$EXCLUDE" || printf '%s\n' "$pattern" >> "$EXCLUDE"
+done
+if ! git -C "$ENGINE" diff --quiet || ! git -C "$ENGINE" diff --cached --quiet ||
+   [ -n "$(git -C "$ENGINE" ls-files --others --exclude-standard)" ]; then
+  echo "run-u2: engine tree is dirty; land or preserve peer work before the GPU switch" >&2
+  exit 2
+fi
+
+if [ ! -d "$ENGINE/flashinfer-vt/flashinfer" ] || [ ! -d "$ENGINE/flashinfer-vtoea/flashinfer" ]; then
+  echo "run-u2: assembling pinned FlashInfer overlays" >&2
+  podman run --rm --network none --security-opt label=disable \
+    -v "$ENGINE:/opt/sglang:rw" -w /opt/sglang "$IMAGE" \
+    /opt/speedy/venv/bin/python /opt/sglang/tools/assemble_flashinfer.py
+fi
+if [ ! -d "$ENGINE/flashinfer-vt/flashinfer" ] || [ ! -d "$ENGINE/flashinfer-vtoea/flashinfer" ]; then
+  echo "run-u2: FlashInfer overlay trees are unavailable" >&2
+  exit 2
+fi
+
+if podman container exists "$NAME" >/dev/null 2>&1; then
+  echo "run-u2: $NAME already exists; the orchestrator must stop it before switching" >&2
+  exit 2
+fi
+
+podman run --name "$NAME" -d 9>&- -w /opt/sglang --network host --security-opt label=disable \
+  --device "$DEVICE" -v "$ENGINE:/opt/sglang:ro" -v "$MODEL:$MODEL:ro" \
+  -v "$CACHE:$CACHE:rw" "${PODMAN_ENV[@]}" "$IMAGE" \
+  bash /opt/sglang/serve-fast.sh wa --language-model-only --enable-metrics \
+    --served-model-name "${SPEEDY_SERVED_NAME:-qwen3.8-flash-next}" \
+    --qwen4-exp-dense-fp8 "${SPEEDY_DENSE_FP8:-shared_expert,attn,linear_attn,lm_head,mtp_dense}" \
+  > "$RUNDIR/container.id"
+
+nohup podman logs --timestamps -f "$NAME" >> "$RUNDIR/server.log" 2>&1 &
+echo $! > "$RUNDIR/podman-logs.pid"
+
+ok=0
+t0=$(date +%s)
+while true; do
+  if curl -sf "http://127.0.0.1:$PORT/health" >/dev/null 2>&1; then
+    ok=1
+    break
+  fi
+  if ! podman inspect "$NAME" --format '{{.State.Running}}' 2>/dev/null | grep -q '^true$'; then
+    break
+  fi
+  [ $(( $(date +%s) - t0 )) -le "${SPEEDY_BOOT_TIMEOUT:-2400}" ] || break
+  sleep 1
+done
+
+FIRST_REQUEST_START=$(date +%s.%N)
+if [ "$ok" -eq 1 ]; then
+  if curl -sf "http://127.0.0.1:$PORT/v1/completions" \
+      -H 'content-type: application/json' \
+      -d "{\"model\":\"${SPEEDY_SERVED_NAME:-qwen3.8-flash-next}\",\"prompt\":\"LUNI U2 boot probe.\",\"max_tokens\":1,\"temperature\":0}" \
+      > "$RUNDIR/first-inference.json"; then
+    FIRST_REQUEST_END=$(date +%s.%N)
+    latency=$(python3 -c 'import sys; print(f"{float(sys.argv[2])-float(sys.argv[1]):.6f}")' \
+      "$FIRST_REQUEST_START" "$FIRST_REQUEST_END")
+    printf '%s [u2-first-inference] request=1 latency_s=%s\n' \
+      "$(date -u +%Y-%m-%dT%H:%M:%S.%NZ)" "$latency" >> "$RUNDIR/server.log"
+  else
+    ok=0
+  fi
+fi
+
+sleep 2
+podman inspect "$NAME" > "$RUNDIR/inspect.json" 2>/dev/null || printf '[{"State":{"ExitCode":125,"OOMKilled":false}}]\n' > "$RUNDIR/inspect.json"
+python3 "$ROOT/tools/u2_boot_tsv.py" \
+  --log "$RUNDIR/server.log" --launch-time "$LAUNCH_TIME" \
+  --inspect-json "$RUNDIR/inspect.json" --output "$RUNDIR/boot.tsv"
+printf 'run_dir=%s\nboot=%s\n' "$RUNDIR" "$ok" > "$RUNDIR/result.env"
+echo "$NAME run=$RUNDIR boot=$([ "$ok" -eq 1 ] && echo ok || echo FAILED)"
+[ "$ok" -eq 1 ]

@@ -1,0 +1,87 @@
+import json
+import os
+import stat
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPT = ROOT / "container/run-u2.sh"
+
+FAKE_PODMAN = """#!/usr/bin/env python3
+import json
+import sys
+args = sys.argv[1:]
+if args[:2] == ["image", "inspect"]:
+    print("sha256:13a05020f3350000000000000000000000000000000000000000000000000000")
+    raise SystemExit(0)
+if not args or args[0] != "run":
+    raise SystemExit(0)
+env = {}
+for index, value in enumerate(args):
+    if value == "-e" and index + 1 < len(args):
+        name, _, item = args[index + 1].partition("=")
+        env[name] = item
+print(json.dumps({"argv": ["bash", "/opt/sglang/serve-fast.sh", "wa", "--print"], "env": env}))
+"""
+
+
+class RunU2ContractTests(unittest.TestCase):
+    def test_script_has_pinned_runtime_identity_and_no_duplicate_launch_flags(self):
+        source = SCRIPT.read_text(encoding="utf-8")
+        self.assertIn('IMAGE=13a05020f335', source)
+        self.assertIn('PORT=30000', source)
+        self.assertIn('NAME=${SPEEDY_NAME:-speedy-prod}', source)
+        self.assertIn('/srv/llm-cache/speedy/u2/$SHA', source)
+        self.assertNotIn('SGLANG_DONOR_SM120_SWIGLU=1', source)
+        self.assertNotIn('--mem-fraction-static', source)
+        self.assertNotIn('--cuda-graph-bs-decode', source)
+        mode = SCRIPT.stat().st_mode
+        self.assertTrue(mode & stat.S_IXUSR)
+
+    def test_print_mode_uses_only_the_pinned_exact_profile_env(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fake = Path(tmp) / "podman"
+            fake.write_text(FAKE_PODMAN, encoding="utf-8")
+            fake.chmod(0o700)
+            env = os.environ.copy()
+            env.update(
+                PATH=f"{tmp}:{os.environ['PATH']}",
+                SPEEDY_ENGINE="/srv/community-repos/speedy-wt/U2",
+                SPEEDY_MODEL="/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local",
+            )
+            result = subprocess.run(
+                [str(SCRIPT), "--print"],
+                cwd=ROOT,
+                env=env,
+                capture_output=True,
+                text=True,
+                timeout=15,
+                check=False,
+            )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        printed = json.loads(result.stdout)
+        env = printed["env"]
+        expected = {
+            "FLASH_NEXT_EDITION": "normal",
+            "OEA": "0",
+            "SGLANG_MOE_PRUNE_SINGLETON_TAU": "0",
+            "SGLANG_MOE_PRUNE_IN_PROLOGUE": "0",
+            "SGLANG_GDN_QKVZ_NVFP4": "0",
+            "SGLANG_HC_MIX2_FP8": "0",
+            "SGLANG_HC_MIX2": "0",
+            "SGLANG_LMHEAD_NVFP4": "0",
+            "SGLANG_DONOR_SM120_SWIGLU": "0",
+            "SGLANG_CUTE_DSL_PERSIST": "1",
+            "FLASH_NEXT_HICACHE_GB": "0",
+            "WA_MEM_FRACTION": "0.85",
+            "DISPLAY_RESERVE_GB": "4.2",
+            "GPU_MEMORY_GB": "95.6",
+        }
+        for name, value in expected.items():
+            self.assertEqual(env.get(name), value, name)
+
+
+if __name__ == "__main__":
+    unittest.main()
