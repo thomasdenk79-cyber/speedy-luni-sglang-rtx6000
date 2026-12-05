@@ -26,9 +26,15 @@ worktree on ONE branch (`main`). Two consequences are binding for every run.
 - **Operating cycle:** orchestrator = the main OpenCode session on **MAI Code 2** (`mai-code-2`),
   reasoning **`medium`** by default; use `high` only for a failed card/boot root-cause diagnosis, never
   `xhigh/max` for routine orchestration. MAI executes the deterministic task lifecycle; the separate 4000/Qwen4-35B setup is
-  future optional research and is **not required**. Flash is delegated, not the orchestrator. Boot the newest candidate → measure (no agent
-  traffic) → while it stays up, `local/qwen3.8` agents implement/test/review the next cards → stop,
-  boot the next candidate. Engine down → mai-code-2 fixes. Opus on demand, Astra only for release candidates.
+  future optional research and is **not required**. Flash is delegated, not the orchestrator. Boot the newest candidate → finish
+  the complete smoke/benchmark/accuracy measurement batch with **no agent traffic** → commit all measurement evidence → while
+  the measured engine stays idle, maximize it by running parallel `local/qwen3.8` agents for preflight, implementation,
+  CPU tests, independent review, and later-card planning → stop all agent traffic before the next boot/test cycle, then
+  boot the newest candidate. Use one shared-tree writer per time, while read-only preflights/reviews may run in parallel;
+  independent CPU tests and scratch analysis should also be parallelized when safe. Local Qwen is free and has
+  first priority for execution: do not idle it after measurement solely to reserve cloud capacity, and do not use paid/cloud
+  models while sensible local-agent work remains. Engine down → mai-code-2 fixes. Opus on demand only for a hard unresolved
+  architecture/conflict, Astra only for release candidates.
 - **Commits:** one patch or feature per commit, pushed right away as a backup. Notes-repo
   landings go through `tools/u2-notes-commit.sh`. Never keep plans or code only in `/tmp`.
 - **Cost:** when an engine answers on :30000 and no benchmark runs, use it first: `local/qwen3.8`
