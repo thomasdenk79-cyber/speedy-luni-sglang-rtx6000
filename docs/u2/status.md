@@ -19,8 +19,8 @@ Refs: `u2/wip` = executor backup (every commit), CPU-reviewed work and GPU candi
 | A08 | ACCEPT | mai-code-2 (Opus design → MAI executor) | f2d40cbbdf4 | reports/U2-A08.md | 0.7.5.post1 six-file VT/VTOEA overlays; MAI + independent PASS; GPU/T2 remain G1 |
 | A09 | ACCEPT | local/qwen3.8 | bd2d1f6880a | reports/U2-A09.md | 16 commits; 163-test battery + rework gate PASS; MAI/local PASS; GPU pending |
 | A12 | ACCEPT | mai-code-2 | b1c0a0aa1c9 | reports/U2-A12.md | protected blobs unchanged; 29 CPU tests; MAI + local PASS |
-| A10 | running | local/qwen3.8 | | | exact profile + single fraction launcher chain |
-| A11 | todo | mai-code-2 | | | boot logging |
+| A10 | ACCEPT | local/qwen3.8 | e00d0085aae | reports/U2-A10.md | 8 commits; 67+16 CPU tests; MAI + independent PASS; GPU pending |
+| A11 | running | mai-code-2 | | reports/U2-A11.md | boot logging + missing front_phase call sites |
 | C01 | todo | mai-code-2 | | | run-u2.sh |
 | G1 | todo | orchestrator | | | first boot |
 | G2 | todo | orchestrator | | | ABBA non-inferiority |
