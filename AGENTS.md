@@ -41,16 +41,20 @@ worktree on ONE branch (`main`). Two consequences are binding for every run.
   of piling on duplicate requests. On the current control engine, an agent queue is not capacity proof: without a working
   hybrid radix + HiCache/NIXL tier and cache-aware admission, excess concurrency causes avoidable prefills and can spend more
   time recomputing than generating. Treat performance claims for local-agent parallelism as qualified only after the newest
-  fork preserves KV+Mamba prefixes, proves device/host/storage hit selection, and demonstrates lower recompute/TTFT with
-  bounded fairness. The dispatch cap must follow the engine's actual admission/Mamba residency, not a static "16 agents"
+  fork preserves KV+Mamba prefixes, proves device/host/storage hit selection, and demonstrates lower recompute/TTFT without
+  throughput loss. The dispatch cap must follow the engine's actual admission/Mamba residency, not a static "16 agents"
   assumption, and every active request must have a distinct non-duplicate task. Treat separately available KV and Mamba capacity: for
   this hybrid model, low Mamba headroom with ample KV can be the radix-cache/parallelism bottleneck, and the resulting
   eviction/prefill compute/cache-hit evidence must be retained for the next test release. The active serving goal is a
   tiered reuse cache, not FIFO-only admission: device VRAM is cache tier 1, host RAM/HiCache tier 2, SSD/NIXL tier 3,
   uncached data last. Completed/wait-complete sessions leave their usable KV+Mamba prefix resident as evictable radix
-  state where possible; waiting continuations are admitted by deepest reusable cached prefix with ordering
-  **device-hit first → host-hit → storage-hit → uncached**, with bounded-age/fairness protection against starvation.
-  Scheduling, exactness, cache-hit/TTFT, recompute, Mamba eviction and fairness must be measured together. Engine down →
+  state where possible; waiting continuations are admitted strictly by deepest reusable cached prefix with ordering
+  **device-hit first → host-hit → storage-hit → uncached**. Cached requests are not displaced by uncached FIFO arrivals:
+  uncached requests wait until no cache-hit request can use the available admission capacity. Already admitted active
+  requests remain active. There is deliberately no age-based fairness override that evicts useful cache state or admits an
+  uncached request ahead of reusable cache work; such an override reduces throughput and penalizes cache-resident sessions.
+  Scheduling, exactness, cache-hit/TTFT, recompute, Mamba eviction and cache-tier service ratios must be measured together.
+  Engine down →
   mai-code-2 fixes.
   Opus on demand only for a hard unresolved
   architecture/conflict, Astra only for release candidates.
