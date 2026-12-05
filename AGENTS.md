@@ -33,7 +33,13 @@ worktree on ONE branch (`main`). Two consequences are binding for every run.
   boot the newest candidate. Use one shared-tree writer per time, while read-only preflights/reviews may run in parallel;
   independent CPU tests and scratch analysis should also be parallelized when safe. Local Qwen is free and has
   first priority for execution: do not idle it after measurement solely to reserve cloud capacity, and do not use paid/cloud
-  models while sensible local-agent work remains. Keep accepted local-agent work running through ordinary queueing: the queue
+  models while sensible local-agent work remains. Dispatch by critical path and dependencies, not by maximizing agent count:
+  **P0** blocks the current release/boot/measurement or a live correctness defect, **P1** is required for the next DAG card,
+  **P2** improves later throughput/evidence, and **P3** is optional planning. Prefer one P0/P1 writer plus its independent
+  reviewer; only fill genuinely free capacity with non-overlapping P2 work. The orchestrator may interrupt, suspend, or deprioritize
+  accepted work when it duplicates another task, loses dependency ordering, or consumes prefill/decode capacity needed by the
+  critical path. Resource-empty-but-plan-full is not utilization; useful completion rate and cache-hit-preserving throughput win.
+  Keep accepted critical-path local-agent work running through ordinary queueing: the queue
   is useful capacity evidence, not a reason to stop sessions. Stop or throttle work only for a documented hang, repeated
   503/retraction/OOM signal, a real benchmark/boot quiet window, or pressure that threatens correctness; use live metrics and
   an adaptive dispatch policy rather than a fixed-concurrency guess. Do not dispatch new model work while the live engine has
