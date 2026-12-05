@@ -111,6 +111,11 @@ Each unit applies its rows from `families-u2.tsv` (COPY/PORT), one commit per fe
 | A08 | FI-OVERLAY | see card below | |
 | A09 | SPEC | adaptive NEXTN + scheduler/graph deps | `unit/spec/test_adaptive_{runtime_state,spec_params}.py`, `unit/speculative/*` |
 
+### U2-A03b Behaviour hunks that still affect loading/forward (mai-code-2)
+- Needs: C02/A06 hunk plan and A03 at `f018975e`; this card is conditional, not a new feature family.
+- Do: port only hunks from `loader.py`, `weight_utils.py`, `model_loader/utils.py`, `quantization/unquant.py`, or `quantization/utils.py` that change checkpoint load/forward behaviour. Generic nested-index/shard filtering, weight-name iterator filtering and A00 CSF reconciliation are included. Bulk/shard/PLE prefetch timing belongs to C02; registry fast-front and BF16 logging belong to A06/C05.
+- Done: list every REF hunk as A03b/C02/C05/A06; no unowned hunk remains. If no behaviour hunk is left after inspection, write `no A03b source delta` and close the card without an engine commit. One feature per commit, `Family: QFN-U2-LOADER`, push `u2/wip`.
+
 ### U2-A08 FlashInfer nightly contract (Opus designs, mai-code-2 executes)
 - Fact: image has FlashInfer **0.7.5.post1**; REF `tools/assemble_flashinfer.py` + `flashinfer-overlays/MANIFEST.json` require **0.6.17** (wheel RECORD hashes). U1 ran on this image — first find out how (assembler skipped? stock used?) and record it.
 - Do: per overlay file (vt, vtoea) decide: stock 0.7.5 already equivalent / port delta against 0.7.5 / required. Generate a new manifest for 0.7.5.post1; do not loosen version checks; do not borrow ignored trees from other worktrees. Prepare artifacts (`container/prebuild.sh "$ENGINE" 13a05020f335`) keyed by image ID + overlay hash + SM.
