@@ -20,8 +20,8 @@ Refs: `u2/wip` = executor backup (every commit), CPU-reviewed work and GPU candi
 | A09 | ACCEPT | local/qwen3.8 | bd2d1f6880a | reports/U2-A09.md | 16 commits; 163-test battery + rework gate PASS; MAI/local PASS; GPU pending |
 | A12 | ACCEPT | mai-code-2 | b1c0a0aa1c9 | reports/U2-A12.md | protected blobs unchanged; 29 CPU tests; MAI + local PASS |
 | A10 | ACCEPT | local/qwen3.8 | e00d0085aae | reports/U2-A10.md | 8 commits; 67+16 CPU tests; MAI + independent PASS; GPU pending |
-| A11 | running | mai-code-2 | | reports/U2-A11.md | boot logging + missing front_phase call sites |
-| C01 | todo | mai-code-2 | | | run-u2.sh |
+| A11 | ACCEPT | mai-code-2 | c027ea6d6ab | reports/U2-A11.md | 20 REF markers + 5 extractor tests; MAI + local PASS |
+| C01 | running | mai-code-2 | | | run-u2.sh + CuTe cache + FI tree preflight |
 | G1 | todo | orchestrator | | | first boot |
 | G2 | todo | orchestrator | | | ABBA non-inferiority |
 | B01, B03–B06 | todo | mai-code-2 | | | verify-then-port |
