@@ -73,8 +73,10 @@ service. Source identity: direct HP LAN endpoint `http://hp.local:8080`, Basalt 
 - It waits on an already-running container or starts the named container, restarts on failure, and
   stops with a 120-second grace period. User lingering is enabled, so it survives logout/reboot.
 - The service is active; no model/container replacement or destructive host-memory change was made.
+- UFW already restricts TCP/8080 to `192.168.0.0/24`; the unauthenticated API is not internet-open.
+  Binding to 0.0.0.0 is therefore acceptable inside this trusted home-lab firewall boundary.
 
-Status: **HOLD-QUALIFY**. Connectivity, identity, and restart ownership PASS. Large-prompt
+Status: **HOLD-QUALIFY**. Connectivity, identity, restart ownership, and home-subnet firewall PASS. Large-prompt
 stability, OpenCode tool flow, and network-boundary hardening remain unqualified. Small HP tasks may
 resume after the failed request drains and health is stable; 40k+ OpenCode prompts stay blocked until
 a resident-memory profile or smaller prompt discipline is proven.
