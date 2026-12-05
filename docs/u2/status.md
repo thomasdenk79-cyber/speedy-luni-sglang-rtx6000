@@ -7,7 +7,7 @@ Refs: `u2/wip` = executor backup (every commit), `u2/next` = orchestrator fast-f
 | Card | State | Model | u2/wip SHA | Report | Note |
 |---|---|---|---|---|---|
 | A00 | ACCEPT | Opus-launched agent | 09ce273be2d | reports/U2-A00.md | 4 hand-port commits kept |
-| A01 | todo | mai-code-2-flash | | | delta-u2.tsv |
+| A01 | running | local/qwen3.8 | | | delta-u2.tsv |
 | A02 | todo | mai-code-2 → Opus signs | | | families-u2.tsv |
 | A13 | todo | mai-code-2 | | | family register + u2/next hook |
 | A03 | todo | mai-code-2 | | | LOADER |
