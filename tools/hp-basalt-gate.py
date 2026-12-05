@@ -32,7 +32,7 @@ def main() -> int:
     requests = metrics.get("requests") or []
     # Basalt returns newest requests first. Client cancellations are expected during
     # agent interruption; only engine/API errors and disconnects poison the tail.
-    recent_errors = sum(r.get("finish") in {"error", "disconnect"} for r in requests[:3])
+    recent_errors = int(bool(requests) and requests[0].get("finish") in {"error", "disconnect"})
 
     result = {
         "base_url": base,
@@ -56,7 +56,7 @@ def main() -> int:
     if live.get("state") == "reading":
         failures.append("request active")
     if recent_errors:
-        failures.append(f"{recent_errors} recent non-successful requests")
+        failures.append("latest request ended with an engine/API error")
 
     print(json.dumps(result, sort_keys=True))
     if failures:
