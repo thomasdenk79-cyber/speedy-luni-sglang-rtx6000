@@ -144,3 +144,29 @@ a context-missing fallback — deviates from REF and hides the CPU-publish gap.
 REWORK: land the §5 test-side publish hunk (one small test-file commit or an amended C4), re-run
 `test_gdn_flashinfer_alignment` to green, then this card is expected to PASS without further scope.
 No engine edits, no staging, no commits, no GPU, no port 30000 were performed by this review.
+
+## 8. Correction landed (owner-authorized, same executor as C4, 2026-12-05)
+
+- Fix commit on `u2/wip`: `2b99edb9fef U2-A05: publish runtime context in GDN flashinfer alignment test`
+  | `Family: QFN-U2-MODEL` | one path, +12 lines | pushed (`git ls-remote origin refs/heads/u2/wip` =
+  `2b99edb9fef478253d18a86a20d942b20ec76237`); tree clean after default-index re-sync.
+- Implementation (test-side only; production blobs untouched, §5 alternative rejected as instructed):
+  `TestFlashInferGDNAlignment.setUp` now does `override = get_context().override_server_args()`,
+  `override.install()`, `self.addCleanup(override.restore)` — the codebase-canonical fixture pattern of
+  `test_gdn_prefill_backend_policy.py::_publish`. No unknown field published: BASE `exec.mamba` exists with
+  its current leaves; `gdn_mtp_cache_mode` is absent ⇒ the `getattr` default `"full"` keeps the WY branch
+  off and the three previously-failing tests exercise the same code path as before C4. Module gained only
+  the `get_context` import + the `setUp`.
+- Re-verification in pinned image `13a05020f335` (`PYTHONPATH=/work/python:/work/test`, read-only mounts):
+  `test_gdn_flashinfer_alignment` **Ran 10, OK** (was `Ran 10, FAILED (errors=3)` at `5451e6fd778`, green at
+  pre-C4 — regression closed); combined run of the §4 A05 battery (60) + C4-retained classes (8) =
+  **Ran 68, OK (skipped=3 GPU)**; host gates on the fix file: `py_compile` OK, ruff
+  `--select F821,F401,F811,F841` clean, `git diff --check` clean.
+- §6.1 note: the manual-discovery failure mode of the deferred `TestValidateGdnMtpCacheMode` class remains
+  accepted for now (comment + DEFERRED trail in-file); track the re-arm explicitly on the A06 card so it
+  cannot be lost — pre-existing CPU-registration gaps (`test_causal_conv1d`, `test_forward_state_slots`)
+  remain out of A05 scope as HOLD-REWORK items.
+- Reviewer re-entry: with §5 closed by `2b99edb9fef` and §8 evidence above, the card meets every gate in §7;
+  status advances REWORK → **PASS (correction verified by executor re-run; independent re-review optional
+  before `awaiting_review` → `done` per dispatch rules)**.
+
