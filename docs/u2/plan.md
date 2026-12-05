@@ -1,0 +1,83 @@
+# U2 task plan — single development stream (owner decision 2026-12-05)
+
+## Build order (owner 2026-12-05, binding)
+`u2/next` is built **clean** on upstream/main `2b71d22` (05.12.) as a linear family stack — not as a U1 merge:
+1. **Base:** upstream/main 2b71d22 (FlashInfer/Triton/SGLang as pinned upstream).
+2. **Ours (checkpoint + KV):** FP4-Local loader/CSF/mixed MXFP8+NVFP4/PLE (A05), NVFP4-KV for QSA + Cake + FP8 scratch.
+3. **HyperBurst family:** SM120 SwiGLU MoE, low-M MoE, W8A16/HC mix2, adaptive MTP 3..16, draft vocab, HotRS, MTP embed, GDN AOT, startup — exact parts only.
+4. **Pennyroyal 3.2:** QSA grouped MQA/syncs/graph table, min_p, loader/RAM, stability fixes.
+5. Then speed (U2-3), lossy opt-ins (U2-4), HiCache (U2-5).
+Porting source priority: **U1 (already adapted to upstream, 250 commits; merged reference `u1/merge-20261205`)** → A05/T1 → donor v3 → Penny/Lesilva. Each family = own commit series, env flag, stock fallback, tests.
+
+## Memory/OOM rule (owner 2026-12-05, binding)
+- OOM never blocks or drops a family: find the root cause and fix it (e.g. chunk work into small pieces when a large allocation is not available, stream/convert per layer, free transients early, atomic install).
+- Until U2-4: run with a **reduced, fixed `--mem-fraction-static`** (headroom) so benches measure speed, not memory pressure. Same value for all A/B arms; record it in the bench identity. Memory accounting/KV capacity is tuned back up as its own task (QFN-R01-MEMACCT) after U2-4.
+
+## Test cadence (owner 2026-12-05, binding)
+- **No live restart per patch.** Patches were tested individually before; port them in bulk per layer (F1 ours, F2 HyperBurst, F3 Penny) with CPU/unit tests only.
+- **Live GPU test once per bulk** (boot + smoke + C1–C8 bench). Only on regression: bisect by family flags (env toggles, no rebuild) — not per commit.
+- **Startup first:** port HyperBurst/A05 startup optimizations (GDN AOT/WY CuTe cache, warm JIT/compile caches, shard-only MTP load, fast CSF decode, THP PLE, skip redundant clones/graph warmup) early in F2 so each live cycle is short. Measure boot time per bulk.
+
+## Ground rules
+- **Only dev stream:** `u2/next` (worktree `speedy-wt/U2`) = U1 (`u1/sm120` 54268da) + upstream/main merges. Upstream merged regularly (merge commits, no rebase).
+- **Frozen reference code (read/port only):** tags `freeze-20261205/*` — A05/T1, t1/f-*, speedy/v3, speedy/next, feat/v3-upstream-fixes, u1/*, T1-hc-exact, T1-mxfp8. Plus remotes donor, pennyroyal, lesilva, rc2 archive. No new commits there.
+- **Production:** T1/A05 on :30000 until U2 passes U2-G gates. One GPU owner, serialized bench queue.
+- **Family rule:** one task = one commit (or small series) on `u2/next`, env flag + stock fallback, test, `families.yaml` entry keyed `QFN-U2-*`. Exact first; lossy only as labelled opt-in.
+- **Accept rule:** ABBA ×2 vs current U2 ref, gain > 2× CV, exactness pass, CUDA graphs ok. Neutral/slow → HOLD-REWORK with cause.
+
+## Phase U2-0 — Base (no GPU)
+| ID | Task | Out |
+|---|---|---|
+| U2-00 | Merge upstream 2b71d22 into u2/next, CPU tests | running (`u2-merge.md`) |
+| U2-01 | Gap list U1 vs T1/HB-v3/Penny 3.2/Lesilva | running (`u2-gap.md`) |
+| U2-02 | Docs: master plan + this file onto notes `main`; superseded banners (architecture-2026-12, plan-v3, concept-v3, v3-tasklist, plan-t1-next, strategy-t1-next, handover State) | commit |
+| U2-03 | plan.yaml: park T030–T056, T1 tasks, status-less tasks; add U2-* tasks | commit |
+| U2-04 | Gates: engine pre-push covers `u2/next`; bench-run env-knob capture + label fix; launcher for U2 (verify ignored artifacts: flashinfer-vt, rust .so); lossy defaults off (`PRUNE_TAU=0`) | commit |
+| U2-05 | Secure evidence: commit bench/runs 12-03..05 + acc tooling via private index (secret check), clear staged untracking with owner | commit |
+| U2-06 | Retire dirty worktrees F05/F08/U1-sm120 after snapshot-diff check; remove stale T1-* worktrees (tags kept) | clean tree list |
+
+## Inventory warnings (engine-inventory.md)
+- U1 good numbers (326–332 / 815–842) are from `dab27e4`/`36e6a81` **without** a real SM120 kernel; the real SM120 runs (`dddafd3`, `54268da`) were **0/48 (OOM/fail)**. u2/next starts with SM120 SwiGLU **gated off** until U2-25.
+- U1 converts MXFP8 GDN qkvz → NVFP4 (output-changing; quality differs from off). U1's speed edge may partly come from that lossy path → U2-13 must measure U1/U2 **exact** (GDN NVFP4 off).
+- Open U1 review defects: non-square gate mismatch, ~80 MiB transient per-layer conversion, non-atomic install, wide-M GEMV prefill hazard → U2-11/U2-24 fix list.
+- Canonical sources: FP4-Local/PLE = A05; SM120 SwiGLU qualified route = A05 donor (135a7a0/995d232 + fixes), most complete new-line = u1/sm120; MTP embed = f04/embed; HotRS = f04/hotrs. F05/F06/F07/F08, gate/embed, f04/mtp23/56 = duplicates/abandoned.
+
+## Phase U2-1 — Boot + baseline (GPU window ~2 h, prod restored after)
+| ID | Task | Gate |
+|---|---|---|
+| U2-10 | Boot u2/next with FP4-Local ckpt, NVFP4 KV, CUDA graphs, MTP; fix boot blockers | /health + 48/48 smoke |
+| U2-11 | Resolve memory accounting / OOM root cause (QFN-R01-MEMACCT, dddafd3 OOM) | no OOM at C8, KV capacity ≥ T1 |
+| U2-12 | Exact T1 ref ×3 (PRUNE_TAU=0, GDN_QKVZ_NVFP4=0) → noise floor | median/CV |
+| U2-13 | U2 exact ×3 + output exactness vs T1 | U2 ≥ T1 −1 %, no output diffs beyond E1 |
+| U2-14 | **Switch prod to U2 LKG** if U2-13 passes (tag `lkg/u2-…`) | owner OK |
+
+## Phase U2-2 — Port gaps (order fixed by `u2-gap.md`; expected)
+| ID | Family | Source |
+|---|---|---|
+| U2-20 | Correctness S-pack: SGLang #55385, #53163 (if not upstream yet), FI #10149, Penny 47377f1, EOS guard, mamba pingpong | upstream/penny/lesilva |
+| U2-21 | FP4-Local loader / CSF / NVFP4 PLE gaps | A05 |
+| U2-22 | NVFP4 KV / Cake / QSA fixes gaps (Penny 3.2 QSA family) | t1/f-penny32-qsa, lesilva 0001–0002 |
+| U2-23 | Adaptive MTP 3..16, dynamic draft vocab, HotRS, MTP embed table | A05, f04/* |
+| U2-24 | HB v3 exact: GDN WY AOT, low-M MoE, clone gating, startup | 1e281be (exact parts), t1/f-hyperboost-v3-exact |
+| U2-25 | SM120 SwiGLU MoE canonical version (dedupe) | u1/sm120 vs 135a7a0/F08 |
+
+## Phase U2-3 — Speed, by profile weight (re-profile U2 first: U2-30)
+| ID | Family | Profile block |
+|---|---|---|
+| U2-30 | Torch profile C1/C8 on U2 LKG | — |
+| U2-31 | Wide-verify (instrument path hits first) | GEMV, BF16 fallback |
+| U2-32 | Small-M MXFP8 GEMM tiles / FI tactics | dense GEMM ~26 % |
+| U2-33 | GDN Lesilva 0005 + fused draft sampler | GDN |
+| U2-34 | HC exact fusion (U1 hc-fused 36e6a81 + T1-hc-exact) | HC |
+| U2-35 | Router / in_proj_ba / PLE small BF16 GEMM → GEMV | BF16 |
+| U2-36 | MXFP8 act-quant fusion | quant |
+| U2-37 | qfuse T≤12 window (HOLD revisit) | MoE |
+
+## Phase U2-4 — Lossy opt-in profiles (labelled, separate benches)
+Pruning, GDN-NVFP4, FR-Spec, HC-FP8 — never in exact profile.
+
+## Phase U2-5 — HiCache/NIXL
+Port t1/hicache-nvfp4 + rc2 + Penny #193–207 after U2-3 LKG.
+
+## Recurring
+- Upstream merge into u2/next weekly (or on relevant SM120/NVFP4/Qwen4 PRs), CPU tests + smoke ABBA.
