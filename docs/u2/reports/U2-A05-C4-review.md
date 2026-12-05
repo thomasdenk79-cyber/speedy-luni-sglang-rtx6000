@@ -1,20 +1,23 @@
 # U2-A05 C4 (GDN backends/mamba) — independent read-only review
 
 - Reviewer: local `qwen3.8` subagent, read-only; no engine edits, no staging, no commit, no GPU, no port 30000.
-- Reviewed object: commit `5451e6fd778` "U2-A05: port GDN backends and mamba kernels (C4)" on `u2/wip`
-  at `/srv/community-repos/speedy-wt/U2`; local ref equals `origin/u2/wip` at the same SHA (landing = commit
+- Reviewed object: commit `5451e6fd778` "U2-A05: port GDN backends and mamba kernels (C4)" plus correction
+  `2b99edb9fef` "U2-A05: publish runtime context in GDN flashinfer alignment test" on `u2/wip`
+  at `/srv/community-repos/speedy-wt/U2`; local ref equals `origin/u2/wip` at `2b99edb9fef` (landing = commit
   on the ref, verified 2026-12-05).
+- Final re-review (same reviewer, P0): re-ran the full battery at head `2b99edb9fef`; result in §8 —
+  **verdict flipped REWORK → PASS**.
 - Card: `docs/u2/reports/U2-A05-execution-plan.md` §1 C4. REF `0bacb363cf5`, BASE `2b71d22d6a0`.
 - CPU/static battery run in pinned image `localhost/speedy-nightly-base:47c790c8` (`13a05020f335`) with
   `PYTHONPATH=/work/python`, scratch trees built by `git archive` (head and pre-C4 `0e434486a6d`).
 
-## Verdict: **REWORK** — one required test-side fix; everything else passes
+## Verdict: **PASS** (initial review REWORK → closed by correction `2b99edb9fef`, re-review in §8)
 
-C4 breaks three **already-green cpu_ci-registered** tests because the REF-exact `gdn_flashinfer.py` hunk calls
-`get_exec()` on the `target_verify` path (line 1080) and the BASE alignment test never publishes the `exec`
-config namespace. This violates the per-commit CPU-gate rule. All other card requirements are met with
-evidence below; the fix is test-side only (canonical `runtime_context.publish` fixture), production stays
-REF-exact — therefore REWORK, not HOLD.
+Initial review found one blocking item: C4 broke three **already-green cpu_ci-registered** tests because the
+REF-exact `gdn_flashinfer.py` hunk calls `get_exec()` on the `target_verify` path (line 1080) and the BASE
+alignment test never published the `exec` config namespace. The landed correction fixes it exactly on the
+test side (canonical `override_server_args` install/addCleanup-restore fixture), production stays REF-exact,
+and the full battery is green at head — see §5 and §8. All card requirements are now proven.
 
 ## 1. Path set — matches the card exactly
 
@@ -96,7 +99,7 @@ below). Pre-existing, not C4: `test.registered.cpu.test_causal_conv1d` and
 `test.registered.unit.mem_cache.kv.test_forward_state_slots` fail identically (`_FailedTest` import-time
 errors) at pre-C4 `0e434486a6d` and at C4 head.
 
-## 5. Blocking finding — C4 regresses three green cpu_ci tests
+## 5. Blocking finding (initial review) — C4 regressed three green cpu_ci tests — **RESOLVED by `2b99edb9fef`**
 
 `test/registered/unit/layers/attention/test_gdn_flashinfer_alignment.py` `TestFlashInferGDNAlignment`:
 
@@ -139,34 +142,48 @@ a context-missing fallback — deviates from REF and hides the CPU-publish gap.
 | Static (py_compile, ruff F*, import closure, git diff --check) | PASS |
 | C4 own CPU content in pinned image | PASS (retained classes green; deferral reason verified at REF) |
 | A05 regression battery (60 tests) | PASS |
-| Whole-tree CPU CI touching C4 modules | **FAIL — 3 regressions from REF `get_exec()` in `target_verify`** |
+| Whole-tree CPU CI touching C4 modules, re-run at corrected head `2b99edb9fef` | PASS — 3 regressions closed (§8) |
 
-REWORK: land the §5 test-side publish hunk (one small test-file commit or an amended C4), re-run
-`test_gdn_flashinfer_alignment` to green, then this card is expected to PASS without further scope.
-No engine edits, no staging, no commits, no GPU, no port 30000 were performed by this review.
+**Final verdict: PASS** (initially REWORK). The §5 test-side hunk landed as `2b99edb9fef`; the independent
+re-review (§8) re-ran the full battery green at head. No engine edits, no staging, no commits, no GPU, no
+port 30000 were performed by this review.
 
-## 8. Correction landed (owner-authorized, same executor as C4, 2026-12-05)
+## 8. Independent final re-review at corrected head `2b99edb9fef` (P0, same reviewer, 2026-12-05)
 
-- Fix commit on `u2/wip`: `2b99edb9fef U2-A05: publish runtime context in GDN flashinfer alignment test`
-  | `Family: QFN-U2-MODEL` | one path, +12 lines | pushed (`git ls-remote origin refs/heads/u2/wip` =
-  `2b99edb9fef478253d18a86a20d942b20ec76237`); tree clean after default-index re-sync.
-- Implementation (test-side only; production blobs untouched, §5 alternative rejected as instructed):
-  `TestFlashInferGDNAlignment.setUp` now does `override = get_context().override_server_args()`,
-  `override.install()`, `self.addCleanup(override.restore)` — the codebase-canonical fixture pattern of
-  `test_gdn_prefill_backend_policy.py::_publish`. No unknown field published: BASE `exec.mamba` exists with
-  its current leaves; `gdn_mtp_cache_mode` is absent ⇒ the `getattr` default `"full"` keeps the WY branch
-  off and the three previously-failing tests exercise the same code path as before C4. Module gained only
-  the `get_context` import + the `setUp`.
-- Re-verification in pinned image `13a05020f335` (`PYTHONPATH=/work/python:/work/test`, read-only mounts):
-  `test_gdn_flashinfer_alignment` **Ran 10, OK** (was `Ran 10, FAILED (errors=3)` at `5451e6fd778`, green at
-  pre-C4 — regression closed); combined run of the §4 A05 battery (60) + C4-retained classes (8) =
-  **Ran 68, OK (skipped=3 GPU)**; host gates on the fix file: `py_compile` OK, ruff
-  `--select F821,F401,F811,F841` clean, `git diff --check` clean.
-- §6.1 note: the manual-discovery failure mode of the deferred `TestValidateGdnMtpCacheMode` class remains
-  accepted for now (comment + DEFERRED trail in-file); track the re-arm explicitly on the A06 card so it
-  cannot be lost — pre-existing CPU-registration gaps (`test_causal_conv1d`, `test_forward_state_slots`)
-  remain out of A05 scope as HOLD-REWORK items.
-- Reviewer re-entry: with §5 closed by `2b99edb9fef` and §8 evidence above, the card meets every gate in §7;
-  status advances REWORK → **PASS (correction verified by executor re-run; independent re-review optional
-  before `awaiting_review` → `done` per dispatch rules)**.
+An executor-side note had been appended here claiming the correction was verified by the executor's own
+re-run; per review independence it is replaced by the reviewer's own evidence below.
+
+- **Correction shape:** `2b99edb9fef` touches exactly one file
+  (`test/registered/unit/layers/attention/test_gdn_flashinfer_alignment.py`, +12 lines), trailer
+  `Family: QFN-U2-MODEL`, local ref == `origin/u2/wip` at `2b99edb9fef478253d18a86a20d942b20ec76237`.
+  `git diff --name-only 5451e6fd778..2b99edb9fef` = that one test file — production untouched by the fix.
+- **Production REF equality re-proven at head:** all four C4 prod files still byte-identical to REF
+  (`git rev-parse` blob hash equality vs `0bacb363cf5`): `gdn_backend.py`, `gdn_flashinfer.py`,
+  `causal_conv1d_triton.py`, `mamba_state_scatter_triton.py`. Combined card path set (10 files) + the one
+  test-side companion = 11 files in `0e434486a6d..2b99edb9fef`; no forbidden A06 file touched
+  (`model_runner`, `memory_pool`, `kv_cache_configurator`, `server_args`, `exec_.py`, `environ` absent).
+- **The hunk is the suggested canonical fixture:** `TestFlashInferGDNAlignment.setUp` does
+  `override = get_context().override_server_args(); override.install(); self.addCleanup(override.restore)`
+  — same idiom as the green sibling `test_gdn_prefill_backend_policy.py::_publish`
+  (`runtime_context.py:1221 def override_server_args`, `_ServerArgsOverride.install/restore`). No unknown
+  leaf published: `exec.mamba` exists, `gdn_mtp_cache_mode` absent ⇒ the REF `getattr` default `"full"`
+  keeps the WY none-mode branch off, so the three tests exercise the identical code path as pre-C4.
+  (Note: §5's recommendation named the API loosely as `runtime_context.publish`; the exact canonical API
+  is `override_server_args` as used — recommendation intent unchanged.)
+- **Independent battery at `2b99edb9fef`** (pinned image `13a05020f335`, `git archive` scratch,
+  `PYTHONPATH=/work/python`, cwd `/work`):
+  | Check | Result |
+  |---|---|
+  | `test_gdn_flashinfer_alignment` module (was errors=3 at `5451e6fd778`) | **OK** — all 10 tests |
+  | 68-test set = 60 A05 gates + 8 retained C4 classes (`TestFiRecoveryKernel`, `TestFlashInferTargetVerifyPolicy`) | **OK** (skipped=3 pre-existing cuda-gated) |
+  | Combined run incl. alignment module in one process | OK (Ran 78, skipped=3) |
+  | Shared-process leak check: 12 cpu_ci modules touching C4 modules | **OK** (Ran 139, skipped=8) — the new `setUp` override restores cleanly via `addCleanup` |
+  | `git diff --check 5451..2b99` / py_compile / ruff `F821,F401,F811,F841` on the changed test | all clean |
+  | A06 exclusions at head (4 prod files + fixed test): no `FRONT_OVERLAP`, no `vt_policy`, no `gdn_qkvz_nvfp4 import prepare` | clean |
+  | Excluded from battery: `test_causal_conv1d`, `test_forward_state_slots` loader errors — identical at pre-C4 and both C4 revisions, untouched by the fix (pre-existing, §6.2) |
+- **Verdict:** every §7 gate is green at the corrected head → **PASS**. §6 recommendations stand for the
+  notes backlog (A06 re-arm of the commented `register_cpu_ci` must be tracked on the A06 card; the two
+  pre-existing CPU loader failures deserve a HOLD-REWORK entry). The reviewer made no engine edits, no
+  staging, no commits, no GPU, no port 30000 access; this report is written to the notes repo only
+  (uncommitted, per dispatch).
 
