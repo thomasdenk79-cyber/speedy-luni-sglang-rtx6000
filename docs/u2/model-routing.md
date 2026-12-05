@@ -10,12 +10,12 @@ product name, or model role is not evidence of a capability ranking.
 | OpenCode route | Exact configured endpoint model | Verified properties | Cost in config | Evidence |
 |---|---|---|---:|---|
 | `local/qwen3.8` | `qwen3.8-flash-next` | 176B MoE, 6B active; reasoning; 256k context; Artificial Analysis Intelligence Index 28; owner-assigned strong local implementer/reviewer | input/output 0 | `~/.config/opencode/opencode.jsonc`; local `/v1/models`; Artificial Analysis model page; owner comparison decision |
-| `hp/qwen4-35b` | `Qwen4-35B-A3B` | 35B A3B; reasoning endpoint; 262,144 context; owner reports stronger code/SWE capability than Qwen3.8 Flash Next in some tasks and lower general intelligence than the newest model | input/output 0 | HP host `basalt`, SSH-forwarded endpoint `127.0.0.1:18080/v1/models`; owner comparison decision |
+| `hp/qwen4-35b` | `Qwen4-35B-A3B` | 35B A3B; reasoning endpoint; 262,144 context; owner reports stronger code/SWE capability than Qwen3.8 Flash Next in some tasks and lower general intelligence than the newest model | input/output 0 | HP host `basalt`, direct LAN endpoint `http://hp.local:8080/v1/models`; owner comparison decision |
 | `github-copilot/mai-code-2#medium` | `mai-code-2` | owner-assigned slight advantage in broad reasoning over the local implementer; no published Artificial Analysis Intelligence Index value found | non-zero/unknown | OpenCode session record; owner comparison decision |
 
 The model used for local work is **not** Qwen3 8B or a general 8B model. The `qwen3.8` token is
-an OpenCode alias. The HP endpoint is permanently forwarded by the enabled user unit
-`hp-qwen4-tunnel.service` from `127.0.0.1:18080` to `hp:127.0.0.1:8080`.
+an OpenCode alias. The HP endpoint is accessed directly over the trusted lab LAN at
+`http://hp.local:8080/v1`; no SSH forwarding is required.
 
 ## Routing rules
 
