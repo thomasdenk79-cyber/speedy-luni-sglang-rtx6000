@@ -36,7 +36,10 @@ worktree on ONE branch (`main`). Two consequences are binding for every run.
   models while sensible local-agent work remains. Keep accepted local-agent work running through ordinary queueing: the queue
   is useful capacity evidence, not a reason to stop sessions. Stop or throttle work only for a documented hang, repeated
   503/retraction/OOM signal, a real benchmark/boot quiet window, or pressure that threatens correctness; use live metrics and
-  an adaptive dispatch policy rather than a fixed-concurrency guess. Treat separately available KV and Mamba capacity: for
+  an adaptive dispatch policy rather than a fixed-concurrency guess. Do not dispatch new model work while the live engine has
+  sustained `num_queue_reqs > 2`, or `mamba_available_tokens <= 3` with `mamba_usage >= 0.8`; let accepted work drain instead
+  of piling on duplicate requests. The dispatch cap must follow the engine's actual admission/Mamba residency, not a static
+  "16 agents" assumption, and every active request must have a distinct non-duplicate task. Treat separately available KV and Mamba capacity: for
   this hybrid model, low Mamba headroom with ample KV can be the radix-cache/parallelism bottleneck, and the resulting
   eviction/prefill compute/cache-hit evidence must be retained for the next test release. The active serving goal is a
   tiered reuse cache, not FIFO-only admission: device VRAM is cache tier 1, host RAM/HiCache tier 2, SSD/NIXL tier 3,
