@@ -25,15 +25,31 @@ worktree on ONE branch (`main`). Two consequences are binding for every run.
   loop, GPU procedure, escalation). Reports go in `docs/u2/reports/`.
 - **Operating cycle:** orchestrator = the main OpenCode session on **MAI Code 2** (`mai-code-2`),
   reasoning **`medium`** by default; use `high` only for a failed card/boot root-cause diagnosis, never
-  `xhigh/max` for routine orchestration. MAI executes the deterministic task lifecycle; the separate 4000/Qwen4-35B setup is
-  future optional research and is **not required**. Flash is delegated, not the orchestrator. Boot the newest candidate → finish
-  the complete smoke/benchmark/accuracy measurement batch with **no agent traffic** → commit all measurement evidence → while
-  the measured engine stays idle, maximize it by running parallel `local/qwen3.8` agents for preflight, implementation,
-  CPU tests, independent review, and later-card planning → stop all agent traffic before the next boot/test cycle, then
-  boot the newest candidate. Use one shared-tree writer per time, while read-only preflights/reviews may run in parallel;
-  independent CPU tests and scratch analysis should also be parallelized when safe. Local Qwen is free and has
-  first priority for execution: do not idle it after measurement solely to reserve cloud capacity, and do not use paid/cloud
-  models while sensible local-agent work remains. Dispatch by critical path and dependencies, not by maximizing agent count:
+  `xhigh/max` for routine orchestration. MAI executes the deterministic task lifecycle. Two zero-cost agent engines are
+  available and must be used actively: the :30000 `local/qwen3.8` endpoint and the always-on HP Basalt endpoint
+  `hp/qwen4-35b` at `http://hp.local:8080/v1` (`Qwen4-35B-A3B`, 262144 context). Flash is delegated, not the orchestrator.
+  Boot the newest candidate → finish the complete smoke/benchmark/accuracy measurement batch with **no agent traffic** →
+  commit all measurement evidence → while the measured engine stays idle, keep useful work continuously active rather than
+  leaving a free local model idle. Default handoff: `local/qwen3.8` implements on the candidate, then `hp/qwen4-35b`
+  tests/reviews the immutable result; reverse only when Qwen4 has a stronger bounded SWE fit and keep one shared-tree
+  writer. Read-only reviews, dependency-safe preflights, CPU tests, and non-overlapping later-card planning may run in
+  parallel; stop all agent traffic before the next boot/test cycle, then boot the newest candidate.
+
+  The current Basalt launch is `--max-running 1` and has one engine slot, so the HTTP frontend can queue requests but the
+  model cannot execute two concurrently. It is not a guarantee of two active slots. Use at most one HP request until a
+  measured launch profile proves otherwise; two carefully bounded HP sessions are allowed only if live `/metrics` shows
+  no queue/stall, enough host RAM/KV, and the current request remains cache-friendly. Never send 40k+ context merely because
+  256k is advertised: the first 42,614-token review stalled for 60 seconds when 0.5 GiB RAM plus 7.3 GiB SSD expert reads
+  replaced resident experts under HP memory pressure. During qualification, give HP small/medium immutable test-review
+  prompts, watch `live.queued`, finish/error/disconnect, RAM, D-state disk waits, and restart count. If it stalls, stop HP
+  agent dispatch, let the accepted request drain/reload, harden the launch or reduce prompt scope, and keep A-card progress on
+  `local/qwen3.8`; do not pile retries onto Basalt.
+
+  Local Qwen has first execution priority and HP Qwen is the zero-cost tester/reviewer. Do not idle `local/qwen3.8` while a
+  ready implementation gate exists, and do not use paid/cloud models while sensible work remains on either local endpoint.
+  The orchestrator continuously converts measured/CPU-accepted work into the next implementation, review, or test job, with
+  only brief model-idle gaps for landing and immutable-head review. Dispatch by critical path and dependencies, not by
+  maximizing agent count:
   **P0** blocks the current release/boot/measurement or a live correctness defect, **P1** is required for the next DAG card,
   **P2** improves later throughput/evidence, and **P3** is optional planning. Prefer one P0/P1 writer plus its independent
   reviewer; only fill genuinely free capacity with non-overlapping P2 work. A target of 3–4 active model requests is sensible
@@ -82,9 +98,11 @@ worktree on ONE branch (`main`). Two consequences are binding for every run.
   runtime flag first and bisect only if needed; never drop a patch solely for slow/OOM behavior.
 - **Commits:** one patch or feature per commit, pushed right away as a backup. Notes-repo
   landings go through `tools/u2-notes-commit.sh`. Never keep plans or code only in `/tmp`.
-- **Cost:** when an engine answers on :30000 and no benchmark runs, use it first: `local/qwen3.8`
-  is free (also a soak test). Otherwise use the cheapest cloud model that can do the job:
-  mai-code-2-flash, then mai-code-2, then Opus 5.5. Astra or Fable only for architecture or destructive special cases.
+- **Cost:** with no benchmark/measurement quiet window, `local/qwen3.8` and `hp/qwen4-35b` are free and
+  take priority. Use Qwen3.8 for high-throughput implementation and Qwen4-35B for bounded SWE test/review work on
+  immutable results; keep HP below its proven request/context/resource ceiling. The live engines are also soak tests.
+  Escalate to cloud only when no useful local work can proceed or a documented trigger applies: mai-code-2-flash, then
+  mai-code-2, then Opus 5.5. Astra or Fable only for architecture or destructive special cases.
 - **Deprecated, read-only (do not continue):** T1 line (`t1/*`), donor v3 base (`speedy/v3`,
   `plan-v3`, `concept-v3-detail`, `v3-tasklist`), T2/upstream-nightly plan
   (`docs/architecture-2026-12.md`, `docs/agent-taskpack-2026-12.md`, plan.yaml T030–T056),

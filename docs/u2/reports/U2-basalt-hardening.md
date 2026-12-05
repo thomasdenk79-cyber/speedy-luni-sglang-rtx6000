@@ -53,5 +53,28 @@ service. Source identity: direct HP LAN endpoint `http://hp.local:8080`, Basalt 
 
 ## Current decision
 
-Status: **HOLD-QUALIFY**. Connectivity and model identity PASS; OpenCode tool flow, large-prompt
-stability, persistence, and network boundary are not yet qualified.
+## Root cause found in first qualification run
+
+- A 42,614-token OpenCode architecture-review prompt hit Basalt's 60-second no-progress
+  watchdog and stopped the engine repeatedly with exit 70.
+- Basalt identified the blocked resource explicitly: 254–256 of 279 threads were waiting on disk;
+  the resident-expert complement could no longer fit after the HP host's RAM pressure rose.
+- The HP has about 181 GiB/188 GiB used and only 7 GiB MemAvailable. Oracle and PostgreSQL own most
+  resident memory. On restart, `--resident-experts` falls back to 0.5 GiB RAM plus 7.3 GiB SSD reads;
+  `--ple-io direct` then stalls on ZFS-backed model input.
+- This is not a model-context overflow: 42k is below 262k. It is a host-memory/I/O residency
+  failure caused by an oversized prompt plus unavailable resident-expert RAM.
+- Launch profile remains `--max-running 1`; two simultaneous requests queue rather than run as two
+  slots. The frontend accepts requests concurrently, but the current engine cannot.
+
+## Persistence hardening applied
+
+- Created and enabled HP user service `qwen4-basalt-hp.service`.
+- It waits on an already-running container or starts the named container, restarts on failure, and
+  stops with a 120-second grace period. User lingering is enabled, so it survives logout/reboot.
+- The service is active; no model/container replacement or destructive host-memory change was made.
+
+Status: **HOLD-QUALIFY**. Connectivity, identity, and restart ownership PASS. Large-prompt
+stability, OpenCode tool flow, and network-boundary hardening remain unqualified. Small HP tasks may
+resume after the failed request drains and health is stable; 40k+ OpenCode prompts stay blocked until
+a resident-memory profile or smaller prompt discipline is proven.
