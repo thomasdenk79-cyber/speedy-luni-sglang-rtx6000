@@ -64,10 +64,15 @@ def compare(base: Path, candidate: Path, output: Path) -> int:
     read = lambda path: [json.loads(line) for line in path.read_text().splitlines() if line]
 
     def valid_ids(value: object) -> bool:
-        return isinstance(value, list) and bool(value) and all(isinstance(item, int) for item in value)
+        return isinstance(value, list) and bool(value) and all(type(item) is int for item in value)
     left, right = read(base), read(candidate)
     if len(left) != len(PROMPTS) or len(right) != len(PROMPTS):
         raise SystemExit("exactness corpus length mismatch")
+    expected = [(index, prompt) for index, prompt in enumerate(PROMPTS, 1)]
+    if [(row.get("id"), row.get("prompt")) for row in left] != expected:
+        raise SystemExit("exactness base corpus order/identity mismatch")
+    if [(row.get("id"), row.get("prompt")) for row in right] != expected:
+        raise SystemExit("exactness candidate corpus order/identity mismatch")
     rows = []
     for a, b in zip(left, right):
         text_equal = a["text"] == b["text"]

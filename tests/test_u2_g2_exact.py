@@ -44,6 +44,29 @@ class G2ExactTests(unittest.TestCase):
             with self.assertRaisesRegex(SystemExit, "token IDs are unavailable"):
                 compare(root / "a.jsonl", root / "b.jsonl", root / "out.json")
 
+    def test_boolean_token_ids_fail_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.write_corpus(root / "a.jsonl")
+            self.write_corpus(root / "b.jsonl")
+            rows = [json.loads(line) for line in (root / "b.jsonl").read_text().splitlines()]
+            rows[0]["prompt_ids"] = [True]
+            (root / "b.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows))
+            with self.assertRaisesRegex(SystemExit, "token IDs are unavailable"):
+                compare(root / "a.jsonl", root / "b.jsonl", root / "out.json")
+
+    def test_reordered_corpus_fails_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.write_corpus(root / "a.jsonl")
+            self.write_corpus(root / "b.jsonl")
+            rows = [json.loads(line) for line in (root / "b.jsonl").read_text().splitlines()]
+            (root / "b.jsonl").write_text(
+                "".join(json.dumps(row) + "\n" for row in [rows[1], rows[0], *rows[2:]])
+            )
+            with self.assertRaisesRegex(SystemExit, "candidate corpus order/identity"):
+                compare(root / "a.jsonl", root / "b.jsonl", root / "out.json")
+
     def test_missing_token_ids_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
