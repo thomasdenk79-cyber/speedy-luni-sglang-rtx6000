@@ -1,0 +1,4 @@
+run-u2: validating pinned FlashInfer overlays
+[assemble_flashinfer] flashinfer-vt: already identical
+[assemble_flashinfer] flashinfer-vtoea: already identical
+speedy-prod run=/srv/llm-cache/speedy/u2-logs/run-bcf1edc287f5-20261206T212058Z boot=FAILED
