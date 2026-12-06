@@ -1,0 +1,640 @@
+2026-12-06T23:42:11.594689000+01:00 [ple-early] reader started pid=77
+2026-12-06T23:42:11.595736000+01:00 [sglang-front] pid=1 seconds=0.483836 phase=first_sglang_import
+2026-12-06T23:42:17.327546000+01:00 [sglang-front] pid=1 seconds=6.215555 phase=launcher_imports_done
+2026-12-06T23:42:24.009515000+01:00 [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_interleaved', 'mrope_section'}
+2026-12-06T23:42:24.037017000+01:00 [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_interleaved', 'mrope_section'}
+2026-12-06T23:42:24.048384000+01:00 [2026-12-06 22:42:24] Breakable CUDA graph is incompatible with Qwen4-Exp (HyperBoost eager prefill); disabling prefill CUDA graph.
+2026-12-06T23:42:24.073083000+01:00 [2026-12-06 22:42:24] Setting page size to 64 for compressed QSA (full//ratio compressed addressing).
+2026-12-06T23:42:24.502026000+01:00 [2026-12-06 22:42:24] NVFP4 prefill dequant dtype: fp8_e4m3; prefill input: fp8_e4m3; decode input: nvfp4.
+2026-12-06T23:42:24.502159000+01:00 [2026-12-06 22:42:24] Attention backend not specified. Use flashinfer backend by default.
+2026-12-06T23:42:24.506707000+01:00 [2026-12-06 22:42:24] Use flashinfer_cutlass as MoE runner backend on SM110/SM120 for modelopt_fp4 (trtllm-gen MoE kernels are SM100-only)
+2026-12-06T23:42:24.515520000+01:00 [2026-12-06 22:42:24] Rejection sampling is enabled for speculative decoding (speculative_use_rejection_sampling=True).
+2026-12-06T23:42:26.989549000+01:00 [sglang-front] pid=1 seconds=15.877565 phase=server_args_done
+2026-12-06T23:42:26.993732000+01:00 [2026-12-06 22:42:26.993] server_args={'model_path': '/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local', 'tokenizer_path': '/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local', 'tokenizer_mode': 'auto', 'tokenizer_backend': 'huggingface', 'tokenizer_worker_num': 1, 'detokenizer_worker_num': 1, 'skip_tokenizer_init': False, 'load_format': 'safetensors', 'model_loader_extra_config': '{}', 'trust_remote_code': False, 'context_length': 262144, 'is_embedding': False, 'enable_multimodal': None, 'revision': None, 'model_impl': 'auto', 'model_config_parser': 'auto', 'json_model_override_args': '{}', 'dtype': 'bfloat16', 'quantization': 'modelopt_fp4', 'quantization_param_path': None, 'kv_cache_dtype': 'nvfp4', 'enable_fp32_lm_head': False, 'modelopt_quant': None, 'modelopt_checkpoint_restore_path': None, 'modelopt_checkpoint_save_path': None, 'modelopt_export_path': None, 'quantize_and_serve': False, 'rl_quant_profile': None, 'enable_tf32_matmul': False, 'mem_fraction_static': 0.806066945607, 'max_running_requests': 8, 'max_queued_requests': None, 'max_total_tokens': None, 'chunked_prefill_size': 8192, 'prefill_decode_interval': 0, 'enable_dynamic_chunking': False, 'max_prefill_tokens': 16384, 'prefill_max_requests': None, 'schedule_policy': 'fcfs', 'enable_priority_scheduling': False, 'disable_priority_preemption': False, 'default_priority_value': None, 'abort_on_priority_when_disabled': False, 'schedule_low_priority_values_first': False, 'priority_scheduling_preemption_threshold': 10, 'retraction_policy': 'length', 'schedule_conservativeness': 1.0, 'page_size': 64, 'c128_page_size': 16, 'swa_full_tokens_ratio': 0.8, 'disable_hybrid_swa_memory': False, 'radix_eviction_policy': 'lru', 'radix_eviction_policy_config': None, 'prefill_only_disable_kv_cache': False, 'disable_radix_cache': False, 'enable_page_major_kv_layout': False, 'enable_unified_memory': False, 'disable_chunked_prefix_cache': False, 'disable_overlap_schedule': False, 'num_continuous_decode_steps': None, 'scheduler_recv_interval': 1, 'enable_mixed_chunk': False, 'nccl_port': None, 'dist_timeout': None, 'dist_init_addr': None, 'gated_launch_port': None, 'nnodes': 1, 'node_rank': 0, 'tp_size': 1, 'dcp_size': 1, 'pp_size': 1, 'pp_max_micro_batch_size': None, 'pp_async_batch_depth': 0, 'dp_size': 1, 'attn_dp_size': 1, 'load_balance_method': 'round_robin', 'attn_cp_size': 1, 'moe_dp_size': 1, 'dwdp_size': 1, 'dcp_comm_backend': 'ag_rs', 'dcp_replicate_q_proj': None, 'enable_prefill_cp': False, 'cp_strategy': None, 'enable_dsa_cache_layer_split': False, 'enable_cp_decode_attn_tp': False, 'enable_kv_cache_sharding': False, 'enable_dp_attention_local_control_broadcast': False, 'enable_dp_lm_head': False, 'enable_tp_lm_head_all_to_all': False, 'enable_attn_tp_input_scattered': False, 'enable_shared_experts_attn_tp': False, 'shared_experts_tp_size': None, 'enable_dense_mlp_attn_tp': False, 'enable_layernorm_sp': False, 'disable_attn_tp_gather': False, 'enable_p2p_check': False, 'device': 'cuda', 'base_gpu_id': 0, 'gpu_id_step': 1, 'random_seed': 394808075, 'mlx_enable_sampling': False, 'watchdog_timeout': 1800.0, 'soft_watchdog_timeout': None, 'sleep_on_idle': True, 'use_ray': False, 'custom_sigquit_handler': None, 'numa_node': None, 'gc_threshold': None, 'host': '127.0.0.1', 'port': 30000, 'fastapi_root_path': '', 'grpc_mode': False, 'grpc_port': None, 'grpc_worker_threads': None, 'sidecar': None, 'sidecar_args': None, 'skip_server_warmup': False, 'warmups': None, 'enable_http2': False, 'http2_max_concurrent_streams': 200, 'http2_initial_connection_window_size': 1048576, 'ssl_keyfile': None, 'ssl_certfile': None, 'ssl_ca_certs': None, 'ssl_keyfile_password': None, 'enable_ssl_refresh': False, 'api_key': None, 'admin_api_key': '<redacted>', 'served_model_name': 'qwen3.8-flash-next', 'weight_version': 'default', 'chat_template': '/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local/chat_template.jinja', 'trust_request_chat_template': False, 'hf_chat_template_name': None, 'completion_template': None, 'file_storage_path': None, 'enable_cache_report': False, 'return_input_ids': False, 'return_output_ids': False, 'reasoning_parser': 'qwen3', 'default_chat_template_kwargs': {'enable_thinking': True, 'preserve_thinking': True, 'reasoning_effort': 'medium'}, 'strip_thinking_cache': False, 'enable_strict_thinking': False, 'tool_call_parser': 'qwen3_coder', 'tool_server': None, 'sampling_defaults': 'model', 'asr_max_buffer_seconds': 60, 'asr_max_concurrent_sessions': 32, 'preferred_sampling_params': None, 'allow_auto_truncate': False, 'stream_interval': 1, 'batch_notify_size': 16, 'stream_response_default_include_usage': False, 'incremental_streaming_output': False, 'enable_streaming_session': False, 'enable_session_radix_cache': False, 'log_level': 'info', 'log_level_http': None, 'log_requests': False, 'log_requests_level': 2, 'log_requests_format': 'text', 'log_requests_target': None, 'uvicorn_access_log_exclude_prefixes': [], 'crash_dump_folder': None, 'enable_metrics': True, 'enable_mfu_metrics': False, 'enable_metrics_for_all_schedulers': False, 'load_snapshot_publish_interval': 15, 'tokenizer_metrics_custom_labels_header': 'x-custom-labels', 'tokenizer_metrics_allowed_custom_labels': None, 'extra_metric_labels': None, 'bucket_time_to_first_token': None, 'bucket_inter_token_latency': None, 'bucket_e2e_request_latency': None, 'prompt_tokens_buckets': None, 'generation_tokens_buckets': None, 'gc_warning_threshold_secs': 0.0, 'decode_log_interval': 40, 'enable_request_time_stats_logging': False, 'kv_events_config': None, 'load_publish_endpoint': None, 'enable_forward_pass_metrics': False, 'forward_pass_metrics_worker_id': '', 'forward_pass_metrics_ipc_name': None, 'enable_trace': False, 'trace_modules': 'request', 'otlp_traces_endpoint': 'localhost:4317', 'export_metrics_to_file': False, 'export_metrics_to_file_dir': None, 'stat_loggers': None, 'constrained_json_whitespace_pattern': None, 'constrained_json_disable_any_whitespace': False, 'constrained_json_max_whitespace_cnt': None, 'attention_backend': 'flashinfer', 'decode_attention_backend': 'trtllm_mha', 'enable_lean_attention': None, 'prefill_attention_backend': 'flashinfer', 'sampling_backend': 'flashinfer', 'grammar_backend': 'xgrammar', 'radix_cache_backend': None, 'mm_attention_backend': None, 'fp8_gemm_runner_backend': 'auto', 'fp4_gemm_runner_backend': 'auto', 'bf16_gemm_backend': 'auto', 'dsa_prefill_backend': None, 'dsv4_prefill_backend': 'auto', 'dsa_decode_backend': None, 'dsa_paged_mqa_logits_backend': 'auto', 'dsa_topk_backend': 'sgl-kernel', 'disable_flashinfer_autotune': False, 'flashinfer_autotune_skip_ops': None, 'mamba_backend': 'triton', 'cuda_graph_config': {'decode': {'backend': 'full', 'max_bs': 8, 'bs': [1, 2, 3, 4, 5, 6, 7, 8], 'tc_compiler': 'eager', 'max_context_size': None, 'full_prefill_max_req': None, 'full_prefill_prefix_chunk_tokens': None, 'max_seq_len': None}, 'prefill': {'backend': 'disabled', 'max_bs': 8192, 'bs': [4, 8, 12, 16, 20, 24, 28, 32, 48, 64, 80, 96, 112, 128, 144, 160, 176, 192, 208, 224, 240, 256, 288, 320, 352, 384, 416, 448, 480, 512, 576, 640, 704, 768, 832, 896, 960, 1024, 1280, 1536, 1792, 2048, 2304, 2560, 2816, 3072, 3328, 3584, 3840, 4096, 4608, 5120, 5632, 6144, 6656, 7168, 7680, 8192], 'tc_compiler': 'eager', 'max_context_size': None, 'full_prefill_max_req': None, 'full_prefill_prefix_chunk_tokens': None, 'max_seq_len': None}}, 'cuda_graph_backend_decode': None, 'cuda_graph_backend_prefill': None, 'cuda_graph_max_bs_decode': None, 'cuda_graph_max_bs_prefill': None, 'cuda_graph_bs_decode': [1, 2, 3, 4, 5, 6, 7, 8], 'cuda_graph_bs_prefill': None, 'cuda_graph_prefill_max_context': None, 'disable_prefill_cuda_graph': False, 'disable_decode_cuda_graph': False, 'disable_cuda_graph': False, 'disable_cuda_graph_padding': False, 'enable_profile_cuda_graph': False, 'enable_cudagraph_gc': False, 'debug_cuda_graph': False, 'enable_layerwise_nvtx_marker': False, 'enable_nccl_nvls': False, 'enable_symm_mem': False, 'triton_attention_num_kv_splits': 8, 'triton_attention_split_tile_size': None, 'flashinfer_mla_disable_ragged': False, 'enable_fused_qk_norm_rope': None, 'enable_precise_embedding_interpolation': False, 'enabl2026-12-06T23:42:26.993895000+01:00 e_fused_moe_sum_all_reduce': False, 'enable_deepseek_v4_fp4_indexer': False, 'disable_custom_all_reduce': False, 'enable_mscclpp': False, 'enable_torch_symm_mem': False, 'enable_scattered_sconv': False, 'pre_warm_nccl': False, 'boundary_reduction': 'ar', 'enable_quant_communications': False, 'enforce_disable_flashinfer_allreduce_fusion': False, 'flashinfer_allreduce_fusion_backend': None, 'enable_aiter_allreduce_fusion': False, 'enable_torch_compile': False, 'enable_torch_compile_debug_mode': False, 'torch_compile_max_bs': 32, 'speculative_algorithm': 'EAGLE', 'uno_lora_path': None, 'speculative_draft_model_path': '/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local', 'speculative_draft_model_revision': None, 'speculative_draft_load_format': None, 'speculative_num_steps': 15, 'speculative_eagle_topk': 1, 'speculative_num_draft_tokens': 16, 'speculative_dflash_block_size': None, 'speculative_dspark_block_size': None, 'speculative_dspark_sps_table_path': None, 'speculative_dspark_confidence_sts_path': None, 'speculative_dspark_align_verify_tokens_to_graph_tier': False, 'speculative_accept_threshold_single': 1.0, 'speculative_accept_threshold_acc': 1.0, 'speculative_use_rejection_sampling': True, 'speculative_token_map': 'tokenmaps/public_49152.pt', 'speculative_attention_mode': 'prefill', 'speculative_draft_attention_backend': None, 'speculative_dsa_topk_backend': 'sgl-kernel', 'speculative_draft_kv_cache_dtype': 'fp8_e4m3', 'speculative_draft_window_size': None, 'speculative_moe_runner_backend': 'flashinfer_cutlass', 'speculative_moe_a2a_backend': None, 'speculative_enable_w4a4_mxfp4_megamoe': None, 'speculative_draft_model_quantization': 'modelopt_fp4', '_speculative_draft_quantization_explicitly_set': True, 'enable_multi_layer_eagle': False, 'speculative_adaptive': True, 'speculative_adaptive_config': '/opt/sglang/adaptive/w16_c8.json', 'decoupled_spec_bind_endpoint': None, 'decoupled_spec_connect_endpoints': None, 'decoupled_spec_rank': None, 'decoupled_spec_role': 'null', 'spec_trace_dir': None, 'speculative_ngram_min_bfs_breadth': 1, 'speculative_ngram_max_bfs_breadth': 10, 'speculative_ngram_match_type': 'BFS', 'speculative_ngram_max_trie_depth': 18, 'speculative_ngram_capacity': 10000000, 'speculative_ngram_external_corpus_path': None, 'speculative_ngram_external_sam_budget': 0, 'speculative_ngram_external_corpus_max_tokens': 10000000, 'ep_size': 1, 'moe_a2a_backend': 'none', 'enable_w4a4_mxfp4_megamoe': False, 'deepep_v2_mode': 'direct', 'moe_runner_backend': 'flashinfer_cutlass', 'flashinfer_mxfp4_moe_precision': 'default', 'deepep_mode': 'auto', 'fuseep_mode': 2, 'deepep_dispatcher_output_dtype': 'auto', 'ep_num_redundant_experts': 0, 'ep_dispatch_algorithm': None, 'init_expert_location': 'trivial', 'enable_eplb': False, 'eplb_algorithm': 'auto', 'eplb_rebalance_num_iterations': 1000, 'eplb_rebalance_layers_per_chunk': None, 'eplb_min_rebalancing_utilization_threshold': 1.0, 'expert_distribution_recorder_mode': None, 'expert_distribution_recorder_buffer_size': 1000, 'expert_balancedness_report_mode': 'off', 'deepep_config': None, 'moe_dense_tp_size': None, 'elastic_ep_backend': None, 'enable_elastic_expert_backup': False, 'mooncake_ib_device': None, 'enable_waterfill': False, 'ep_join_mode': None, 'ep_join_rank_offset': 0, 'elastic_ep_initial_size': None, 'max_ep_size': None, 'elastic_ep_scale_timeout': 600, 'disable_flashinfer_cutlass_moe_fp4_allgather': False, 'disable_shared_experts_fusion': False, 'enforce_shared_experts_fusion': False, 'max_mamba_cache_size': 40, 'mamba_ssm_dtype': 'bfloat16', 'mamba_max_states_per_path': None, 'enable_mamba_cache_stochastic_rounding': False, 'mamba_cache_philox_rounds': 0, 'mamba_full_memory_ratio': 0.9, 'mamba_radix_cache_strategy': 'extra_buffer', 'uses_mamba_radix_cache': True, 'mamba_track_interval': 256, 'enable_int8_mamba_checkpoint': False, 'int8_mamba_ckpt_size': None, 'linear_attn_backend': 'triton', 'linear_attn_decode_backend': 'flashinfer', 'linear_attn_prefill_backend': 'flashinfer', 'linear_attn_verify_backend': None, 'enable_linear_replayssm': False, 'linear_replayssm_cache_len': 16, 'enable_linear_replayssm_spec': False, 'enable_hierarchical_cache': False, 'hicache_host_memory_mode': 'cache', 'hicache_ratio': 2.0, 'hicache_size': 0, 'hicache_write_policy': 'write_through', 'hicache_io_backend': 'kernel', 'hicache_mem_layout': 'page_first', 'hicache_storage_backend': None, 'hicache_storage_prefetch_policy': 'timeout', 'hicache_storage_backend_extra_config': None, 'hicache_storage_prefetch_retry_poll_interval': 8, 'hicache_storage_prefetch_retry_max_attempts': 8, 'enable_unified_cache_external_linker': False, 'unified_cache_external_linker_backend': 'mooncake', 'enable_hisparse': False, 'hisparse_config': None, 'enable_broadcast_mm_inputs_process': False, 'enable_prefix_mm_cache': False, 'mm_enable_dp_encoder': False, 'mm_process_config': {}, 'mm_processor_worker_num': 0, 'mm_io_worker_num': 0, 'allowed_media_domains': [], 'media_url_max_file_size_mb': 64, 'mm_preprocess_cache_size_mb': None, 'trust_mm_content_hashes': False, 'limit_mm_data_per_request': None, 'enable_mm_global_cache': False, 'image_processor_backend': 'auto', 'mm_global_cache_backend': 'mooncake', 'mm_feature_transport': 'cpu', 'enable_lora': None, 'enable_lora_overlap_loading': None, 'max_lora_rank': None, 'lora_target_modules': None, 'lora_paths': None, 'max_loaded_loras': None, 'max_loras_per_batch': 8, 'lora_eviction_policy': 'lru', 'lora_backend': 'csgmv', 'max_lora_chunk_size': 16, 'experts_shared_outer_loras': None, 'lora_use_virtual_experts': False, 'lora_strict_loading': False, 'lora_drain_wait_threshold': 0.0, 'enable_two_batch_overlap': False, 'enable_single_batch_overlap': False, 'tbo_token_distribution_threshold': 0.48, 'cpu_offload_gb': 0, 'offload_group_size': -1, 'offload_num_in_group': 1, 'offload_prefetch_step': 1, 'offload_mode': 'cpu', 'enable_lmcache': False, 'lmcache_config_file': None, 'enable_flexkv': False, 'flexkv_config_file': None, 'kt_weight_path': None, 'kt_method': 'AMXINT4', 'kt_cpuinfer': None, 'kt_threadpool_count': 2, 'kt_num_gpu_experts': None, 'kt_max_deferred_experts_per_token': None, 'dllm_algorithm': None, 'dllm_algorithm_config': None, 'dllm_fdfo': True, 'disaggregation_mode': 'null', 'disaggregation_transfer_backend': 'mooncake', 'disaggregation_bootstrap_port': 8998, 'disaggregation_ib_device': None, 'disaggregation_decode_enable_radix_cache': False, 'disaggregation_decode_enable_offload_kvcache': False, 'disaggregation_decode_retraction_backup': None, 'num_reserved_decode_tokens': 512, 'disaggregation_decode_extra_slots': None, 'disaggregation_decode_polling_interval': 1, 'optimistic_prefill_attempts': 0, 'encoder_only': False, 'language_only': False, 'language_model_only': True, 'encoder_transfer_backend': 'zmq_to_scheduler', 'encoder_urls': [], 'encoder_bootstrap_port': 8997, 'encoder_register_urls': [], 'enable_adaptive_dispatch_to_encoder': False, 'startup_weight_load_mode': 'serial', 'custom_weight_loader': [], 'weight_loader_disable_mmap': False, 'weight_loader_prefetch_checkpoints': False, 'weight_loader_prefetch_num_threads': 4, 'weight_loader_drop_cache_after_load': False, 'remote_instance_weight_loader_seed_instance_ip': None, 'remote_instance_weight_loader_seed_instance_service_port': None, 'remote_instance_weight_loader_send_weights_group_ports': None, 'remote_instance_weight_loader_backend': 'nccl', 'remote_instance_weight_loader_start_seed_via_transfer_engine': False, 'engine_info_bootstrap_port': 6789, 'modelexpress_config': None, 'download_dir': None, 'model_checksum': None, 'delete_ckpt_after_loading': False, 'decrypted_config_file': None, 'decrypted_draft_config_file': None, 'checkpoint_engine_wait_weights_before_ready': False, 'enable_prefill_delayer': False, 'prefill_delayer_max_delay_passes': 30, 'prefill_delayer_token_usage_low_watermark': None, 'prefill_delayer_forward_passes_buckets': None, 'prefill_delayer_wait_seconds_buckets': None, 'prefill_delayer_queue_min_ratio': None, 'prefill_delayer_max_delay_ms': None, 'min_free_slots_delay': None, 'enable_deterministic_inference': False, 'rl_on_policy_target': None, 'kv_canary': 'none', 'kv_canary_real2026-12-06T23:42:26.993961000+01:00 _data': 'none', 'kv_canary_sweep_interval': 0, 'enable_dynamic_batch_tokenizer': False, 'dynamic_batch_tokenizer_batch_size': 32, 'dynamic_batch_tokenizer_batch_timeout': 0.002, 'enable_tokenizer_batch_encode': False, 'disable_tokenizer_batch_decode': False, 'debug_tensor_dump_output_folder': None, 'debug_tensor_dump_layers': None, 'debug_tensor_dump_input_file': None, 'enable_memory_saver': False, 'enable_weights_cpu_backup': False, 'enable_draft_weights_cpu_backup': False, 'enable_custom_logit_processor': False, 'enable_return_hidden_states': False, 'return_hidden_states_mode': None, 'enable_return_routed_experts': False, 'enable_return_indexer_topk': False, 'sampling_mask_max_tokens': 4096, 'enable_mis': False, 'weight_cache_mode': 'off', 'weight_cache_socket': None, 'weight_cache_timeout': 1800, 'forward_hooks': None, 'msprobe_dump_config': None, 'ple_offload_embedding': True, 'ple_offload_backend': 'pinned', 'ple_offload_dir': None, 'disaggregation_enable_kv_checksum': False, 'enable_pd_role_switch': False, 'speculative_domino_candidate_pool_size': 2048, 'flashinfer_a2a_dispatch_type': None, 'cuda_graph_max_seq_len_prefill': None, 'prefill_kv_cache_dequant_dtype': 'fp8_e4m3', 'dsv4_attn_backend': 'auto', 'otlp_service_name': None, '_radix_eviction_policy_explicitly_set': False, 'hicache_host_memory_fraction': 0.8, 'enable_linker_mla_dedup': False, '_swa_full_tokens_ratio_explicitly_set': False, 'swa_prefix_tails': None, 'enable_encoder_swa_bounded_replay': False, 'enable_decoder_swa_bounded_replay': None, 'enable_response_store': False, 'disaggregation_decode_host_receive_threshold': 1.0, 'qsa_indexer_dtype': 'auto', 'disaggregation_decode_allocation_policy': 'early', 'speculative_boundary_reduction': 'ar', 'speculative_use_block_verification': False, 'speculative_draft_sink_size': None, 'disable_aiter_allreduce_fusion_in_prefill': False, 'disable_aiter_allreduce_fusion_in_decode': False, 'enable_amd_monokernel': False, 'dsa_triton_union': 0, 'enable_dsa_fused_indexer': None, 'enable_cp_tp_group_sharing': False, 'enable_watermark': False, 'watermark_config': '<redacted>', 'watermark_key': '<redacted>', 'watermark_key_b': '<redacted>', 'watermark_context_window': 4, 'watermark_mixing_probability': 0.5, 'watermark_max_probability': 1.0, 'watermark_default_enabled': False, 'watermark_enforce_all': False, 'grpc_response_timeout_secs': 300, 'enable_paged_experts': False, 'paged_experts_num_resident': None, 'enable_nvidia_megakernel': False, 'enable_megamoe_for_layernorm_sp': None, 'enable_http_worker_reuseport': False, 'prefill_decode_interval_min_bs': 0, 'unified_cache_external_linker_config': None, 'enable_return_aux_hidden_states': False, 'aux_hidden_state_capture': None, 'return_aux_hidden_state_layer_ids': None, 'hicache_storage_key_scheme': 'rank-suffix', 'hicache_storage_head_partition': None, 'hicache_storage_layer_partition': None, 'engram_config': None, 'moe_ascend_ops_config': None, 'cp_kv_layout': None, 'enable_prefill_weight_versions': False, 'uocr_doc_split': False, 'uocr_doc_page_window': 1, 'uocr_max_page_tokens': 0, 'enable_fp4_indexer': False, 'paged_experts_enable_disk': False, 'disable_normalize_embedding': False, 'log_schedule_decisions': False, 'speculative_dspark_lm_head_dtype': None, 'speculative_dflash_draft_kv_ring': False, 'media_url_timeout': None, 'allow_local_media_files': True, 'layernorm_sp_min_tokens': 0, 'paged_experts_host_memory_gb': None, '_max_running_requests_explicitly_set': True, 'hybrid_cache_checkpoints_level': 2, 'disaggregation_max_top_logprobs_num': 128, 'shortest_prefill_aging_factor': 0.0, 'enable_token_space_processor': False, 'indexer_kv_cache_dtype': None, 'enable_flashmla_prefill_token_packing': None, 'decode_state_free_radix_default': False, 'disable_multimodal': False, 'gc_freeze_on_idle_secs': 0.0, 'elastic_ep_retiree_lifecycle': 'self_exit', 'elastic_ep_reuse_cuda_graph': False, 'enable_dsa_fp4_indexer': False, 'kda_dwdp_size': None, 'weight_cache_transport': 'auto', 'uniboost_gamma': 10.0, 'enable_uniboost_gamma_ada': False, 'watermark_algorithm': 'gumbel', 'watermark_keys': '<redacted>', 'watermark_ngram_len': None, 'watermark_num_candidates': None, 'watermark_context_history_size': None, 'watermark_skip_first_ngram_calls': None, 'cuda_graph_persistence': None, 'cuda_graph_persistence_config': None, 'enable_hi_engram': False, 'hi_engram_config': None, 'shortest_prefill_boundary_halving_chunks': 0.0, 'shortest_prefill_boundary_decay_start_chunks': None, 'shortest_prefill_budget_min_ratio': None, 'shortest_prefill_budget_doubling_chunks': None, 'inkling2_loop_num_passes': None, 'inkling2_loop_share_cache': False, 'inkling2_tool_call_author_name_mode': None, 'disaggregation_decode_first_token_stream': 'first_decode', 'allow_private_media_hosts': False, '_moe_runner_backend_explicitly_set': False, '_speculative_moe_runner_backend_explicitly_set': False, 'speculative_dfly_block_size': None, 'prefill_delayer_mode': 'legacy', 'prefill_delayer_fill_ratio': 0.9, 'prefill_delayer_stall_ticks': 10, 'prefill_delayer_ttft_ticks': 200, 'prefill_delayer_kv_high_watermark': 0.9, 'disable_mamba_decode_tracking': False, 'allowed_local_media_paths': None, 'qwen4_exp_dense_fp8': 'shared_expert,attn,linear_attn,lm_head,mtp_dense', 'gdn_mtp_cache_mode': 'none', 'speculative_draft_model_override_args': None, '_speculative_adaptive_initial_steps': None, 'speculative_ngram_chain_min_size': 4, 'speculative_ngram_chain_max_size': 12, 'speculative_ngram_chain_window_size': 32768, 'enable_dp_attention': False}
+2026-12-06T23:42:27.020075000+01:00 [sglang-front] pid=1 seconds=15.908193 phase=spawn_scheduler child_pid=156
+2026-12-06T23:42:27.020509000+01:00 [sglang-front] pid=156 seconds=0.028703 phase=first_sglang_import
+2026-12-06T23:42:27.536079000+01:00 [sglang-front] pid=1 seconds=16.424144 phase=spawn_detokenizer child_pid=190
+2026-12-06T23:42:27.536584000+01:00 [sglang-front] pid=190 seconds=0.034649 phase=first_sglang_import
+2026-12-06T23:42:29.263864000+01:00 [sglang-front] pid=1 seconds=18.151735 phase=tokenizer_processor_done
+2026-12-06T23:42:29.275970000+01:00 [2026-12-06 22:42:29.263] Loading chat template from argument: /srv/llm-models/Qwen3.8-Flash-Next-FP4-Local/chat_template.jinja
+2026-12-06T23:42:29.276044000+01:00 [2026-12-06 22:42:29.263] Detected user specified Jinja chat template with content format: openai
+2026-12-06T23:42:29.507439000+01:00 [2026-12-06 22:42:29.507] Auto-detected template features: reasoning_config=ReasoningToggleConfig(toggle_param='enable_thinking', default_enabled=True, special_case=None, effort_kwarg=None), reasoning_parser=qwen3, tool_call_parser=qwen3_coder
+2026-12-06T23:42:29.507577000+01:00 [sglang-front] pid=1 seconds=18.395493 phase=template_done
+2026-12-06T23:42:33.344270000+01:00 /opt/sglang/flashinfer-vt/flashinfer/fused_moe/cute_dsl/blackwell/blockscaled_contiguous_gather_grouped_gemm_act_fusion.py:3616: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+2026-12-06T23:42:33.356174000+01:00   c_layout: utils.LayoutEnum,
+2026-12-06T23:42:33.365266000+01:00 /opt/sglang/flashinfer-vt/flashinfer/fused_moe/cute_dsl/blackwell/moe_w4a16_kernel.py:2893: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+2026-12-06T23:42:33.365425000+01:00   c_layout: utils.LayoutEnum,
+2026-12-06T23:42:33.375495000+01:00 /opt/sglang/flashinfer-vt/flashinfer/fused_moe/cute_dsl/hopper/utils.py:29: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+2026-12-06T23:42:33.375593000+01:00   a_layout: utils.LayoutEnum,
+2026-12-06T23:42:33.375623000+01:00 /opt/sglang/flashinfer-vt/flashinfer/fused_moe/cute_dsl/hopper/utils.py:31: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+2026-12-06T23:42:33.375648000+01:00   b_layout: utils.LayoutEnum,
+2026-12-06T23:42:33.375665000+01:00 /opt/sglang/flashinfer-vt/flashinfer/fused_moe/cute_dsl/hopper/utils.py:34: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+2026-12-06T23:42:33.375688000+01:00   c_layout: utils.LayoutEnum,
+2026-12-06T23:42:33.379374000+01:00 /opt/sglang/flashinfer-vt/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:968: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+2026-12-06T23:42:33.379633000+01:00   a_layout: utils.LayoutEnum,
+2026-12-06T23:42:33.379679000+01:00 /opt/sglang/flashinfer-vt/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:970: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+2026-12-06T23:42:33.379699000+01:00   b_layout: utils.LayoutEnum,
+2026-12-06T23:42:33.614498000+01:00 /opt/sglang/flashinfer-vt/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_kernel_builder.py:407: DSLDeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator.capacity_in_bytes is deprecated; use cutlass.memory.SmemAllocator.capacity_in_bytes instead. It will be removed in a future release.
+2026-12-06T23:42:33.614862000+01:00   capacity = cutlass.utils.SmemAllocator.capacity_in_bytes() - cls.MBAR_RESERVE
+2026-12-06T23:42:33.641046000+01:00 /opt/sglang/flashinfer-vt/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_epilogue.py:332: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+2026-12-06T23:42:33.641180000+01:00   cutlass.utils.LayoutEnum.COL_MAJOR, out_dtype, tile[0]
+2026-12-06T23:42:33.661742000+01:00 /opt/sglang/flashinfer-vt/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_kernel_builder.py:225: DSLDeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator.capacity_in_bytes is deprecated; use cutlass.memory.SmemAllocator.capacity_in_bytes instead. It will be removed in a future release.
+2026-12-06T23:42:33.661975000+01:00   assert self.smem_bytes <= cutlass.utils.SmemAllocator.capacity_in_bytes()
+2026-12-06T23:42:33.662119000+01:00 /opt/sglang/flashinfer-vt/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_kernel_builder.py:259: DSLDeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator.capacity_in_bytes is deprecated; use cutlass.memory.SmemAllocator.capacity_in_bytes instead. It will be removed in a future release.
+2026-12-06T23:42:33.662184000+01:00   > cutlass.utils.SmemAllocator.capacity_in_bytes()
+2026-12-06T23:42:33.681294000+01:00 /opt/sglang/flashinfer-vt/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_epilogue.py:376: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+2026-12-06T23:42:33.681451000+01:00   cutlass.utils.LayoutEnum.COL_MAJOR, out_dtype, tile[0]
+2026-12-06T23:42:33.812889000+01:00 /opt/sglang/flashinfer-vt/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:427: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+2026-12-06T23:42:33.813142000+01:00   epi_layout: utils.LayoutEnum,
+2026-12-06T23:42:33.813195000+01:00 /opt/sglang/flashinfer-vt/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2391: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+2026-12-06T23:42:33.813216000+01:00   c_layout: utils.LayoutEnum,
+2026-12-06T23:42:33.822413000+01:00 /opt/sglang/flashinfer-vt/flashinfer/gemm/kernels/cute_dsl/low_latency_blockscaled_gemm.py:103: DSLDeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+2026-12-06T23:42:33.822694000+01:00   _SMEM_CAPACITY_BYTES = cutlass.utils.get_smem_capacity_in_bytes("sm_100")
+2026-12-06T23:42:33.829153000+01:00 /opt/sglang/flashinfer-vt/flashinfer/gemm/kernels/grouped_gemm_masked_rubin.py:218: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+2026-12-06T23:42:33.829222000+01:00   c_layout: utils.LayoutEnum,
+2026-12-06T23:42:34.263609000+01:00 /opt/sglang/flashinfer-vt/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95: DSLDeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+2026-12-06T23:42:34.263778000+01:00   from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+2026-12-06T23:42:34.281538000+01:00 /opt/sglang/flashinfer-vt/flashinfer/gdn_kernels/delta_rule_dsl/collective_store_tma.py:6: DSLDeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+2026-12-06T23:42:34.281714000+01:00   from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+2026-12-06T23:42:34.387179000+01:00 /opt/sglang/flashinfer-vt/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55: DSLDeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+2026-12-06T23:42:34.394147000+01:00   from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+2026-12-06T23:42:34.469685000+01:00 /opt/sglang/flashinfer-vt/flashinfer/cute_dsl/availability.py:136: DSLDeprecationWarning: Arch from arch.py is deprecated. Use Arch from enums.py instead.
+2026-12-06T23:42:34.469829000+01:00   from cutlass.base_dsl.arch import Arch
+2026-12-06T23:42:35.798007000+01:00 [sglang-front] pid=156 seconds=8.805968 phase=child_imports_done
+2026-12-06T23:42:35.829861000+01:00 [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_interleaved', 'mrope_section'}
+2026-12-06T23:42:35.841102000+01:00 [sglang-front] pid=156 seconds=8.849072 phase=init_torch_distributed_begin
+2026-12-06T23:42:35.841218000+01:00 [2026-12-06 22:42:35.840 PID156] Init parallel begin.
+2026-12-06T23:42:36.027086000+01:00 [2026-12-06 22:42:36.026 PID156] Init parallel ends. elapsed=0.19 s
+2026-12-06T23:42:36.675367000+01:00 [sglang-front] pid=156 seconds=9.683431 phase=tokenizer_processor_done
+2026-12-06T23:42:36.689450000+01:00 [2026-12-06 22:42:36.689 PID156] Linear attention kernel backend: decode=flashinfer, prefill=flashinfer, verify=flashinfer
+2026-12-06T23:42:36.829754000+01:00 [2026-12-06 22:42:36.829 PID156] Using ModelOptModelLoader due to ModelOpt quantization config.
+2026-12-06T23:42:36.833748000+01:00 [2026-12-06 22:42:36.833 PID156] Detected ModelOpt FP8 checkpoint. The format is experimental and subject to change.
+2026-12-06T23:42:36.833870000+01:00 [2026-12-06 22:42:36.833 PID156] Detected fp8 checkpoint.
+2026-12-06T23:42:36.833898000+01:00 [2026-12-06 22:42:36.833 PID156] Detected fp8 checkpoint.
+2026-12-06T23:42:36.833917000+01:00 [2026-12-06 22:42:36.833 PID156] Detected nvfp4 checkpoint.
+2026-12-06T23:42:36.833936000+01:00 [2026-12-06 22:42:36.833 PID156] Detected nvfp4 checkpoint.
+2026-12-06T23:42:36.834077000+01:00 [2026-12-06 22:42:36.833 PID156] Linear attention kernel backend: decode=flashinfer, prefill=flashinfer, verify=flashinfer
+2026-12-06T23:42:36.838966000+01:00 [2026-12-06 22:42:36.838 PID156] Using ModelOptModelLoader due to ModelOpt quantization config.
+2026-12-06T23:42:36.842698000+01:00 [2026-12-06 22:42:36.842 PID156] Detected ModelOpt FP8 checkpoint. The format is experimental and subject to change.
+2026-12-06T23:42:36.842790000+01:00 [2026-12-06 22:42:36.842 PID156] Detected fp8 checkpoint.
+2026-12-06T23:42:36.842819000+01:00 [2026-12-06 22:42:36.842 PID156] Detected fp8 checkpoint.
+2026-12-06T23:42:36.842836000+01:00 [2026-12-06 22:42:36.842 PID156] Detected nvfp4 checkpoint.
+2026-12-06T23:42:36.842861000+01:00 [2026-12-06 22:42:36.842 PID156] Detected nvfp4 checkpoint.
+2026-12-06T23:42:37.033443000+01:00 [2026-12-06 22:42:37.033 PID156] CuTe DSL persistence requires CuTe DSL 4.6.2
+2026-12-06T23:42:37.039735000+01:00 [2026-12-06 22:42:37.039 PID156] Memory baseline taken. mem usage=0.00 GB
+2026-12-06T23:42:37.449631000+01:00 [2026-12-06 22:42:37.449 PID156] Load weight begin. avail mem=94.14 GB
+2026-12-06T23:42:37.521066000+01:00 [2026-12-06 22:42:37.520 PID156] Load GC freeze: frozen objects 375 -> 1871056 (0.071 s)
+2026-12-06T23:42:37.521205000+01:00 [2026-12-06 22:42:37.520 PID156] Import GC off: back on at load begin
+2026-12-06T23:42:37.521490000+01:00 [2026-12-06 22:42:37.521 PID156] Using ModelOptModelLoader due to ModelOpt quantization config.
+2026-12-06T23:42:37.521543000+01:00 [2026-12-06 22:42:37.521 PID156] ModelOptModelLoader: Loading base model...
+2026-12-06T23:42:37.521566000+01:00 [2026-12-06 22:42:37.521 PID156] Model is already quantized, loading directly...
+2026-12-06T23:42:37.524912000+01:00 [2026-12-06 22:42:37.524 PID156] Detected ModelOpt FP8 checkpoint. The format is experimental and subject to change.
+2026-12-06T23:42:37.524975000+01:00 [2026-12-06 22:42:37.524 PID156] Detected fp8 checkpoint.
+2026-12-06T23:42:37.524999000+01:00 [2026-12-06 22:42:37.524 PID156] Detected fp8 checkpoint.
+2026-12-06T23:42:37.525019000+01:00 [2026-12-06 22:42:37.524 PID156] Detected nvfp4 checkpoint.
+2026-12-06T23:42:37.525045000+01:00 [2026-12-06 22:42:37.524 PID156] Detected nvfp4 checkpoint.
+2026-12-06T23:42:37.565876000+01:00 [2026-12-06 22:42:37.565 PID156] PLE early read not used: invalid PLE tensor layout
+2026-12-06T23:42:43.155275000+01:00 [2026-12-06 22:42:43.154 PID156] mlock of a 23.84 GiB pinned host buffer at 0x7033681d0000 failed: errno 12 (Cannot allocate memory); RLIMIT_MEMLOCK soft=10495361024 hard=10495361024, CAP_IPC_LOCK=False, VmLck 0 kB. The buffer stays pinned but unlocked, so where the GPU reads host memory through the CPU page tables, page aging can make its reads of the buffer fault. Raise the memlock limit or grant CAP_IPC_LOCK.
+2026-12-06T23:42:43.155776000+01:00 [2026-12-06 22:42:43.154 PID156] Registered host mmap: bytes=25600122880 thp=False private=True seconds=5.589
+2026-12-06T23:42:43.221199000+01:00 [2026-12-06 22:42:43.220 PID156] using attn output gate!
+2026-12-06T23:45:06.340693000+01:00 Multi-thread loading shards:   0% Completed | 0/21 [00:00<?, ?it/s]Multi-thread loading shards:   5% Completed | 1/21 [00:24<08:14, 24.70s/it]Multi-thread loading shards:  10% Completed | 2/21 [00:34<05:01, 15.87s/it]Multi-thread loading shards:  14% Completed | 3/21 [00:44<04:00, 13.36s/it]Multi-thread loading shards:  19% Completed | 4/21 [00:57<03:41, 13.05s/it]Multi-thread loading shards:  24% Completed | 5/21 [01:05<03:03, 11.46s/it]Multi-thread loading shards:  29% Completed | 6/21 [01:16<02:49, 11.31s/it]Multi-thread loading shards:  33% Completed | 7/21 [01:25<02:25, 10.36s/it]Multi-thread loading shards:  38% Completed | 8/21 [01:32<02:03,  9.48s/it]Multi-thread loading shards:  43% Completed | 9/21 [01:40<01:47,  8.96s/it]Multi-thread loading shards:  48% Completed | 10/21 [01:48<01:35,  8.64s/it]Multi-thread loading shards:  52% Completed | 11/21 [01:56<01:23,  8.36s/it]Multi-thread loading shards:  57% Completed | 12/21 [02:04<01:14,  8.31s/it]Multi-thread loading shards:  62% Completed | 13/21 [02:12<01:06,  8.25s/it]Multi-thread loading shards:  67% Completed | 14/21 [02:19<00:53,  7.71s/it][2026-12-06 22:45:06.335 PID156] PLE host weight wait: 0.002s (background 5.590s)
+2026-12-06T23:45:23.530936000+01:00 Multi-thread loading shards:  71% Completed | 15/21 [02:27<00:47,  7.87s/it]Multi-thread loading shards:  76% Completed | 16/21 [02:29<00:29,  5.99s/it]Multi-thread loading shards:  81% Completed | 17/21 [02:30<00:18,  4.70s/it]Multi-thread loading shards:  86% Completed | 18/21 [02:32<00:11,  3.81s/it]Multi-thread loading shards:  90% Completed | 19/21 [02:34<00:06,  3.22s/it]Multi-thread loading shards:  95% Completed | 20/21 [02:36<00:02,  2.87s/it]Multi-thread loading shards: 100% Completed | 21/21 [02:37<00:00,  2.41s/it]Multi-thread loading shards: 100% Completed | 21/21 [02:37<00:00,  7.51s/it]
+2026-12-06T23:45:23.541021000+01:00 [2026-12-06 22:45:23.540 PID156] Decoded 73728 CSF weight scales in 22.9 s
+2026-12-06T23:45:23.559394000+01:00 [2026-12-06 22:45:23.559 PID156] [language_model_only] Qwen4 load_weights: skipped 499 visual weights
+2026-12-06T23:45:23.628170000+01:00 [2026-12-06 22:45:23.627 PID156] MoE staged H2D: 0 copies, 0.000 GiB, 0 slot waits, 0.000 s waiting
+2026-12-06T23:46:16.892221000+01:00 [2026-12-06 22:46:16.891 PID156] MXFP8 dense kernels need n >= 128 and k >= 128; smaller MXFP8 layers run as a bf16 linear instead of an MXFP8 GEMM.
+2026-12-06T23:46:21.208608000+01:00 [2026-12-06 22:46:21.208 PID156] Qwen4-Exp dense FP8 category=shared_expert modules=0 weight_bytes_before=0 weight_bytes_after=0
+2026-12-06T23:46:21.215155000+01:00 [2026-12-06 22:46:21.208 PID156] Qwen4-Exp dense FP8 category=attn modules=0 weight_bytes_before=0 weight_bytes_after=0
+2026-12-06T23:46:21.215233000+01:00 [2026-12-06 22:46:21.208 PID156] Qwen4-Exp dense FP8 category=linear_attn modules=0 weight_bytes_before=0 weight_bytes_after=0
+2026-12-06T23:46:21.215254000+01:00 [2026-12-06 22:46:21.208 PID156] Qwen4-Exp dense FP8 category=lm_head modules=1 weight_bytes_before=1271398400 weight_bytes_after=636692480
+2026-12-06T23:46:21.215283000+01:00 [2026-12-06 22:46:21.208 PID156] Qwen4-Exp dense FP8 category=mtp_dense modules=0 weight_bytes_before=0 weight_bytes_after=0
+2026-12-06T23:46:21.239921000+01:00 [2026-12-06 22:46:21.239 PID156] Load weight end. elapsed=223.79 s, type=Qwen4ExpForConditionalGeneration, quant=modelopt_mixed, quant_algo=MIXED_PRECISION, avail mem=24.66 GB, mem usage=69.48 GB.
+2026-12-06T23:46:21.286307000+01:00 [2026-12-06 22:46:21.285 PID156] NVFP4 KV Cache might lead to an accuracy drop!
+2026-12-06T23:46:22.580123000+01:00 [2026-12-06 22:46:22.579 PID156] SGLANG_OPT_SPEC_SPARSE_RS on: sparse chain RS, draft support K=16, temp_scale=0.7, onehot_above=0.9, greedy_fast=True, block_verify=True
+2026-12-06T23:46:22.587407000+01:00 [2026-12-06 22:46:22.587 PID156] C1 draft-confidence channel enabled (max_bs=8, steps=15, chain_trace=False)
+2026-12-06T23:46:22.617725000+01:00 [2026-12-06 22:46:22.617 PID156] Memory baseline taken. mem usage=0.00 GB
+2026-12-06T23:46:22.632251000+01:00 [2026-12-06 22:46:22.632 PID156] Load weight begin. avail mem=24.62 GB
+2026-12-06T23:46:22.636369000+01:00 [2026-12-06 22:46:22.636 PID156] Using ModelOptModelLoader due to ModelOpt quantization config.
+2026-12-06T23:46:22.637156000+01:00 [2026-12-06 22:46:22.637 PID156] ModelOptModelLoader: Loading base model...
+2026-12-06T23:46:22.637354000+01:00 [2026-12-06 22:46:22.637 PID156] Model is already quantized, loading directly...
+2026-12-06T23:46:22.643354000+01:00 [2026-12-06 22:46:22.643 PID156] Detected ModelOpt FP8 checkpoint. The format is experimental and subject to change.
+2026-12-06T23:46:22.643862000+01:00 [2026-12-06 22:46:22.643 PID156] Detected fp8 checkpoint.
+2026-12-06T23:46:22.644173000+01:00 [2026-12-06 22:46:22.644 PID156] Detected fp8 checkpoint.
+2026-12-06T23:46:22.644338000+01:00 [2026-12-06 22:46:22.644 PID156] Detected nvfp4 checkpoint.
+2026-12-06T23:46:22.644386000+01:00 [2026-12-06 22:46:22.644 PID156] Detected nvfp4 checkpoint.
+2026-12-06T23:46:22.676271000+01:00 [2026-12-06 22:46:22.675 PID156] The flashinfer_cutlass MoE runner quantizes the activations of W4A16_NVFP4 MoE layers to FP4. marlin keeps them 16-bit, as do flashinfer_cutedsl (no DeepEP) and MegaMoE on SM100-family GPUs with SGLANG_FLASHINFER_CUTEDSL_NVFP4_W4A16=1.
+2026-12-06T23:46:22.732028000+01:00 [2026-12-06 22:46:22.707 PID156] MTP draft embed_tokens / lm_head are placeholders; the target's tensors are shared in later (saved 2.37 GB at load)
+2026-12-06T23:46:27.055489000+01:00 Multi-thread loading shards:   0% Completed | 0/2 [00:00<?, ?it/s]Multi-thread loading shards:  50% Completed | 1/2 [00:03<00:03,  3.19s/it]Multi-thread loading shards: 100% Completed | 2/2 [00:03<00:00,  1.44s/it]Multi-thread loading shards: 100% Completed | 2/2 [00:03<00:00,  1.71s/it]
+2026-12-06T23:46:27.058636000+01:00 [2026-12-06 22:46:27.058 PID156] MoE staged H2D: 0 copies, 0.000 GiB, 0 slot waits, 0.000 s waiting
+2026-12-06T23:46:27.059570000+01:00 [2026-12-06 22:46:27.059 PID156] Qwen4-Exp dense FP8 category=shared_expert modules=0 weight_bytes_before=0 weight_bytes_after=0
+2026-12-06T23:46:27.059713000+01:00 [2026-12-06 22:46:27.059 PID156] Qwen4-Exp dense FP8 category=attn modules=0 weight_bytes_before=0 weight_bytes_after=0
+2026-12-06T23:46:27.059777000+01:00 [2026-12-06 22:46:27.059 PID156] Qwen4-Exp dense FP8 category=linear_attn modules=0 weight_bytes_before=0 weight_bytes_after=0
+2026-12-06T23:46:27.059826000+01:00 [2026-12-06 22:46:27.059 PID156] Qwen4-Exp dense FP8 category=lm_head modules=0 weight_bytes_before=0 weight_bytes_after=0
+2026-12-06T23:46:27.059864000+01:00 [2026-12-06 22:46:27.059 PID156] Qwen4-Exp dense FP8 category=mtp_dense modules=4 weight_bytes_before=109445120 weight_bytes_after=54801408
+2026-12-06T23:46:27.063269000+01:00 [2026-12-06 22:46:27.063 PID156] Load weight end. elapsed=4.43 s, type=Qwen4ExpForCausalLMMTP, quant=modelopt_mixed, quant_algo=MIXED_PRECISION, avail mem=23.19 GB, mem usage=1.43 GB.
+2026-12-06T23:46:27.399669000+01:00 [2026-12-06 22:46:27.399 PID156] SGLANG_OPT_DRAFT_EXTEND_LENS on: draft-extend lengths fused
+2026-12-06T23:46:27.399812000+01:00 [2026-12-06 22:46:27.399 PID156] SGLANG_OPT_DRAFT_STEP_FUSED_CONF=1: fused draft step confidence
+2026-12-06T23:46:27.399842000+01:00 [2026-12-06 22:46:27.399 PID156] SGLANG_OPT_RS_EXTEND_TAIL on: active True, fused conf True
+2026-12-06T23:46:27.399861000+01:00 [2026-12-06 22:46:27.399 PID156] SGLANG_OPT_DRAFT_TAIL on: draft-extend select False, fused conf False, chain tree True
+2026-12-06T23:46:27.400913000+01:00 [2026-12-06 22:46:27.400 PID156] AdaptiveSpeculativeParams initialized: steps=15, candidate_steps=[3, 7, 15]
+2026-12-06T23:46:27.449255000+01:00 [2026-12-06 22:46:27.449 PID156] Mamba none-mode intermediate reservation: old=8472231936 bytes, new=214695936 bytes
+2026-12-06T23:46:27.484827000+01:00 [2026-12-06 22:46:27.484 PID156] Mamba Cache is allocated. max_mamba_cache_size: 40, conv_state size: 0.08GB, ssm_state size: 2.16GB intermediate_ssm_state_cache size: 7.59GB intermediate_conv_window_cache size: 0.11GB 
+2026-12-06T23:46:28.662593000+01:00 [2026-12-06 22:46:28.662 PID156] Warmed fused Mamba slot copy kernel in 1173.942 ms
+2026-12-06T23:46:29.718518000+01:00 [2026-12-06 22:46:29.718 PID156] KV Cache is allocated. dtype: torch.float4_e2m1fn_x2, #tokens: 317248, K size: 1.02 GB, V size: 1.02 GB
+2026-12-06T23:46:29.724197000+01:00 [2026-12-06 22:46:29.718 PID156] QSA compressed indexer cache dtype: torch.bfloat16 (pending ring torch.bfloat16)
+2026-12-06T23:46:29.724264000+01:00 [2026-12-06 22:46:29.718 PID156] QSA pending ring: 9 requests x 20 rows
+2026-12-06T23:46:29.725409000+01:00 [2026-12-06 22:46:29.725 PID156] Memory pool end. avail mem=10.95 GB
+2026-12-06T23:46:29.739094000+01:00 [2026-12-06 22:46:29.738 PID156] KV Cache is allocated. dtype: torch.float8_e4m3fn, #tokens: 317248, K size: 0.15 GB, V size: 0.15 GB
+2026-12-06T23:46:29.739166000+01:00 [2026-12-06 22:46:29.738 PID156] QSA compressed indexer cache dtype: torch.bfloat16 (pending ring torch.bfloat16)
+2026-12-06T23:46:29.739194000+01:00 [2026-12-06 22:46:29.738 PID156] QSA pending ring: 9 requests x 20 rows
+2026-12-06T23:46:29.739346000+01:00 [2026-12-06 22:46:29.739 PID156] Memory pool end. avail mem=10.61 GB
+2026-12-06T23:46:29.802516000+01:00 [2026-12-06 22:46:29.802 PID156] Draft context vocabulary: 256 fixed FIFO rows
+2026-12-06T23:46:29.803192000+01:00 [2026-12-06 22:46:29.802 PID156] Draft lm_head: 49152 hot FP8 rows sliced from the FP8 target head
+2026-12-06T23:46:31.596377000+01:00 [2026-12-06 22:46:31.596 PID156] MTP embed table: 248320 x 2560 bfloat16 (1.18 GB) built in 1.5s via bf16_gemv_rows; sampled rows bit-exact 256/256, max|diff| 0.000e+00; 9.20 GB device memory free
+2026-12-06T23:46:38.190607000+01:00 [2026-12-06 22:46:38.190 PID156] NVFP4 draft lm_head: packed (49152, 1280) from BF16 in 4.60s (read 1.68s) -> lm_head.weight.ed7c04b7f945a6c400aa6919eb20a452.pt
+2026-12-06T23:46:38.191070000+01:00 [2026-12-06 22:46:38.190 PID156] Draft lm_head: 49152 hot rows in NVFP4 (70.8 MB vs 125.8 MB FP8)
+2026-12-06T23:46:38.196238000+01:00 [2026-12-06 22:46:38.196 PID156] Draft mixed lm_head: 49152 static rows + 256 FP8 FIFO rows
+2026-12-06T23:46:42.253649000+01:00 [2026-12-06 22:46:42.253 PID156] NVFP4 MTP recurrent lm_head: packed (32768, 1280) from BF16 in 3.05s (read 0.52s) -> lm_head.weight.32c55bef9abe4ab4065117a6d6d5f4ea.pt
+2026-12-06T23:46:42.273018000+01:00 [2026-12-06 22:46:42.272 PID156] MTP recurrent head: 33024 rows in NVFP4 + shared FP8 FIFO for DECODE only; first/extend head unchanged
+2026-12-06T23:46:42.273340000+01:00 [2026-12-06 22:46:42.273 PID156] Rejection sampling with a reduced draft vocabulary (49408 -> 248320): q is scattered onto the target vocab through the d2t map, so non-hot target tokens are never proposed and keep their full target probability in the residual.
+2026-12-06T23:46:43.120802000+01:00 [2026-12-06 22:46:43.120 PID156] Using hybrid linear attention backend for hybrid GDN models.
+2026-12-06T23:46:43.124982000+01:00 [2026-12-06 22:46:43.124 PID156] FlashInfer GDN kernels loaded successfully
+2026-12-06T23:46:43.125070000+01:00 [2026-12-06 22:46:43.124 PID156] Using FlashInfer GDN kernels
+2026-12-06T23:46:43.125222000+01:00 [2026-12-06 22:46:43.125 PID156] GDN kernel dispatcher: decode=FlashInferGDNKernel, extend=FlashInferGDNKernel, verify=FlashInferGDNKernel (none-mode WY output-only) packed_decode=False
+2026-12-06T23:46:43.473532000+01:00 warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+2026-12-06T23:46:44.084859000+01:00 warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+2026-12-06T23:46:45.499946000+01:00 warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+2026-12-06T23:46:47.318559000+01:00 warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+2026-12-06T23:46:47.318872000+01:00 warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+2026-12-06T23:46:50.995812000+01:00 [2026-12-06 22:46:50.995 PID156] Warmed FlashInfer SM12x GDN context-parallel prefill kernels
+2026-12-06T23:46:53.964360000+01:00 warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+2026-12-06T23:46:53.964817000+01:00 warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+2026-12-06T23:46:53.964849000+01:00 warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+2026-12-06T23:46:53.964866000+01:00 warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+2026-12-06T23:46:53.964896000+01:00 warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+2026-12-06T23:46:53.964911000+01:00 warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+2026-12-06T23:46:53.964925000+01:00 warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+2026-12-06T23:47:00.101542000+01:00 warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+2026-12-06T23:47:00.108323000+01:00 warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+2026-12-06T23:47:00.108432000+01:00 warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+2026-12-06T23:47:00.108455000+01:00 warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+2026-12-06T23:47:00.108476000+01:00 warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+2026-12-06T23:47:00.108493000+01:00 warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+2026-12-06T23:47:00.108514000+01:00 warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+2026-12-06T23:47:03.267134000+01:00 [2026-12-06 22:47:03.266 PID156] Warmed FlashInfer SM12x GDN fused prefill (with and without checkpoints) for 1 head configurations in 12.271s
+2026-12-06T23:47:03.272986000+01:00 [2026-12-06 22:47:03.269 PID156] Using QSA for sparse full-attention layers.
+2026-12-06T23:47:03.273038000+01:00 [2026-12-06 22:47:03.269 PID156] QSA NVFP4 KV: scratch=bf16 split_k=off (SGLANG_QSA_NVFP4_SCRATCH is bf16)
+2026-12-06T23:47:03.273066000+01:00 [2026-12-06 22:47:03.269 PID156] SGLANG_OPT_COMMIT_GLUE_FUSED on: RecoverSSM commit glue fused
+2026-12-06T23:47:03.273093000+01:00 [2026-12-06 22:47:03.269 PID156] Using hybrid attention backend for decode and prefill: decode_backend=trtllm_mha, prefill_backend=flashinfer.
+2026-12-06T23:47:03.273116000+01:00 [2026-12-06 22:47:03.269 PID156] Warning: Attention backend specified by --attention-backend or default backend might be overridden.The feature of hybrid attention backend is experimental and unstable. Please raise an issue if you encounter any problem.
+2026-12-06T23:47:03.293050000+01:00 [2026-12-06 22:47:03.292 PID156] Using hybrid linear attention backend for hybrid GDN models.
+2026-12-06T23:47:03.293164000+01:00 [2026-12-06 22:47:03.293 PID156] Using FlashInfer GDN kernels
+2026-12-06T23:47:03.293206000+01:00 [2026-12-06 22:47:03.293 PID156] GDN kernel dispatcher: decode=FlashInferGDNKernel, extend=FlashInferGDNKernel, verify=FlashInferGDNKernel (none-mode WY output-only) packed_decode=False
+2026-12-06T23:47:03.293999000+01:00 [2026-12-06 22:47:03.293 PID156] Using QSA for sparse full-attention layers.
+2026-12-06T23:47:03.294130000+01:00 [2026-12-06 22:47:03.293 PID156] SGLANG_OPT_COMMIT_GLUE_FUSED on: RecoverSSM commit glue fused
+2026-12-06T23:47:03.294167000+01:00 [2026-12-06 22:47:03.293 PID156] Using hybrid attention backend for decode and prefill: decode_backend=trtllm_mha, prefill_backend=flashinfer.
+2026-12-06T23:47:03.294202000+01:00 [2026-12-06 22:47:03.293 PID156] Warning: Attention backend specified by --attention-backend or default backend might be overridden.The feature of hybrid attention backend is experimental and unstable. Please raise an issue if you encounter any problem.
+2026-12-06T23:47:03.294534000+01:00 [2026-12-06 22:47:03.294 PID156] QSA MTP shared indices: tail after the valid prefix (SGLANG_ENABLE_QSA_SHARED_TAIL_PREFIX)
+2026-12-06T23:47:03.294587000+01:00 [2026-12-06 22:47:03.294 PID156] QSA MTP index sharing enabled: draft decode steps reuse the draft-extend selection for layers [0]
+2026-12-06T23:47:04.063170000+01:00 warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+2026-12-06T23:47:04.063307000+01:00 warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+2026-12-06T23:47:07.939549000+01:00 [2026-12-06 22:47:07.939 PID156] Prewarmed FlashInfer GDN prefill with 4 runs in 4.6 s.
+2026-12-06T23:47:07.951350000+01:00 [2026-12-06 22:47:07.950 PID156] Running FlashInfer autotune with cache: /srv/llm-cache/speedy/u2/725386e14743/sglang/flashinfer/autotune/0.7.5.post1/sm120/068bb9beb60649aa/rank_tp0_pp0_dp0.json
+2026-12-06T23:47:08.001413000+01:00 [2026-12-06 22:47:08.001 PID156] FlashInfer autotune: dummy forward runs varied token ids in [0, 248320).
+2026-12-06T23:49:23.145449000+01:00 [AutoTuner]: Tuning mxfp8_gemm:   0%|          | 0/8 [00:00<?, ?profile/s][AutoTuner]: Tuning mxfp8_gemm:  12%|█▎        | 1/8 [00:03<00:22,  3.19s/profile][AutoTuner]: Tuning mxfp8_gemm:  50%|█████     | 4/8 [00:03<00:02,  1.57profile/s][AutoTuner]: Tuning mxfp8_gemm:  88%|████████▊ | 7/8 [00:03<00:00,  3.14profile/s][AutoTuner]: Tuning mxfp8_gemm: 100%|██████████| 8/8 [00:03<00:00,  2.30profile/s]
+2026-12-06T23:49:24.482089000+01:00 [AutoTuner]: Tuning mxfp8_gemm:   0%|          | 0/8 [00:00<?, ?profile/s][AutoTuner]: Tuning mxfp8_gemm:  38%|███▊      | 3/8 [00:00<00:00, 24.50profile/s][AutoTuner]: Tuning mxfp8_gemm:  75%|███████▌  | 6/8 [00:00<00:00, 24.16profile/s][AutoTuner]: Tuning mxfp8_gemm: 100%|██████████| 8/8 [00:00<00:00, 24.39profile/s]
+2026-12-06T23:49:29.715839000+01:00 [AutoTuner]: Tuning mxfp8_gemm:   0%|          | 0/8 [00:00<?, ?profile/s][AutoTuner]: Tuning mxfp8_gemm:  38%|███▊      | 3/8 [00:00<00:00, 26.19profile/s][AutoTuner]: Tuning mxfp8_gemm:  75%|███████▌  | 6/8 [00:00<00:00, 26.16profile/s][AutoTuner]: Tuning mxfp8_gemm: 100%|██████████| 8/8 [00:00<00:00, 26.17profile/s]
+2026-12-06T23:49:35.339033000+01:00 [AutoTuner]: Tuning mxfp8_gemm:   0%|          | 0/8 [00:00<?, ?profile/s][AutoTuner]: Tuning mxfp8_gemm:  38%|███▊      | 3/8 [00:00<00:00, 26.64profile/s][AutoTuner]: Tuning mxfp8_gemm:  75%|███████▌  | 6/8 [00:00<00:00, 26.67profile/s][AutoTuner]: Tuning mxfp8_gemm: 100%|██████████| 8/8 [00:00<00:00, 26.65profile/s]
+2026-12-07T00:16:15.755958000+01:00 [TensorRT-LLM][INFO] Set logger level to INFO
+2026-12-07T00:16:20.555705000+01:00 [AutoTuner]: Tuning trtllm::fused_moe::gemm1:   0%|          | 0/21 [00:00<?, ?profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm1:   5%|▍         | 1/21 [00:00<00:03,  6.11profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm1:  10%|▉         | 2/21 [00:00<00:02,  7.83profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm1:  14%|█▍        | 3/21 [00:00<00:02,  8.41profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm1:  19%|█▉        | 4/21 [00:00<00:02,  8.43profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm1:  24%|██▍       | 5/21 [00:00<00:02,  7.97profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm1:  29%|██▊       | 6/21 [00:00<00:02,  7.13profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm1:  33%|███▎      | 7/21 [00:01<00:02,  6.18profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm1:  38%|███▊      | 8/21 [00:01<00:02,  5.39profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm1:  43%|████▎     | 9/21 [00:01<00:02,  4.88profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm1:  48%|████▊     | 10/21 [00:01<00:02,  4.55profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm1:  52%|█████▏    | 11/21 [00:01<00:02,  4.34profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm1:  57%|█████▋    | 12/21 [00:02<00:02,  4.19profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm1:  62%|██████▏   | 13/21 [00:02<00:01,  4.08profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm1:  67%|██████▋   | 14/21 [00:02<00:01,  4.00profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm1:  71%|███████▏  | 15/21 [00:03<00:01,  3.94profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm1:  76%|███████▌  | 16/21 [00:03<00:01,  3.89profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm1:  81%|████████  | 17/21 [00:03<00:01,  3.83profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm1:  86%|████████▌ | 18/21 [00:03<00:00,  3.76profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm1:  90%|█████████ | 19/21 [00:04<00:00,  3.70profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm1:  95%|█████████▌| 20/21 [00:04<00:00,  3.64profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm1: 100%|██████████| 21/21 [00:04<00:00,  3.25profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm1: 100%|██████████| 21/21 [00:04<00:00,  4.38profile/s]
+2026-12-07T00:16:24.450701000+01:00 [AutoTuner]: Tuning trtllm::fused_moe::gemm2:   0%|          | 0/21 [00:00<?, ?profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm2:  10%|▉         | 2/21 [00:00<00:01, 10.17profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm2:  19%|█▉        | 4/21 [00:00<00:01,  9.50profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm2:  24%|██▍       | 5/21 [00:00<00:01,  8.95profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm2:  29%|██▊       | 6/21 [00:00<00:01,  8.15profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm2:  33%|███▎      | 7/21 [00:00<00:01,  7.29profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm2:  38%|███▊      | 8/21 [00:01<00:01,  6.56profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm2:  43%|████▎     | 9/21 [00:01<00:01,  6.05profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm2:  48%|████▊     | 10/21 [00:01<00:01,  5.74profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm2:  52%|█████▏    | 11/21 [00:01<00:01,  5.53profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm2:  57%|█████▋    | 12/21 [00:01<00:01,  5.36profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm2:  62%|██████▏   | 13/21 [00:02<00:01,  5.24profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm2:  67%|██████▋   | 14/21 [00:02<00:01,  5.14profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm2:  71%|███████▏  | 15/21 [00:02<00:01,  5.05profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm2:  76%|███████▌  | 16/21 [00:02<00:01,  4.96profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm2:  81%|████████  | 17/21 [00:02<00:00,  4.87profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm2:  86%|████████▌ | 18/21 [00:03<00:00,  4.77profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm2:  90%|█████████ | 19/21 [00:03<00:00,  4.64profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm2:  95%|█████████▌| 20/21 [00:03<00:00,  4.52profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm2: 100%|██████████| 21/21 [00:03<00:00,  3.91profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm2: 100%|██████████| 21/21 [00:03<00:00,  5.39profile/s]
+2026-12-07T00:16:25.226020000+01:00 [AutoTuner]: Tuning mxfp8_gemm:   0%|          | 0/8 [00:00<?, ?profile/s][AutoTuner]: Tuning mxfp8_gemm:  38%|███▊      | 3/8 [00:00<00:00, 23.52profile/s][AutoTuner]: Tuning mxfp8_gemm:  75%|███████▌  | 6/8 [00:00<00:00, 23.57profile/s][AutoTuner]: Tuning mxfp8_gemm: 100%|██████████| 8/8 [00:00<00:00, 23.95profile/s]
+2026-12-07T00:16:25.621019000+01:00 [AutoTuner]: Tuning mxfp8_gemm:   0%|          | 0/8 [00:00<?, ?profile/s][AutoTuner]: Tuning mxfp8_gemm:  38%|███▊      | 3/8 [00:00<00:00, 26.21profile/s][AutoTuner]: Tuning mxfp8_gemm:  75%|███████▌  | 6/8 [00:00<00:00, 26.23profile/s][AutoTuner]: Tuning mxfp8_gemm: 100%|██████████| 8/8 [00:00<00:00, 26.23profile/s]
+2026-12-07T00:16:30.133674000+01:00 [23:16:30] : Warning: Data race detected: `Logits(bx, position)`is written by multiple threads in loop (token,), Example:
+2026-12-07T00:16:30.133995000+01:00   batch = 1
+2026-12-07T00:16:30.134022000+01:00   bx = 0
+2026-12-07T00:16:30.134048000+01:00   by = 0
+2026-12-07T00:16:30.134063000+01:00   context_len[0] = 513
+2026-12-07T00:16:30.134081000+01:00   context_len[0]$1 = 0
+2026-12-07T00:16:30.134100000+01:00   context_len[0]$2 = 513
+2026-12-07T00:16:30.134117000+01:00   context_len[0]$3 = 0
+2026-12-07T00:16:30.134132000+01:00   group = 0
+2026-12-07T00:16:30.134151000+01:00   num_groups = 1
+2026-12-07T00:16:30.134172000+01:00   position = (- 1)
+2026-12-07T00:16:30.134191000+01:00   step = 0
+2026-12-07T00:16:30.134209000+01:00   token = 1
+2026-12-07T00:16:30.134226000+01:00   token_OTHER_ = 0
+2026-12-07T00:16:30.134243000+01:00   tx = 0
+2026-12-07T00:16:30.134262000+01:00 If you believe this is a false positive, pass `PassKey.TL_DISABLE_DATA_RACE_CHECK` to pass key to disable this check.
+2026-12-07T00:16:36.934077000+01:00 2026-12-06 23:16:30  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:129): TileLang begins to compile kernel `kernel` with `out_idx=None`
+2026-12-07T00:16:36.940096000+01:00 2026-12-06 23:16:32  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang completes to compile kernel `kernel`
+2026-12-07T00:16:39.563489000+01:00 [2026-12-06 23:16:39.563 PID156] SGLANG_QSA_NVFP4_DECODE=cake skipped: package not loadable (ModuleNotFoundError: No module named 'cake_qsa_nvfp4')
+2026-12-07T00:16:46.731677000+01:00 [2026-12-06 23:16:46.731 PID156] FlashInfer autotune completed.
+2026-12-07T00:16:46.737675000+01:00 [2026-12-06 23:16:46.732 PID156] Disable prefill CUDA graph because cuda_graph_config resolved prefill.backend='disabled' (e.g. via --cuda-graph-backend-prefill=disabled or auto-disable rules).
+2026-12-07T00:16:46.737723000+01:00 [2026-12-06 23:16:46.734 PID156] Capture target verify CUDA graph begin. backend=full, num_tokens_per_req=16, avail mem=6.82 GB
+2026-12-07T00:16:53.999697000+01:00   0%|          | 0/1 [00:00<?, ?it/s]Capturing batches (bs=1 avail_mem=6.70 GB):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                 Capturing batches (bs=1 avail_mem=6.70 GB):   0%|          | 0/1 [00:05<?, ?it/s][23:16:53] : Warning: Data race detected: `Logits(bx, position)`is written by multiple threads in loop (token,), Example:
+2026-12-07T00:16:54.000131000+01:00   batch = 1
+2026-12-07T00:16:54.000160000+01:00   bx = 0
+2026-12-07T00:16:54.000197000+01:00   by = 0
+2026-12-07T00:16:54.000220000+01:00   context_len[0] = 513
+2026-12-07T00:16:54.000239000+01:00   context_len[0]$1 = 0
+2026-12-07T00:16:54.000256000+01:00   context_len[0]$2 = 513
+2026-12-07T00:16:54.000282000+01:00   context_len[0]$3 = 0
+2026-12-07T00:16:54.000303000+01:00   group = 0
+2026-12-07T00:16:54.000320000+01:00   num_groups = 1
+2026-12-07T00:16:54.000339000+01:00   position = (- 1)
+2026-12-07T00:16:54.000354000+01:00   step = 0
+2026-12-07T00:16:54.000371000+01:00   token = 1
+2026-12-07T00:16:54.000396000+01:00   token_OTHER_ = 0
+2026-12-07T00:16:54.000419000+01:00   tx = 0
+2026-12-07T00:16:54.000442000+01:00 If you believe this is a false positive, pass `PassKey.TL_DISABLE_DATA_RACE_CHECK` to pass key to disable this check.
+2026-12-07T00:16:57.233724000+01:00                                                                                  Capturing batches (bs=1 avail_mem=6.70 GB):   0%|          | 0/1 [00:08<?, ?it/s]Capturing batches (bs=1 avail_mem=6.70 GB): 100%|██████████| 1/1 [00:09<00:00,  9.09s/it]Capturing batches (bs=1 avail_mem=6.70 GB): 100%|██████████| 1/1 [00:09<00:00,  9.09s/it]
+2026-12-07T00:16:57.234154000+01:00 [2026-12-06 23:16:57.233 PID156] Capture target verify CUDA graph end. bs=[1], elapsed=10.50 s, mem usage=0.25 GB, avail mem=6.57 GB.
+2026-12-07T00:16:58.604403000+01:00 [2026-12-06 23:16:58.604 PID156] [gdn_recovery] captured 1 recovery cuda graphs (buckets=[1], boundary=True)
+2026-12-07T00:16:58.611128000+01:00 [2026-12-06 23:16:58.605 PID156] Disable prefill CUDA graph because cuda_graph_config resolved prefill.backend='disabled' (e.g. via --cuda-graph-backend-prefill=disabled or auto-disable rules).
+2026-12-07T00:16:58.611165000+01:00 [2026-12-06 23:16:58.605 PID156] Capture draft decode CUDA graph begin. backend=full, num_tokens_per_req=1, bs=[1, 2, 3, 4, 5, 6, 7, 8], avail mem=6.57 GB
+2026-12-07T00:16:58.700905000+01:00 2026-12-06 23:16:53  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:129): TileLang begins to compile kernel `kernel` with `out_idx=None`
+2026-12-07T00:16:58.701042000+01:00 2026-12-06 23:16:56  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang completes to compile kernel `kernel`
+2026-12-07T00:16:58.703444000+01:00   0%|          | 0/1 [00:00<?, ?it/s]Capturing batches (bs=1 avail_mem=6.57 GB):   0%|          | 0/1 [00:00<?, ?it/s][2026-12-06 23:16:58.703 PID156] Running FlashInfer autotune with cache: /srv/llm-cache/speedy/u2/725386e14743/sglang/flashinfer/autotune/0.7.5.post1/sm120/46bfa65efd091d7b/rank_tp0_pp0_dp0.json
+2026-12-07T00:17:13.229357000+01:00 [2026-12-06 23:17:13.229 PID156] FlashInfer autotune completed.
+2026-12-07T00:17:13.578279000+01:00 Capturing batches (bs=1 avail_mem=6.57 GB): 100%|██████████| 1/1 [00:14<00:00, 14.88s/it]Capturing batches (bs=1 avail_mem=6.57 GB): 100%|██████████| 1/1 [00:14<00:00, 14.88s/it]
+2026-12-07T00:17:13.578451000+01:00 [2026-12-06 23:17:13.578 PID156] Capture draft decode CUDA graph end. elapsed=14.97 s, mem usage=1.88 GB, avail mem=4.69 GB.
+2026-12-07T00:17:13.599123000+01:00 [2026-12-06 23:17:13.598 PID156] Capture draft extend CUDA graph begin. backend=full, num_tokens_per_req=16, bs=[1, 2, 3, 4, 5, 6, 7, 8], avail mem=4.69 GB
+2026-12-07T00:17:13.681606000+01:00   0%|          | 0/1 [00:00<?, ?it/s]Capturing batches (bs=1 avail_mem=4.67 GB):   0%|          | 0/1 [00:00<?, ?it/s][2026-12-06 23:17:13.681 PID156] Running FlashInfer autotune with cache: /srv/llm-cache/speedy/u2/725386e14743/sglang/flashinfer/autotune/0.7.5.post1/sm120/46bfa65efd091d7b/rank_tp0_pp0_dp0.json
+2026-12-07T00:17:14.891337000+01:00 [2026-12-06 23:17:14.891 PID156] FlashInfer autotune completed.
+2026-12-07T00:17:14.901325000+01:00 Capturing batches (bs=1 avail_mem=4.67 GB): 100%|██████████| 1/1 [00:01<00:00,  1.22s/it]Capturing batches (bs=1 avail_mem=4.67 GB): 100%|██████████| 1/1 [00:01<00:00,  1.22s/it]
+2026-12-07T00:17:14.901426000+01:00 [2026-12-06 23:17:14.901 PID156] Capture draft extend CUDA graph end. elapsed=1.30 s, mem usage=0.14 GB, avail mem=4.55 GB.
+2026-12-07T00:17:14.929654000+01:00 [2026-12-06 23:17:14.929 PID156] Using hybrid linear attention backend for hybrid GDN models.
+2026-12-07T00:17:14.929795000+01:00 [2026-12-06 23:17:14.929 PID156] Using FlashInfer GDN kernels
+2026-12-07T00:17:14.929845000+01:00 [2026-12-06 23:17:14.929 PID156] GDN kernel dispatcher: decode=FlashInferGDNKernel, extend=FlashInferGDNKernel, verify=FlashInferGDNKernel (none-mode WY output-only) packed_decode=False
+2026-12-07T00:17:14.929984000+01:00 [2026-12-06 23:17:14.929 PID156] Using QSA for sparse full-attention layers.
+2026-12-07T00:17:14.930047000+01:00 [2026-12-06 23:17:14.929 PID156] SGLANG_OPT_COMMIT_GLUE_FUSED on: RecoverSSM commit glue fused
+2026-12-07T00:17:14.930069000+01:00 [2026-12-06 23:17:14.929 PID156] Using hybrid attention backend for decode and prefill: decode_backend=trtllm_mha, prefill_backend=flashinfer.
+2026-12-07T00:17:14.930086000+01:00 [2026-12-06 23:17:14.929 PID156] Warning: Attention backend specified by --attention-backend or default backend might be overridden.The feature of hybrid attention backend is experimental and unstable. Please raise an issue if you encounter any problem.
+2026-12-07T00:17:14.930304000+01:00 [2026-12-06 23:17:14.930 PID156] QSA MTP shared indices: tail after the valid prefix (SGLANG_ENABLE_QSA_SHARED_TAIL_PREFIX)
+2026-12-07T00:17:14.930372000+01:00 [2026-12-06 23:17:14.930 PID156] QSA MTP index sharing enabled: draft decode steps reuse the draft-extend selection for layers [0]
+2026-12-07T00:17:14.930459000+01:00 [2026-12-06 23:17:14.930 PID156] Capture draft decode CUDA graph begin. backend=full, num_tokens_per_req=1, bs=[1, 2, 3, 4, 5, 6, 7, 8], avail mem=4.10 GB
+2026-12-07T00:17:23.326599000+01:00   0%|          | 0/8 [00:00<?, ?it/s]Capturing batches (bs=8 avail_mem=4.10 GB):   0%|          | 0/8 [00:00<?, ?it/s]Capturing batches (bs=8 avail_mem=4.10 GB):  12%|█▎        | 1/8 [00:04<00:30,  4.36s/it]Capturing batches (bs=7 avail_mem=3.78 GB):  12%|█▎        | 1/8 [00:04<00:30,  4.36s/it]Capturing batches (bs=7 avail_mem=3.78 GB):  25%|██▌       | 2/8 [00:04<00:12,  2.04s/it]Capturing batches (bs=6 avail_mem=3.78 GB):  25%|██▌       | 2/8 [00:04<00:12,  2.04s/it]Capturing batches (bs=6 avail_mem=3.78 GB):  38%|███▊      | 3/8 [00:04<00:05,  1.19s/it]Capturing batches (bs=5 avail_mem=3.78 GB):  38%|███▊      | 3/8 [00:04<00:05,  1.19s/it]Capturing batches (bs=5 avail_mem=3.78 GB):  50%|█████     | 4/8 [00:05<00:03,  1.18it/s]Capturing batches (bs=4 avail_mem=3.78 GB):  50%|█████     | 4/8 [00:05<00:03,  1.18it/s]Capturing batches (bs=4 avail_mem=3.78 GB):  62%|██████▎   | 5/8 [00:05<00:01,  1.53it/s]Capturing batches (bs=3 avail_mem=3.78 GB):  62%|██████▎   | 5/8 [00:05<00:01,  1.53it/s]Capturing batches (bs=3 avail_mem=3.78 GB):  75%|███████▌  | 6/8 [00:05<00:01,  1.82it/s]Capturing batches (bs=2 avail_mem=3.78 GB):  75%|███████▌  | 6/8 [00:05<00:01,  1.82it/s]Capturing batches (bs=2 avail_mem=3.78 GB):  88%|████████▊ | 7/8 [00:06<00:00,  2.31it/s]Capturing batches (bs=1 avail_mem=3.78 GB):  88%|████████▊ | 7/8 [00:06<00:00,  2.31it/s]Capturing batches (bs=1 avail_mem=3.78 GB): 100%|██████████| 8/8 [00:08<00:00,  1.01it/s]Capturing batches (bs=1 avail_mem=3.78 GB): 100%|██████████| 8/8 [00:08<00:00,  1.04s/it]
+2026-12-07T00:17:23.333263000+01:00 [2026-12-06 23:17:23.326 PID156] Capture draft decode CUDA graph end. elapsed=8.40 s, mem usage=0.33 GB, avail mem=3.77 GB.
+2026-12-07T00:17:23.333315000+01:00 [2026-12-06 23:17:23.326 PID156] Capture draft extend CUDA graph begin. backend=full, num_tokens_per_req=4, bs=[1, 2, 3, 4, 5, 6, 7, 8], avail mem=3.77 GB
+2026-12-07T00:17:29.095169000+01:00   0%|          | 0/8 [00:00<?, ?it/s]Capturing batches (bs=8 avail_mem=3.77 GB):   0%|          | 0/8 [00:00<?, ?it/s]Capturing batches (bs=8 avail_mem=3.77 GB):  12%|█▎        | 1/8 [00:01<00:10,  1.45s/it]Capturing batches (bs=7 avail_mem=3.77 GB):  12%|█▎        | 1/8 [00:01<00:10,  1.45s/it]Capturing batches (bs=7 avail_mem=3.77 GB):  25%|██▌       | 2/8 [00:02<00:06,  1.10s/it]Capturing batches (bs=6 avail_mem=3.77 GB):  25%|██▌       | 2/8 [00:02<00:06,  1.10s/it]Capturing batches (bs=6 avail_mem=3.77 GB):  38%|███▊      | 3/8 [00:02<00:04,  1.14it/s]Capturing batches (bs=5 avail_mem=3.77 GB):  38%|███▊      | 3/8 [00:02<00:04,  1.14it/s]Capturing batches (bs=5 avail_mem=3.77 GB):  50%|█████     | 4/8 [00:03<00:03,  1.29it/s]Capturing batches (bs=4 avail_mem=3.77 GB):  50%|█████     | 4/8 [00:03<00:03,  1.29it/s]Capturing batches (bs=3 avail_mem=3.77 GB):  50%|█████     | 4/8 [00:03<00:03,  1.29it/s]Capturing batches (bs=2 avail_mem=3.77 GB):  50%|█████     | 4/8 [00:03<00:03,  1.29it/s]Capturing batches (bs=2 avail_mem=3.77 GB):  88%|████████▊ | 7/8 [00:04<00:00,  2.08it/s]Capturing batches (bs=1 avail_mem=3.77 GB):  88%|████████▊ | 7/8 [00:04<00:00,  2.08it/s]Capturing batches (bs=1 avail_mem=3.77 GB): 100%|██████████| 8/8 [00:05<00:00,  1.54it/s]Capturing batches (bs=1 avail_mem=3.77 GB): 100%|██████████| 8/8 [00:05<00:00,  1.41it/s]
+2026-12-07T00:17:29.095677000+01:00 [2026-12-06 23:17:29.095 PID156] Capture draft extend CUDA graph end. elapsed=5.77 s, mem usage=0.00 GB, avail mem=3.77 GB.
+2026-12-07T00:17:29.123572000+01:00 [2026-12-06 23:17:29.123 PID156] Using hybrid linear attention backend for hybrid GDN models.
+2026-12-07T00:17:29.123725000+01:00 [2026-12-06 23:17:29.123 PID156] Using FlashInfer GDN kernels
+2026-12-07T00:17:29.123750000+01:00 [2026-12-06 23:17:29.123 PID156] GDN kernel dispatcher: decode=FlashInferGDNKernel, extend=FlashInferGDNKernel, verify=FlashInferGDNKernel (none-mode WY output-only) packed_decode=False
+2026-12-07T00:17:29.125757000+01:00 [2026-12-06 23:17:29.125 PID156] Warmed FlashInfer SM12x GDN context-parallel prefill kernels
+2026-12-07T00:17:29.126238000+01:00 [2026-12-06 23:17:29.126 PID156] Warmed FlashInfer SM12x GDN fused prefill (with and without checkpoints) for 1 head configurations in 0.000s
+2026-12-07T00:17:29.126339000+01:00 [2026-12-06 23:17:29.126 PID156] Using QSA for sparse full-attention layers.
+2026-12-07T00:17:29.126377000+01:00 [2026-12-06 23:17:29.126 PID156] QSA NVFP4 KV: scratch=bf16 split_k=off (SGLANG_QSA_NVFP4_SCRATCH is bf16)
+2026-12-07T00:17:29.126517000+01:00 [2026-12-06 23:17:29.126 PID156] SGLANG_OPT_COMMIT_GLUE_FUSED on: RecoverSSM commit glue fused
+2026-12-07T00:17:29.126575000+01:00 [2026-12-06 23:17:29.126 PID156] Using hybrid attention backend for decode and prefill: decode_backend=trtllm_mha, prefill_backend=flashinfer.
+2026-12-07T00:17:29.126599000+01:00 [2026-12-06 23:17:29.126 PID156] Warning: Attention backend specified by --attention-backend or default backend might be overridden.The feature of hybrid attention backend is experimental and unstable. Please raise an issue if you encounter any problem.
+2026-12-07T00:17:29.130527000+01:00 [2026-12-06 23:17:29.130 PID156] Prewarmed FlashInfer GDN prefill with 4 runs in 0.0 s.
+2026-12-07T00:17:29.130659000+01:00 [2026-12-06 23:17:29.130 PID156] Running FlashInfer autotune with cache: /srv/llm-cache/speedy/u2/725386e14743/sglang/flashinfer/autotune/0.7.5.post1/sm120/068bb9beb60649aa/rank_tp0_pp0_dp0.json
+2026-12-07T00:17:29.132715000+01:00 [2026-12-06 23:17:29.132 PID156] FlashInfer autotune: dummy forward runs varied token ids in [0, 248320).
+2026-12-07T00:17:30.315645000+01:00 [2026-12-06 23:17:30.315 PID156] FlashInfer autotune completed.
+2026-12-07T00:17:35.953473000+01:00   0%|          | 0/8 [00:00<?, ?it/s]Capturing batches (bs=8 avail_mem=3.03 GB):   0%|          | 0/8 [00:00<?, ?it/s]Capturing batches (bs=8 avail_mem=3.03 GB):  12%|█▎        | 1/8 [00:00<00:02,  3.07it/s]Capturing batches (bs=7 avail_mem=3.47 GB):  12%|█▎        | 1/8 [00:00<00:02,  3.07it/s]Capturing batches (bs=7 avail_mem=3.47 GB):  25%|██▌       | 2/8 [00:01<00:03,  1.70it/s]Capturing batches (bs=6 avail_mem=3.47 GB):  25%|██▌       | 2/8 [00:01<00:03,  1.70it/s]Capturing batches (bs=6 avail_mem=3.47 GB):  38%|███▊      | 3/8 [00:01<00:03,  1.63it/s]Capturing batches (bs=5 avail_mem=3.46 GB):  38%|███▊      | 3/8 [00:01<00:03,  1.63it/s]Capturing batches (bs=5 avail_mem=3.46 GB):  50%|█████     | 4/8 [00:02<00:02,  1.64it/s]Capturing batches (bs=4 avail_mem=3.45 GB):  50%|█████     | 4/8 [00:02<00:02,  1.64it/s]Capturing batches (bs=4 avail_mem=3.45 GB):  62%|██████▎   | 5/8 [00:02<00:01,  1.66it/s]Capturing batches (bs=3 avail_mem=3.45 GB):  62%|██████▎   | 5/8 [00:02<00:01,  1.66it/s]Capturing batches (bs=3 avail_mem=3.45 GB):  75%|███████▌  | 6/8 [00:04<00:01,  1.26it/s]Capturing batches (bs=2 avail_mem=3.44 GB):  75%|███████▌  | 6/8 [00:04<00:01,  1.26it/s]Capturing batches (bs=2 avail_mem=3.44 GB):  88%|████████▊ | 7/8 [00:04<00:00,  1.38it/s]Capturing batches (bs=1 avail_mem=3.43 GB):  88%|████████▊ | 7/8 [00:04<00:00,  1.38it/s]Capturing batches (bs=1 avail_mem=3.43 GB): 100%|██████████| 8/8 [00:05<00:00,  1.30it/s]Capturing batches (bs=1 avail_mem=3.43 GB): 100%|██████████| 8/8 [00:05<00:00,  1.44it/s]
+2026-12-07T00:17:38.993122000+01:00 [2026-12-06 23:17:38.992 PID156] [gdn_recovery] captured 8 recovery cuda graphs (buckets=[1, 2, 3, 4, 5, 6, 7, 8], boundary=True)
+2026-12-07T00:17:39.004098000+01:00 [2026-12-06 23:17:38.993 PID156] Built adaptive runtime state steps=3: elapsed=24.09s, mem=1.13GB
+2026-12-07T00:17:39.019258000+01:00 [2026-12-06 23:17:39.018 PID156] Using hybrid linear attention backend for hybrid GDN models.
+2026-12-07T00:17:39.019357000+01:00 [2026-12-06 23:17:39.019 PID156] Using FlashInfer GDN kernels
+2026-12-07T00:17:39.019381000+01:00 [2026-12-06 23:17:39.019 PID156] GDN kernel dispatcher: decode=FlashInferGDNKernel, extend=FlashInferGDNKernel, verify=FlashInferGDNKernel (none-mode WY output-only) packed_decode=False
+2026-12-07T00:17:39.019641000+01:00 [2026-12-06 23:17:39.019 PID156] Using QSA for sparse full-attention layers.
+2026-12-07T00:17:39.019691000+01:00 [2026-12-06 23:17:39.019 PID156] SGLANG_OPT_COMMIT_GLUE_FUSED on: RecoverSSM commit glue fused
+2026-12-07T00:17:39.019719000+01:00 [2026-12-06 23:17:39.019 PID156] Using hybrid attention backend for decode and prefill: decode_backend=trtllm_mha, prefill_backend=flashinfer.
+2026-12-07T00:17:39.019753000+01:00 [2026-12-06 23:17:39.019 PID156] Warning: Attention backend specified by --attention-backend or default backend might be overridden.The feature of hybrid attention backend is experimental and unstable. Please raise an issue if you encounter any problem.
+2026-12-07T00:17:39.020041000+01:00 [2026-12-06 23:17:39.019 PID156] QSA MTP shared indices: tail after the valid prefix (SGLANG_ENABLE_QSA_SHARED_TAIL_PREFIX)
+2026-12-07T00:17:39.020212000+01:00 [2026-12-06 23:17:39.019 PID156] QSA MTP index sharing enabled: draft decode steps reuse the draft-extend selection for layers [0]
+2026-12-07T00:17:39.020264000+01:00 [2026-12-06 23:17:39.020 PID156] Capture draft decode CUDA graph begin. backend=full, num_tokens_per_req=1, bs=[1, 2, 3, 4], avail mem=2.99 GB
+2026-12-07T00:17:46.064367000+01:00   0%|          | 0/4 [00:00<?, ?it/s]Capturing batches (bs=4 avail_mem=2.99 GB):   0%|          | 0/4 [00:00<?, ?it/s]Capturing batches (bs=4 avail_mem=2.99 GB):  25%|██▌       | 1/4 [00:01<00:03,  1.16s/it]Capturing batches (bs=3 avail_mem=2.13 GB):  25%|██▌       | 1/4 [00:01<00:03,  1.16s/it]Capturing batches (bs=3 avail_mem=2.13 GB):  50%|█████     | 2/4 [00:01<00:01,  1.41it/s]Capturing batches (bs=2 avail_mem=2.13 GB):  50%|█████     | 2/4 [00:01<00:01,  1.41it/s]Capturing batches (bs=2 avail_mem=2.13 GB):  75%|███████▌  | 3/4 [00:01<00:00,  2.05it/s]Capturing batches (bs=1 avail_mem=2.12 GB):  75%|███████▌  | 3/4 [00:01<00:00,  2.05it/s]Capturing batches (bs=1 avail_mem=2.12 GB): 100%|██████████| 4/4 [00:06<00:00,  2.33s/it]Capturing batches (bs=1 avail_mem=2.12 GB): 100%|██████████| 4/4 [00:06<00:00,  1.73s/it]
+2026-12-07T00:17:46.064699000+01:00 [2026-12-06 23:17:46.064 PID156] Capture draft decode CUDA graph end. elapsed=7.04 s, mem usage=0.89 GB, avail mem=2.10 GB.
+2026-12-07T00:17:46.064732000+01:00 [2026-12-06 23:17:46.064 PID156] Capture draft extend CUDA graph begin. backend=full, num_tokens_per_req=8, bs=[1, 2, 3, 4], avail mem=2.10 GB
+2026-12-07T00:17:46.197895000+01:00   0%|          | 0/4 [00:00<?, ?it/s]Capturing batches (bs=4 avail_mem=2.10 GB):   0%|          | 0/4 [00:00<?, ?it/s]Capturing batches (bs=3 avail_mem=2.10 GB):   0%|          | 0/4 [00:00<?, ?it/s]Capturing batches (bs=2 avail_mem=2.10 GB):   0%|          | 0/4 [00:00<?, ?it/s]Capturing batches (bs=1 avail_mem=2.10 GB):   0%|          | 0/4 [00:00<?, ?it/s]Capturing batches (bs=1 avail_mem=2.10 GB): 100%|██████████| 4/4 [00:00<00:00, 106.98it/s]
+2026-12-07T00:17:46.197970000+01:00 [2026-12-06 23:17:46.197 PID156] Capture draft extend CUDA graph end. elapsed=0.13 s, mem usage=0.00 GB, avail mem=2.10 GB.
+2026-12-07T00:17:46.224678000+01:00 [2026-12-06 23:17:46.224 PID156] Using hybrid linear attention backend for hybrid GDN models.
+2026-12-07T00:17:46.224817000+01:00 [2026-12-06 23:17:46.224 PID156] Using FlashInfer GDN kernels
+2026-12-07T00:17:46.224857000+01:00 [2026-12-06 23:17:46.224 PID156] GDN kernel dispatcher: decode=FlashInferGDNKernel, extend=FlashInferGDNKernel, verify=FlashInferGDNKernel (none-mode WY output-only) packed_decode=False
+2026-12-07T00:17:46.227242000+01:00 [2026-12-06 23:17:46.227 PID156] Warmed FlashInfer SM12x GDN context-parallel prefill kernels
+2026-12-07T00:17:46.227865000+01:00 [2026-12-06 23:17:46.227 PID156] Warmed FlashInfer SM12x GDN fused prefill (with and without checkpoints) for 1 head configurations in 0.001s
+2026-12-07T00:17:46.227964000+01:00 [2026-12-06 23:17:46.227 PID156] Using QSA for sparse full-attention layers.
+2026-12-07T00:17:46.228181000+01:00 [2026-12-06 23:17:46.228 PID156] QSA NVFP4 KV: scratch=bf16 split_k=off (SGLANG_QSA_NVFP4_SCRATCH is bf16)
+2026-12-07T00:17:46.228226000+01:00 [2026-12-06 23:17:46.228 PID156] SGLANG_OPT_COMMIT_GLUE_FUSED on: RecoverSSM commit glue fused
+2026-12-07T00:17:46.228247000+01:00 [2026-12-06 23:17:46.228 PID156] Using hybrid attention backend for decode and prefill: decode_backend=trtllm_mha, prefill_backend=flashinfer.
+2026-12-07T00:17:46.228270000+01:00 [2026-12-06 23:17:46.228 PID156] Warning: Attention backend specified by --attention-backend or default backend might be overridden.The feature of hybrid attention backend is experimental and unstable. Please raise an issue if you encounter any problem.
+2026-12-07T00:17:46.232064000+01:00 [2026-12-06 23:17:46.231 PID156] Prewarmed FlashInfer GDN prefill with 4 runs in 0.0 s.
+2026-12-07T00:17:46.232289000+01:00 [2026-12-06 23:17:46.232 PID156] Running FlashInfer autotune with cache: /srv/llm-cache/speedy/u2/725386e14743/sglang/flashinfer/autotune/0.7.5.post1/sm120/068bb9beb60649aa/rank_tp0_pp0_dp0.json
+2026-12-07T00:17:46.233886000+01:00 [2026-12-06 23:17:46.233 PID156] FlashInfer autotune: dummy forward runs varied token ids in [0, 248320).
+2026-12-07T00:17:47.302419000+01:00 [2026-12-06 23:17:47.302 PID156] FlashInfer autotune completed.
+2026-12-07T00:17:49.917649000+01:00   0%|          | 0/4 [00:00<?, ?it/s]Capturing batches (bs=4 avail_mem=1.36 GB):   0%|          | 0/4 [00:00<?, ?it/s]Capturing batches (bs=4 avail_mem=1.36 GB):  25%|██▌       | 1/4 [00:00<00:00,  3.12it/s]Capturing batches (bs=3 avail_mem=1.81 GB):  25%|██▌       | 1/4 [00:00<00:00,  3.12it/s]Capturing batches (bs=3 avail_mem=1.81 GB):  50%|█████     | 2/4 [00:01<00:01,  1.62it/s]Capturing batches (bs=2 avail_mem=1.81 GB):  50%|█████     | 2/4 [00:01<00:01,  1.62it/s]Capturing batches (bs=2 avail_mem=1.81 GB):  75%|███████▌  | 3/4 [00:01<00:00,  1.65it/s]Capturing batches (bs=1 avail_mem=1.80 GB):  75%|███████▌  | 3/4 [00:01<00:00,  1.65it/s]Capturing batches (bs=1 avail_mem=1.80 GB): 100%|██████████| 4/4 [00:02<00:00,  1.48it/s]Capturing batches (bs=1 avail_mem=1.80 GB): 100%|██████████| 4/4 [00:02<00:00,  1.58it/s]
+2026-12-07T00:17:53.046117000+01:00 [2026-12-06 23:17:53.045 PID156] [gdn_recovery] captured 4 recovery cuda graphs (buckets=[1, 2, 3, 4], boundary=True)
+2026-12-07T00:17:53.046529000+01:00 [2026-12-06 23:17:53.046 PID156] Built adaptive runtime state steps=7: elapsed=14.05s, mem=1.63GB
+2026-12-07T00:17:53.046692000+01:00 [2026-12-06 23:17:53.046 PID156] 2-D tree: dl=1 vt=1 stepup=1 hostw=0 widths=[3, 7, 15]
+2026-12-07T00:17:53.054362000+01:00 [2026-12-06 23:17:53.054 PID156] max_total_num_tokens=317248, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=8, context_len=262144, available_gpu_mem=1.79 GB
+2026-12-07T00:17:59.361489000+01:00 [2026-12-06 23:17:59.361 PID156] Building sglang.srt.mem_cache.rust_tree_core.mem_cache with `cargo build --release --locked --package sglang-radix-tree --features python-extension`
+2026-12-07T00:17:59.467183000+01:00     Updating crates.io index
+2026-12-07T00:18:02.532813000+01:00  Downloading crates ...
+2026-12-07T00:18:02.620010000+01:00   Downloaded adler2 v2.0.1
+2026-12-07T00:18:02.624799000+01:00   Downloaded cfg-if v1.0.4
+2026-12-07T00:18:02.627084000+01:00   Downloaded autocfg v1.5.1
+2026-12-07T00:18:02.628009000+01:00   Downloaded equivalent v1.0.2
+2026-12-07T00:18:02.628390000+01:00   Downloaded block-buffer v0.10.4
+2026-12-07T00:18:02.630727000+01:00   Downloaded byteorder v1.5.0
+2026-12-07T00:18:02.633313000+01:00   Downloaded anyhow v1.0.104
+2026-12-07T00:18:02.635475000+01:00   Downloaded lazy_static v1.5.0
+2026-12-07T00:18:02.636705000+01:00   Downloaded inout v0.1.4
+2026-12-07T00:18:02.637440000+01:00   Downloaded bzip2 v0.4.4
+2026-12-07T00:18:02.638370000+01:00   Downloaded pbkdf2 v0.11.0
+2026-12-07T00:18:02.639902000+01:00   Downloaded hmac v0.12.1
+2026-12-07T00:18:02.640893000+01:00   Downloaded time-core v0.1.9
+2026-12-07T00:18:02.641454000+01:00   Downloaded rawpointer v0.2.1
+2026-12-07T00:18:02.641812000+01:00   Downloaded allocator-api2 v0.2.21
+2026-12-07T00:18:02.643186000+01:00   Downloaded crc32fast v1.5.1
+2026-12-07T00:18:02.644065000+01:00   Downloaded foldhash v0.2.0
+2026-12-07T00:18:02.644840000+01:00   Downloaded rand_chacha v0.3.1
+2026-12-07T00:18:02.645405000+01:00   Downloaded jobserver v0.1.35
+2026-12-07T00:18:02.646395000+01:00   Downloaded find-msvc-tools v0.1.11
+2026-12-07T00:18:02.647578000+01:00   Downloaded pyo3-macros v0.29.2
+2026-12-07T00:18:02.648259000+01:00   Downloaded base64ct v1.8.3
+2026-12-07T00:18:02.649713000+01:00   Downloaded zstd v0.11.2+zstd.1.5.2
+2026-12-07T00:18:02.651526000+01:00   Downloaded zmij v1.0.23
+2026-12-07T00:18:02.652449000+01:00   Downloaded sha2-asm v0.6.4
+2026-12-07T00:18:02.653186000+01:00   Downloaded version_check v0.9.5
+2026-12-07T00:18:02.653855000+01:00   Downloaded rand_core v0.6.4
+2026-12-07T00:18:02.654646000+01:00   Downloaded target-lexicon v0.13.5
+2026-12-07T00:18:02.655577000+01:00   Downloaded flate2 v1.1.10
+2026-12-07T00:18:02.658153000+01:00   Downloaded simd-adler32 v0.3.10
+2026-12-07T00:18:02.659204000+01:00   Downloaded zstd-safe v5.0.2+zstd.1.5.2
+2026-12-07T00:18:02.660033000+01:00   Downloaded thiserror-impl v1.0.69
+2026-12-07T00:18:02.660666000+01:00   Downloaded cc v1.4.4
+2026-12-07T00:18:02.662488000+01:00   Downloaded once_cell v1.21.4
+2026-12-07T00:18:02.663799000+01:00   Downloaded num-integer v0.1.47
+2026-12-07T00:18:02.664679000+01:00   Downloaded password-hash v0.4.2
+2026-12-07T00:18:02.665633000+01:00   Downloaded proc-macro2 v1.0.107
+2026-12-07T00:18:02.667379000+01:00   Downloaded unicode-ident v1.0.24
+2026-12-07T00:18:02.669043000+01:00   Downloaded zip v0.6.6
+2026-12-07T00:18:02.671124000+01:00   Downloaded rand v0.8.8
+2026-12-07T00:18:02.673230000+01:00   Downloaded zerocopy-derive v0.8.56
+2026-12-07T00:18:02.677509000+01:00   Downloaded typenum v1.20.1
+2026-12-07T00:18:02.679726000+01:00   Downloaded aes v0.8.4
+2026-12-07T00:18:02.681481000+01:00   Downloaded serde_json v1.0.151
+2026-12-07T00:18:02.685046000+01:00   Downloaded hashbrown v0.16.1
+2026-12-07T00:18:02.687867000+01:00   Downloaded serde v1.0.229
+2026-12-07T00:18:02.689713000+01:00   Downloaded pyo3-macros-backend v0.29.2
+2026-12-07T00:18:02.691242000+01:00   Downloaded pyo3-ffi v0.29.2
+2026-12-07T00:18:02.694811000+01:00   Downloaded memchr v2.8.3
+2026-12-07T00:18:02.697376000+01:00   Downloaded torch-sys v0.24.0
+2026-12-07T00:18:02.700252000+01:00   Downloaded zerocopy v0.8.56
+2026-12-07T00:18:02.708506000+01:00   Downloaded syn v3.0.4
+2026-12-07T00:18:02.713453000+01:00   Downloaded ndarray v0.16.1
+2026-12-07T00:18:02.724886000+01:00   Downloaded syn v2.0.119
+2026-12-07T00:18:02.729873000+01:00   Downloaded time v0.3.55
+2026-12-07T00:18:02.736047000+01:00   Downloaded half v2.7.1
+2026-12-07T00:18:02.737299000+01:00   Downloaded num-traits v0.2.19
+2026-12-07T00:18:02.738553000+01:00   Downloaded serde_derive v1.0.229
+2026-12-07T00:18:02.740113000+01:00   Downloaded serde_core v1.0.229
+2026-12-07T00:18:02.741334000+01:00   Downloaded miniz_oxide v0.9.1
+2026-12-07T00:18:02.742495000+01:00   Downloaded matrixmultiply v0.3.11
+2026-12-07T00:18:02.743863000+01:00   Downloaded thiserror v1.0.69
+2026-12-07T00:18:02.746172000+01:00   Downloaded num-complex v0.4.6
+2026-12-07T00:18:02.746874000+01:00   Downloaded digest v0.10.7
+2026-12-07T00:18:02.747969000+01:00   Downloaded deranged v0.5.8
+2026-12-07T00:18:02.748690000+01:00   Downloaded shlex v2.0.1
+2026-12-07T00:18:02.749228000+01:00   Downloaded sha2 v0.10.9
+2026-12-07T00:18:02.750533000+01:00   Downloaded bzip2-sys v0.1.13+1.0.8
+2026-12-07T00:18:02.756067000+01:00   Downloaded sha1 v0.10.7
+2026-12-07T00:18:02.756812000+01:00   Downloaded quote v1.0.47
+2026-12-07T00:18:02.757874000+01:00   Downloaded pyo3-build-config v0.29.2
+2026-12-07T00:18:02.758458000+01:00   Downloaded cipher v0.4.4
+2026-12-07T00:18:02.759272000+01:00   Downloaded safetensors v0.3.3
+2026-12-07T00:18:02.759689000+01:00   Downloaded getrandom v0.2.17
+2026-12-07T00:18:02.760975000+01:00   Downloaded constant_time_eq v0.1.5
+2026-12-07T00:18:02.761301000+01:00   Downloaded num-conv v0.2.2
+2026-12-07T00:18:02.761684000+01:00   Downloaded generic-array v0.14.7
+2026-12-07T00:18:02.762300000+01:00   Downloaded zstd-sys v2.0.16+zstd.1.5.7
+2026-12-07T00:18:02.771748000+01:00   Downloaded subtle v2.6.1
+2026-12-07T00:18:02.780160000+01:00   Downloaded ppv-lite86 v0.2.21
+2026-12-07T00:18:02.780206000+01:00   Downloaded powerfmt v0.2.0
+2026-12-07T00:18:02.780226000+01:00   Downloaded libc v0.2.189
+2026-12-07T00:18:02.791822000+01:00   Downloaded pkg-config v0.3.34
+2026-12-07T00:18:02.792526000+01:00   Downloaded cpufeatures v0.2.17
+2026-12-07T00:18:02.793170000+01:00   Downloaded itoa v1.0.18
+2026-12-07T00:18:02.793738000+01:00   Downloaded heck v0.5.0
+2026-12-07T00:18:02.794215000+01:00   Downloaded crypto-common v0.1.7
+2026-12-07T00:18:02.795519000+01:00   Downloaded pyo3 v0.29.2
+2026-12-07T00:18:02.810365000+01:00   Downloaded tch v0.24.0
+2026-12-07T00:18:02.899352000+01:00    Compiling libc v0.2.189
+2026-12-07T00:18:02.899518000+01:00    Compiling version_check v0.9.5
+2026-12-07T00:18:02.899570000+01:00    Compiling shlex v2.0.1
+2026-12-07T00:18:02.901741000+01:00    Compiling find-msvc-tools v0.1.11
+2026-12-07T00:18:02.901827000+01:00    Compiling pkg-config v0.3.34
+2026-12-07T00:18:02.901853000+01:00    Compiling proc-macro2 v1.0.107
+2026-12-07T00:18:02.901876000+01:00    Compiling unicode-ident v1.0.24
+2026-12-07T00:18:02.901906000+01:00    Compiling quote v1.0.47
+2026-12-07T00:18:02.904293000+01:00    Compiling typenum v1.20.1
+2026-12-07T00:18:02.904358000+01:00    Compiling cfg-if v1.0.4
+2026-12-07T00:18:02.904391000+01:00    Compiling crc32fast v1.5.1
+2026-12-07T00:18:02.906386000+01:00    Compiling zstd-safe v5.0.2+zstd.1.5.2
+2026-12-07T00:18:02.906486000+01:00    Compiling subtle v2.6.1
+2026-12-07T00:18:02.906542000+01:00    Compiling autocfg v1.5.1
+2026-12-07T00:18:02.906584000+01:00    Compiling cpufeatures v0.2.17
+2026-12-07T00:18:02.906620000+01:00    Compiling target-lexicon v0.13.5
+2026-12-07T00:18:02.907702000+01:00    Compiling rand_core v0.6.4
+2026-12-07T00:18:02.908757000+01:00    Compiling base64ct v1.8.3
+2026-12-07T00:18:02.908834000+01:00    Compiling adler2 v2.0.1
+2026-12-07T00:18:02.909741000+01:00    Compiling simd-adler32 v0.3.10
+2026-12-07T00:18:02.910923000+01:00    Compiling time-core v0.1.9
+2026-12-07T00:18:02.912712000+01:00    Compiling num-conv v0.2.2
+2026-12-07T00:18:02.914050000+01:00    Compiling zerocopy v0.8.56
+2026-12-07T00:18:02.915471000+01:00    Compiling anyhow v1.0.104
+2026-12-07T00:18:02.917621000+01:00    Compiling deranged v0.5.8
+2026-12-07T00:18:02.920470000+01:00    Compiling powerfmt v0.2.0
+2026-12-07T00:18:02.920872000+01:00    Compiling serde_core v1.0.229
+2026-12-07T00:18:02.924827000+01:00    Compiling constant_time_eq v0.1.5
+2026-12-07T00:18:02.959592000+01:00    Compiling byteorder v1.5.0
+2026-12-07T00:18:02.999807000+01:00    Compiling zmij v1.0.23
+2026-12-07T00:18:03.017502000+01:00    Compiling serde_json v1.0.151
+2026-12-07T00:18:03.030104000+01:00    Compiling serde v1.0.229
+2026-12-07T00:18:03.119664000+01:00    Compiling miniz_oxide v0.9.1
+2026-12-07T00:18:03.120402000+01:00    Compiling thiserror v1.0.69
+2026-12-07T00:18:03.174814000+01:00    Compiling memchr v2.8.3
+2026-12-07T00:18:03.191839000+01:00    Compiling heck v0.5.0
+2026-12-07T00:18:03.192652000+01:00    Compiling rawpointer v0.2.1
+2026-12-07T00:18:03.231347000+01:00    Compiling itoa v1.0.18
+2026-12-07T00:18:03.297934000+01:00    Compiling generic-array v0.14.7
+2026-12-07T00:18:03.317823000+01:00    Compiling tch v0.24.0
+2026-12-07T00:18:03.339875000+01:00    Compiling password-hash v0.4.2
+2026-12-07T00:18:03.447346000+01:00    Compiling equivalent v1.0.2
+2026-12-07T00:18:03.458001000+01:00    Compiling lazy_static v1.5.0
+2026-12-07T00:18:03.458962000+01:00    Compiling once_cell v1.21.4
+2026-12-07T00:18:03.512686000+01:00    Compiling allocator-api2 v0.2.21
+2026-12-07T00:18:03.561152000+01:00    Compiling foldhash v0.2.0
+2026-12-07T00:18:03.619395000+01:00    Compiling num-traits v0.2.19
+2026-12-07T00:18:03.619983000+01:00    Compiling matrixmultiply v0.3.11
+2026-12-07T00:18:03.923210000+01:00    Compiling pyo3-build-config v0.29.2
+2026-12-07T00:18:03.935883000+01:00    Compiling flate2 v1.1.10
+2026-12-07T00:18:04.014536000+01:00    Compiling hashbrown v0.16.1
+2026-12-07T00:18:04.175124000+01:00    Compiling syn v2.0.119
+2026-12-07T00:18:04.175501000+01:00    Compiling syn v3.0.4
+2026-12-07T00:18:04.411900000+01:00    Compiling num-complex v0.4.6
+2026-12-07T00:18:04.412319000+01:00    Compiling num-integer v0.1.47
+2026-12-07T00:18:04.429964000+01:00    Compiling jobserver v0.1.35
+2026-12-07T00:18:04.478188000+01:00    Compiling pyo3-ffi v0.29.2
+2026-12-07T00:18:04.478636000+01:00    Compiling pyo3 v0.29.2
+2026-12-07T00:18:04.586000000+01:00    Compiling cc v1.4.4
+2026-12-07T00:18:04.769088000+01:00    Compiling crypto-common v0.1.7
+2026-12-07T00:18:04.769485000+01:00    Compiling block-buffer v0.10.4
+2026-12-07T00:18:04.769559000+01:00    Compiling inout v0.1.4
+2026-12-07T00:18:04.798666000+01:00    Compiling time v0.3.55
+2026-12-07T00:18:04.826874000+01:00    Compiling digest v0.10.7
+2026-12-07T00:18:04.827311000+01:00    Compiling cipher v0.4.4
+2026-12-07T00:18:04.929005000+01:00    Compiling aes v0.8.4
+2026-12-07T00:18:04.933354000+01:00    Compiling sha2 v0.10.9
+2026-12-07T00:18:04.933687000+01:00    Compiling hmac v0.12.1
+2026-12-07T00:18:04.936629000+01:00    Compiling sha1 v0.10.7
+2026-12-07T00:18:04.987421000+01:00    Compiling getrandom v0.2.17
+2026-12-07T00:18:05.017762000+01:00    Compiling ndarray v0.16.1
+2026-12-07T00:18:05.227207000+01:00    Compiling pbkdf2 v0.11.0
+2026-12-07T00:18:05.724587000+01:00    Compiling zstd-sys v2.0.16+zstd.1.5.7
+2026-12-07T00:18:05.725098000+01:00    Compiling bzip2-sys v0.1.13+1.0.8
+2026-12-07T00:18:05.897142000+01:00    Compiling serde_derive v1.0.229
+2026-12-07T00:18:06.122970000+01:00    Compiling bzip2 v0.4.4
+2026-12-07T00:18:07.431280000+01:00    Compiling pyo3-macros-backend v0.29.2
+2026-12-07T00:18:07.879605000+01:00    Compiling zerocopy-derive v0.8.56
+2026-12-07T00:18:07.879885000+01:00    Compiling thiserror-impl v1.0.69
+2026-12-07T00:18:08.458223000+01:00    Compiling zstd v0.11.2+zstd.1.5.2
+2026-12-07T00:18:08.576369000+01:00    Compiling zip v0.6.6
+2026-12-07T00:18:08.588731000+01:00    Compiling safetensors v0.3.3
+2026-12-07T00:18:08.955164000+01:00    Compiling torch-sys v0.24.0
+2026-12-07T00:18:09.780814000+01:00    Compiling pyo3-macros v0.29.2
+2026-12-07T00:18:10.635452000+01:00    Compiling ppv-lite86 v0.2.21
+2026-12-07T00:18:10.641645000+01:00    Compiling half v2.7.1
+2026-12-07T00:18:10.807559000+01:00    Compiling rand_chacha v0.3.1
+2026-12-07T00:18:10.911526000+01:00    Compiling rand v0.8.8
+2026-12-07T00:18:46.053460000+01:00    Compiling sglang-radix-tree v0.1.0 (/opt/sglang/rust/sglang-radix-tree)
+2026-12-07T00:18:57.344461000+01:00     Finished `release` profile [optimized] target(s) in 57.91s
+2026-12-07T00:18:57.401731000+01:00 [2026-12-06 23:18:57.401 PID156] Init Unified Radix Cache. Components: (<ComponentType.FULL: 0>, <ComponentType.MAMBA: 2>). Tree Core: RustUnifiedTreeCore
+2026-12-07T00:18:57.401894000+01:00 [2026-12-06 23:18:57.401 PID156] Tree cache initialized: source=default impl=UnifiedRadixCache hybrid_swa=False hybrid_ssm=True hicache_attached=False
+2026-12-07T00:18:58.624905000+01:00 [2026-12-06 23:18:58.619] Engine startup timings (s): load_weight=228.22, kv_cache_allocation=14.87, scheduler_e2e=2182.77, cuda_graph={prefill=0.00, decode=0.00, target_verify=27.19, draft_prefill=0.00, draft_decode=30.41, draft_extend=7.20}, tokenizer_e2e=2191.61
+2026-12-07T00:18:58.868705000+01:00 [2026-12-06 23:18:58] INFO:     Uvicorn running on http://127.0.0.1:30000 (Press CTRL+C to quit)
+2026-12-07T00:18:59.066795000+01:00 [2026-12-06 23:18:59] INFO:     Started server process [1]
+2026-12-07T00:18:59.067069000+01:00 [2026-12-06 23:18:59] INFO:     Waiting for application startup.
+2026-12-07T00:18:59.152619000+01:00 [2026-12-06 23:18:59.152] Using default chat sampling params from model generation config: {'temperature': 1.0, 'top_k': 20, 'top_p': 0.95}
+2026-12-07T00:19:00.006664000+01:00 [2026-12-06 23:19:00] INFO:     Application startup complete.
+2026-12-07T00:19:00.388810000+01:00 [2026-12-06 23:19:00] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:00.398542000+01:00 [2026-12-06 23:19:00] INFO:     127.0.0.1:34006 - "GET /health HTTP/1.1" 503 Service Unavailable
+2026-12-07T00:19:00.403783000+01:00 [2026-12-06 23:19:00] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:01.063169000+01:00 [2026-12-06 23:19:01] INFO:     127.0.0.1:34038 - "GET /model_info HTTP/1.1" 200 OK
+2026-12-07T00:19:01.409811000+01:00 [2026-12-06 23:19:01] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:01.419508000+01:00 [2026-12-06 23:19:01] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:01.462019000+01:00 [2026-12-06 23:19:01] INFO:     127.0.0.1:34058 - "GET /health HTTP/1.1" 503 Service Unavailable
+2026-12-07T00:19:02.415549000+01:00 [2026-12-06 23:19:02] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:02.428536000+01:00 [2026-12-06 23:19:02] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:02.518280000+01:00 [2026-12-06 23:19:02] INFO:     127.0.0.1:34074 - "GET /health HTTP/1.1" 503 Service Unavailable
+2026-12-07T00:19:03.414306000+01:00 [23:19:03] : Warning: Data race detected: `Logits(row_base + qi, column)`is written by multiple threads in loop (n,), Example:
+2026-12-07T00:19:03.419955000+01:00   bx = 0
+2026-12-07T00:19:03.420156000+01:00   column = 0
+2026-12-07T00:19:03.420183000+01:00   n = 0
+2026-12-07T00:19:03.420201000+01:00   n_OTHER_ = 1
+2026-12-07T00:19:03.420221000+01:00   qi = 0
+2026-12-07T00:19:03.420243000+01:00   qi_OTHER_ = 0
+2026-12-07T00:19:03.420270000+01:00   row_base = 0
+2026-12-07T00:19:03.420290000+01:00   rows = 1
+2026-12-07T00:19:03.420311000+01:00   ti = 0
+2026-12-07T00:19:03.420331000+01:00   tile_count = 1
+2026-12-07T00:19:03.420353000+01:00   tx = 0
+2026-12-07T00:19:03.420369000+01:00   width = 1
+2026-12-07T00:19:03.420389000+01:00 If you believe this is a false positive, pass `PassKey.TL_DISABLE_DATA_RACE_CHECK` to pass key to disable this check.
+2026-12-07T00:19:03.423886000+01:00 [2026-12-06 23:19:03] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:03.441251000+01:00 [2026-12-06 23:19:03] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:03.580562000+01:00 [2026-12-06 23:19:03] INFO:     127.0.0.1:48308 - "GET /health HTTP/1.1" 503 Service Unavailable
+2026-12-07T00:19:04.430139000+01:00 [2026-12-06 23:19:04] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:04.449442000+01:00 [2026-12-06 23:19:04] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:04.645299000+01:00 [2026-12-06 23:19:04] INFO:     127.0.0.1:48322 - "GET /health HTTP/1.1" 503 Service Unavailable
+2026-12-07T00:19:05.450957000+01:00 [2026-12-06 23:19:05] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:05.458788000+01:00 [2026-12-06 23:19:05] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:05.703625000+01:00 [2026-12-06 23:19:05] INFO:     127.0.0.1:48328 - "GET /health HTTP/1.1" 503 Service Unavailable
+2026-12-07T00:19:06.456850000+01:00 [2026-12-06 23:19:06] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:06.463262000+01:00 [2026-12-06 23:19:06] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:06.769220000+01:00 [2026-12-06 23:19:06] INFO:     127.0.0.1:48334 - "GET /health HTTP/1.1" 503 Service Unavailable
+2026-12-07T00:19:07.463470000+01:00 [2026-12-06 23:19:07] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:07.471754000+01:00 [2026-12-06 23:19:07] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:07.832056000+01:00 [2026-12-06 23:19:07] INFO:     127.0.0.1:48346 - "GET /health HTTP/1.1" 503 Service Unavailable
+2026-12-07T00:19:08.471235000+01:00 [2026-12-06 23:19:08] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:08.483022000+01:00 [2026-12-06 23:19:08] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:08.890311000+01:00 [2026-12-06 23:19:08] INFO:     127.0.0.1:48348 - "GET /health HTTP/1.1" 503 Service Unavailable
+2026-12-07T00:19:09.485867000+01:00 [2026-12-06 23:19:09] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:09.496805000+01:00 [2026-12-06 23:19:09] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:09.956936000+01:00 [2026-12-06 23:19:09] INFO:     127.0.0.1:48364 - "GET /health HTTP/1.1" 503 Service Unavailable
+2026-12-07T00:19:10.496022000+01:00 [2026-12-06 23:19:10] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:10.507136000+01:00 [2026-12-06 23:19:10] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:11.023260000+01:00 [2026-12-06 23:19:11] INFO:     127.0.0.1:48376 - "GET /health HTTP/1.1" 503 Service Unavailable
+2026-12-07T00:19:11.508358000+01:00 [2026-12-06 23:19:11] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:11.515996000+01:00 [2026-12-06 23:19:11] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:12.083042000+01:00 [2026-12-06 23:19:12] INFO:     127.0.0.1:48392 - "GET /health HTTP/1.1" 503 Service Unavailable
+2026-12-07T00:19:12.516126000+01:00 [2026-12-06 23:19:12] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:12.532734000+01:00 [2026-12-06 23:19:12] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:13.133533000+01:00 [2026-12-06 23:19:13] INFO:     127.0.0.1:48396 - "GET /health HTTP/1.1" 503 Service Unavailable
+2026-12-07T00:19:13.413743000+01:00 [2026-12-06 23:19:13.413 PID156] Triton kernel '_draft_partial_topk_kernel' took 1.50 s to compile after serving started. Serving-time compilation can stall the engine; pre-compile it during engine init.
+2026-12-07T00:19:13.531214000+01:00 [2026-12-06 23:19:13] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:13.539009000+01:00 [2026-12-06 23:19:13] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:14.197971000+01:00 [2026-12-06 23:19:14] INFO:     127.0.0.1:39530 - "GET /health HTTP/1.1" 503 Service Unavailable
+2026-12-07T00:19:14.543422000+01:00 [2026-12-06 23:19:14] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:14.550918000+01:00 [2026-12-06 23:19:14] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:15.259630000+01:00 [2026-12-06 23:19:15] INFO:     127.0.0.1:39536 - "GET /health HTTP/1.1" 503 Service Unavailable
+2026-12-07T00:19:15.555475000+01:00 [2026-12-06 23:19:15] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:15.560488000+01:00 [2026-12-06 23:19:15] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:16.321654000+01:00 [2026-12-06 23:19:16] INFO:     127.0.0.1:39552 - "GET /health HTTP/1.1" 503 Service Unavailable
+2026-12-07T00:19:16.562743000+01:00 [2026-12-06 23:19:16] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:16.574799000+01:00 [2026-12-06 23:19:16] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:17.385409000+01:00 [2026-12-06 23:19:17] INFO:     127.0.0.1:39558 - "GET /health HTTP/1.1" 503 Service Unavailable
+2026-12-07T00:19:17.576897000+01:00 [2026-12-06 23:19:17] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:17.588895000+01:00 [2026-12-06 23:19:17] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:18.444365000+01:00 [2026-12-06 23:19:18] INFO:     127.0.0.1:39574 - "GET /health HTTP/1.1" 503 Service Unavailable
+2026-12-07T00:19:18.591918000+01:00 [2026-12-06 23:19:18] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:18.602570000+01:00 [2026-12-06 23:19:18] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:19.498210000+01:00 [2026-12-06 23:19:19] INFO:     127.0.0.1:39584 - "GET /health HTTP/1.1" 503 Service Unavailable
+2026-12-07T00:19:19.604128000+01:00 [2026-12-06 23:19:19] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:19.614882000+01:00 [2026-12-06 23:19:19] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:20.563600000+01:00 [2026-12-06 23:19:20] INFO:     127.0.0.1:39600 - "GET /health HTTP/1.1" 503 Service Unavailable
+2026-12-07T00:19:20.617116000+01:00 [2026-12-06 23:19:20] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:20.627524000+01:00 [2026-12-06 23:19:20] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:21.627744000+01:00 [2026-12-06 23:19:21] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:21.632598000+01:00 [2026-12-06 23:19:21] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:21.632667000+01:00 [2026-12-06 23:19:21] INFO:     127.0.0.1:39604 - "GET /health HTTP/1.1" 503 Service Unavailable
+2026-12-07T00:19:22.209397000+01:00 [2026-12-06 23:19:22.209 PID156] Triton kernel '_draft_partial_topk_kernel' took 1.56 s to compile after serving started. Serving-time compilation can stall the engine; pre-compile it during engine init.
+2026-12-07T00:19:22.638169000+01:00 [2026-12-06 23:19:22] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:22.653813000+01:00 [2026-12-06 23:19:22] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:22.689704000+01:00 [2026-12-06 23:19:22] INFO:     127.0.0.1:39620 - "GET /health HTTP/1.1" 503 Service Unavailable
+2026-12-07T00:19:23.064794000+01:00 [2026-12-06 23:19:23.064 PID156] Prefill batch, #new-seq: 1, #new-token: 6, #cached-token: 0, full token usage: 0.00, mamba usage: 0.07, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 0.23
+2026-12-07T00:19:23.177920000+01:00 [2026-12-06 23:19:23] INFO:     127.0.0.1:34044 - "POST /generate HTTP/1.1" 200 OK
+2026-12-07T00:19:27.390792000+01:00 [2026-12-06 23:19:27] INFO:     127.0.0.1:39626 - "POST /freeze_gc HTTP/1.1" 200 OK
+2026-12-07T00:19:27.391876000+01:00 [2026-12-06 23:19:27.391] The server is fired up and ready to roll!
+2026-12-07T00:19:27.396896000+01:00 [2026-12-06 23:19:27] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:27.401534000+01:00 [2026-12-06 23:19:27] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:28.405910000+01:00 [2026-12-06 23:19:28] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:28.416413000+01:00 [2026-12-06 23:19:28] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:28.625792000+01:00 [2026-12-06 23:19:28.625 PID156] Prefill batch, #new-seq: 1, #new-token: 1, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 0.18
+2026-12-06T23:19:29.563194988Z [u2-first-inference] request=1 latency_s=0.128842
+2026-12-07T00:19:29.411636000+01:00 [2026-12-06 23:19:29] INFO:     127.0.0.1:43730 - "GET /health HTTP/1.1" 200 OK
+2026-12-07T00:19:29.421796000+01:00 [2026-12-06 23:19:29] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:29.426723000+01:00 [2026-12-06 23:19:29] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:29.534988000+01:00 [2026-12-06 23:19:29.534 PID156] Prefill batch, #new-seq: 1, #new-token: 7, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 7.70
+2026-12-07T00:19:29.540513000+01:00 [2026-12-06 23:19:29] INFO:     127.0.0.1:43734 - "POST /v1/completions HTTP/1.1" 200 OK
+2026-12-07T00:19:30.430617000+01:00 [2026-12-06 23:19:30] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:30.435738000+01:00 [2026-12-06 23:19:30] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:31.438543000+01:00 [2026-12-06 23:19:31] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:31.443627000+01:00 [2026-12-06 23:19:31] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:32.448017000+01:00 [2026-12-06 23:19:32] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:32.458073000+01:00 [2026-12-06 23:19:32] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:33.456436000+01:00 [2026-12-06 23:19:33] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:33.473182000+01:00 [2026-12-06 23:19:33] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:34.468315000+01:00 [2026-12-06 23:19:34] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:34.478028000+01:00 [2026-12-06 23:19:34] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:35.476425000+01:00 [2026-12-06 23:19:35] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:35.486856000+01:00 [2026-12-06 23:19:35] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:36.485480000+01:00 [2026-12-06 23:19:36] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:36.494177000+01:00 [2026-12-06 23:19:36] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:37.501271000+01:00 [2026-12-06 23:19:37] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:37.512960000+01:00 [2026-12-06 23:19:37] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:38.514445000+01:00 [2026-12-06 23:19:38] INFO:     127.0.0.1:34022 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T00:19:38.522248000+01:00 [2026-12-06 23:19:38] INFO:     127.0.0.1:34000 - "GET /metrics HTTP/1.1" 200 OK
