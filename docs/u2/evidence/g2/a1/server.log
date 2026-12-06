@@ -1,0 +1,271 @@
+[ple-early] reader started pid=74
+[sglang-front] pid=1 seconds=0.376425 phase=first_sglang_import
+[sglang-front] pid=1 seconds=14.532162 phase=launcher_imports_done
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_interleaved', 'mrope_section'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_interleaved', 'mrope_section'}
+[2026-12-06 19:18:35] Breakable CUDA graph is incompatible with multimodal model; disabling prefill CUDA graph.
+[2026-12-06 19:18:35] Setting page size to 64 for compressed QSA (full//ratio compressed addressing).
+[2026-12-06 19:18:35] Attention backend not specified. Use flashinfer backend by default.
+[2026-12-06 19:18:35] SGLANG_OPT_TRITON_DECODE_ATTN reads FP8/BF16 KV only; with NVFP4 KV and SGLANG_QSA_NVFP4_SCRATCH=bf16 the QSA backend uses its dequantizing TRT-LLM/FA2 decode path.
+[2026-12-06 19:18:35] Use flashinfer_cutlass as MoE runner backend on SM120 for modelopt_fp4 (trtllm-gen MoE kernels are SM100-only)
+[2026-12-06 19:18:35] Rejection sampling is enabled for speculative decoding (speculative_use_rejection_sampling=True).
+[sglang-front] pid=1 seconds=16.413702 phase=server_args_done
+[2026-12-06 19:18:36.948] server_args={'model_path': '/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local', 'tokenizer_path': '/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local', 'tokenizer_mode': 'auto', 'tokenizer_backend': 'huggingface', 'tokenizer_worker_num': 1, 'detokenizer_worker_num': 1, 'skip_tokenizer_init': False, 'load_format': 'safetensors', 'model_loader_extra_config': '{}', 'trust_remote_code': False, 'context_length': 262144, 'is_embedding': False, 'enable_multimodal': None, 'revision': None, 'model_impl': 'auto', 'model_config_parser': 'auto', 'json_model_override_args': '{}', 'dtype': 'bfloat16', 'quantization': 'modelopt_fp4', 'qwen4_exp_dense_fp8': 'shared_expert,attn,linear_attn,lm_head,mtp_dense', 'quantization_param_path': None, 'kv_cache_dtype': 'nvfp4', 'enable_fp32_lm_head': False, 'modelopt_quant': None, 'modelopt_checkpoint_restore_path': None, 'modelopt_checkpoint_save_path': None, 'modelopt_export_path': None, 'quantize_and_serve': False, 'rl_quant_profile': None, 'enable_tf32_matmul': False, 'mem_fraction_static': 0.806066945607, 'max_running_requests': 8, 'max_queued_requests': None, 'max_total_tokens': None, 'chunked_prefill_size': 8192, 'prefill_decode_interval': 0, 'enable_dynamic_chunking': False, 'max_prefill_tokens': 16384, 'prefill_max_requests': None, 'schedule_policy': 'fcfs', 'enable_priority_scheduling': False, 'disable_priority_preemption': False, 'default_priority_value': None, 'abort_on_priority_when_disabled': False, 'schedule_low_priority_values_first': False, 'priority_scheduling_preemption_threshold': 10, 'retraction_policy': 'length', 'schedule_conservativeness': 1.0, 'page_size': 64, 'c128_page_size': 16, 'swa_full_tokens_ratio': 0.8, 'disable_hybrid_swa_memory': False, 'radix_eviction_policy': 'lru', 'prefill_only_disable_kv_cache': False, 'disable_radix_cache': False, 'enable_page_major_kv_layout': False, 'enable_unified_memory': False, 'disable_chunked_prefix_cache': False, 'disable_overlap_schedule': False, 'num_continuous_decode_steps': 1, 'scheduler_recv_interval': 1, 'enable_mixed_chunk': False, 'nccl_port': None, 'dist_timeout': None, 'dist_init_addr': None, 'gated_launch_port': None, 'nnodes': 1, 'node_rank': 0, 'tp_size': 1, 'dcp_size': 1, 'pp_size': 1, 'pp_max_micro_batch_size': None, 'pp_async_batch_depth': 0, 'dp_size': 1, 'load_balance_method': 'round_robin', 'attn_cp_size': 1, 'moe_dp_size': 1, 'dwdp_size': 1, 'dcp_comm_backend': 'ag_rs', 'dcp_replicate_q_proj': None, 'enable_prefill_cp': False, 'cp_strategy': None, 'enable_dsa_cache_layer_split': False, 'enable_dsa_prefill_context_parallel': False, 'dsa_prefill_cp_mode': 'round-robin-split', 'enable_prefill_context_parallel': False, 'prefill_cp_mode': 'in-seq-split', 'enable_cp_decode_attn_tp': False, 'enable_dp_attention': False, 'enable_dp_attention_local_control_broadcast': False, 'enable_dp_lm_head': False, 'enable_tp_lm_head_all_to_all': False, 'enable_attn_tp_input_scattered': False, 'enable_shared_experts_attn_tp': False, 'enable_dense_mlp_attn_tp': False, 'disable_attn_tp_gather': False, 'enable_p2p_check': False, 'device': 'cuda', 'base_gpu_id': 0, 'gpu_id_step': 1, 'random_seed': 7452152, 'mlx_enable_sampling': False, 'watchdog_timeout': 1800.0, 'soft_watchdog_timeout': None, 'sleep_on_idle': True, 'use_ray': False, 'custom_sigquit_handler': None, 'numa_node': None, 'gc_threshold': None, 'host': '127.0.0.1', 'port': 30000, 'fastapi_root_path': '', 'smg_grpc_mode': False, 'grpc_mode': False, 'grpc_port': None, 'sidecar': None, 'sidecar_args': None, 'skip_server_warmup': False, 'warmups': None, 'enable_http2': False, 'http2_max_concurrent_streams': 200, 'ssl_keyfile': None, 'ssl_certfile': None, 'ssl_ca_certs': None, 'ssl_keyfile_password': None, 'enable_ssl_refresh': False, 'api_key': None, 'admin_api_key': '<redacted>', 'served_model_name': 'qwen3.8-flash-next', 'weight_version': 'default', 'chat_template': '/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local/chat_template.jinja', 'hf_chat_template_name': None, 'completion_template': None, 'file_storage_path': 'sglang_storage', 'enable_cache_report': False, 'reasoning_parser': 'qwen3', 'default_chat_template_kwargs': {'enable_thinking': True, 'preserve_thinking': True, 'reasoning_effort': 'medium'}, 'strip_thinking_cache': False, 'enable_strict_thinking': False, 'tool_call_parser': 'qwen3_coder', 'tool_server': None, 'sampling_defaults': 'model', 'asr_max_buffer_seconds': 60, 'asr_max_concurrent_sessions': 32, 'preferred_sampling_params': None, 'allow_auto_truncate': False, 'stream_interval': 1, 'batch_notify_size': 16, 'stream_response_default_include_usage': False, 'incremental_streaming_output': False, 'enable_streaming_session': False, 'enable_session_radix_cache': False, 'log_level': 'info', 'log_level_http': None, 'log_requests': False, 'log_requests_level': 2, 'log_requests_format': 'text', 'log_requests_target': None, 'uvicorn_access_log_exclude_prefixes': [], 'crash_dump_folder': None, 'show_time_cost': False, 'enable_metrics': True, 'smg_http_sidecar_port': None, 'enable_mfu_metrics': False, 'enable_metrics_for_all_schedulers': False, 'load_snapshot_publish_interval': 15, 'tokenizer_metrics_custom_labels_header': 'x-custom-labels', 'tokenizer_metrics_allowed_custom_labels': None, 'extra_metric_labels': None, 'bucket_time_to_first_token': None, 'bucket_inter_token_latency': None, 'bucket_e2e_request_latency': None, 'prompt_tokens_buckets': None, 'generation_tokens_buckets': None, 'gc_warning_threshold_secs': 0.0, 'decode_log_interval': 40, 'enable_request_time_stats_logging': False, 'kv_events_config': None, 'enable_forward_pass_metrics': False, 'forward_pass_metrics_worker_id': '', 'forward_pass_metrics_ipc_name': None, 'enable_trace': False, 'trace_modules': 'request', 'otlp_traces_endpoint': 'localhost:4317', 'export_metrics_to_file': False, 'export_metrics_to_file_dir': None, 'stat_loggers': None, 'constrained_json_whitespace_pattern': None, 'constrained_json_disable_any_whitespace': False, 'attention_backend': 'flashinfer', 'decode_attention_backend': None, 'prefill_attention_backend': None, 'sampling_backend': 'flashinfer', 'grammar_backend': 'xgrammar', 'radix_cache_backend': None, 'mm_attention_backend': None, 'fp8_gemm_runner_backend': 'auto', 'fp4_gemm_runner_backend': 'auto', 'bf16_gemm_backend': 'auto', 'dsa_prefill_backend': None, 'dsv4_prefill_backend': 'auto', 'dsa_decode_backend': None, 'dsa_paged_mqa_logits_backend': 'auto', 'dsa_topk_backend': 'sgl-kernel', 'disable_flashinfer_autotune': False, 'flashinfer_autotune_skip_ops': None, 'mamba_backend': 'triton', 'cuda_graph_config': {'decode': {'backend': 'full', 'max_bs': 8, 'bs': [1, 2, 3, 4, 5, 6, 7, 8], 'tc_compiler': 'eager', 'full_prefill_max_req': None, 'full_prefill_prefix_chunk_tokens': None}, 'prefill': {'backend': 'disabled', 'max_bs': 8192, 'bs': [4, 8, 12, 16, 20, 24, 28, 32, 48, 64, 80, 96, 112, 128, 144, 160, 176, 192, 208, 224, 240, 256, 288, 320, 352, 384, 416, 448, 480, 512, 576, 640, 704, 768, 832, 896, 960, 1024, 1280, 1536, 1792, 2048, 2304, 2560, 2816, 3072, 3328, 3584, 3840, 4096, 4608, 5120, 5632, 6144, 6656, 7168, 7680, 8192], 'tc_compiler': 'eager', 'full_prefill_max_req': None, 'full_prefill_prefix_chunk_tokens': None}}, 'cuda_graph_backend_decode': None, 'cuda_graph_backend_prefill': None, 'cuda_graph_max_bs_decode': None, 'cuda_graph_max_bs_prefill': None, 'cuda_graph_bs_decode': [1, 2, 3, 4, 5, 6, 7, 8], 'cuda_graph_bs_prefill': None, 'cuda_graph_tc_compiler': None, 'disable_prefill_cuda_graph': False, 'disable_decode_cuda_graph': False, 'disable_cuda_graph': False, 'disable_cuda_graph_padding': False, 'enable_profile_cuda_graph': False, 'enable_cudagraph_gc': False, 'debug_cuda_graph': False, 'enable_layerwise_nvtx_marker': False, 'enable_nccl_nvls': False, 'enable_symm_mem': False, 'triton_attention_reduce_in_fp32': False, 'triton_attention_num_kv_splits': 8, 'triton_attention_split_tile_size': None, 'flashinfer_mla_disable_ragged': False, 'enable_fused_qk_norm_rope': False, 'enable_precise_embedding_interpolation': False, 'enable_fused_moe_sum_all_reduce': False, 'enable_deepseek_v4_fp4_indexer': False, 'disable_custom_all_reduce': False, 'enable_mscclpp': False, 'enable_torch_symm_mem': False, 'enable_scattered_sconv': False, 'pre_warm_nccl': False, 'enable_quant_communications': False, 'enable_flashinfer_allreduce_fusion': False, 'enforce_disable_flashinfer_allreduce_fusion': False, 'flashinfer_allreduce_fusion_backend': None, 'enable_aiter_allreduce_fusion': False, 'enable_torch_compile': False, 'enable_torch_compile_debug_mode': False, 'torch_compile_max_bs': 32, 'speculative_algorithm': 'EAGLE', 'speculative_draft_model_path': '/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local', 'speculative_draft_model_revision': None, 'speculative_draft_model_override_args': None, 'speculative_draft_load_format': None, 'speculative_num_steps': 15, 'speculative_eagle_topk': 1, 'speculative_num_draft_tokens': 16, 'speculative_dflash_block_size': None, 'speculative_dspark_block_size': None, 'speculative_dspark_sps_table_path': None, 'speculative_dspark_confidence_sts_path': None, 'speculative_dspark_align_verify_tokens_to_graph_tier': False, 'speculative_accept_threshold_single': 1.0, 'speculative_accept_threshold_acc': 1.0, 'speculative_use_rejection_sampling': True, 'speculative_token_map': 'tokenmaps/public_49152.pt', 'speculative_attention_mode': 'prefill', 'speculative_draft_attention_backend': None, 'speculative_dsa_topk_backend': 'sgl-kernel', 'speculative_draft_kv_cache_dtype': 'fp8_e4m3', 'speculative_draft_window_size': None, 'speculative_moe_runner_backend': 'flashinfer_cutlass', 'speculative_moe_a2a_backend': None, 'speculative_draft_model_quantization': 'modelopt_fp4', '_speculative_draft_quantization_explicitly_set': True, 'speculative_skip_dp_mlp_sync': False, 'enable_multi_layer_eagle': False, 'speculative_adaptive': True, 'speculative_adaptive_config': '/opt/sglang/adaptive/w16_c8.json', '_speculative_adaptive_initial_steps': None, 'decoupled_spec_bind_endpoint': None, 'decoupled_spec_connect_endpoints': None, 'decoupled_spec_rank': None, 'decoupled_spec_role': 'null', 'spec_trace_dir': None, 'speculative_ngram_min_bfs_breadth': 1, 'speculative_ngram_max_bfs_breadth': 10, 'speculative_ngram_match_type': 'BFS', 'speculative_ngram_max_trie_depth': 18, 'speculative_ngram_capacity': 10000000, 'speculative_ngram_external_corpus_path': None, 'speculative_ngram_external_sam_budget': 0, 'speculative_ngram_external_corpus_max_tokens': 10000000, 'speculative_ngram_chain_min_size': 4, 'speculative_ngram_chain_max_size': 12, 'speculative_ngram_chain_window_size': 32768, 'ep_size': 1, 'moe_a2a_backend': 'none', 'enable_w4a4_mxfp4_megamoe': False, 'moe_runner_backend': 'flashinfer_cutlass', 'flashinfer_mxfp4_moe_precision': 'default', 'deepep_mode': 'auto', 'fuseep_mode': 2, 'deepep_dispatcher_output_dtype': 'auto', 'ep_num_redundant_experts': 0, 'ep_dispatch_algorithm': None, 'init_expert_location': 'trivial', 'enable_eplb': False, 'eplb_algorithm': 'auto', 'eplb_rebalance_num_iterations': 1000, 'eplb_rebalance_layers_per_chunk': None, 'eplb_min_rebalancing_utilization_threshold': 1.0, 'expert_distribution_recorder_mode': None, 'expert_distribution_recorder_buffer_size': 1000, 'expert_balancedness_report_mode': 'off', 'deepep_config': None, 'moe_dense_tp_size': None, 'elastic_ep_backend': None, 'enable_elastic_expert_backup': False, 'mooncake_ib_device': None, 'enable_waterfill': False, 'ep_join_mode': None, 'ep_join_rank_offset': 0, 'elastic_ep_initial_size': None, 'max_ep_size': None, 'elastic_ep_scale_timeout': 600, 'elastic_ep_rejoin': False, 'disable_flashinfer_cutlass_moe_fp4_allgather': False, 'disable_shared_experts_fusion': False, 'enforce_shared_experts_fusion': False, 'max_mamba_cache_size': 40, 'mamba_ssm_dtype': 'bfloat16', 'mamba_max_states_per_path': -1, 'enable_mamba_cache_stochastic_rounding': False, 'mamba_cache_philox_rounds': 0, 'mamba_full_memory_ratio': 0.9, 'mamba_radix_cache_strategy': 'extra_buffer', 'uses_mamba_radix_cache': True, 'mamba_track_interval': 256, 'gdn_mtp_cache_mode': 'none', 'enable_int8_mamba_checkpoint': False, 'int8_mamba_ckpt_size': None, 'linear_attn_backend': 'triton', 'linear_attn_decode_backend': 'flashinfer', 'linear_attn_prefill_backend': 'flashinfer', 'ple_offload_embedding': True, 'linear_attn_verify_backend': None, 'enable_linear_replayssm': False, 'linear_replayssm_cache_len': 16, 'enable_linear_replayssm_spec': False, 'enable_hierarchical_cache': False, 'hicache_host_memory_mode': 'cache', 'hicache_ratio': 2.0, 'hicache_size': 0, 'hicache_write_policy': 'write_through', 'hicache_io_backend': 'kernel', 'hicache_mem_layout': 'page_first', 'hicache_storage_backend': None, 'hicache_storage_prefetch_policy': 'timeout', 'hicache_storage_backend_extra_config': None, 'enable_hisparse': False, 'hisparse_config': None, 'enable_broadcast_mm_inputs_process': False, 'enable_prefix_mm_cache': False, 'mm_enable_dp_encoder': False, 'mm_process_config': {}, 'mm_processor_worker_num': 0, 'mm_io_worker_num': 0, 'allowed_media_domains': [], 'media_url_max_file_size_mb': 64, 'mm_preprocess_cache_size_mb': None, 'trust_mm_content_hashes': False, 'limit_mm_data_per_request': None, 'enable_mm_global_cache': False, 'image_processor_backend': 'auto', 'mm_global_cache_backend': 'mooncake', 'disable_fast_image_processor': False, 'mm_feature_transport': 'cpu', 'keep_mm_feature_on_device': False, 'enable_lora': None, 'enable_lora_overlap_loading': None, 'max_lora_rank': None, 'lora_target_modules': None, 'lora_paths': None, 'max_loaded_loras': None, 'max_loras_per_batch': 8, 'lora_eviction_policy': 'lru', 'lora_backend': 'csgmv', 'max_lora_chunk_size': 16, 'experts_shared_outer_loras': None, 'lora_use_virtual_experts': False, 'lora_strict_loading': False, 'lora_drain_wait_threshold': 0.0, 'enable_two_batch_overlap': False, 'enable_single_batch_overlap': False, 'tbo_token_distribution_threshold': 0.48, 'cpu_offload_gb': 0, 'offload_group_size': -1, 'offload_num_in_group': 1, 'offload_prefetch_step': 1, 'offload_mode': 'cpu', 'enable_lmcache': False, 'lmcache_config_file': None, 'enable_flexkv': False, 'flexkv_config_file': None, 'kt_weight_path': None, 'kt_method': 'AMXINT4', 'kt_cpuinfer': None, 'kt_threadpool_count': 2, 'kt_num_gpu_experts': None, 'kt_max_deferred_experts_per_token': None, 'dllm_algorithm': None, 'dllm_algorithm_config': None, 'dllm_fdfo': True, 'disaggregation_mode': 'null', 'disaggregation_transfer_backend': 'mooncake', 'disaggregation_bootstrap_port': 8998, 'disaggregation_ib_device': None, 'disaggregation_decode_enable_radix_cache': False, 'disaggregation_decode_enable_offload_kvcache': False, 'disaggregation_decode_retraction_backup': None, 'num_reserved_decode_tokens': 512, 'disaggregation_decode_extra_slots': None, 'disaggregation_decode_polling_interval': 1, 'optimistic_prefill_attempts': 0, 'encoder_only': False, 'language_only': False, 'language_model_only': True, 'encoder_transfer_backend': 'zmq_to_scheduler', 'encoder_urls': [], 'encoder_bootstrap_port': 8997, 'encoder_register_urls': [], 'enable_adaptive_dispatch_to_encoder': False, 'enable_pdmux': False, 'pdmux_config_path': None, 'sm_group_num': 8, 'startup_weight_load_mode': 'serial', 'custom_weight_loader': [], 'weight_loader_disable_mmap': False, 'weight_loader_prefetch_checkpoints': False, 'weight_loader_prefetch_num_threads': 4, 'weight_loader_drop_cache_after_load': False, 'remote_instance_weight_loader_seed_instance_ip': None, 'remote_instance_weight_loader_seed_instance_service_port': None, 'remote_instance_weight_loader_send_weights_group_ports': None, 'remote_instance_weight_loader_backend': 'nccl', 'remote_instance_weight_loader_start_seed_via_transfer_engine': False, 'engine_info_bootstrap_port': 6789, 'modelexpress_config': None, 'download_dir': None, 'model_checksum': None, 'delete_ckpt_after_loading': False, 'decrypted_config_file': None, 'decrypted_draft_config_file': None, 'checkpoint_engine_wait_weights_before_ready': False, 'enable_prefill_delayer': False, 'prefill_delayer_max_delay_passes': 30, 'prefill_delayer_token_usage_low_watermark': None, 'prefill_delayer_forward_passes_buckets': None, 'prefill_delayer_wait_seconds_buckets': None, 'prefill_delayer_queue_min_ratio': None, 'prefill_delayer_max_delay_ms': None, 'min_free_slots_delay': None, 'enable_deterministic_inference': False, 'rl_on_policy_target': None, 'kv_canary': 'none', 'kv_canary_real_data': 'none', 'kv_canary_sweep_interval': 0, 'enable_dynamic_batch_tokenizer': False, 'dynamic_batch_tokenizer_batch_size': 32, 'dynamic_batch_tokenizer_batch_timeout': 0.002, 'enable_tokenizer_batch_encode': False, 'disable_tokenizer_batch_decode': False, 'debug_tensor_dump_output_folder': None, 'debug_tensor_dump_layers': None, 'debug_tensor_dump_input_file': None, 'enable_memory_saver': False, 'enable_weights_cpu_backup': False, 'enable_draft_weights_cpu_backup': False, 'enable_custom_logit_processor': False, 'enable_return_hidden_states': False, 'return_hidden_states_mode': None, 'enable_return_routed_experts': False, 'enable_return_indexer_topk': False, 'disable_outlines_disk_cache': False, 'enable_mis': False, 'weight_cache_mode': 'off', 'weight_cache_socket': None, 'weight_cache_timeout': 1800, 'forward_hooks': None, 'msprobe_dump_config': None}
+[sglang-front] pid=1 seconds=16.457546 phase=spawn_scheduler child_pid=148
+[sglang-front] pid=148 seconds=0.038059 phase=first_sglang_import
+[sglang-front] pid=1 seconds=16.912545 phase=spawn_detokenizer child_pid=182
+[sglang-front] pid=182 seconds=0.033090 phase=first_sglang_import
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_interleaved', 'mrope_section'}
+[sglang-front] pid=1 seconds=18.558324 phase=tokenizer_processor_done
+[2026-12-06 19:18:39.080] Loading chat template from argument: /srv/llm-models/Qwen3.8-Flash-Next-FP4-Local/chat_template.jinja
+[2026-12-06 19:18:39.080] Detected user specified Jinja chat template with content format: openai
+[2026-12-06 19:18:39.358] Auto-detected template features: reasoning_config=ReasoningToggleConfig(toggle_param='enable_thinking', default_enabled=True, special_case=None, effort_kwarg=None), reasoning_parser=qwen3, tool_call_parser=qwen3_coder
+[sglang-front] pid=1 seconds=18.836984 phase=template_done
+[sglang-front] pid=148 seconds=5.883099 phase=child_imports_done
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_interleaved', 'mrope_section'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_interleaved', 'mrope_section'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_interleaved', 'mrope_section'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_interleaved', 'mrope_section'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_interleaved', 'mrope_section'}
+[sglang-front] pid=148 seconds=6.421613 phase=tokenizer_processor_done
+[sglang-front] pid=148 seconds=6.682586 phase=init_torch_distributed_begin
+[2026-12-06 19:18:43.624] Init torch distributed begin.
+[2026-12-06 19:18:43.675] Init torch distributed ends. elapsed=0.05 s, mem usage=0.12 GB
+[sglang-front] pid=148 seconds=6.857957 phase=model_registry_done
+[2026-12-06 19:18:44.196] Load weight begin. avail mem=94.14 GB
+[2026-12-06 19:18:44.254] Load GC freeze: frozen objects 375 -> 1638798 (0.058 s)
+[2026-12-06 19:18:44.254] Import GC off: back on at load begin
+[2026-12-06 19:18:44.255] Using ModelOptModelLoader due to ModelOpt quantization config.
+[2026-12-06 19:18:44.255] ModelOptModelLoader: Loading base model...
+[2026-12-06 19:18:44.255] Model is already quantized, loading directly...
+[2026-12-06 19:18:44.257] Detected ModelOpt FP8 checkpoint. The format is experimental and subject to change.
+[2026-12-06 19:18:44.257] Detected fp8 checkpoint.
+[2026-12-06 19:18:44.257] Detected fp8 checkpoint.
+[2026-12-06 19:18:44.257] Detected nvfp4 checkpoint. Please note that the format is experimental and subject to change.
+[2026-12-06 19:18:44.257] Detected nvfp4 checkpoint. Please note that the format is experimental and subject to change.
+[2026-12-06 19:18:44.574] FlashInfer TRTLLM MoE deferred finalize is disabled (moe_runner_backend=flashinfer_cutlass, quant_method=ModelOptNvFp4FusedMoEMethod).
+[2026-12-06 19:18:44.614] MTP draft prefetch: 4637 keys in 2 shards, 1.60 GB read in 0.14 s, locked 1.60 GB
+[2026-12-06 19:18:44.642] PLE early read not used: invalid PLE tensor layout
+[2026-12-06 19:18:45.500] using attn output gate!
+[2026-12-06 19:18:47.061] PLE side stream: on (parts=ab, layer=1)
+[2026-12-06 19:18:47.072] MoE bulk load: 0 tensors, 0.000 GiB, 0.000 s, 0.000 GiB/s, reader wait 0.000 s, H2D wait 0.000 s, scatter launches 0, refused: model quantization is not serialized ModelOpt NVFP4
+Loading safetensors checkpoint shards:   0% Completed | 0/21 [00:00<?, ?it/s]Loading safetensors checkpoint shards:   5% Completed | 1/21 [00:03<01:12,  3.62s/it][2026-12-06 19:18:55.716] paced populate: bytes=25600122880 chunks=24 seconds=11.073725 waited=3.000711 waits=15 min_memfree_mb=523.05078125 max_stall_frac=0.000000 fallback=False touch=True
+[2026-12-06 19:18:55.987] PLE mapping populated: bytes=25600122880 seconds=11.074071 smaps_seconds=0.271261 AnonHugePages_bytes=0 ShmemPmdMapped_bytes=0 hugetlb_bytes=0
+[2026-12-06 19:18:57.955] Registered host mmap: bytes=25600122880 thp=False populate=11.346s register=1.968s
+Loading safetensors checkpoint shards:  10% Completed | 2/21 [00:09<01:30,  4.74s/it]Loading safetensors checkpoint shards:  14% Completed | 3/21 [00:12<01:15,  4.19s/it]Loading safetensors checkpoint shards:  19% Completed | 4/21 [00:16<01:05,  3.86s/it]Loading safetensors checkpoint shards:  24% Completed | 5/21 [00:19<00:57,  3.58s/it]Loading safetensors checkpoint shards:  29% Completed | 6/21 [00:22<00:52,  3.50s/it]Loading safetensors checkpoint shards:  33% Completed | 7/21 [00:25<00:47,  3.41s/it]Loading safetensors checkpoint shards:  38% Completed | 8/21 [00:28<00:43,  3.35s/it]Loading safetensors checkpoint shards:  43% Completed | 9/21 [00:32<00:39,  3.27s/it]Loading safetensors checkpoint shards:  48% Completed | 10/21 [00:35<00:35,  3.20s/it]Loading safetensors checkpoint shards:  52% Completed | 11/21 [00:38<00:31,  3.18s/it]Loading safetensors checkpoint shards:  57% Completed | 12/21 [00:41<00:28,  3.21s/it]Loading safetensors checkpoint shards:  62% Completed | 13/21 [00:44<00:25,  3.24s/it]Loading safetensors checkpoint shards:  67% Completed | 14/21 [00:47<00:22,  3.15s/it][2026-12-06 19:19:37.583] PLE host weight wait: 0.000s (background 13.314s)
+Loading safetensors checkpoint shards:  71% Completed | 15/21 [00:51<00:20,  3.38s/it]Loading safetensors checkpoint shards:  76% Completed | 16/21 [00:53<00:14,  2.80s/it]Loading safetensors checkpoint shards:  81% Completed | 17/21 [00:54<00:09,  2.37s/it]Loading safetensors checkpoint shards:  86% Completed | 18/21 [00:55<00:06,  2.09s/it]Loading safetensors checkpoint shards:  90% Completed | 19/21 [00:57<00:03,  1.89s/it]Loading safetensors checkpoint shards:  95% Completed | 20/21 [00:58<00:01,  1.60s/it]Loading safetensors checkpoint shards: 100% Completed | 21/21 [00:58<00:00,  1.23s/it]Loading safetensors checkpoint shards: 100% Completed | 21/21 [00:58<00:00,  2.79s/it]
+[2026-12-06 19:19:48.048] Weight direct read: read 95.1259 GiB of 95.1737 GiB (21/21 shards) in 60.472 s; 4 threads, span 256 MiB, ahead 8 GiB, consumer wait 0.629 s, reader wait 189.217 s, peak held 7.9991 GiB, over budget 0, fallback 0, errors 0
+[2026-12-06 19:19:48.095] Decoded 73728 CSF weight scales in 8.8 s
+[2026-12-06 19:19:48.107] [language_model_only] Qwen4 load_weights: skipped 499 visual weights
+[2026-12-06 19:19:48.171] MoE staged H2D: 245760 copies, 63.282 GiB, 1017 slot waits, 0.010 s waiting
+[2026-12-06 19:19:48.246] MXFP8 dense kernels need n >= 128 and k >= 128; smaller MXFP8 layers run as a bf16 linear instead of an MXFP8 GEMM.
+[2026-12-06 19:19:48.384] Qwen4-Exp dense FP8 category=shared_expert modules=0 weight_bytes_before=0 weight_bytes_after=0
+[2026-12-06 19:19:48.384] Qwen4-Exp dense FP8 category=attn modules=0 weight_bytes_before=0 weight_bytes_after=0
+[2026-12-06 19:19:48.384] Qwen4-Exp dense FP8 category=linear_attn modules=0 weight_bytes_before=0 weight_bytes_after=0
+[2026-12-06 19:19:48.384] Qwen4-Exp dense FP8 category=lm_head modules=1 weight_bytes_before=1271398400 weight_bytes_after=636692480
+[2026-12-06 19:19:48.384] Qwen4-Exp dense FP8 category=mtp_dense modules=0 weight_bytes_before=0 weight_bytes_after=0
+[2026-12-06 19:19:48.387] Load weight end. elapsed=64.19 s, type=Qwen4ExpForConditionalGeneration, quant=modelopt_mixed, quant_algo=MIXED_PRECISION, avail mem=16.41 GB, mem usage=77.73 GB.
+[2026-12-06 19:19:48.392] NVFP4 KV Cache might lead to an accuracy drop!
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_interleaved', 'mrope_section'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_interleaved', 'mrope_section'}
+[2026-12-06 19:19:49.224] SGLANG_OPT_SPEC_SPARSE_RS on: sparse chain RS, draft support K=16, temp_scale=0.7, onehot_above=0.9, greedy_fast=True, block_verify=True
+[2026-12-06 19:19:49.226] C1 draft-confidence channel enabled (max_bs=8, steps=15, chain_trace=False)
+[2026-12-06 19:19:49.230] Init torch distributed begin.
+[2026-12-06 19:19:49.230] Init torch distributed ends. elapsed=0.00 s, mem usage=0.00 GB
+[2026-12-06 19:19:49.231] Load weight begin. avail mem=16.39 GB
+[2026-12-06 19:19:49.231] Using ModelOptModelLoader due to ModelOpt quantization config.
+[2026-12-06 19:19:49.231] ModelOptModelLoader: Loading base model...
+[2026-12-06 19:19:49.231] Model is already quantized, loading directly...
+[2026-12-06 19:19:49.232] Detected ModelOpt FP8 checkpoint. The format is experimental and subject to change.
+[2026-12-06 19:19:49.232] Detected fp8 checkpoint.
+[2026-12-06 19:19:49.232] Detected fp8 checkpoint.
+[2026-12-06 19:19:49.232] Detected nvfp4 checkpoint. Please note that the format is experimental and subject to change.
+[2026-12-06 19:19:49.232] Detected nvfp4 checkpoint. Please note that the format is experimental and subject to change.
+[2026-12-06 19:19:49.296] MTP index plan CUDA pre-release (bytes): free 17596874752 -> 25398280192, allocated 83478895616 -> 74648626176, reserved 83531661312 -> 75730255872
+[2026-12-06 19:19:49.296] mtp quant config: checkpoint=modelopt_mixed categories=['attn', 'linear_attn', 'lm_head', 'mtp_dense', 'shared_expert'] -> modelopt(mtp_dense)
+[2026-12-06 19:19:49.296] mtp quant config: checkpoint=modelopt_mixed categories=['attn', 'linear_attn', 'lm_head', 'mtp_dense', 'shared_expert'] -> modelopt(mtp_dense)
+[2026-12-06 19:19:49.306] draft MoE GEMV enabled for layer 0
+[2026-12-06 19:19:49.311] MTP draft embed_tokens / lm_head are placeholders; the target's tensors are shared in later (saved 2.37 GB at load)
+[2026-12-06 19:19:49.311] MoE bulk load: 0 tensors, 0.000 GiB, 0.000 s, 0.000 GiB/s, reader wait 0.000 s, H2D wait 0.000 s, scatter launches 0, refused: draft model uses different expert routing
+Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:00<00:00,  1.02it/s]Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:01<00:00,  1.91it/s]
+[2026-12-06 19:19:51.292] Weight direct read: read 1.4871 GiB of 9.1840 GiB (2/2 shards) in 1.206 s; 4 threads, span 256 MiB, ahead 8 GiB, consumer wait 0.207 s, reader wait 0.000 s, peak held 1.4871 GiB, over budget 0, fallback 0, errors 0
+[2026-12-06 19:19:51.342] MoE staged H2D: 4608 copies, 1.318 GiB, 14 slot waits, 0.000 s waiting
+[2026-12-06 19:19:51.343] Qwen4-Exp dense FP8 category=shared_expert modules=0 weight_bytes_before=0 weight_bytes_after=0
+[2026-12-06 19:19:51.343] Qwen4-Exp dense FP8 category=attn modules=0 weight_bytes_before=0 weight_bytes_after=0
+[2026-12-06 19:19:51.343] Qwen4-Exp dense FP8 category=linear_attn modules=0 weight_bytes_before=0 weight_bytes_after=0
+[2026-12-06 19:19:51.343] Qwen4-Exp dense FP8 category=lm_head modules=0 weight_bytes_before=0 weight_bytes_after=0
+[2026-12-06 19:19:51.343] Qwen4-Exp dense FP8 category=mtp_dense modules=4 weight_bytes_before=109445120 weight_bytes_after=54801408
+[2026-12-06 19:19:51.345] MTP draft weights loaded: 2 shards opened, 4637 keys read in 2.033 s
+[2026-12-06 19:19:51.384] MTP draft prefetch hold released (draft loaded): 1.60 GB held for 66.8 s
+[2026-12-06 19:19:51.413] MTP index plan CUDA release (bytes): free 23531814912 -> 23951245312, allocated 76190763008 -> 76190763008, reserved 77596721152 -> 77177290752
+[2026-12-06 19:19:51.413] Load weight end. elapsed=2.18 s, type=Qwen4ExpForCausalLMMTP, quant=modelopt_mixed, quant_algo=MIXED_PRECISION, avail mem=22.31 GB, mem usage=-5.92 GB.
+[2026-12-06 19:19:51.420] SGLANG_OPT_DRAFT_EXTEND_LENS on: draft-extend lengths fused
+[2026-12-06 19:19:51.420] SGLANG_OPT_DRAFT_STEP_FUSED_CONF=1: fused draft step confidence
+[2026-12-06 19:19:51.420] SGLANG_OPT_RS_EXTEND_TAIL on: active True, fused conf True
+[2026-12-06 19:19:51.420] SGLANG_OPT_DRAFT_TAIL on: draft-extend select False, fused conf False, chain tree True
+[2026-12-06 19:19:51.421] AdaptiveSpeculativeParams initialized: steps=15, candidate_steps=[3, 7, 15]
+[2026-12-06 19:19:51.421] Reserving 0.10 GB of the KV budget for post-sizing multimodal allocations (feature-transport pools + embedding cache).
+[2026-12-06 19:19:51.422] Mamba none-mode intermediate reservation: old=8472231936 bytes, new=214695936 bytes
+[2026-12-06 19:19:51.432] Mamba Cache is allocated (gdn_mtp_cache_mode=none). max_mamba_cache_size: 40, conv_state size: 0.08GB, ssm_state size: 2.16GB intermediate_ssm_state_cache size: 0.00GB intermediate_conv_window_cache size: 0.11GB 
+[2026-12-06 19:19:51.896] KV Cache is allocated. dtype: torch.float4_e2m1fn_x2, #tokens: 190208, K size: 0.61 GB, V size: 0.61 GB
+[2026-12-06 19:19:51.896] QSA pending index-key ring allocation: 9 request slots x 20 rows = 180 rows
+[2026-12-06 19:19:51.898] Memory pool end. avail mem=18.77 GB
+[2026-12-06 19:19:51.900] KV Cache is allocated. dtype: torch.float8_e4m3fn, #tokens: 190208, K size: 0.09 GB, V size: 0.09 GB
+[2026-12-06 19:19:51.900] Memory pool end. avail mem=18.60 GB
+[2026-12-06 19:19:51.959] Draft context vocabulary: 256 fixed FIFO rows
+[2026-12-06 19:19:51.959] Draft lm_head: 49152 hot FP8 rows sliced from the FP8 target head
+[2026-12-06 19:19:52.922] MTP embed table: 248320 x 2560 bfloat16 (1.18 GB) built in 0.8s via bf16_gemv_rows; sampled rows bit-exact 256/256, max|diff| 0.000e+00; 17.19 GB device memory free
+[2026-12-06 19:19:53.193] NVFP4 draft lm_head: loaded packed weight from cache in 0.07s (lm_head.weight.ed7c04b7f945a6c400aa6919eb20a452.pt)
+[2026-12-06 19:19:53.194] Draft lm_head: 49152 hot rows in NVFP4 (70.8 MB vs 125.8 MB FP8)
+[2026-12-06 19:19:53.200] Draft mixed lm_head: 49152 static rows + 256 FP8 FIFO rows
+[2026-12-06 19:19:53.679] NVFP4 MTP recurrent lm_head: loaded packed weight from cache in 0.05s (lm_head.weight.32c55bef9abe4ab4065117a6d6d5f4ea.pt)
+[2026-12-06 19:19:53.692] MTP recurrent head: 33024 rows in NVFP4 + shared FP8 FIFO for DECODE only; first/extend head unchanged
+[2026-12-06 19:19:53.923] Linear attention kernel backend: decode=flashinfer, prefill=flashinfer, verify=flashinfer
+[2026-12-06 19:19:53.923] Using hybrid linear attention backend for hybrid GDN models.
+[2026-12-06 19:19:53.928] FlashInfer GDN kernels loaded successfully
+[2026-12-06 19:19:53.928] Using FlashInfer GDN kernels
+[2026-12-06 19:19:53.928] GDN kernel dispatcher: decode=FlashInferGDNKernel, extend=FlashInferGDNKernel, verify=FlashInferGDNKernel (none-mode WY output-only) packed_decode=False
+[gdn-aot] CPDeltaRuleTPrecomputeSm120 81e4f59c1385: hit (load 0.002s)
+[gdn-aot] CPDeltaRuleMNPrecomputeSm120 77f71967d77c: hit (load 0.001s)
+[gdn-aot] CPDeltaRuleFixupHmmaSm120 2b823def241f: hit (load 0.001s)
+[gdn-aot] CPDeltaRulePrefillSm120 f40dbdd1e198: hit (load 0.001s)
+[2026-12-06 19:19:53.998] Warmed FlashInfer SM12x GDN context-parallel prefill kernels
+[gdn-aot] _FullyFusedDeltaRuleSm120 53e838d25067: hit (load 0.001s)
+[gdn-aot] _FullyFusedDeltaRuleSm120 b427e89b5939: hit (load 0.001s)
+[2026-12-06 19:19:54.002] Warmed FlashInfer SM12x GDN fused prefill (with and without checkpoints) for 1 head configurations in 0.004s
+[2026-12-06 19:19:54.024] Using QSA for sparse full-attention layers.
+[2026-12-06 19:19:54.024] QSA NVFP4 KV: scratch=bf16 split_k=off (SGLANG_QSA_NVFP4_SCRATCH is bf16)
+[2026-12-06 19:19:54.025] SGLANG_OPT_COMMIT_GLUE_FUSED on: RecoverSSM commit glue fused
+[2026-12-06 19:19:54.035] Linear attention kernel backend: decode=flashinfer, prefill=flashinfer, verify=flashinfer
+[2026-12-06 19:19:54.035] Using hybrid linear attention backend for hybrid GDN models.
+[2026-12-06 19:19:54.035] Using FlashInfer GDN kernels
+[2026-12-06 19:19:54.035] GDN kernel dispatcher: decode=FlashInferGDNKernel, extend=FlashInferGDNKernel, verify=FlashInferGDNKernel (none-mode WY output-only) packed_decode=False
+[2026-12-06 19:19:54.035] Using QSA for sparse full-attention layers.
+[2026-12-06 19:19:54.035] SGLANG_OPT_COMMIT_GLUE_FUSED on: RecoverSSM commit glue fused
+[2026-12-06 19:19:54.035] QSA MTP shared indices: tail after the valid prefix (SGLANG_ENABLE_QSA_SHARED_TAIL_PREFIX)
+[2026-12-06 19:19:54.036] QSA MTP index sharing enabled: draft decode steps reuse the draft-extend selection for layers [0]
+[2026-12-06 19:19:54.041] Running FlashInfer autotune with cache: /srv/llm-cache/speedy/071fe46a3c54/xdg/flash-next-fast/normal/sglang/flashinfer/autotune/0.6.17/sm120/9e7f434615c0235c/rank_tp0_pp0_dp0.json
+[TensorRT-LLM][INFO] Set logger level to INFO
+[2026-12-06 19:19:56.070] FlashInfer autotune completed.
+[2026-12-06 19:19:56.070] Disable prefill CUDA graph because cuda_graph_config resolved prefill.backend='disabled' (e.g. via --cuda-graph-backend-prefill=disabled or auto-disable rules).
+[2026-12-06 19:19:56.073] Capture target verify CUDA graph begin. backend=full, num_tokens_per_req=16, bs=[1, 2, 3, 4, 5, 6, 7, 8], avail mem=16.58 GB
+  0%|          | 0/1 [00:00<?, ?it/s]Capturing batches (bs=1 avail_mem=16.46 GB):   0%|          | 0/1 [00:00<?, ?it/s]Capturing batches (bs=1 avail_mem=16.46 GB): 100%|██████████| 1/1 [00:00<00:00,  1.22it/s]Capturing batches (bs=1 avail_mem=16.46 GB): 100%|██████████| 1/1 [00:00<00:00,  1.22it/s]
+[2026-12-06 19:19:56.940] Capture target verify CUDA graph end. elapsed=0.87 s, mem usage=0.16 GB, avail mem=16.42 GB.
+[gdn-aot] gated_delta_rule_mtp 499ea3865a2f: hit (load 0.002s)
+[gdn-aot] gated_delta_rule_mtp 0de96795021e: hit (load 0.002s)
+[2026-12-06 19:19:56.951] [gdn_recovery] captured 1 recovery cuda graphs (buckets=[1], boundary=True)
+[2026-12-06 19:19:56.952] Disable prefill CUDA graph because cuda_graph_config resolved prefill.backend='disabled' (e.g. via --cuda-graph-backend-prefill=disabled or auto-disable rules).
+[2026-12-06 19:19:56.952] Capture draft decode CUDA graph begin. backend=full, num_tokens_per_req=1, bs=[1, 2, 3, 4, 5, 6, 7, 8], avail mem=16.42 GB
+  0%|          | 0/1 [00:00<?, ?it/s]Capturing batches (bs=1 avail_mem=16.42 GB):   0%|          | 0/1 [00:00<?, ?it/s][2026-12-06 19:19:56.955] Running FlashInfer autotune with cache: /srv/llm-cache/speedy/071fe46a3c54/xdg/flash-next-fast/normal/sglang/flashinfer/autotune/0.6.17/sm120/a7001ea4307bb626/rank_tp0_pp0_dp0.json
+[2026-12-06 19:19:57.413] FlashInfer autotune completed.
+Capturing batches (bs=1 avail_mem=16.42 GB): 100%|██████████| 1/1 [00:00<00:00,  1.89it/s]Capturing batches (bs=1 avail_mem=16.42 GB): 100%|██████████| 1/1 [00:00<00:00,  1.89it/s]
+[2026-12-06 19:19:57.484] Capture draft decode CUDA graph end. elapsed=0.53 s, mem usage=0.07 GB, avail mem=16.35 GB.
+[2026-12-06 19:19:57.619] Capture draft extend CUDA graph begin. backend=full, num_tokens_per_req=16, bs=[1, 2, 3, 4, 5, 6, 7, 8], avail mem=16.35 GB
+  0%|          | 0/1 [00:00<?, ?it/s]Capturing batches (bs=1 avail_mem=16.35 GB):   0%|          | 0/1 [00:00<?, ?it/s][2026-12-06 19:19:57.621] Running FlashInfer autotune with cache: /srv/llm-cache/speedy/071fe46a3c54/xdg/flash-next-fast/normal/sglang/flashinfer/autotune/0.6.17/sm120/a7001ea4307bb626/rank_tp0_pp0_dp0.json
+[2026-12-06 19:19:57.659] FlashInfer autotune completed.
+Capturing batches (bs=1 avail_mem=16.35 GB): 100%|██████████| 1/1 [00:00<00:00, 20.61it/s]
+[2026-12-06 19:19:57.669] Capture draft extend CUDA graph end. elapsed=0.05 s, mem usage=0.12 GB, avail mem=16.23 GB.
+[2026-12-06 19:19:57.680] Linear attention kernel backend: decode=flashinfer, prefill=flashinfer, verify=flashinfer
+[2026-12-06 19:19:57.680] Using hybrid linear attention backend for hybrid GDN models.
+[2026-12-06 19:19:57.680] Using FlashInfer GDN kernels
+[2026-12-06 19:19:57.680] GDN kernel dispatcher: decode=FlashInferGDNKernel, extend=FlashInferGDNKernel, verify=FlashInferGDNKernel (none-mode WY output-only) packed_decode=False
+[2026-12-06 19:19:57.680] Using QSA for sparse full-attention layers.
+[2026-12-06 19:19:57.680] SGLANG_OPT_COMMIT_GLUE_FUSED on: RecoverSSM commit glue fused
+[2026-12-06 19:19:57.680] QSA MTP shared indices: tail after the valid prefix (SGLANG_ENABLE_QSA_SHARED_TAIL_PREFIX)
+[2026-12-06 19:19:57.681] QSA MTP index sharing enabled: draft decode steps reuse the draft-extend selection for layers [0]
+[2026-12-06 19:19:57.681] Capture draft decode CUDA graph begin. backend=full, num_tokens_per_req=1, bs=[1, 2, 3, 4, 5, 6, 7, 8], avail mem=15.84 GB
+  0%|          | 0/8 [00:00<?, ?it/s]Capturing batches (bs=8 avail_mem=15.84 GB):   0%|          | 0/8 [00:00<?, ?it/s]Capturing batches (bs=8 avail_mem=15.84 GB):  12%|█▎        | 1/8 [00:00<00:02,  3.18it/s]Capturing batches (bs=7 avail_mem=15.77 GB):  12%|█▎        | 1/8 [00:00<00:02,  3.18it/s]Capturing batches (bs=6 avail_mem=15.77 GB):  12%|█▎        | 1/8 [00:00<00:02,  3.18it/s]Capturing batches (bs=5 avail_mem=15.77 GB):  12%|█▎        | 1/8 [00:00<00:02,  3.18it/s]Capturing batches (bs=4 avail_mem=15.77 GB):  12%|█▎        | 1/8 [00:00<00:02,  3.18it/s]Capturing batches (bs=3 avail_mem=15.77 GB):  12%|█▎        | 1/8 [00:00<00:02,  3.18it/s]Capturing batches (bs=2 avail_mem=15.77 GB):  12%|█▎        | 1/8 [00:00<00:02,  3.18it/s]Capturing batches (bs=1 avail_mem=15.77 GB):  12%|█▎        | 1/8 [00:00<00:02,  3.18it/s]Capturing batches (bs=1 avail_mem=15.77 GB): 100%|██████████| 8/8 [00:00<00:00, 22.56it/s]Capturing batches (bs=1 avail_mem=15.77 GB): 100%|██████████| 8/8 [00:00<00:00, 18.35it/s]
+[2026-12-06 19:19:58.118] Capture draft decode CUDA graph end. elapsed=0.44 s, mem usage=0.07 GB, avail mem=15.77 GB.
+[2026-12-06 19:19:58.118] Capture draft extend CUDA graph begin. backend=full, num_tokens_per_req=4, bs=[1, 2, 3, 4, 5, 6, 7, 8], avail mem=15.77 GB
+  0%|          | 0/8 [00:00<?, ?it/s]Capturing batches (bs=8 avail_mem=15.77 GB):   0%|          | 0/8 [00:00<?, ?it/s]Capturing batches (bs=8 avail_mem=15.77 GB):  12%|█▎        | 1/8 [00:00<00:00,  8.65it/s]Capturing batches (bs=7 avail_mem=15.70 GB):  12%|█▎        | 1/8 [00:00<00:00,  8.65it/s]Capturing batches (bs=6 avail_mem=15.70 GB):  12%|█▎        | 1/8 [00:00<00:00,  8.65it/s]Capturing batches (bs=5 avail_mem=15.70 GB):  12%|█▎        | 1/8 [00:00<00:00,  8.65it/s]Capturing batches (bs=4 avail_mem=15.70 GB):  12%|█▎        | 1/8 [00:00<00:00,  8.65it/s]Capturing batches (bs=3 avail_mem=15.70 GB):  12%|█▎        | 1/8 [00:00<00:00,  8.65it/s]Capturing batches (bs=2 avail_mem=15.70 GB):  12%|█▎        | 1/8 [00:00<00:00,  8.65it/s]Capturing batches (bs=1 avail_mem=15.69 GB):  12%|█▎        | 1/8 [00:00<00:00,  8.65it/s]Capturing batches (bs=1 avail_mem=15.69 GB): 100%|██████████| 8/8 [00:00<00:00, 38.53it/s]
+[2026-12-06 19:19:58.327] Capture draft extend CUDA graph end. elapsed=0.21 s, mem usage=0.07 GB, avail mem=15.69 GB.
+[2026-12-06 19:19:58.337] Linear attention kernel backend: decode=flashinfer, prefill=flashinfer, verify=flashinfer
+[2026-12-06 19:19:58.337] Using hybrid linear attention backend for hybrid GDN models.
+[2026-12-06 19:19:58.337] Using FlashInfer GDN kernels
+[2026-12-06 19:19:58.337] GDN kernel dispatcher: decode=FlashInferGDNKernel, extend=FlashInferGDNKernel, verify=FlashInferGDNKernel (none-mode WY output-only) packed_decode=False
+[2026-12-06 19:19:58.339] Warmed FlashInfer SM12x GDN context-parallel prefill kernels
+[2026-12-06 19:19:58.340] Warmed FlashInfer SM12x GDN fused prefill (with and without checkpoints) for 1 head configurations in 0.001s
+[2026-12-06 19:19:58.340] Using QSA for sparse full-attention layers.
+[2026-12-06 19:19:58.340] QSA NVFP4 KV: scratch=bf16 split_k=off (SGLANG_QSA_NVFP4_SCRATCH is bf16)
+[2026-12-06 19:19:58.340] SGLANG_OPT_COMMIT_GLUE_FUSED on: RecoverSSM commit glue fused
+[2026-12-06 19:19:58.341] Running FlashInfer autotune with cache: /srv/llm-cache/speedy/071fe46a3c54/xdg/flash-next-fast/normal/sglang/flashinfer/autotune/0.6.17/sm120/9e7f434615c0235c/rank_tp0_pp0_dp0.json
+[2026-12-06 19:19:58.778] FlashInfer autotune completed.
+  0%|          | 0/8 [00:00<?, ?it/s]Capturing batches (bs=8 avail_mem=15.25 GB):   0%|          | 0/8 [00:00<?, ?it/s]Capturing batches (bs=8 avail_mem=15.25 GB):  12%|█▎        | 1/8 [00:00<00:02,  3.11it/s]Capturing batches (bs=7 avail_mem=15.55 GB):  12%|█▎        | 1/8 [00:00<00:02,  3.11it/s]Capturing batches (bs=7 avail_mem=15.55 GB):  25%|██▌       | 2/8 [00:00<00:02,  2.52it/s]Capturing batches (bs=6 avail_mem=15.54 GB):  25%|██▌       | 2/8 [00:00<00:02,  2.52it/s]Capturing batches (bs=6 avail_mem=15.54 GB):  38%|███▊      | 3/8 [00:01<00:02,  2.29it/s]Capturing batches (bs=5 avail_mem=15.54 GB):  38%|███▊      | 3/8 [00:01<00:02,  2.29it/s]Capturing batches (bs=5 avail_mem=15.54 GB):  50%|█████     | 4/8 [00:01<00:01,  2.21it/s]Capturing batches (bs=4 avail_mem=15.53 GB):  50%|█████     | 4/8 [00:01<00:01,  2.21it/s]Capturing batches (bs=4 avail_mem=15.53 GB):  62%|██████▎   | 5/8 [00:02<00:01,  2.26it/s]Capturing batches (bs=3 avail_mem=15.53 GB):  62%|██████▎   | 5/8 [00:02<00:01,  2.26it/s]Capturing batches (bs=3 avail_mem=15.53 GB):  75%|███████▌  | 6/8 [00:02<00:00,  2.23it/s]Capturing batches (bs=2 avail_mem=15.52 GB):  75%|███████▌  | 6/8 [00:02<00:00,  2.23it/s]Capturing batches (bs=2 avail_mem=15.52 GB):  88%|████████▊ | 7/8 [00:03<00:00,  2.24it/s]Capturing batches (bs=1 avail_mem=15.52 GB):  88%|████████▊ | 7/8 [00:03<00:00,  2.24it/s]Capturing batches (bs=1 avail_mem=15.52 GB): 100%|██████████| 8/8 [00:03<00:00,  2.24it/s]Capturing batches (bs=1 avail_mem=15.52 GB): 100%|██████████| 8/8 [00:03<00:00,  2.28it/s]
+[gdn-aot] gated_delta_rule_mtp_wide_vec 783fb6e25144: hit (load 0.002s)
+[gdn-aot] gated_delta_rule_mtp_wide_vec 5565db1793d1: hit (load 0.001s)
+[gdn-aot] gated_delta_rule_mtp 71a1d3315df6: hit (load 0.001s)
+[gdn-aot] gated_delta_rule_mtp d9b1233eb8ec: hit (load 0.001s)
+[2026-12-06 19:20:02.334] [gdn_recovery] captured 8 recovery cuda graphs (buckets=[1, 2, 3, 4, 5, 6, 7, 8], boundary=True)
+[2026-12-06 19:20:02.334] Built adaptive runtime state steps=3: elapsed=4.66s, mem=0.72GB
+[2026-12-06 19:20:02.347] Linear attention kernel backend: decode=flashinfer, prefill=flashinfer, verify=flashinfer
+[2026-12-06 19:20:02.347] Using hybrid linear attention backend for hybrid GDN models.
+[2026-12-06 19:20:02.347] Using FlashInfer GDN kernels
+[2026-12-06 19:20:02.347] GDN kernel dispatcher: decode=FlashInferGDNKernel, extend=FlashInferGDNKernel, verify=FlashInferGDNKernel (none-mode WY output-only) packed_decode=False
+[2026-12-06 19:20:02.348] Using QSA for sparse full-attention layers.
+[2026-12-06 19:20:02.348] SGLANG_OPT_COMMIT_GLUE_FUSED on: RecoverSSM commit glue fused
+[2026-12-06 19:20:02.348] QSA MTP shared indices: tail after the valid prefix (SGLANG_ENABLE_QSA_SHARED_TAIL_PREFIX)
+[2026-12-06 19:20:02.348] QSA MTP index sharing enabled: draft decode steps reuse the draft-extend selection for layers [0]
+[2026-12-06 19:20:02.348] Capture draft decode CUDA graph begin. backend=full, num_tokens_per_req=1, bs=[1, 2, 3, 4], avail mem=15.13 GB
+  0%|          | 0/4 [00:00<?, ?it/s]Capturing batches (bs=4 avail_mem=15.13 GB):   0%|          | 0/4 [00:00<?, ?it/s]Capturing batches (bs=3 avail_mem=15.11 GB):   0%|          | 0/4 [00:00<?, ?it/s]Capturing batches (bs=2 avail_mem=15.11 GB):   0%|          | 0/4 [00:00<?, ?it/s]Capturing batches (bs=2 avail_mem=15.11 GB):  75%|███████▌  | 3/4 [00:00<00:00, 27.02it/s]Capturing batches (bs=1 avail_mem=15.11 GB):  75%|███████▌  | 3/4 [00:00<00:00, 27.02it/s]Capturing batches (bs=1 avail_mem=15.11 GB): 100%|██████████| 4/4 [00:00<00:00, 23.55it/s]
+[2026-12-06 19:20:02.519] Capture draft decode CUDA graph end. elapsed=0.17 s, mem usage=0.04 GB, avail mem=15.10 GB.
+[2026-12-06 19:20:02.520] Capture draft extend CUDA graph begin. backend=full, num_tokens_per_req=8, bs=[1, 2, 3, 4], avail mem=15.10 GB
+  0%|          | 0/4 [00:00<?, ?it/s]Capturing batches (bs=4 avail_mem=15.10 GB):   0%|          | 0/4 [00:00<?, ?it/s]Capturing batches (bs=3 avail_mem=15.03 GB):   0%|          | 0/4 [00:00<?, ?it/s]Capturing batches (bs=2 avail_mem=15.03 GB):   0%|          | 0/4 [00:00<?, ?it/s]Capturing batches (bs=1 avail_mem=15.03 GB):   0%|          | 0/4 [00:00<?, ?it/s]Capturing batches (bs=1 avail_mem=15.03 GB): 100%|██████████| 4/4 [00:00<00:00, 108.68it/s]
+[2026-12-06 19:20:02.558] Capture draft extend CUDA graph end. elapsed=0.04 s, mem usage=0.07 GB, avail mem=15.03 GB.
+[2026-12-06 19:20:02.568] Linear attention kernel backend: decode=flashinfer, prefill=flashinfer, verify=flashinfer
+[2026-12-06 19:20:02.568] Using hybrid linear attention backend for hybrid GDN models.
+[2026-12-06 19:20:02.568] Using FlashInfer GDN kernels
+[2026-12-06 19:20:02.568] GDN kernel dispatcher: decode=FlashInferGDNKernel, extend=FlashInferGDNKernel, verify=FlashInferGDNKernel (none-mode WY output-only) packed_decode=False
+[2026-12-06 19:20:02.571] Warmed FlashInfer SM12x GDN context-parallel prefill kernels
+[2026-12-06 19:20:02.572] Warmed FlashInfer SM12x GDN fused prefill (with and without checkpoints) for 1 head configurations in 0.001s
+[2026-12-06 19:20:02.572] Using QSA for sparse full-attention layers.
+[2026-12-06 19:20:02.572] QSA NVFP4 KV: scratch=bf16 split_k=off (SGLANG_QSA_NVFP4_SCRATCH is bf16)
+[2026-12-06 19:20:02.572] SGLANG_OPT_COMMIT_GLUE_FUSED on: RecoverSSM commit glue fused
+[2026-12-06 19:20:02.573] Running FlashInfer autotune with cache: /srv/llm-cache/speedy/071fe46a3c54/xdg/flash-next-fast/normal/sglang/flashinfer/autotune/0.6.17/sm120/9e7f434615c0235c/rank_tp0_pp0_dp0.json
+[2026-12-06 19:20:03.002] FlashInfer autotune completed.
+  0%|          | 0/4 [00:00<?, ?it/s]Capturing batches (bs=4 avail_mem=14.58 GB):   0%|          | 0/4 [00:00<?, ?it/s]Capturing batches (bs=4 avail_mem=14.58 GB):  25%|██▌       | 1/4 [00:00<00:00,  3.06it/s]Capturing batches (bs=3 avail_mem=14.88 GB):  25%|██▌       | 1/4 [00:00<00:00,  3.06it/s]Capturing batches (bs=3 avail_mem=14.88 GB):  50%|█████     | 2/4 [00:00<00:00,  2.44it/s]Capturing batches (bs=2 avail_mem=14.88 GB):  50%|█████     | 2/4 [00:00<00:00,  2.44it/s]Capturing batches (bs=2 avail_mem=14.88 GB):  75%|███████▌  | 3/4 [00:01<00:00,  2.33it/s]Capturing batches (bs=1 avail_mem=14.87 GB):  75%|███████▌  | 3/4 [00:01<00:00,  2.33it/s]Capturing batches (bs=1 avail_mem=14.87 GB): 100%|██████████| 4/4 [00:01<00:00,  2.25it/s]Capturing batches (bs=1 avail_mem=14.87 GB): 100%|██████████| 4/4 [00:01<00:00,  2.33it/s]
+[gdn-aot] gated_delta_rule_mtp_wide_vec c24aa532ab48: hit (load 0.002s)
+[gdn-aot] gated_delta_rule_mtp_wide_vec abe5dff2b59d: hit (load 0.002s)
+[gdn-aot] gated_delta_rule_mtp f651781c4de4: hit (load 0.001s)
+[gdn-aot] gated_delta_rule_mtp 67056eab943a: hit (load 0.001s)
+[2026-12-06 19:20:04.751] [gdn_recovery] captured 4 recovery cuda graphs (buckets=[1, 2, 3, 4], boundary=True)
+[2026-12-06 19:20:04.751] Built adaptive runtime state steps=7: elapsed=2.42s, mem=0.64GB
+[2026-12-06 19:20:04.751] 2-D tree: dl=1 vt=1 stepup=1 hostw=0 widths=[3, 7, 15]
+[2026-12-06 19:20:05.325] max_total_num_tokens=190208, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=8, context_len=262144, available_gpu_mem=15.63 GB
+[2026-12-06 19:20:05.326] Init Unified Radix Cache. Components: (<ComponentType.FULL: 0>, <ComponentType.MAMBA: 2>). Tree Core: UnifiedTreeCore
+[2026-12-06 19:20:05.326] Tree cache initialized: source=default impl=UnifiedRadixCache hybrid_swa=False hybrid_ssm=True hicache_attached=False streaming_wrapped=False
+[2026-12-06 19:20:05.814] Engine startup timings (s): load_weight=66.37, kv_cache_allocation=2.27, scheduler_e2e=82.95, cuda_graph={prefill=0.00, decode=0.00, target_verify=7.04, draft_prefill=0.00, draft_decode=1.14, draft_extend=0.30}, tokenizer_e2e=88.88
+[2026-12-06 19:20:05] INFO:     Started server process [1]
+[2026-12-06 19:20:05] INFO:     Waiting for application startup.
+[2026-12-06 19:20:05.835] Using default chat sampling params from model generation config: {'temperature': 1.0, 'top_k': 20, 'top_p': 0.95}
+[2026-12-06 19:20:05] INFO:     Application startup complete.
+[2026-12-06 19:20:05] INFO:     Uvicorn running on http://127.0.0.1:30000 (Press CTRL+C to quit)
+[2026-12-06 19:20:06] INFO:     127.0.0.1:46962 - "GET /metrics HTTP/1.1" 200 OK
+[2026-12-06 19:20:06] INFO:     127.0.0.1:46978 - "GET /metrics HTTP/1.1" 200 OK
+[2026-12-06 19:20:06] INFO:     127.0.0.1:46992 - "GET /model_info HTTP/1.1" 200 OK
+[2026-12-06 19:20:07.235] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.07, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 33.53
+[2026-12-06 19:20:07] INFO:     127.0.0.1:46996 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-06 19:20:07.402] Freezing GC in Tokenizer Manager process. gen0: 420->0, gen1: 2408->0, gen2: 878505->0
+[2026-12-06 19:20:07] INFO:     127.0.0.1:46998 - "POST /freeze_gc HTTP/1.1" 200 OK
+[2026-12-06 19:20:07.404] The server is fired up and ready to roll!
+[2026-12-06 19:20:07.404] Freezing GC in Scheduler process. gen0: 573->0, gen1: 1169->0, gen2: 1093896->0
+[2026-12-06 19:20:07] INFO:     127.0.0.1:46962 - "GET /metrics HTTP/1.1" 200 OK
+[2026-12-06 19:20:07] INFO:     127.0.0.1:46978 - "GET /metrics HTTP/1.1" 200 OK
+[2026-12-06 19:20:07.480] Freezing GC in Detokenizer Manager process. gen0: 450->0, gen1: 1118->0, gen2: 801773->0
+[2026-12-06 19:20:08] INFO:     127.0.0.1:46962 - "GET /metrics HTTP/1.1" 200 OK
+[2026-12-06 19:20:08] INFO:     127.0.0.1:46978 - "GET /metrics HTTP/1.1" 200 OK
+[2026-12-06 19:20:09] INFO:     127.0.0.1:46962 - "GET /metrics HTTP/1.1" 200 OK
+[2026-12-06 19:20:09] INFO:     127.0.0.1:46978 - "GET /metrics HTTP/1.1" 200 OK
+[2026-12-06 19:20:10] INFO:     127.0.0.1:46962 - "GET /metrics HTTP/1.1" 200 OK
+[2026-12-06 19:20:10] INFO:     127.0.0.1:46978 - "GET /metrics HTTP/1.1" 200 OK
+[2026-12-06 19:20:11] INFO:     127.0.0.1:46962 - "GET /metrics HTTP/1.1" 200 OK
+[2026-12-06 19:20:11] INFO:     127.0.0.1:46978 - "GET /metrics HTTP/1.1" 200 OK
+[2026-12-06 19:20:11.808] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 14.00
+[2026-12-06 19:20:12] INFO:     127.0.0.1:46962 - "GET /metrics HTTP/1.1" 200 OK
+[2026-12-06 19:20:12] INFO:     127.0.0.1:46978 - "GET /metrics HTTP/1.1" 200 OK
+[2026-12-06 19:20:12] INFO:     127.0.0.1:47000 - "GET /health HTTP/1.1" 200 OK
+/opt/sglang/python/sglang/srt/entrypoints/http_server.py:462: FastAPIDeprecationWarning: ORJSONResponse is deprecated, FastAPI now serializes data directly to JSON bytes via Pydantic when a return type or response model is set, which is faster and doesn't need a custom response class. Read more in the FastAPI docs: https://fastapi.tiangolo.com/advanced/custom-response/#orjson-or-response-model and https://fastapi.tiangolo.com/tutorial/response-model/
+  return await original_handler(ORJSONRequest(request.scope, request.receive))
+[2026-12-06 19:20:12] INFO:     127.0.0.1:47004 - "GET /v1/models HTTP/1.1" 200 OK
+[2026-12-06 19:20:12.670] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-12-06 19:20:12] INFO:     127.0.0.1:47008 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-12-06 19:20:12] INFO:     127.0.0.1:47022 - "GET /metrics HTTP/1.1" 200 OK

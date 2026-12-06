@@ -1,0 +1,2 @@
+0, NVIDIA RTX 3500 Ada Generation Laptop GPU, 4849 MiB, 12282 MiB, 0 %, 7.68 W, 53
+1, NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 81268 MiB, 97887 MiB, 0 %, 65.72 W, 42
