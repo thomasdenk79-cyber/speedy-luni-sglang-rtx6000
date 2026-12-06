@@ -81570,9 +81570,10 @@ reviews:
   record: docs/u2/reports/U2-G1-boot-fix6-review.md
 traffic_quiet:
   lock: /srv/llm-cache/speedy/gpu.lock
-  agent_sessions_stopped: false
-  stopped_ts: []
-  monitor_snapshot: PENDING independent review
+  agent_sessions_stopped: true
+  stopped_ts:
+  - '2026-12-06T18:02:17Z'
+  monitor_snapshot: independent review complete; no agent or HP traffic; newest-head boot
 abba:
   control_sha: N/A
   candidate_sha: 64728c8b62052ebfc6d288d0ce3ea722efb7c8da
