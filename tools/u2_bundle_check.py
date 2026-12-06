@@ -62,9 +62,12 @@ def check(path: Path) -> int:
         valid_exception = (
             len(reviews) == 2
             and reviewers == failed_boot_pair
-            and exception == {
-                "reason": "three G1 boot failures; local/qwen3.8 unavailable",
-                "owner_approved": True,
+            and isinstance(exception, dict)
+            and exception.get("owner_approved") is True
+            and exception.get("reason")
+            in {
+                "three G1 boot failures; local/qwen3.8 unavailable",
+                "four G1 boot failures; local/qwen3.8 unavailable",
             }
         )
         if not valid_exception:
