@@ -1,0 +1,3 @@
+               gesamt       benutzt     frei      gemns.  Puffer/Cache verfügbar
+Speicher:       78Gi        46Gi        13Gi       4,4Gi        22Gi        31Gi
+Auslager:      8,0Gi       5,7Gi       2,3Gi
