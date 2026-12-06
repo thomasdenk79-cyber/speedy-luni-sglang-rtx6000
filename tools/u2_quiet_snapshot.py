@@ -40,19 +40,22 @@ def main() -> int:
             lock_fds.append(fd.name)
     if not lock_fds:
         raise SystemExit(f"PID {args.lock_holder_pid} does not hold {LOCK}")
-    kernel_locks = json.loads(command("lslocks", "-J", "-o", "TYPE,MODE,COMMAND,PID,PATH"))[
-        "locks"
-    ]
-    lock_rows = [
-        row
-        for row in kernel_locks
-        if row.get("type") == "FLOCK"
-        and row.get("mode") == "WRITE"
-        and row.get("pid") == args.lock_holder_pid
-        and row.get("path") == str(LOCK)
-    ]
+    lock_rows = []
+    lock_fds_stats = {fd: os.stat(proc / "fd" / fd) for fd in lock_fds}
+    for line in Path("/proc/locks").read_text().splitlines():
+        fields = line.split()
+        if len(fields) < 8 or fields[1] != "FLOCK" or fields[3] != "WRITE":
+            continue
+        device_inode = fields[5].split(":", 2)
+        if len(device_inode) != 3:
+            continue
+        major, minor, inode = device_inode
+        for fd, stat_result in lock_fds_stats.items():
+            device = f"{os.major(stat_result.st_dev):x}:{os.minor(stat_result.st_dev):02x}"
+            if f"{major}:{minor}" == device and int(inode) == stat_result.st_ino:
+                lock_rows.append({"fd": fd, "line": line})
     if not lock_rows:
-        raise SystemExit(f"PID {args.lock_holder_pid} holds no kernel FLOCK on {LOCK}")
+        raise SystemExit(f"PID {args.lock_holder_pid} has no kernel FLOCK on {LOCK}")
 
     containers = command("podman", "ps", "-a", "--format", "json")
     live = [row for row in json.loads(containers) if row.get("Names") == ["speedy-prod"]]
@@ -77,6 +80,7 @@ def main() -> int:
             "path": str(LOCK),
             "holder_pid": args.lock_holder_pid,
             "holder_fds": lock_fds,
+            "kernel_locks": lock_rows,
             "holder_cmdline": (proc / "cmdline").read_bytes().replace(b"\0", b" ").decode(errors="replace").strip(),
         },
         "port_30000": endpoint,
