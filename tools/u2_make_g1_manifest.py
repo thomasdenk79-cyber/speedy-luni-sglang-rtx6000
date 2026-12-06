@@ -41,6 +41,8 @@ for position, sha in enumerate(shas):
         ["git", "-C", REPO, "diff-tree", "--no-commit-id", "--name-only", "-r", sha],
         text=True,
     ).splitlines()
+    if not paths:
+        paths = ["NO-OP accepted evidence commit"]
     commits.append({"sha": sha, "family": family, "card": card, "paths": paths})
 
 register = yaml.safe_load((ROOT / "patches/families.yaml").read_text())["families"]
@@ -96,6 +98,7 @@ manifest = {
     "waivers": [
         {"id": "G1-FIRST-STACK", "approved_by": "owner 2026-12-06", "rule": "bundle <=12 members", "scope": f"{len(commits)} immutable commits {BASE}..{HEAD}", "control": "boot newest head once; preserve all per-commit attribution; <=12 applies from BLN-0002"},
         {"id": "G1-IDENTITY", "approved_by": "owner 2026-12-06", "rule": "subject U2-card and Source trailer", "nonstandard_subjects": nonstandard, "missing_sources": missing_source, "control": "no rewrite; Family, accepted cards, ancestry and clean diff remain mandatory"},
+        {"id": "G1-NO-OP", "approved_by": "owner continuation 2026-12-06", "rule": "no diagnostic commits", "commits": [sha for sha, body in ((row["sha"], subprocess.check_output(["git", "-C", REPO, "show", "-s", "--format=%B", row["sha"]], text=True)) for row in commits) if not subprocess.check_output(["git", "-C", REPO, "diff-tree", "--no-commit-id", "--name-only", "-r", sha], text=True).strip()], "control": "one already-accepted A04 no-op evidence commit retained without content or history rewrite"},
     ],
     "kernels": kernel_rows,
     "cpu_gates": [

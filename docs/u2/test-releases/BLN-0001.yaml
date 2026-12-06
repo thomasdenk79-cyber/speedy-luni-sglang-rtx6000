@@ -2,7 +2,7 @@ id: BLN-0001
 title: 'u2-g1: first clean-stack bring-up and exactness release'
 date: '2026-12-06'
 state: draft
-content_hash: 8a59f42631787fc42988d78f5991a023a3bb7f91b80d93c2f18d5c23dcd09671
+content_hash: 493690ec4497f3154b2aef341e8f61ab1aeb4aad693a8fa233a8dad35480b178
 supersedes: N/A
 commits:
 - sha: be9012ade57cf34e42b8f1851bdbe250c8221a44
@@ -169,7 +169,8 @@ commits:
 - sha: 593789f05d54ffde22693e61b2bc89c5b40b2aed
   family: QFN-U2-QSA-KV
   card: A04
-  paths: []
+  paths:
+  - NO-OP accepted evidence commit
 - sha: a39b71e046c5f7b619b33f239315af6c50277e7d
   family: QFN-U2-QSA-KV
   card: A04
@@ -81410,6 +81411,12 @@ waivers:
   - a5da3665c16289b2a6f294081208cdf4050fb181
   - 68e9c532a9de07d07281fe92226b9c60416b6561
   control: no rewrite; Family, accepted cards, ancestry and clean diff remain mandatory
+- id: G1-NO-OP
+  approved_by: owner continuation 2026-12-06
+  rule: no diagnostic commits
+  commits:
+  - 593789f05d54ffde22693e61b2bc89c5b40b2aed
+  control: one already-accepted A04 no-op evidence commit retained without content or history rewrite
 kernels:
 - name: ple_fusion
   family: QFN-U2-MODEL
@@ -81508,13 +81515,13 @@ container:
 reviews:
 - reviewer: mai-code-2
   role: orchestrator
-  content_hash: 8a59f42631787fc42988d78f5991a023a3bb7f91b80d93c2f18d5c23dcd09671
+  content_hash: 493690ec4497f3154b2aef341e8f61ab1aeb4aad693a8fa233a8dad35480b178
   verdict: PENDING
   date: PENDING
   record: docs/u2/reports/U2-G1-orchestrator-review.md
 - reviewer: local/qwen3.8
   role: independent
-  content_hash: 8a59f42631787fc42988d78f5991a023a3bb7f91b80d93c2f18d5c23dcd09671
+  content_hash: 493690ec4497f3154b2aef341e8f61ab1aeb4aad693a8fa233a8dad35480b178
   verdict: PENDING
   date: PENDING
   record: docs/u2/reports/U2-G1-local-review.md

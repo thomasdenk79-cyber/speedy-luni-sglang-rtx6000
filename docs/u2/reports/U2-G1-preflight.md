@@ -25,6 +25,7 @@ The owner approved a first-stack exception for `BLN-0001`:
 
 - The immutable stack has 107 members from `2b71d22d6a0` through `2beead092a5`; booting historical slices would violate the newest-candidate/no-restore rule. The ≤12 rule applies again from `BLN-0002`.
 - Nineteen accepted historical subjects are nonstandard and 25 accepted historical commits omit `Source:`. Rewriting is forbidden. Exact SHAs are named in `BLN-0001.yaml`; Family trailers, accepted-card reports, ancestry, scoped diffs and `git diff --check` remain mandatory.
+- One already-accepted A04 evidence commit is a no-op (`593789f05d5`). It is retained as `NO-OP` with no history rewrite; this waiver does not affect the candidate tree.
 
 ## Remaining before switch
 
