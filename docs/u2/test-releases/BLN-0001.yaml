@@ -81547,9 +81547,10 @@ reviews:
   record: docs/u2/reports/U2-G1-boot-fix3-review.md
 traffic_quiet:
   lock: /srv/llm-cache/speedy/gpu.lock
-  agent_sessions_stopped: false
-  stopped_ts: []
-  monitor_snapshot: PENDING
+  agent_sessions_stopped: true
+  stopped_ts:
+  - '2026-12-06T16:40:27Z'
+  monitor_snapshot: owner-approved fourth boot; HP idle; no agent dispatch
 abba:
   control_sha: N/A
   candidate_sha: b40057143feab95e98a265a1f342d79338b379a6
