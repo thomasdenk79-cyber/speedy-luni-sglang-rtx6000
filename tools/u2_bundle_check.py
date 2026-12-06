@@ -68,6 +68,7 @@ def check(path: Path) -> int:
             in {
                 "three G1 boot failures; local/qwen3.8 unavailable",
                 "four G1 boot failures; local/qwen3.8 unavailable",
+                "five G1 boot failures; local/qwen3.8 unavailable",
             }
         )
         if not valid_exception:

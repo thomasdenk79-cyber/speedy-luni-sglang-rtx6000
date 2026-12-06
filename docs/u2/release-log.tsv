@@ -1,2 +1,2 @@
 bundle	state	date	engine_sha	image	content_hash	reviews	decision	next_proof
-BLN-0001	cleared	2026-12-06	37abac709ff	13a05020f335	d23b34dcd8bd988eb86c82c4ee5f8bc45f55c6b3fb9da5858a9444d90bfeebbf	original MAI/local PASS; fixes MAI/HP PASS	cleared	Owner-approved fifth attempt of newest vocab-filter fix; run boot.tsv and 20/20 smoke.
+BLN-0001	cleared	2026-12-06	c244dc7c2ee	13a05020f335	3b57b9a710648bccc45d0784a18dbfede72cb6eb2c83e72ee59bcb37f0435472	original MAI/local PASS; fixes MAI/HP PASS	cleared	Newest speculative-kernel closure; boot and 20/20 smoke.
