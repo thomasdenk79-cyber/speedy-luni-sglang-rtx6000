@@ -3,5 +3,11 @@ bundles:
     title: "u2-g1: first clean-stack bring-up and exactness release"
     file: docs/u2/test-releases/BLN-0001.yaml
     engine_sha: 64728c8b620
+    state: measured
+    decision: ACCEPT
+  - id: BLN-0002
+    title: "u2-g2: ABBA A05/U2 non-inferiority release"
+    file: docs/u2/test-releases/BLN-0002.yaml
+    engine_sha: 64728c8b620
     state: cleared
     decision: cleared
