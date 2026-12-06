@@ -14,6 +14,20 @@ class BundleCheckTests(unittest.TestCase):
             u2_bundle_check.check(Path("docs/u2/test-releases/BLN-0001.yaml")), 0
         )
 
+    def test_actual_g2_manifest_hash_is_verified(self):
+        self.assertEqual(
+            u2_bundle_check.check(Path("docs/u2/test-releases/BLN-0002.yaml")), 0
+        )
+
+    def test_pre_measurement_content_hash_mismatch_is_rejected(self):
+        bundle = yaml.safe_load(Path("docs/u2/test-releases/BLN-0002.yaml").read_text())
+        bundle["content_hash"] = "0" * 64
+        with tempfile.NamedTemporaryFile("w", suffix=".yaml") as out:
+            yaml.safe_dump(bundle, out)
+            out.flush()
+            with self.assertRaisesRegex(ValueError, "content hash mismatch"):
+                u2_bundle_check.check(Path(out.name))
+
     def test_unapproved_hp_reviewer_substitution_is_rejected(self):
         bundle = yaml.safe_load(Path("docs/u2/test-releases/BLN-0001.yaml").read_text())
         bundle.pop("review_exception", None)

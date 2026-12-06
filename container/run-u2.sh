@@ -5,6 +5,8 @@ set -euo pipefail
 
 ENGINE=${SPEEDY_ENGINE:-/srv/community-repos/speedy-wt/U2}
 MODEL=${SPEEDY_MODEL:-/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local}
+EXPECT_MODEL=${SPEEDY_EXPECT_MODEL:-/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local}
+EXPECT_MODEL_SOURCE=${SPEEDY_EXPECT_MODEL_SOURCE:-nvidia/Qwen3.8-Flash-Next-FP4-Local@b9ce18a6887e18c089fdea8509a33e63429a3300}
 NAME=${SPEEDY_NAME:-speedy-prod}
 PORT=30000
 IMAGE=13a05020f335
@@ -19,6 +21,15 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
   echo "run-u2: container name is pinned to speedy-prod" >&2
   exit 2
 }
+[ "$MODEL" = "$EXPECT_MODEL" ] || {
+  echo "run-u2: model path mismatch: $MODEL != $EXPECT_MODEL" >&2
+  exit 2
+}
+[ "$(cat "$MODEL/.source" 2>/dev/null || true)" = "$EXPECT_MODEL_SOURCE" ] || {
+  echo "run-u2: checkpoint provenance mismatch" >&2
+  exit 2
+}
+
 IMAGE_ID=$(podman image inspect --format '{{.Id}}' "$IMAGE" 2>/dev/null) || {
   echo "run-u2: required image $IMAGE is missing; no fallback is allowed" >&2
   exit 2
@@ -96,12 +107,10 @@ if ! git -C "$ENGINE" diff --quiet || ! git -C "$ENGINE" diff --cached --quiet |
   exit 2
 fi
 
-if [ ! -d "$ENGINE/flashinfer-vt/flashinfer" ] || [ ! -d "$ENGINE/flashinfer-vtoea/flashinfer" ]; then
-  echo "run-u2: assembling pinned FlashInfer overlays" >&2
-  podman run --rm --network none --security-opt label=disable \
-    -v "$ENGINE:/opt/sglang:rw" -w /opt/sglang "$IMAGE" \
-    /opt/speedy/venv/bin/python /opt/sglang/tools/assemble_flashinfer.py
-fi
+echo "run-u2: validating pinned FlashInfer overlays" >&2
+podman run --rm --network none --security-opt label=disable \
+  -v "$ENGINE:/opt/sglang:rw" -w /opt/sglang "$IMAGE" \
+  /opt/speedy/venv/bin/python /opt/sglang/tools/assemble_flashinfer.py
 if [ ! -d "$ENGINE/flashinfer-vt/flashinfer" ] || [ ! -d "$ENGINE/flashinfer-vtoea/flashinfer" ]; then
   echo "run-u2: FlashInfer overlay trees are unavailable" >&2
   exit 2
@@ -120,7 +129,7 @@ podman run --name "$NAME" -d 9>&- -w /opt/sglang --network host --security-opt l
     --qwen4-exp-dense-fp8 "${SPEEDY_DENSE_FP8:-shared_expert,attn,linear_attn,lm_head,mtp_dense}" \
   > "$RUNDIR/container.id"
 
-nohup podman logs --timestamps -f "$NAME" >> "$RUNDIR/server.log" 2>&1 &
+nohup podman logs --timestamps -f "$NAME" 9>&- >> "$RUNDIR/server.log" 2>&1 &
 echo $! > "$RUNDIR/podman-logs.pid"
 
 ok=0

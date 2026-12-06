@@ -37,6 +37,7 @@ class RunU2ContractTests(unittest.TestCase):
         self.assertNotIn('SGLANG_DONOR_SM120_SWIGLU=1', source)
         self.assertNotIn('--mem-fraction-static', source)
         self.assertNotIn('--cuda-graph-bs-decode', source)
+        self.assertIn('podman logs --timestamps -f "$NAME" 9>&-', source)
         mode = SCRIPT.stat().st_mode
         self.assertTrue(mode & stat.S_IXUSR)
 

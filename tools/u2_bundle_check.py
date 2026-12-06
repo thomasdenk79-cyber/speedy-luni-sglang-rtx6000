@@ -44,6 +44,7 @@ def check(path: Path) -> int:
             raise ValueError(f"bad member metadata for {row['sha']}")
     diff = subprocess.run(
         ["git", "-C", repo, "diff", "--check", "2b71d22d6a0", head],
+        check=False,
         capture_output=True,
         text=True,
     )
@@ -79,6 +80,19 @@ def check(path: Path) -> int:
             raise ValueError("dual review entries missing")
     if len({row["content_hash"] for row in reviews}) != 1:
         raise ValueError("reviews do not cite one hash")
+    if bundle["state"] in {"draft", "reviewed", "cleared"}:
+        keys = (
+            "commits", "excluded", "families", "kernels", "cpu_gates",
+            "engine", "image", "container", "waivers", "metrics", "abba",
+        )
+        core = {key: bundle[key] for key in keys}
+        content_hash = hashlib.sha256(
+            yaml.safe_dump(core, sort_keys=True).encode()
+        ).hexdigest()
+        if bundle["content_hash"] != content_hash:
+            raise ValueError(
+                f"content hash mismatch: declared={bundle['content_hash']} computed={content_hash}"
+            )
     if bundle["state"] in {"cleared", "measured"} and any(
         row["verdict"] != "PASS" for row in reviews
     ):
