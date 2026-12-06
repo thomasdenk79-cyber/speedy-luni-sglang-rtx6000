@@ -82,6 +82,43 @@ class RunU2ContractTests(unittest.TestCase):
         for name, value in expected.items():
             self.assertEqual(env.get(name), value, name)
 
+    def _boot_without_matching_sha(self, expect):
+        with tempfile.TemporaryDirectory() as tmp:
+            calls = Path(tmp) / "calls"
+            fake = Path(tmp) / "podman"
+            fake.write_text(
+                FAKE_PODMAN.replace(
+                    "args = sys.argv[1:]",
+                    f"args = sys.argv[1:]\nopen({str(calls)!r}, 'a').write(' '.join(args) + '\\n')",
+                ),
+                encoding="utf-8",
+            )
+            fake.chmod(0o700)
+            env = os.environ.copy()
+            env.pop("SPEEDY_EXPECT_SHA", None)
+            env.update(PATH=f"{tmp}:{os.environ['PATH']}", SPEEDY_ENGINE=str(ROOT))
+            if expect is not None:
+                env["SPEEDY_EXPECT_SHA"] = expect
+            result = subprocess.run(
+                [str(SCRIPT)], cwd=ROOT, env=env, capture_output=True,
+                text=True, timeout=15, check=False,
+            )
+            seen = calls.read_text(encoding="utf-8") if calls.exists() else ""
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("SPEEDY_EXPECT_SHA", result.stderr)
+        self.assertNotIn("run ", seen)
+
+    def test_boot_requires_expected_full_sha(self):
+        self._boot_without_matching_sha(None)
+
+    def test_boot_refuses_short_or_wrong_sha(self):
+        head = subprocess.run(
+            ["git", "-C", str(ROOT), "rev-parse", "HEAD"],
+            capture_output=True, text=True, check=True,
+        ).stdout.strip()
+        self._boot_without_matching_sha(head[:12])
+        self._boot_without_matching_sha("0" * 40)
+
 
 if __name__ == "__main__":
     unittest.main()

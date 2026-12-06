@@ -28,12 +28,18 @@ IMAGE_ID=$(podman image inspect --format '{{.Id}}' "$IMAGE" 2>/dev/null) || {
   exit 2
 }
 
-SHA=$(git -C "$ENGINE" rev-parse --short=12 HEAD)
+FULL_SHA=$(git -C "$ENGINE" rev-parse HEAD)
+SHA=${FULL_SHA:0:12}
+if [ "${1:-}" != --print ] && [ "${SPEEDY_EXPECT_SHA:-}" != "$FULL_SHA" ]; then
+  echo "run-u2: SPEEDY_EXPECT_SHA must equal the full engine HEAD $FULL_SHA of $ENGINE" >&2
+  exit 2
+fi
 CACHE=/srv/llm-cache/speedy/u2/$SHA
 RUNDIR=/srv/llm-cache/speedy/u2-logs/run-$SHA-$(date -u +%Y%m%dT%H%M%SZ)
 mkdir -p "$RUNDIR" "$CACHE"/{home,tmp,logs,cake,jit,fi,triton,triton-home,inductor,cute-dsl,cuda,extensions,numba,hf,xdg,sglang,nvfp4}
 LAUNCH_TIME=$(date -u +%Y-%m-%dT%H:%M:%S%z)
-printf 'launch_time=%s\nsha=%s\nimage=%s\n' "$LAUNCH_TIME" "$SHA" "$IMAGE" > "$RUNDIR/launch.env"
+printf 'launch_time=%s\nsha=%s\nfull_sha=%s\nengine=%s\nimage=%s\n' \
+  "$LAUNCH_TIME" "$SHA" "$FULL_SHA" "$ENGINE" "$IMAGE_ID" > "$RUNDIR/launch.env"
 
 ENV_ARR=(
   SPEEDY_SKIP_EXT_CHECK=0
