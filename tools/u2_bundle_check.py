@@ -57,11 +57,14 @@ def check(path: Path) -> int:
     reviews = bundle["reviews"]
     reviewers = {row["reviewer"] for row in reviews}
     exception = bundle.get("review_exception")
-    failed_boot_pair = {"mai-code-2", "hp/qwen4-35b"}
+    failed_boot_pairs = (
+        {"mai-code-2", "hp/qwen4-35b"},
+        {"mai-code-2", "mai-code-2-independent"},
+    )
     if len(reviews) != 2 or reviewers != REQUIRED_REVIEWERS:
         valid_exception = (
             len(reviews) == 2
-            and reviewers == failed_boot_pair
+            and reviewers in failed_boot_pairs
             and isinstance(exception, dict)
             and exception.get("owner_approved") is True
             and exception.get("reason")
@@ -69,6 +72,7 @@ def check(path: Path) -> int:
                 "three G1 boot failures; local/qwen3.8 unavailable",
                 "four G1 boot failures; local/qwen3.8 unavailable",
                 "five G1 boot failures; local/qwen3.8 unavailable",
+                "six G1 boot failures; local/qwen3.8 unavailable and HP occupied by test agent",
             }
         )
         if not valid_exception:

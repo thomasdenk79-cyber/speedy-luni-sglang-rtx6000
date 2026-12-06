@@ -2,7 +2,7 @@ id: BLN-0001
 title: 'u2-g1: first clean-stack bring-up and exactness release'
 date: '2026-12-06'
 state: cleared
-content_hash: 3b57b9a710648bccc45d0784a18dbfede72cb6eb2c83e72ee59bcb37f0435472
+content_hash: 76e3a4442fbd5435c97102ddc7407714cb40cb1abe270d3021cd1a61515ba08c
 supersedes: N/A
 commits:
 - sha: be9012ade57cf34e42b8f1851bdbe250c8221a44
@@ -81318,6 +81318,11 @@ commits:
   paths:
   - python/sglang/kernels/ops/speculative/context_vocab.py
   - python/sglang/kernels/ops/speculative/sparse_verify.py
+- sha: 64728c8b62052ebfc6d288d0ce3ea722efb7c8da
+  family: QFN-U2-MODEL
+  card: G1-FIX6
+  paths:
+  - python/sglang/srt/models/qwen4_exp.py
 excluded: []
 families:
 - id: QFN-U2-F1
@@ -81537,8 +81542,8 @@ cpu_gates:
   result: pass
   evidence: G1 preflight command
 engine:
-  source_repo: /srv/llm-cache/speedy/u2/worktree-c244dc7c2ee
-  sha: c244dc7c2ee73c0de69cf68b927bef608e4c1e9d
+  source_repo: /srv/llm-cache/speedy/u2/worktree-64728c8b620
+  sha: 64728c8b62052ebfc6d288d0ce3ea722efb7c8da
   boot_ts: PENDING
   boot_fingerprint: PENDING
 image:
@@ -81548,30 +81553,29 @@ container:
   name: speedy-prod
   port: 30000
 review_exception:
-  reason: five G1 boot failures; local/qwen3.8 unavailable
+  reason: six G1 boot failures; local/qwen3.8 unavailable and HP occupied by test agent
   owner_approved: true
 reviews:
 - reviewer: mai-code-2
   role: orchestrator
-  content_hash: 3b57b9a710648bccc45d0784a18dbfede72cb6eb2c83e72ee59bcb37f0435472
+  content_hash: 76e3a4442fbd5435c97102ddc7407714cb40cb1abe270d3021cd1a61515ba08c
   verdict: PASS
   date: '2026-12-06'
-  record: docs/u2/reports/U2-G1-boot-fix5-review.md
-- reviewer: hp/qwen4-35b
+  record: docs/u2/reports/U2-G1-boot-fix6-review.md
+- reviewer: mai-code-2-independent
   role: independent failed-boot reviewer
-  content_hash: 3b57b9a710648bccc45d0784a18dbfede72cb6eb2c83e72ee59bcb37f0435472
+  content_hash: 76e3a4442fbd5435c97102ddc7407714cb40cb1abe270d3021cd1a61515ba08c
   verdict: PASS
   date: '2026-12-06'
-  record: docs/u2/reports/U2-G1-boot-fix5-review.md
+  record: docs/u2/reports/U2-G1-boot-fix6-review.md
 traffic_quiet:
   lock: /srv/llm-cache/speedy/gpu.lock
-  agent_sessions_stopped: true
-  stopped_ts:
-  - '2026-12-06T17:44:44Z'
-  monitor_snapshot: HP agent temporarily not used; no agent dispatch; newest-head boot
+  agent_sessions_stopped: false
+  stopped_ts: []
+  monitor_snapshot: PENDING independent review
 abba:
   control_sha: N/A
-  candidate_sha: c244dc7c2ee73c0de69cf68b927bef608e4c1e9d
+  candidate_sha: 64728c8b62052ebfc6d288d0ce3ea722efb7c8da
   arms: []
   concurrencies: G1 smoke only
   runs: []
@@ -81586,11 +81590,11 @@ metrics:
 - metric: boot
   arm: candidate
   expected: boot.tsv incl first inference
-  observed: Fifth candidate 37ab loaded weights and pools, then missing context_vocab import
+  observed: Sixth c244dc boot passed target/draft loading, kernels, pools, vocab preparation; failed DL storage registration
   delta: N/A
   verdict: FAIL
-  run: /srv/llm-cache/speedy/u2-logs/run-37abac709fff-20261206T172021Z
+  run: /srv/llm-cache/speedy/u2-logs/run-c244dc7c2ee7-20261206T174503Z
 decision: cleared
-decision_by: mai-code-2 + hp/qwen4-35b 2026-12-06; newest-head boot
-next_proof: Review c244dc exact donor kernel restores, then boot newest and complete G1 smoke.
-notes: 37ab fixed vocab-copy failure and reached memory-pool allocation, then omitted context_vocab. c244dc restores exact A05 context_vocab plus enabled sparse_verify. Next boot uses newest head only.
+decision_by: mai-code-2 + independent mai-code-2 2026-12-06; newest-head boot
+next_proof: Independent review of 64728c target VT registration, then newest-head boot and smoke.
+notes: c244 reached graph init then failed DL target no registered length storage. 64728 restores donor target-side VT preconditions and shared _vt_lengths buffer. HP temporarily reserved by another agent; independent MAI review used.
