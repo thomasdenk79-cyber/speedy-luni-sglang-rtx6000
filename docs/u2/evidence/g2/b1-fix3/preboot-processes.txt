@@ -1,0 +1,658 @@
+    PID    PPID   RSS    VSZ STAT CMD
+ 607417  607131 7128748 49500908 Sl /home/z000g9hu/srv/community-repos/basalt-ada/bin/basalt --serve --model /home/z000g9hu/srv/llm-models/Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt --expert-profile /srv/llm-models/Qwen4-35B-A3B-Basalt/profile/qwen4exp-40x256.prof --kv int8 --kv-resident 0 --expert-cache 1000 --pool-workers 8 --adapt-swaps 96 --peer-adapt-swaps 0 --prefill-cpu-share 0 --vram-reserve-mib 128 --ram-reserve-mib 6144 --resident-budget-gib 6 --checkpoint-pool-mib 0 --prompt-cache 0 --max-context 33152 --ple-io direct --resident-experts --spec 8 --gpu 0 --grammar on
+1574705 1574697 572628 642524 Ss  /app/.venv/bin/python3 /app/.venv/bin/litellm --config /etc/litellm/config.yaml --port 4000 --host 0.0.0.0
+  19376       1 418116 9540856 Ssl /home/z000g9hu/.opencode/bin/opencode serve --service
+   4402    4393 308156 1552088 Ssl /dozzle
+  85286   81206 171956 11672484 Sl+ opencode --auto --continue
+   4892    2904 156416 11578848 Ssl /usr/bin/podman --log-level=info system service
+3522328 3522325 146420 1991692 Ssl grafana server --homepath=/usr/share/grafana --config=/etc/grafana/grafana.ini --packaging=docker cfg:default.log.mode=console cfg:default.paths.data=/var/lib/grafana cfg:default.paths.logs=/var/log/grafana cfg:default.paths.plugins=/var/lib/grafana/plugins cfg:default.paths.provisioning=/etc/grafana/provisioning
+3522327 3522322 137484 5163508 Ssl /bin/alloy run /etc/alloy/config.alloy --server.http.listen-addr=0.0.0.0:12345 --disable-reporting
+ 848398    2883 123448 895580 Sl  /opt/microsoft/mdatp/sbin/wdavdaemon unprivileged 413 415 417 419 412 --log_level info
+   3401    3091 105548 11521240 Ssl+ /home/z000g9hu/.opencode/bin/opencode --auto --session ses_luni_f127ead523ed
+   3228    3091 105200 11451544 Ssl+ /home/z000g9hu/.opencode/bin/opencode --auto --session ses_luni_59e58ada4079
+   3118    3091 104636 11521180 Ssl+ /home/z000g9hu/.opencode/bin/opencode --auto --session ses_luni_c50d9e235147
+   3482    3091 104624 11521176 Ssl+ /home/z000g9hu/.opencode/bin/opencode --auto --session ses_luni_c0de4f925d08
+   3441    3091 104260 11455696 Ssl+ /home/z000g9hu/.opencode/bin/opencode --auto --session ses_luni_f187b73313e5
+   3353    3091 104172 11455708 Ssl+ /home/z000g9hu/.opencode/bin/opencode --auto --session ses_luni_1b9676b9eb14
+   3252    3091 104060 11455708 Ssl+ /home/z000g9hu/.opencode/bin/opencode --auto --session ses_luni_8dc693f71400
+   2883       1 96152 1304072 Ssl /opt/microsoft/mdatp/sbin/wdavdaemon
+    761       1 89200 266692 S<s  /usr/lib/systemd/systemd-journald
+   3543    3091 74828 11455704 Ssl+ /home/z000g9hu/.opencode/bin/opencode --auto --session ses_luni_f232cfe42fb9
+   3307    3091 74216 11386008 Ssl+ /home/z000g9hu/.opencode/bin/opencode --auto --session ses_luni_066120c27aef
+   3165    3091 73616 11521240 Ssl+ /home/z000g9hu/.opencode/bin/opencode --auto --session ses_luni_344eeae61f8d
+   5824    2883 73592 1013816 Sl  /opt/microsoft/mdatp/sbin/wdavdaemon edr 24 26 23 --log_level info --edr_startup_mode slim
+   6165    6062 50844 4742428 Sl+ /usr/bin/gnome-shell
+1576419 1576417 27372 1259100 Ssl /usr/bin/cadvisor -logtostderr --housekeeping_interval=15s --docker_only=false --store_container_labels=false
+   3550    3540 25484 26090360 Sl+ /usr/lib/xorg/Xorg vt1 -displayfd 3 -auth /run/user/120/gdm/Xauthority -nolisten tcp -background none -noreset -keeptty -novtswitch -verbose 3
+   2119       1 25152 3036872 Ssl /snap/snapd/current/usr/lib/snapd/snapd
+   3279    3091 24428  74824 Ssl+ sgtop
+ 121560  121557 24264  75376 Sl+  sgtop
+1234490       1 23512 432872 Ssl  /usr/sbin/cups-browsed
+ 174368       1 21960 484280 Ssl  /usr/libexec/fwupd/fwupd
+   5397    5395 21924 7187064 Ssl /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
+   5745       1 20740 185092 Ss   /opt/puppetlabs/puppet/bin/ruby /opt/puppetlabs/puppet/bin/puppet agent --no-daemonize
+   8694    2904 20092 8182156 Ssl /home/z000g9hu/.cache/opencode/bin/opencode-pty/0.6.0-3a781ac5ff8bc189/opencode-pty daemon --runtime-dir /home/z000g9hu/.local/state/opencode/pty --name 16e64de5-cfc6-428a-b350-112dda073397
+1379400    2904 17116 6567420 Ssl /usr/lib/podman/aardvark-dns --config /run/user/1000/containers/networks/aardvark-dns -p 53 run
+ 607131       1 13736 1116772 Sl  /srv/community-repos/basalt-ada/.venv/bin/python -m serve.server --engine-bin /home/z000g9hu/srv/community-repos/basalt-ada/bin/basalt --model /home/z000g9hu/srv/llm-models/Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt --expert-profile /srv/llm-models/Qwen4-35B-A3B-Basalt/profile/qwen4exp-40x256.prof --host 127.0.0.1 --port 30010 --gpu 0 --kv int8 --kv-resident 0 --expert-cache 1000 --pool-workers 8 --adapt-swaps 96 --peer-adapt-swaps 0 --prefill-cpu-share 0 --vram-reserve-mib 128 --ram-reserve-mib 6144 --resident-budget-gib 6 --checkpoint-pool-mib 0 --prompt-cache 0 --max-context 33152 --ple-io direct --resident-experts --spec 8
+1234488       1 13312  48024 Ss   /usr/sbin/cupsd -l
+   2109       1 12148 399476 Ssl  /usr/lib/polkit-1/polkitd --no-debug
+      1       0  9668  24400 Ss   /sbin/init splash
+   2224    2120  9572  86212 S    /usr/libexec/sssd/sssd_be --domain AD001.SIEMENS.NET --uid 0 --gid 0 --logger=files
+   3537    2980  8304 407696 S<sl /usr/bin/wireplumber
+   2904       1  7404  22140 Ss   /usr/lib/systemd/systemd --user
+1574565    2904  7224 1821728 Sl  rootlessport
+1576300    2904  7184 1747740 Sl  rootlessport
+   2204       1  7108 335144 Ssl  /usr/sbin/NetworkManager --no-daemon
+1235959 1234488  6968  16852 S    /usr/lib/cups/notifier/dbus dbus://
+   6373       1  6960 318228 Ssl  /usr/libexec/colord
+1235958 1234488  6912  16852 S    /usr/lib/cups/notifier/dbus dbus://
+   2980       1  6732  21080 Ss   /usr/lib/systemd/systemd --user
+1574584 1574565  6644 1600276 Sl  rootlessport-child
+1576325 1576300  6560 1600276 Sl  rootlessport-child
+   3521    2980  6248 113512 S<sl /usr/bin/pipewire
+   2124       1  6012 469548 Ssl  /usr/libexec/udisks2/udisksd
+   2938       1  5216 312700 Ssl  /usr/sbin/gdm3
+   6786       1  5136 318452 Ssl  /usr/libexec/upowerd
+3454032       1  4996  64588 Ss   /usr/libexec/sssd/sssd_nss --logger=files --socket-activated
+   6776    6062  4904 321380 Sl+  /usr/libexec/gsd-print-notifications
+   2075       1  4792  22556 Ss   /usr/lib/systemd/systemd-resolved
+   2610       1  4788  18964 Rs   /usr/lib/systemd/systemd-logind
+   2321       1  4732  20148 Ss   /usr/bin/python3 /usr/local/lib/workstation-setup/pl1-unlock.py
+1576777 1576736  4688  11252 R    ps -eo pid,ppid,rss,vsz,stat,cmd --sort=-rss
+   6765    6062  4028 541476 Sl+  /usr/libexec/gsd-sharing
+   2085       1  3980  19180 Ss   @dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+   6813    6062  3828 593804 Sl+  /usr/libexec/gsd-power
+   3458    2904  3776 831312 Ssl  /usr/libexec/xdg-document-portal
+1576736    8694  3668   7380 S    /usr/bin/bash -c set -euo pipefail exec 9>/srv/llm-cache/speedy/gpu.lock flock -n 9 EVID=docs/u2/evidence/g2/b1-fix3 podman ps -a --format '{{.Names}} {{.Status}} {{.Command}}' > "$EVID/preboot-containers.txt" ps -eo pid,ppid,rss,vsz,stat,cmd --sort=-rss > "$EVID/preboot-processes.txt" free -h > "$EVID/preboot-free.txt" nvidia-smi --query-compute-apps=pid,used_gpu_memory,gpu_name --format=csv,noheader > "$EVID/preboot-gpu-apps.csv" python3 tools/u2_quiet_snapshot.py --arm B1 --lock-holder-pid $$ --output "$EVID/quiet.json" tools/u2-notes-commit.sh 'bench(u2): enter quiet B1 fix3 window' "$EVID/preboot-containers.txt" "$EVID/preboot-processes.txt" "$EVID/preboot-free.txt" "$EVID/preboot-gpu-apps.csv" "$EVID/quiet.json" if podman container exists speedy-prod; then podman rm -f speedy-prod; fi SPEEDY_ENGINE=/srv/llm-cache/speedy/u2/fix-sparse-rs \ SPEEDY_EXPECT_SHA=299b6b8d2f7359c7d3e460e84823e7115ff6417e \ SPEEDY_DISPLAY_RESERVE_GB=4.2 \ SPEEDY_WA_MEM_FRACTION=0.85 \ SPEEDY_BOOT_TIMEOUT=2400 \ container/run-u2.sh | tee "$EVID/boot-launcher.txt"
+   6785    6062  3472 802264 Sl+  /usr/libexec/gsd-media-keys
+   6924       1  3448 487604 Sl+  /usr/libexec/gsd-printer
+   6062    6051  3444 592656 Sl+  /usr/libexec/gnome-session-binary --autostart /usr/share/gdm/greeter/autostart
+   3001    2904  3380 402732 Ssl  /usr/bin/wireplumber
+   2127       1  3332 967908 Ssl  /opt/zscaler/bin/zsaservice
+   2305       1  3172 311332 Ssl  /usr/libexec/boltd
+   6810    6062  3140 457064 Sl+  /usr/libexec/gsd-housekeeping
+   2301       1  3012 318384 Ssl  /usr/sbin/ModemManager
+   2217       1  2944 233884 Ssl  /usr/sbin/rsyslogd -n -iNONE
+   2088       1  2916 512964 Ssl  /usr/libexec/gnome-remote-desktop-daemon --system
+   2208       1  2900  18288 Ss   /usr/sbin/wpa_supplicant -u -s -O DIR=/run/wpa_supplicant GROUP=netdev
+   4002    2904  2840   7804 S    /usr/bin/slirp4netns --disable-host-loopback --mtu=65520 --enable-sandbox --enable-seccomp --enable-ipv6 -c -r 3 --netns-type=path /run/user/1000/netns/rootless-netns-0d0551bcaa01f6da8f0a tap0
+   2120       1  2828  31304 Ss   /usr/sbin/sssd -i --logger=files
+   3539    2980  2804 108716 S<sl /usr/bin/pipewire-pulse
+   2114       1  2756 311464 Ssl  /usr/libexec/power-profiles-daemon
+   2209       1  2756   7632 SNs  bash /usr/local/sbin/egpu-monitor
+   2607       1  2756 311132 Ssl  /usr/libexec/accounts-daemon
+   2083       1  2632  20796 Ss   avahi-daemon: running [P16.local]
+   2074       1  2624  17712 Ss   /usr/lib/systemd/systemd-oomd
+1576417    2904  2608  12216 Ss   /usr/bin/conmon --api-version 1 -c e687764f1d4988128bf198102114db22488f4acd6759bcd6feca10673d1e5e38 -u e687764f1d4988128bf198102114db22488f4acd6759bcd6feca10673d1e5e38 -r /usr/bin/crun -b /home/z000g9hu/.local/share/containers/storage/overlay-containers/e687764f1d4988128bf198102114db22488f4acd6759bcd6feca10673d1e5e38/userdata -p /run/user/1000/containers/overlay-containers/e687764f1d4988128bf198102114db22488f4acd6759bcd6feca10673d1e5e38/userdata/pidfile -n llm-cadvisor --exit-dir /run/user/1000/libpod/tmp/exits --full-attach -l journald --log-level warning --syslog --runtime-arg --log-format=json --runtime-arg --log --runtime-arg=/run/user/1000/containers/overlay-containers/e687764f1d4988128bf198102114db22488f4acd6759bcd6feca10673d1e5e38/userdata/oci-log --conmon-pidfile /run/user/1000/containers/overlay-containers/e687764f1d4988128bf198102114db22488f4acd6759bcd6feca10673d1e5e38/userdata/conmon.pid --exit-command /usr/bin/podman --exit-command-arg --root --exit-command-arg /home/z000g9hu/.local/share/containers/storage --exit-command-arg --runroot --exit-command-arg /run/user/1000/containers --exit-command-arg --log-level --exit-command-arg warning --exit-command-arg --cgroup-manager --exit-command-arg systemd --exit-command-arg --tmpdir --exit-command-arg /run/user/1000/libpod/tmp --exit-command-arg --network-config-dir --exit-command-arg  --exit-command-arg --network-backend --exit-command-arg netavark --exit-command-arg --volumepath --exit-command-arg /home/z000g9hu/.local/share/containers/storage/volumes --exit-command-arg --db-backend --exit-command-arg sqlite --exit-command-arg --transient-store=false --exit-command-arg --runtime --exit-command-arg crun --exit-command-arg --storage-driver --exit-command-arg overlay --exit-command-arg --events-backend --exit-command-arg journald --exit-command-arg container --exit-command-arg cleanup --exit-command-arg --rm --exit-command-arg e687764f1d4988128bf198102114db22488f4acd6759bcd6feca10673d1e5e38
+1574697    2904  2472  12216 Ss   /usr/bin/conmon --api-version 1 -c 358c3a531de26b106c0357899a7c84025e032717816b56fb40e65980d692b7f1 -u 358c3a531de26b106c0357899a7c84025e032717816b56fb40e65980d692b7f1 -r /usr/bin/crun -b /home/z000g9hu/.local/share/containers/storage/overlay-containers/358c3a531de26b106c0357899a7c84025e032717816b56fb40e65980d692b7f1/userdata -p /run/user/1000/containers/overlay-containers/358c3a531de26b106c0357899a7c84025e032717816b56fb40e65980d692b7f1/userdata/pidfile -n litellm --exit-dir /run/user/1000/libpod/tmp/exits --full-attach -l journald --log-level warning --syslog --runtime-arg --log-format=json --runtime-arg --log --runtime-arg=/run/user/1000/containers/overlay-containers/358c3a531de26b106c0357899a7c84025e032717816b56fb40e65980d692b7f1/userdata/oci-log --conmon-pidfile /run/user/1000/containers/overlay-containers/358c3a531de26b106c0357899a7c84025e032717816b56fb40e65980d692b7f1/userdata/conmon.pid --exit-command /usr/bin/podman --exit-command-arg --root --exit-command-arg /home/z000g9hu/.local/share/containers/storage --exit-command-arg --runroot --exit-command-arg /run/user/1000/containers --exit-command-arg --log-level --exit-command-arg warning --exit-command-arg --cgroup-manager --exit-command-arg systemd --exit-command-arg --tmpdir --exit-command-arg /run/user/1000/libpod/tmp --exit-command-arg --network-config-dir --exit-command-arg  --exit-command-arg --network-backend --exit-command-arg netavark --exit-command-arg --volumepath --exit-command-arg /home/z000g9hu/.local/share/containers/storage/volumes --exit-command-arg --db-backend --exit-command-arg sqlite --exit-command-arg --transient-store=false --exit-command-arg --runtime --exit-command-arg crun --exit-command-arg --storage-driver --exit-command-arg overlay --exit-command-arg --events-backend --exit-command-arg journald --exit-command-arg container --exit-command-arg cleanup --exit-command-arg --rm --exit-command-arg 358c3a531de26b106c0357899a7c84025e032717816b56fb40e65980d692b7f1
+1576415    2209  2452   6132 SN   sleep 2
+   2909       1  2416  12148 Ss   sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups
+   3000    2904  2408 164908 Ssl  /snap/snapd-desktop-integration/403/usr/bin/user-session-helper /snap/snapd-desktop-integration/403/usr/bin/snapd-desktop-integration
+   6773    6062  2332 408144 Sl+  /usr/libexec/gsd-color
+   3048    2904  2132  20960 Ss   /usr/bin/dbus-daemon --session --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+   2516    2120  1828  75648 S    /usr/libexec/sssd/sssd_pac --uid 0 --gid 0 --logger=files
+  31392   31383  1816 32276084 Ssl next-server (v
+   3091    2904  1596  12796 Ss   tmux new-session -d -s luni -n primary -c /home/z000g9hu/work /bin/bash -lc /home/z000g9hu/.opencode/bin/opencode --auto --session ses_luni_c50d9e235147
+   2924       1  1564  19416 S    /usr/sbin/chronyd -F 1
+   3740    2980  1476 534320 Ssl  /usr/libexec/xdg-document-portal
+  81205   81158  1436  37744 S    sshd: z000g9hu@pts/14
+ 121556  121470  1304  37644 S    sshd: z000g9hu@pts/15
+3522322    2904  1284  12216 Ss   /usr/bin/conmon --api-version 1 -c 06399b5d05b5df08b8ad079d003acc2b9e6cd8cd1f4e3ccb021aa797e039eb63 -u 06399b5d05b5df08b8ad079d003acc2b9e6cd8cd1f4e3ccb021aa797e039eb63 -r /usr/bin/crun -b /home/z000g9hu/.local/share/containers/storage/overlay-containers/06399b5d05b5df08b8ad079d003acc2b9e6cd8cd1f4e3ccb021aa797e039eb63/userdata -p /run/user/1000/containers/overlay-containers/06399b5d05b5df08b8ad079d003acc2b9e6cd8cd1f4e3ccb021aa797e039eb63/userdata/pidfile -n alloy --exit-dir /run/user/1000/libpod/tmp/exits --full-attach -l journald --log-level warning --syslog --runtime-arg --log-format=json --runtime-arg --log --runtime-arg=/run/user/1000/containers/overlay-containers/06399b5d05b5df08b8ad079d003acc2b9e6cd8cd1f4e3ccb021aa797e039eb63/userdata/oci-log --conmon-pidfile /run/user/1000/containers/overlay-containers/06399b5d05b5df08b8ad079d003acc2b9e6cd8cd1f4e3ccb021aa797e039eb63/userdata/conmon.pid --exit-command /usr/bin/podman --exit-command-arg --root --exit-command-arg /home/z000g9hu/.local/share/containers/storage --exit-command-arg --runroot --exit-command-arg /run/user/1000/containers --exit-command-arg --log-level --exit-command-arg warning --exit-command-arg --cgroup-manager --exit-command-arg systemd --exit-command-arg --tmpdir --exit-command-arg /run/user/1000/libpod/tmp --exit-command-arg --network-config-dir --exit-command-arg  --exit-command-arg --network-backend --exit-command-arg netavark --exit-command-arg --volumepath --exit-command-arg /home/z000g9hu/.local/share/containers/storage/volumes --exit-command-arg --db-backend --exit-command-arg sqlite --exit-command-arg --transient-store=false --exit-command-arg --runtime --exit-command-arg crun --exit-command-arg --storage-driver --exit-command-arg overlay --exit-command-arg --events-backend --exit-command-arg journald --exit-command-arg container --exit-command-arg cleanup --exit-command-arg --rm --exit-command-arg 06399b5d05b5df08b8ad079d003acc2b9e6cd8cd1f4e3ccb021aa797e039eb63
+   5770       1  1272  12760 Ss   /usr/sbin/kerneloops
+3522325    2904  1252  12216 Ss   /usr/bin/conmon --api-version 1 -c 98385832799cf8f55f1bcdff67fd200b22f2d373be60a887ede7425b2a65384c -u 98385832799cf8f55f1bcdff67fd200b22f2d373be60a887ede7425b2a65384c -r /usr/bin/crun -b /home/z000g9hu/.local/share/containers/storage/overlay-containers/98385832799cf8f55f1bcdff67fd200b22f2d373be60a887ede7425b2a65384c/userdata -p /run/user/1000/containers/overlay-containers/98385832799cf8f55f1bcdff67fd200b22f2d373be60a887ede7425b2a65384c/userdata/pidfile -n grafana --exit-dir /run/user/1000/libpod/tmp/exits --full-attach -l journald --log-level warning --syslog --runtime-arg --log-format=json --runtime-arg --log --runtime-arg=/run/user/1000/containers/overlay-containers/98385832799cf8f55f1bcdff67fd200b22f2d373be60a887ede7425b2a65384c/userdata/oci-log --conmon-pidfile /run/user/1000/containers/overlay-containers/98385832799cf8f55f1bcdff67fd200b22f2d373be60a887ede7425b2a65384c/userdata/conmon.pid --exit-command /usr/bin/podman --exit-command-arg --root --exit-command-arg /home/z000g9hu/.local/share/containers/storage --exit-command-arg --runroot --exit-command-arg /run/user/1000/containers --exit-command-arg --log-level --exit-command-arg warning --exit-command-arg --cgroup-manager --exit-command-arg systemd --exit-command-arg --tmpdir --exit-command-arg /run/user/1000/libpod/tmp --exit-command-arg --network-config-dir --exit-command-arg  --exit-command-arg --network-backend --exit-command-arg netavark --exit-command-arg --volumepath --exit-command-arg /home/z000g9hu/.local/share/containers/storage/volumes --exit-command-arg --db-backend --exit-command-arg sqlite --exit-command-arg --transient-store=false --exit-command-arg --runtime --exit-command-arg crun --exit-command-arg --storage-driver --exit-command-arg overlay --exit-command-arg --events-backend --exit-command-arg journald --exit-command-arg container --exit-command-arg cleanup --exit-command-arg --rm --exit-command-arg 98385832799cf8f55f1bcdff67fd200b22f2d373be60a887ede7425b2a65384c
+   6876       1  1208 620040 Ssl  /usr/sbin/pcscd --foreground --auto-exit
+   5756       1  1204  12760 Ss   /usr/sbin/kerneloops --test
+   5409    4943  1056 221684 Ss   postgres: autovacuum launcher 
+   2609       1  1028   6860 Ss   /usr/sbin/cron -f -P
+   2084       1   992  13848 Ss   /usr/libexec/bluetooth/bluetoothd
+    802       1   964  31108 Ss   /usr/lib/systemd/systemd-udevd
+   5410    4943   952 221672 Ss   postgres: logical replication launcher 
+   2997    2904   940 106588 Ssl  /usr/bin/pipewire
+   2360    2209   924   5988 SN   dmesg --follow --time-format iso
+   6054    6051   796  21256 S+   dbus-daemon --nofork --print-address 4 --session
+3522218    2904   744 1821472 Sl  rootlessport
+3522243 3522218   736 1600276 Sl  rootlessport-child
+   4203    2904   732 1821472 Sl  rootlessport
+   4255    4203   732 1600276 Sl  rootlessport-child
+   4295    2904   732 1821472 Sl  rootlessport
+   4331    4295   732 1600276 Sl  rootlessport-child
+   4427    2904   732 1821728 Sl  rootlessport
+   4454    4427   732 1600276 Sl  rootlessport-child
+   4732    2904   732 1747740 Sl  rootlessport
+   4796    4732   732 1600276 Sl  rootlessport-child
+   5290    2904   732 1747740 Sl  rootlessport
+   5313    5290   732 1600276 Sl  rootlessport-child
+  31292    2904   732 1747740 Sl  rootlessport
+  31308   31292   732 1600276 Sl  rootlessport-child
+  18287    2904   632 229188 SLsl /usr/bin/gpg-agent --supervised
+   6780    6062   584 394596 Sl+  /usr/libexec/gsd-smartcard
+   4988    4943   524 220228 Ss   postgres: checkpointer 
+   2836       1   464 546592 Ssl  /opt/zscaler/bin/zstunnel
+   4550    4544   432 1236152 Ssl /usr/bin/nvidia_gpu_exporter --web.listen-address=0.0.0.0:9835
+   4989    4943   408 220244 Ss   postgres: background writer 
+   4943    4941   392 220092 Ss   postgres
+   4404    4394   368 1240040 Ssl /bin/node_exporter --path.rootfs=/host --web.listen-address=0.0.0.0:9100 --collector.textfile.directory=/var/lib/node_exporter/textfile --collector.netdev.device-exclude=^(lo|veth|tap|docker|podman|cni|br-|wg|tun) --collector.filesystem.mount-points-exclude=^(/run/user|/etc/hostname)(/.*)?$
+   3146       1   332  22956 SNsl /usr/libexec/rtkit-daemon
+   5408    4943   260 220092 Ss   postgres: walwriter 
+   2893       1   228 115432 Ssl  /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+   2094       1   164  38108 Ss   /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers
+   3195    3091   120 291236 Ssl+ btop
+   3506    2904    60 306920 Ssl  /usr/libexec/xdg-permission-store
+   3010    2904    48 106984 Ssl  /usr/bin/pipewire-pulse
+ 121470    2909    44  37472 Ss   sshd: z000g9hu [priv]
+   2998    2904    40  95176 Ssl  /usr/bin/pipewire -c filter-chain.conf
+   3578    2980    32  20828 Ss   /usr/bin/dbus-daemon --session --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+   2111       1    20   3336 Ss   /usr/bin/nvidia-persistenced --user nvidia-persistenced --no-persistence-mode --verbose
+   2121       1    20 307304 Ssl  /usr/libexec/switcheroo-control
+   2187    2083    20  19808 S    avahi-daemon: chroot helper
+   3816    2980    20 307064 Ssl  /usr/libexec/xdg-permission-store
+   4941    2904    20  12216 Ss   /usr/bin/conmon --api-version 1 -c 529f2a1ca10d994b7c013180c1df650abc1475cdb86856151b9b2155b9c6c58b -u 529f2a1ca10d994b7c013180c1df650abc1475cdb86856151b9b2155b9c6c58b -r /usr/bin/crun -b /home/z000g9hu/.local/share/containers/storage/overlay-containers/529f2a1ca10d994b7c013180c1df650abc1475cdb86856151b9b2155b9c6c58b/userdata -p /run/user/1000/containers/overlay-containers/529f2a1ca10d994b7c013180c1df650abc1475cdb86856151b9b2155b9c6c58b/userdata/pidfile -n litellm-postgres --exit-dir /run/user/1000/libpod/tmp/exits --full-attach -l journald --log-level warning --syslog --runtime-arg --log-format=json --runtime-arg --log --runtime-arg=/run/user/1000/containers/overlay-containers/529f2a1ca10d994b7c013180c1df650abc1475cdb86856151b9b2155b9c6c58b/userdata/oci-log --conmon-pidfile /run/user/1000/containers/overlay-containers/529f2a1ca10d994b7c013180c1df650abc1475cdb86856151b9b2155b9c6c58b/userdata/conmon.pid --exit-command /usr/bin/podman --exit-command-arg --root --exit-command-arg /home/z000g9hu/.local/share/containers/storage --exit-command-arg --runroot --exit-command-arg /run/user/1000/containers --exit-command-arg --log-level --exit-command-arg warning --exit-command-arg --cgroup-manager --exit-command-arg systemd --exit-command-arg --tmpdir --exit-command-arg /run/user/1000/libpod/tmp --exit-command-arg --network-config-dir --exit-command-arg  --exit-command-arg --network-backend --exit-command-arg netavark --exit-command-arg --volumepath --exit-command-arg /home/z000g9hu/.local/share/containers/storage/volumes --exit-command-arg --db-backend --exit-command-arg sqlite --exit-command-arg --transient-store=false --exit-command-arg --runtime --exit-command-arg crun --exit-command-arg --storage-driver --exit-command-arg overlay --exit-command-arg --events-backend --exit-command-arg journald --exit-command-arg container --exit-command-arg cleanup --exit-command-arg --rm --exit-command-arg 529f2a1ca10d994b7c013180c1df650abc1475cdb86856151b9b2155b9c6c58b
+  81158    2909    16  37472 Ss   sshd: z000g9hu [priv]
+   2925    2924    12  11284 S    /usr/sbin/chronyd -F 1
+   3527    2980    12  95176 Ssl  /usr/bin/pipewire -c filter-chain.conf
+   6363    6165    12 1155128 Sl+ /usr/libexec/mutter-x11-frames
+   6372       1    12 236072 Sl+  /usr/libexec/at-spi2-registryd --use-gnome-session
+   6774    6062    12 406308 Sl+  /usr/libexec/gsd-keyboard
+  18294   18287    12 313432 Sl   gnupg-pkcs11-scd --multi-server
+  81206   81205    12 234400 Ss   -fish
+ 121557  121556    12  85860 Ss+  fish -c sgtop
+   2126       1     8 102132 Ssl  zed -F
+   2920    2904     8  44676 S    (sd-pam)
+   2951    2938     8 268140 Sl   gdm-session-worker [pam/gdm-launch-environment]
+   3095    2904     8  44440 S    /usr/bin/podman
+   3540    2951     8 233488 Ssl+ /usr/libexec/gdm-x-session dbus-run-session -- gnome-session --autostart /usr/share/gdm/greeter/autostart
+   3567    3458     8   2716 Ss   fusermount3 -o rw,nosuid,nodev,fsname=portal,auto_unmount,subtype=portal -- /run/user/1000/doc
+   3925    3740     8   2716 Ss   fusermount3 -o rw,nosuid,nodev,fsname=portal,auto_unmount,subtype=portal -- /run/user/120/doc
+   6129       1     8 383284 Sl+  /usr/libexec/at-spi-bus-launcher
+   6135    6129     8  20812 S+   /usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility.conf --nofork --print-address 11 --address=unix:path=/run/user/120/at-spi/bus_0
+   6741       1     8 307064 Sl+  /usr/libexec/xdg-permission-store
+   6754       1     8 2529408 Sl+ /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications
+   6772    6062     8 332988 Sl+  /usr/libexec/gsd-wacom
+   6778    6062     8 594444 Sl+  /usr/libexec/gsd-rfkill
+   6781    6062     8 429832 Sl+  /usr/libexec/gsd-datetime
+   6794    6062     8 307172 Sl+  /usr/libexec/gsd-screensaver-proxy
+   6798    6062     8 391664 Sl+  /usr/libexec/gsd-sound
+   6801    6062     8 381668 Sl+  /usr/libexec/gsd-a11y-settings
+   6879    6165     8 386308 Sl   ibus-daemon --panel disable --xim
+   6930    6879     8 234256 Sl   /usr/libexec/ibus-memconf
+   6933       1     8 259036 Sl   /usr/libexec/ibus-x11 --kill-daemon
+   6937       1     8 308036 Sl+  /usr/libexec/ibus-portal
+   6974    6879     8 234248 Sl   /usr/libexec/ibus-engine-simple
+   7026       1     8 230120 Sl+  /usr/libexec/dconf-service
+   7065       1     8 2725984 Sl+ /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.ScreenSaver
+   2984    2980     4  44672 S    (sd-pam)
+   4393    2904     4  12216 Ss   /usr/bin/conmon --api-version 1 -c 58c7fe83adbaee358d87f03bb9a8921ac53eb54b940201c6f41a291bcf50d5bf -u 58c7fe83adbaee358d87f03bb9a8921ac53eb54b940201c6f41a291bcf50d5bf -r /usr/bin/crun -b /home/z000g9hu/.local/share/containers/storage/overlay-containers/58c7fe83adbaee358d87f03bb9a8921ac53eb54b940201c6f41a291bcf50d5bf/userdata -p /run/user/1000/containers/overlay-containers/58c7fe83adbaee358d87f03bb9a8921ac53eb54b940201c6f41a291bcf50d5bf/userdata/pidfile -n dozzle --exit-dir /run/user/1000/libpod/tmp/exits --full-attach -l journald --log-level warning --syslog --runtime-arg --log-format=json --runtime-arg --log --runtime-arg=/run/user/1000/containers/overlay-containers/58c7fe83adbaee358d87f03bb9a8921ac53eb54b940201c6f41a291bcf50d5bf/userdata/oci-log --conmon-pidfile /run/user/1000/containers/overlay-containers/58c7fe83adbaee358d87f03bb9a8921ac53eb54b940201c6f41a291bcf50d5bf/userdata/conmon.pid --exit-command /usr/bin/podman --exit-command-arg --root --exit-command-arg /home/z000g9hu/.local/share/containers/storage --exit-command-arg --runroot --exit-command-arg /run/user/1000/containers --exit-command-arg --log-level --exit-command-arg warning --exit-command-arg --cgroup-manager --exit-command-arg systemd --exit-command-arg --tmpdir --exit-command-arg /run/user/1000/libpod/tmp --exit-command-arg --network-config-dir --exit-command-arg  --exit-command-arg --network-backend --exit-command-arg netavark --exit-command-arg --volumepath --exit-command-arg /home/z000g9hu/.local/share/containers/storage/volumes --exit-command-arg --db-backend --exit-command-arg sqlite --exit-command-arg --transient-store=false --exit-command-arg --runtime --exit-command-arg crun --exit-command-arg --storage-driver --exit-command-arg overlay --exit-command-arg --events-backend --exit-command-arg journald --exit-command-arg container --exit-command-arg cleanup --exit-command-arg --rm --exit-command-arg 58c7fe83adbaee358d87f03bb9a8921ac53eb54b940201c6f41a291bcf50d5bf
+   4394    2904     4  12216 Ss   /usr/bin/conmon --api-version 1 -c bf36efa045e88d7e17ee617c30902a709bee6993197a10a97774466abd30152e -u bf36efa045e88d7e17ee617c30902a709bee6993197a10a97774466abd30152e -r /usr/bin/crun -b /home/z000g9hu/.local/share/containers/storage/overlay-containers/bf36efa045e88d7e17ee617c30902a709bee6993197a10a97774466abd30152e/userdata -p /run/user/1000/containers/overlay-containers/bf36efa045e88d7e17ee617c30902a709bee6993197a10a97774466abd30152e/userdata/pidfile -n llm-node-exporter --exit-dir /run/user/1000/libpod/tmp/exits --full-attach -l journald --log-level warning --syslog --runtime-arg --log-format=json --runtime-arg --log --runtime-arg=/run/user/1000/containers/overlay-containers/bf36efa045e88d7e17ee617c30902a709bee6993197a10a97774466abd30152e/userdata/oci-log --conmon-pidfile /run/user/1000/containers/overlay-containers/bf36efa045e88d7e17ee617c30902a709bee6993197a10a97774466abd30152e/userdata/conmon.pid --exit-command /usr/bin/podman --exit-command-arg --root --exit-command-arg /home/z000g9hu/.local/share/containers/storage --exit-command-arg --runroot --exit-command-arg /run/user/1000/containers --exit-command-arg --log-level --exit-command-arg warning --exit-command-arg --cgroup-manager --exit-command-arg systemd --exit-command-arg --tmpdir --exit-command-arg /run/user/1000/libpod/tmp --exit-command-arg --network-config-dir --exit-command-arg  --exit-command-arg --network-backend --exit-command-arg netavark --exit-command-arg --volumepath --exit-command-arg /home/z000g9hu/.local/share/containers/storage/volumes --exit-command-arg --db-backend --exit-command-arg sqlite --exit-command-arg --transient-store=false --exit-command-arg --runtime --exit-command-arg crun --exit-command-arg --storage-driver --exit-command-arg overlay --exit-command-arg --events-backend --exit-command-arg journald --exit-command-arg container --exit-command-arg cleanup --exit-command-arg --rm --exit-command-arg bf36efa045e88d7e17ee617c30902a709bee6993197a10a97774466abd30152e
+   4544    2904     4  12216 Ss   /usr/bin/conmon --api-version 1 -c 2c9ccaed905437c84e204c97a9d21f824f8ae6bd438c945eb5ddd4f433b14f95 -u 2c9ccaed905437c84e204c97a9d21f824f8ae6bd438c945eb5ddd4f433b14f95 -r /usr/bin/crun -b /home/z000g9hu/.local/share/containers/storage/overlay-containers/2c9ccaed905437c84e204c97a9d21f824f8ae6bd438c945eb5ddd4f433b14f95/userdata -p /run/user/1000/containers/overlay-containers/2c9ccaed905437c84e204c97a9d21f824f8ae6bd438c945eb5ddd4f433b14f95/userdata/pidfile -n llm-gpu-exporter --exit-dir /run/user/1000/libpod/tmp/exits --full-attach -l journald --log-level warning --syslog --runtime-arg --log-format=json --runtime-arg --log --runtime-arg=/run/user/1000/containers/overlay-containers/2c9ccaed905437c84e204c97a9d21f824f8ae6bd438c945eb5ddd4f433b14f95/userdata/oci-log --conmon-pidfile /run/user/1000/containers/overlay-containers/2c9ccaed905437c84e204c97a9d21f824f8ae6bd438c945eb5ddd4f433b14f95/userdata/conmon.pid --exit-command /usr/bin/podman --exit-command-arg --root --exit-command-arg /home/z000g9hu/.local/share/containers/storage --exit-command-arg --runroot --exit-command-arg /run/user/1000/containers --exit-command-arg --log-level --exit-command-arg warning --exit-command-arg --cgroup-manager --exit-command-arg systemd --exit-command-arg --tmpdir --exit-command-arg /run/user/1000/libpod/tmp --exit-command-arg --network-config-dir --exit-command-arg  --exit-command-arg --network-backend --exit-command-arg netavark --exit-command-arg --volumepath --exit-command-arg /home/z000g9hu/.local/share/containers/storage/volumes --exit-command-arg --db-backend --exit-command-arg sqlite --exit-command-arg --transient-store=false --exit-command-arg --runtime --exit-command-arg crun --exit-command-arg --storage-driver --exit-command-arg overlay --exit-command-arg --events-backend --exit-command-arg journald --exit-command-arg container --exit-command-arg cleanup --exit-command-arg --rm --exit-command-arg 2c9ccaed905437c84e204c97a9d21f824f8ae6bd438c945eb5ddd4f433b14f95
+   5395    2904     4  12216 Ss   /usr/bin/conmon --api-version 1 -c 783458830ed97616d319ba541a87f69b5ed1884b8a7d9cecbef96762963ffff8 -u 783458830ed97616d319ba541a87f69b5ed1884b8a7d9cecbef96762963ffff8 -r /usr/bin/crun -b /home/z000g9hu/.local/share/containers/storage/overlay-containers/783458830ed97616d319ba541a87f69b5ed1884b8a7d9cecbef96762963ffff8/userdata -p /run/user/1000/containers/overlay-containers/783458830ed97616d319ba541a87f69b5ed1884b8a7d9cecbef96762963ffff8/userdata/pidfile -n open-webui --exit-dir /run/user/1000/libpod/tmp/exits --full-attach -l journald --log-level warning --syslog --runtime-arg --log-format=json --runtime-arg --log --runtime-arg=/run/user/1000/containers/overlay-containers/783458830ed97616d319ba541a87f69b5ed1884b8a7d9cecbef96762963ffff8/userdata/oci-log --conmon-pidfile /run/user/1000/containers/overlay-containers/783458830ed97616d319ba541a87f69b5ed1884b8a7d9cecbef96762963ffff8/userdata/conmon.pid --exit-command /usr/bin/podman --exit-command-arg --root --exit-command-arg /home/z000g9hu/.local/share/containers/storage --exit-command-arg --runroot --exit-command-arg /run/user/1000/containers --exit-command-arg --log-level --exit-command-arg warning --exit-command-arg --cgroup-manager --exit-command-arg systemd --exit-command-arg --tmpdir --exit-command-arg /run/user/1000/libpod/tmp --exit-command-arg --network-config-dir --exit-command-arg  --exit-command-arg --network-backend --exit-command-arg netavark --exit-command-arg --volumepath --exit-command-arg /home/z000g9hu/.local/share/containers/storage/volumes --exit-command-arg --db-backend --exit-command-arg sqlite --exit-command-arg --transient-store=false --exit-command-arg --runtime --exit-command-arg crun --exit-command-arg --storage-driver --exit-command-arg overlay --exit-command-arg --events-backend --exit-command-arg journald --exit-command-arg container --exit-command-arg cleanup --exit-command-arg --rm --exit-command-arg 783458830ed97616d319ba541a87f69b5ed1884b8a7d9cecbef96762963ffff8
+   6051    3540     4   6516 S+   dbus-run-session -- gnome-session --autostart /usr/share/gdm/greeter/autostart
+  31383    2904     4  12216 Ss   /usr/bin/conmon --api-version 1 -c bd58121afcf52dfcb33e9edadcc4debb2afadad7b0ba02abcc8810cac554478b -u bd58121afcf52dfcb33e9edadcc4debb2afadad7b0ba02abcc8810cac554478b -r /usr/bin/crun -b /home/z000g9hu/.local/share/containers/storage/overlay-containers/bd58121afcf52dfcb33e9edadcc4debb2afadad7b0ba02abcc8810cac554478b/userdata -p /run/user/1000/containers/overlay-containers/bd58121afcf52dfcb33e9edadcc4debb2afadad7b0ba02abcc8810cac554478b/userdata/pidfile -n llm-homepage --exit-dir /run/user/1000/libpod/tmp/exits --full-attach -l journald --log-level warning --syslog --runtime-arg --log-format=json --runtime-arg --log --runtime-arg=/run/user/1000/containers/overlay-containers/bd58121afcf52dfcb33e9edadcc4debb2afadad7b0ba02abcc8810cac554478b/userdata/oci-log --conmon-pidfile /run/user/1000/containers/overlay-containers/bd58121afcf52dfcb33e9edadcc4debb2afadad7b0ba02abcc8810cac554478b/userdata/conmon.pid --exit-command /usr/bin/podman --exit-command-arg --root --exit-command-arg /home/z000g9hu/.local/share/containers/storage --exit-command-arg --runroot --exit-command-arg /run/user/1000/containers --exit-command-arg --log-level --exit-command-arg warning --exit-command-arg --cgroup-manager --exit-command-arg systemd --exit-command-arg --tmpdir --exit-command-arg /run/user/1000/libpod/tmp --exit-command-arg --network-config-dir --exit-command-arg  --exit-command-arg --network-backend --exit-command-arg netavark --exit-command-arg --volumepath --exit-command-arg /home/z000g9hu/.local/share/containers/storage/volumes --exit-command-arg --db-backend --exit-command-arg sqlite --exit-command-arg --transient-store=false --exit-command-arg --runtime --exit-command-arg crun --exit-command-arg --storage-driver --exit-command-arg overlay --exit-command-arg --events-backend --exit-command-arg journald --exit-command-arg container --exit-command-arg cleanup --exit-command-arg --rm --exit-command-arg bd58121afcf52dfcb33e9edadcc4debb2afadad7b0ba02abcc8810cac554478b
+      2       0     0      0 S    [kthreadd]
+      3       2     0      0 S    [pool_workqueue_release]
+      4       2     0      0 I<   [kworker/R-rcu_gp]
+      5       2     0      0 I<   [kworker/R-sync_wq]
+      6       2     0      0 I<   [kworker/R-kvfree_rcu_reclaim]
+      7       2     0      0 I<   [kworker/R-slub_flushwq]
+      8       2     0      0 I<   [kworker/R-netns]
+     10       2     0      0 I<   [kworker/0:0H-kblockd]
+     13       2     0      0 I<   [kworker/R-mm_percpu_wq]
+     14       2     0      0 S    [ksoftirqd/0]
+     15       2     0      0 I    [rcu_preempt]
+     16       2     0      0 S    [rcu_exp_par_gp_kthread_worker/1]
+     17       2     0      0 S    [rcu_exp_gp_kthread_worker]
+     18       2     0      0 S    [migration/0]
+     19       2     0      0 S    [kprobe-optimizer]
+     20       2     0      0 S    [idle_inject/0]
+     21       2     0      0 S    [cpuhp/0]
+     22       2     0      0 S    [cpuhp/2]
+     23       2     0      0 S    [idle_inject/2]
+     24       2     0      0 S    [migration/2]
+     25       2     0      0 S    [ksoftirqd/2]
+     28       2     0      0 S    [cpuhp/4]
+     29       2     0      0 S    [idle_inject/4]
+     30       2     0      0 S    [migration/4]
+     31       2     0      0 S    [ksoftirqd/4]
+     34       2     0      0 S    [cpuhp/6]
+     35       2     0      0 S    [idle_inject/6]
+     36       2     0      0 S    [migration/6]
+     37       2     0      0 S    [ksoftirqd/6]
+     40       2     0      0 S    [cpuhp/8]
+     41       2     0      0 S    [idle_inject/8]
+     42       2     0      0 S    [migration/8]
+     43       2     0      0 S    [ksoftirqd/8]
+     46       2     0      0 S    [cpuhp/10]
+     47       2     0      0 S    [idle_inject/10]
+     48       2     0      0 S    [migration/10]
+     49       2     0      0 S    [ksoftirqd/10]
+     52       2     0      0 S    [cpuhp/12]
+     53       2     0      0 S    [idle_inject/12]
+     54       2     0      0 S    [migration/12]
+     55       2     0      0 S    [ksoftirqd/12]
+     58       2     0      0 S    [cpuhp/14]
+     59       2     0      0 S    [idle_inject/14]
+     60       2     0      0 S    [migration/14]
+     61       2     0      0 S    [ksoftirqd/14]
+     63       2     0      0 I<   [kworker/14:0H-kblockd]
+     64       2     0      0 S    [cpuhp/16]
+     65       2     0      0 S    [idle_inject/16]
+     66       2     0      0 S    [migration/16]
+     67       2     0      0 S    [ksoftirqd/16]
+     70       2     0      0 S    [rcu_exp_par_gp_kthread_worker/2]
+     71       2     0      0 S    [cpuhp/17]
+     72       2     0      0 S    [idle_inject/17]
+     73       2     0      0 S    [migration/17]
+     74       2     0      0 S    [ksoftirqd/17]
+     77       2     0      0 S    [cpuhp/18]
+     78       2     0      0 S    [idle_inject/18]
+     79       2     0      0 S    [migration/18]
+     80       2     0      0 S    [ksoftirqd/18]
+     83       2     0      0 S    [cpuhp/19]
+     84       2     0      0 S    [idle_inject/19]
+     85       2     0      0 S    [migration/19]
+     86       2     0      0 S    [ksoftirqd/19]
+     89       2     0      0 S    [cpuhp/20]
+     90       2     0      0 S    [idle_inject/20]
+     91       2     0      0 S    [migration/20]
+     92       2     0      0 S    [ksoftirqd/20]
+     95       2     0      0 S    [cpuhp/21]
+     96       2     0      0 S    [idle_inject/21]
+     97       2     0      0 S    [migration/21]
+     98       2     0      0 S    [ksoftirqd/21]
+    101       2     0      0 S    [cpuhp/22]
+    102       2     0      0 S    [idle_inject/22]
+    103       2     0      0 S    [migration/22]
+    104       2     0      0 S    [ksoftirqd/22]
+    107       2     0      0 S    [cpuhp/23]
+    108       2     0      0 S    [idle_inject/23]
+    109       2     0      0 S    [migration/23]
+    110       2     0      0 S    [ksoftirqd/23]
+    113       2     0      0 S    [cpuhp/24]
+    114       2     0      0 S    [idle_inject/24]
+    115       2     0      0 S    [migration/24]
+    116       2     0      0 S    [ksoftirqd/24]
+    119       2     0      0 S    [cpuhp/25]
+    120       2     0      0 S    [idle_inject/25]
+    121       2     0      0 S    [migration/25]
+    122       2     0      0 S    [ksoftirqd/25]
+    125       2     0      0 S    [cpuhp/26]
+    126       2     0      0 S    [idle_inject/26]
+    127       2     0      0 S    [migration/26]
+    128       2     0      0 S    [ksoftirqd/26]
+    131       2     0      0 S    [cpuhp/27]
+    132       2     0      0 S    [idle_inject/27]
+    133       2     0      0 S    [migration/27]
+    134       2     0      0 S    [ksoftirqd/27]
+    137       2     0      0 S    [cpuhp/28]
+    138       2     0      0 S    [idle_inject/28]
+    139       2     0      0 S    [migration/28]
+    140       2     0      0 S    [ksoftirqd/28]
+    142       2     0      0 I<   [kworker/28:0H-kblockd]
+    143       2     0      0 S    [cpuhp/29]
+    144       2     0      0 S    [idle_inject/29]
+    145       2     0      0 S    [migration/29]
+    146       2     0      0 S    [ksoftirqd/29]
+    149       2     0      0 S    [cpuhp/30]
+    150       2     0      0 S    [idle_inject/30]
+    151       2     0      0 S    [migration/30]
+    152       2     0      0 S    [ksoftirqd/30]
+    155       2     0      0 S    [cpuhp/31]
+    156       2     0      0 S    [idle_inject/31]
+    157       2     0      0 S    [migration/31]
+    158       2     0      0 S    [ksoftirqd/31]
+    160       2     0      0 I<   [kworker/31:0H-kblockd]
+    161       2     0      0 S    [cpuhp/1]
+    162       2     0      0 S    [idle_inject/1]
+    163       2     0      0 S    [migration/1]
+    164       2     0      0 S    [ksoftirqd/1]
+    166       2     0      0 I<   [kworker/1:0H-kblockd]
+    167       2     0      0 S    [cpuhp/3]
+    168       2     0      0 S    [idle_inject/3]
+    169       2     0      0 S    [migration/3]
+    170       2     0      0 S    [ksoftirqd/3]
+    173       2     0      0 S    [cpuhp/5]
+    174       2     0      0 S    [idle_inject/5]
+    175       2     0      0 S    [migration/5]
+    176       2     0      0 S    [ksoftirqd/5]
+    178       2     0      0 I<   [kworker/5:0H-kblockd]
+    179       2     0      0 S    [cpuhp/7]
+    180       2     0      0 S    [idle_inject/7]
+    181       2     0      0 S    [migration/7]
+    182       2     0      0 S    [ksoftirqd/7]
+    185       2     0      0 S    [cpuhp/9]
+    186       2     0      0 S    [idle_inject/9]
+    187       2     0      0 S    [migration/9]
+    188       2     0      0 S    [ksoftirqd/9]
+    190       2     0      0 I<   [kworker/9:0H-kblockd]
+    191       2     0      0 S    [cpuhp/11]
+    192       2     0      0 S    [idle_inject/11]
+    193       2     0      0 S    [migration/11]
+    194       2     0      0 S    [ksoftirqd/11]
+    197       2     0      0 S    [cpuhp/13]
+    198       2     0      0 S    [idle_inject/13]
+    199       2     0      0 S    [migration/13]
+    200       2     0      0 S    [ksoftirqd/13]
+    203       2     0      0 S    [cpuhp/15]
+    204       2     0      0 S    [idle_inject/15]
+    205       2     0      0 S    [migration/15]
+    206       2     0      0 S    [ksoftirqd/15]
+    208       2     0      0 I<   [kworker/15:0H-kblockd]
+    209       2     0      0 S    [kdevtmpfs]
+    210       2     0      0 I<   [kworker/R-inet_frag_wq]
+    211       2     0      0 I    [rcu_tasks_kthread]
+    212       2     0      0 I    [rcu_tasks_rude_kthread]
+    213       2     0      0 S    [kauditd]
+    214       2     0      0 S    [khungtaskd]
+    215       2     0      0 S    [oom_reaper]
+    218       2     0      0 I<   [kworker/R-writeback]
+    219       2     0      0 S    [kcompactd0]
+    220       2     0      0 SN   [ksmd]
+    221       2     0      0 SN   [khugepaged]
+    222       2     0      0 I<   [kworker/R-kblockd]
+    223       2     0      0 I<   [kworker/R-blkcg_punt_bio]
+    224       2     0      0 I<   [kworker/R-kintegrityd]
+    225       2     0      0 S    [irq/9-acpi]
+    228       2     0      0 I<   [kworker/R-tpm_dev_wq]
+    231       2     0      0 I<   [kworker/R-ata_sff]
+    232       2     0      0 I<   [kworker/R-md_bitmap]
+    233       2     0      0 I<   [kworker/R-md_llbitmap_io]
+    234       2     0      0 I<   [kworker/R-md_llbitmap_unplug]
+    235       2     0      0 I<   [kworker/R-edac-poller]
+    236       2     0      0 I<   [kworker/R-devfreq_wq]
+    238       2     0      0 S    [watchdogd]
+    240       2     0      0 I<   [kworker/R-quota_events_unbound]
+    243       2     0      0 S    [kswapd0]
+    244       2     0      0 S    [ecryptfs-kthread]
+    245       2     0      0 I<   [kworker/R-kthrotld]
+    246       2     0      0 S    [irq/122-aerdrv]
+    247       2     0      0 S    [irq/123-pciehp]
+    248       2     0      0 S    [irq/124-aerdrv]
+    249       2     0      0 S    [irq/124-pciehp]
+    250       2     0      0 S    [irq/125-aerdrv]
+    251       2     0      0 S    [irq/125-pciehp]
+    252       2     0      0 S    [irq/126-pciehp]
+    253       2     0      0 S    [irq/127-pciehp]
+    254       2     0      0 S    [irq/129-pciehp]
+    255       2     0      0 S    [irq/130-pciehp]
+    256       2     0      0 S    [irq/131-pciehp]
+    282       2     0      0 I<   [kworker/R-acpi_thermal_pm]
+    285       2     0      0 S    [hwrng]
+    287       2     0      0 I<   [kworker/R-hfi-updates]
+    288       2     0      0 I<   [kworker/R-mld]
+    289       2     0      0 I<   [kworker/R-ipv6_addrconf]
+    290       2     0      0 I<   [kworker/R-kstrp]
+    304       2     0      0 I<   [kworker/R-charger_manager]
+    456       2     0      0 S    [irq/53-SYNA801A:00]
+    465       2     0      0 S    [irq/184-aerdrv]
+    466       2     0      0 I<   [kworker/R-nvme-wq]
+    467       2     0      0 I<   [kworker/R-nvme-reset-wq]
+    468       2     0      0 I<   [kworker/R-nvme-delete-wq]
+    469       2     0      0 I<   [kworker/R-nvme-auth-wq]
+    476       2     0      0 I<   [kworker/R-USBC000:00-con1]
+    481       2     0      0 I<   [kworker/R-USBC000:00-con2]
+    482       2     0      0 I<   [kworker/R-USBC000:00-con3]
+    506       2     0      0 I<   [kworker/R-raid5wq]
+    548       2     0      0 I<   [kworker/6:1H-kblockd]
+    549       2     0      0 I<   [kworker/4:1H-kblockd]
+    646       2     0      0 I<   [kworker/R-kdmflush/252:0]
+    647       2     0      0 I<   [kworker/R-kcryptd_io-252:0-1]
+    649       2     0      0 I<   [kworker/R-kcryptd-252:0-1]
+    651       2     0      0 S    [dmcrypt_write/252:0]
+    659       2     0      0 I<   [kworker/R-kdmflush/252:1]
+    687       2     0      0 I<   [kworker/23:1H-kblockd]
+    690       2     0      0 S    [jbd2/dm-1-8]
+    691       2     0      0 I<   [kworker/R-ext4-rsv-conversion]
+    798       2     0      0 I<   [kworker/12:1H-kblockd]
+    799       2     0      0 I<   [kworker/25:1H-kblockd]
+    807       2     0      0 S    [psimon]
+    841       2     0      0 I<   [kworker/28:1H-kblockd]
+    845       2     0      0 I<   [kworker/14:1H-kblockd]
+    850       2     0      0 I<   [kworker/27:1H-kblockd]
+    901       2     0      0 I<   [kworker/9:1H-kblockd]
+    914       2     0      0 I<   [kworker/22:1H-kblockd]
+    915       2     0      0 I<   [kworker/3:1H-kblockd]
+    916       2     0      0 S    [irq/202-mei_me]
+    918       2     0      0 I<   [kworker/16:1H-kblockd]
+    933       2     0      0 I<   [kworker/26:1H-kblockd]
+    934       2     0      0 I<   [kworker/20:1H-kblockd]
+    936       2     0      0 I<   [kworker/30:1H-kblockd]
+    937       2     0      0 I<   [kworker/24:1H-kblockd]
+    938       2     0      0 I<   [kworker/8:1H-kblockd]
+    940       2     0      0 I<   [kworker/10:1H-kblockd]
+    941       2     0      0 I<   [kworker/18:1H-kblockd]
+    942       2     0      0 I<   [kworker/2:1H-kblockd]
+    951       2     0      0 I<   [kworker/R-ktpacpid]
+    983       2     0      0 I<   [kworker/5:1H-kblockd]
+   1003       2     0      0 I<   [kworker/R-cfg80211]
+   1054       2     0      0 I<   [kworker/17:1H-kblockd]
+   1055       2     0      0 S    [irq/203-iwlwifi:default_queue]
+   1056       2     0      0 S    [irq/204-iwlwifi:queue_1]
+   1057       2     0      0 S    [irq/205-iwlwifi:queue_2]
+   1058       2     0      0 S    [irq/206-iwlwifi:queue_3]
+   1059       2     0      0 S    [irq/207-iwlwifi:queue_4]
+   1060       2     0      0 S    [irq/208-iwlwifi:queue_5]
+   1061       2     0      0 S    [irq/209-iwlwifi:queue_6]
+   1062       2     0      0 S    [irq/210-iwlwifi:queue_7]
+   1063       2     0      0 S    [irq/211-iwlwifi:queue_8]
+   1064       2     0      0 S    [irq/212-iwlwifi:queue_9]
+   1065       2     0      0 S    [irq/213-iwlwifi:queue_10]
+   1066       2     0      0 S    [irq/214-iwlwifi:queue_11]
+   1068       2     0      0 S    [irq/215-iwlwifi:queue_12]
+   1069       2     0      0 S    [irq/216-iwlwifi:queue_13]
+   1071       2     0      0 S    [irq/217-iwlwifi:queue_14]
+   1072       2     0      0 S    [irq/218-iwlwifi:exception]
+   1090       2     0      0 S    [irq/16-processor_thermal_device_pci]
+   1093       2     0      0 S    [jbd2/nvme0n1p2-8]
+   1094       2     0      0 I<   [kworker/R-ext4-rsv-conversion]
+   1110       2     0      0 I<   [kworker/R-ttm]
+   1112       2     0      0 S    [nv_queue]
+   1113       2     0      0 S    [nv_mem_pool_scrubber_queue]
+   1114       2     0      0 S    [nv_mem_pool_scrubber_queue]
+   1115       2     0      0 S    [nv_mem_pool_scrubber_queue]
+   1116       2     0      0 S    [nv_queue]
+   1117       2     0      0 S    [nv_open_q]
+   1118       2     0      0 S    [nv_open_q]
+   1121       2     0      0 S    [card1-crtc0]
+   1122       2     0      0 S    [card1-crtc1]
+   1123       2     0      0 S    [card1-crtc2]
+   1124       2     0      0 S    [card1-crtc3]
+   1130       2     0      0 S    [nvidia-modeset/kthread_q]
+   1131       2     0      0 S    [nvidia-modeset/deferred_close_kthread_q]
+   1133       2     0      0 S    [irq/220-nvidia]
+   1134       2     0      0 S    [nvidia]
+   1135       2     0      0 S    [nv_queue]
+   1144       2     0      0 I<   [kworker/11:1H-kblockd]
+   1162       2     0      0 S    [irq/221-AudioDSP]
+   1333       2     0      0 S    [irq/222-nvidia]
+   1334       2     0      0 S    [nvidia]
+   1335       2     0      0 S    [nv_queue]
+   1454       2     0      0 S    [UVM global queue]
+   1456       2     0      0 S    [UVM deferred release queue]
+   1457       2     0      0 S    [UVM Tools Event Queue]
+   1683       2     0      0 S<   [spl_system_task]
+   1684       2     0      0 S<   [spl_delay_taskq]
+   1685       2     0      0 S<   [spl_dynamic_tas]
+   1686       2     0      0 S<   [spl_kmem_cache]
+   1687       2     0      0 S<   [zvol_tq-0]
+   1688       2     0      0 S<   [zvol_tq-1]
+   1689       2     0      0 S<   [zvol_tq-2]
+   1690       2     0      0 S<   [zvol_tq-3]
+   1691       2     0      0 S<   [zvol_tq-4]
+   1692       2     0      0 S    [arc_prune]
+   1693       2     0      0 S    [arc_evict]
+   1694       2     0      0 S    [arc_evict]
+   1695       2     0      0 S    [arc_evict]
+   1696       2     0      0 S    [arc_evict]
+   1697       2     0      0 S    [arc_evict]
+   1698       2     0      0 S    [arc_evict]
+   1699       2     0      0 S    [arc_flush]
+   1700       2     0      0 S    [arc_evict]
+   1701       2     0      0 SN   [arc_reap]
+   1702       2     0      0 S    [dbu_evict]
+   1703       2     0      0 SN   [dbuf_evict]
+   1704       2     0      0 SN   [z_vdev_file]
+   1705       2     0      0 S    [l2arc_feed]
+   1726       2     0      0 I<   [kworker/0:1H-kblockd]
+   1751       2     0      0 I<   [kworker/19:1H-kblockd]
+   1754       2     0      0 I<   [kworker/15:1H-kblockd]
+   1773       2     0      0 I<   [kworker/21:1H-kblockd]
+   1986       2     0      0 I<   [kworker/7:1H-kblockd]
+   2069       2     0      0 I<   [kworker/1:1H-kblockd]
+   2070       2     0      0 I<   [kworker/29:1H-kblockd]
+   2829       2     0      0 S    [psimon]
+   3349       2     0      0 I<   [kworker/31:1H-kblockd]
+   4050       2     0      0 I<   [kworker/13:1H-kblockd]
+   4891       2     0      0 S<   [krfcommd]
+   5616       2     0      0 S    [nvidia-drm/timeline-1c]
+  99340       2     0      0 I    [kworker/u128:2-kcryptd-252:0-1]
+ 113928       2     0      0 I    [kworker/u128:22-kcryptd-252:0-1]
+ 172469       2     0      0 I    [kworker/u128:4-kcryptd-252:0-1]
+ 173323       2     0      0 I    [kworker/u128:5-kcryptd-252:0-1]
+ 180227       2     0      0 I    [kworker/u128:7-kcryptd-252:0-1]
+ 211558       2     0      0 I    [kworker/u128:11-kcryptd-252:0-1]
+ 220897       2     0      0 I    [kworker/u128:19-kcryptd-252:0-1]
+ 221364       2     0      0 I    [kworker/u128:23-kcryptd-252:0-1]
+ 291091       2     0      0 I<   [kworker/24:0H]
+ 313316       2     0      0 I    [kworker/u128:9-kcryptd-252:0-1]
+ 332074       2     0      0 I<   [kworker/19:2H]
+ 359208       2     0      0 I    [kworker/u128:33-kcryptd-252:0-1]
+ 364262       2     0      0 I<   [kworker/4:2H]
+ 382481       2     0      0 I<   [kworker/8:2H]
+ 407946       2     0      0 I<   [kworker/10:0H]
+ 408142       2     0      0 I    [kworker/u128:38-kcryptd-252:0-1]
+ 514844       2     0      0 I<   [kworker/11:0H]
+ 535529       2     0      0 I<   [kworker/12:0H]
+ 570705       2     0      0 I<   [kworker/u129:0]
+ 586179       2     0      0 I<   [kworker/18:2H]
+ 607436       2     0      0 S    [vidmem lazy free]
+ 607444       2     0      0 S    [UVM GPU2 BH]
+ 607445       2     0      0 S    [UVM GPU2 KC]
+ 632736       2     0      0 I<   [kworker/u129:2-rb_allocator]
+ 712864       2     0      0 I    [kworker/u128:15-kcryptd-252:0-1]
+ 900172       2     0      0 I    [kworker/u128:1-kcryptd-252:0-1]
+ 922444       2     0      0 I    [kworker/10:0-cgwb_release]
+1015647       2     0      0 I    [kworker/u128:3-kcryptd-252:0-1]
+1046844       2     0      0 I    [kworker/u128:10-kcryptd-252:0-1]
+1046847       2     0      0 I    [kworker/u128:20-kcryptd-252:0-1]
+1046848       2     0      0 I    [kworker/u128:24-kcryptd-252:0-1]
+1134091       2     0      0 I    [kworker/13:1-cgroup_release]
+1183228       2     0      0 I    [kworker/22:2-memcg]
+1183623       2     0      0 I    [kworker/20:0-events_freezable]
+1201677       2     0      0 I    [kworker/11:1-events_long]
+1229897       2     0      0 I    [kworker/18:0-events]
+1241688       2     0      0 I    [kworker/31:0-events]
+1268736       2     0      0 I    [kworker/u128:6-kcryptd-252:0-1]
+1292088       2     0      0 I    [kworker/27:3-events]
+1292104       2     0      0 I    [kworker/19:0-events]
+1303053       2     0      0 I    [kworker/u128:28-kcryptd-252:0-1]
+1304350       2     0      0 I    [kworker/1:1-events]
+1331073       2     0      0 I    [kworker/16:1-events]
+1349059       2     0      0 I    [kworker/23:0-events]
+1355233       2     0      0 I    [kworker/8:0-events]
+1363714       2     0      0 I    [kworker/5:2-events]
+1378223       2     0      0 I    [kworker/29:2-events]
+1383740       2     0      0 I    [kworker/6:0-events]
+1389003       2     0      0 I    [kworker/21:1-cgroup_free]
+1390006       2     0      0 I    [kworker/17:2-events]
+1400381       2     0      0 I    [kworker/2:1-cgroup_free]
+1400732       2     0      0 I    [kworker/13:2-events]
+1401287       2     0      0 I    [kworker/0:1-rcu_gp]
+1403879       2     0      0 I    [kworker/18:2-memcg]
+1405412       2     0      0 I    [kworker/9:1-rcu_gp]
+1412666       2     0      0 I    [kworker/28:0-cgroup_release]
+1422331       2     0      0 I    [kworker/12:1-events]
+1423301       2     0      0 I    [kworker/3:2-events]
+1426992       2     0      0 I    [kworker/14:2-events]
+1427747       2     0      0 I    [kworker/24:1-events]
+1428416       2     0      0 I    [kworker/26:1-events]
+1430400       2     0      0 I    [kworker/22:1-events]
+1433386       2     0      0 I    [kworker/30:0-events]
+1436845       2     0      0 I    [kworker/15:1-events]
+1446483       2     0      0 I    [kworker/7:2-events]
+1450771       2     0      0 I    [kworker/4:0-events]
+1452793       2     0      0 I    [kworker/1:0-cgroup_free]
+1467624       2     0      0 I    [kworker/0:0-cgroup_free]
+1471425       2     0      0 I    [kworker/25:1-events_long]
+1471569       2     0      0 I    [kworker/28:2-cgroup_free]
+1474019       2     0      0 I    [kworker/2:2-events]
+1474864       2     0      0 I    [kworker/23:3-cgroup_free]
+1475700       2     0      0 I    [kworker/31:2-events]
+1478472       2     0      0 I    [kworker/9:2-memcg]
+1479747       2     0      0 I    [kworker/14:1-events]
+1479814       2     0      0 I    [kworker/12:2-cgwb_release]
+1481227       2     0      0 I    [kworker/26:0-events]
+1482549       2     0      0 I    [kworker/5:0-events]
+1484779       2     0      0 I    [kworker/24:2-events]
+1485207       2     0      0 I    [kworker/30:2-events]
+1489588       2     0      0 I    [kworker/3:0-cgwb_release]
+1495721       2     0      0 I    [kworker/15:0-events]
+1496549       2     0      0 I    [kworker/27:2-events]
+1497542       2     0      0 I    [kworker/7:1-kdmflush/252:0]
+1498094       2     0      0 I    [kworker/6:1-events]
+1501241       2     0      0 I    [kworker/29:1-events]
+1501985       2     0      0 I    [kworker/21:0-events]
+1503360       2     0      0 I    [kworker/4:3-events]
+1504452       2     0      0 I    [kworker/11:2-rcu_gp]
+1504602       2     0      0 I    [kworker/17:1-events]
+1506457       2     0      0 I    [kworker/10:2-events]
+1507881       2     0      0 I    [kworker/20:1-events]
+1510526       2     0      0 I    [kworker/u128:0-events_unbound]
+1510830       2     0      0 I    [kworker/19:1-events]
+1514683       2     0      0 I    [kworker/16:2-events_long]
+1520923       2     0      0 I    [kworker/8:1-cgroup_offline]
+1521052       2     0      0 I    [kworker/25:2-events]
+1526284       2     0      0 I    [kworker/2:0-cgroup_release]
+1529616       2     0      0 I    [kworker/2:3-events]
+1530490       2     0      0 I    [kworker/31:1-events]
+1530568       2     0      0 I    [kworker/0:2-cgroup_free]
+1531200       2     0      0 I    [kworker/26:2-events]
+1531320       2     0      0 I    [kworker/12:0-cgroup_free]
+1531334       2     0      0 I    [kworker/23:1-events]
+1532109       2     0      0 I    [kworker/22:0-events]
+1533236       2     0      0 I    [kworker/14:0-events]
+1534012       2     0      0 I    [kworker/9:0]
+1534902       2     0      0 I    [kworker/5:1-events]
+1535875       2     0      0 I    [kworker/28:1-cgroup_bpf_destroy]
+1537162       2     0      0 I    [kworker/24:0-events]
+1540061       2     0      0 I    [kworker/18:1-events]
+1540946       2     0      0 I    [kworker/30:1-events]
+1547586       2     0      0 I    [kworker/27:0-events]
+1549629       2     0      0 I    [kworker/6:2-cgroup_free]
+1554118       2     0      0 I    [kworker/17:0-events]
+1554359       2     0      0 I    [kworker/21:2-events]
+1554772       2     0      0 I    [kworker/29:0-events]
+1556080       2     0      0 I    [kworker/4:1-events]
+1556548       2     0      0 I    [kworker/24:3-memcg]
+1557549       2     0      0 I    [kworker/1:2-events]
+1559106       2     0      0 I    [kworker/10:1-cgroup_free]
+1563353       2     0      0 I    [kworker/16:0-events]
+1563993       2     0      0 I    [kworker/20:2-memcg]
+1566902       2     0      0 I    [kworker/18:3]
+1567632       2     0      0 I    [kworker/13:0-memcg]
+1570082       2     0      0 I    [kworker/19:2]
+1571992       2     0      0 I    [kworker/4:2-events]
+1572006       2     0      0 I    [kworker/27:1-events]
+1572124       2     0      0 I    [kworker/7:0-events]
+1572281       2     0      0 I    [kworker/28:3-events]
+1573840       2     0      0 I    [kworker/8:2-kdmflush/252:0]
+1574510       2     0      0 I    [kworker/25:0-events]
+1574671       2     0      0 I    [kworker/17:3-events]
+1575065       2     0      0 I    [kworker/15:2-memcg]
+1575815 1574705     0      0 Zs   [node-MainThread] <defunct>
+1796768       2     0      0 I<   [kworker/25:2H]
+1806867       2     0      0 I<   [kworker/22:2H]
+2149577       2     0      0 I<   [kworker/26:2H]
+2360254       2     0      0 I<   [kworker/27:2H]
+2366299       2     0      0 I<   [kworker/7:2H]
+2381087       2     0      0 I<   [kworker/21:0H]
+2395725       2     0      0 I<   [kworker/13:2H]
+2596263       2     0      0 I<   [kworker/20:2H]
+2679257       2     0      0 I<   [kworker/30:2H]
+2978272       2     0      0 I<   [kworker/29:2H]
+3135196       2     0      0 I<   [kworker/2:2H]
+3467830       2     0      0 I<   [kworker/3:0H]
+3692513       2     0      0 I    [kworker/u128:18-kcryptd-252:0-1]
+3760041       2     0      0 I<   [kworker/23:2H]
+3772163       2     0      0 I<   [kworker/6:0H]
+3803716       2     0      0 I<   [kworker/16:2H]
+3968140       2     0      0 I<   [kworker/17:2H]
+4048839       2     0      0 I    [kworker/u128:12-kcryptd-252:0-1]
