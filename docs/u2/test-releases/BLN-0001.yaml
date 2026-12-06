@@ -1,8 +1,8 @@
 id: BLN-0001
 title: 'u2-g1: first clean-stack bring-up and exactness release'
 date: '2026-12-06'
-state: cleared
-content_hash: 353a83c500d340d8b78f70334d748664bfa4668ec17b03bc4dcf5e8c65cde6c6
+state: draft
+content_hash: 0f2ae987c762a6195b2b58bfb36a90a9a5f6900dc63c48d7d548c24cde8626db
 supersedes: N/A
 commits:
 - sha: be9012ade57cf34e42b8f1851bdbe250c8221a44
@@ -81283,6 +81283,12 @@ commits:
   card: G1
   paths:
   - test/registered/unit/layers/attention/test_qsa_nvfp4_kv.py
+- sha: 3630d016e754d3a439f7837f6567aea2e81eadb4
+  family: QFN-U2-MODEL
+  card: G1-FIX
+  paths:
+  - python/sglang/srt/mem_cache/pool_host/common.py
+  - test/registered/unit/mem_cache/test_hicache_host_register.py
 excluded: []
 families:
 - id: QFN-U2-F1
@@ -81502,8 +81508,8 @@ cpu_gates:
   result: pass
   evidence: G1 preflight command
 engine:
-  source_repo: /srv/llm-cache/speedy/u2/worktree-2beead092a5
-  sha: 2beead092a5182412b9d8734eb4c8fd90dde512d
+  source_repo: /srv/llm-cache/speedy/u2/worktree-3630d016e75
+  sha: 3630d016e754d3a439f7837f6567aea2e81eadb4
   boot_ts: PENDING
   boot_fingerprint: PENDING
 image:
@@ -81515,15 +81521,15 @@ container:
 reviews:
 - reviewer: mai-code-2
   role: orchestrator
-  content_hash: 353a83c500d340d8b78f70334d748664bfa4668ec17b03bc4dcf5e8c65cde6c6
+  content_hash: 0f2ae987c762a6195b2b58bfb36a90a9a5f6900dc63c48d7d548c24cde8626db
   verdict: PASS
   date: '2026-12-06'
-  record: docs/u2/reports/U2-G1-orchestrator-review.md
+  record: docs/u2/reports/U2-G1-boot-fix-review.md
 - reviewer: local/qwen3.8
   role: independent
-  content_hash: 353a83c500d340d8b78f70334d748664bfa4668ec17b03bc4dcf5e8c65cde6c6
-  verdict: PASS
-  date: '2026-12-06'
+  content_hash: 0f2ae987c762a6195b2b58bfb36a90a9a5f6900dc63c48d7d548c24cde8626db
+  verdict: PENDING
+  date: PENDING
   record: docs/u2/reports/U2-G1-local-review.md
 traffic_quiet:
   lock: /srv/llm-cache/speedy/gpu.lock
@@ -81532,7 +81538,7 @@ traffic_quiet:
   monitor_snapshot: PENDING
 abba:
   control_sha: N/A
-  candidate_sha: 2beead092a5182412b9d8734eb4c8fd90dde512d
+  candidate_sha: 3630d016e754d3a439f7837f6567aea2e81eadb4
   arms: []
   concurrencies: G1 smoke only
   runs: []
@@ -81551,14 +81557,7 @@ metrics:
   delta: N/A
   verdict: PENDING
   run: PENDING
-decision: cleared
-decision_by: mai-code-2 + local/qwen3.8 + Opus 5.5
-next_proof: Boot the cleared G1 candidate and record full smoke/boot evidence.
-notes: >-
-  First-stack owner-approved waivers; newest-head only; no older fallback.
-  Opus c674acd rechecked the switch contract and fixed exact full-SHA boot
-  identity. MAI and local re-reviewed that launcher delta as PASS. Terminal
-  measured/ACCEPT remains blocked until the historical truncation, file-overlap
-  waiver, and T2 attribution findings are closed. Overlay tree hashes at switch:
-  flashinfer-vt=a16cef001f90a6b8ddfed9fa926b1031569c70f19e50ca61915c29a0c5a2c8da,
-  flashinfer-vtoea=008f83aae989c318a45f13fdbfc02c2910f400e0f929820d35ea064b01938e25.
+decision: draft
+decision_by: N/A
+next_proof: Reboot newest fix-forward candidate and complete boot.tsv plus 20/20 smoke.
+notes: Owner-authorized failed-boot fix-forward member 3630d016e75 after ImportError. Original MAI/local reviews cover the immutable 107-member stack; MAI + HP/Qwen4 reviewed the one-member PLE allocator repair because :30000 local Qwen was unavailable after the failed boot. No older fallback.

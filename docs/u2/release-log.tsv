@@ -1,2 +1,2 @@
 bundle	state	date	engine_sha	image	content_hash	reviews	decision	next_proof
-BLN-0001	cleared	2026-12-06	2beead092a5	13a05020f335	353a83c500d340d8b78f70334d748664bfa4668ec17b03bc4dcf5e8c65cde6c6	MAI PASS/local PASS/Opus boot PASS	cleared	Boot exact immutable SHA; run boot.tsv and 20/20 smoke.
+BLN-0001	draft	2026-12-06	3630d016e75	13a05020f335	0f2ae987c762a6195b2b58bfb36a90a9a5f6900dc63c48d7d548c24cde8626db	original MAI/local PASS; fix MAI/HP PASS	draft	Retry newest fix-forward SHA; run boot.tsv and 20/20 smoke.

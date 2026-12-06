@@ -26,10 +26,11 @@ def check(path: Path) -> int:
     member_shas = [row["sha"] for row in bundle["commits"]]
     if len(member_shas) != len(set(member_shas)):
         raise ValueError("duplicate commit member")
-    if bundle["engine"]["source_repo"] not in {
-        "/srv/llm-cache/speedy/u2/worktree-2beead092a5",
-        "/srv/community-repos/speedy-wt/U2",
-    }:
+    source_repo = bundle["engine"]["source_repo"]
+    immutable = re.fullmatch(
+        r"/srv/llm-cache/speedy/u2/worktree-[0-9a-f]{11}", source_repo
+    )
+    if not immutable and source_repo != "/srv/community-repos/speedy-wt/U2":
         raise ValueError("unrecognized engine worktree")
     if member_shas[-1] != head:
         raise ValueError("tip mismatch")
