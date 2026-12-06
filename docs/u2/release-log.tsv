@@ -1,2 +1,2 @@
 bundle	state	date	engine_sha	image	content_hash	reviews	decision	next_proof
-BLN-0001	draft	2026-12-06	3630d016e75	13a05020f335	0f2ae987c762a6195b2b58bfb36a90a9a5f6900dc63c48d7d548c24cde8626db	original MAI/local PASS; fix MAI/HP PASS	draft	Retry newest fix-forward SHA; run boot.tsv and 20/20 smoke.
+BLN-0001	draft	2026-12-06	a9a5e0af573	13a05020f335	dcb816c67ddd8207392e36c94c3965cbadb91f2b03f0c25f197fd446db967c43	original MAI/local PASS; fixes MAI/HP PASS	draft	Retry newest second fix-forward SHA; run boot.tsv and 20/20 smoke.

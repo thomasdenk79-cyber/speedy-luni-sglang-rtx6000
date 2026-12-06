@@ -2,7 +2,7 @@ id: BLN-0001
 title: 'u2-g1: first clean-stack bring-up and exactness release'
 date: '2026-12-06'
 state: draft
-content_hash: 0f2ae987c762a6195b2b58bfb36a90a9a5f6900dc63c48d7d548c24cde8626db
+content_hash: dcb816c67ddd8207392e36c94c3965cbadb91f2b03f0c25f197fd446db967c43
 supersedes: N/A
 commits:
 - sha: be9012ade57cf34e42b8f1851bdbe250c8221a44
@@ -81289,6 +81289,12 @@ commits:
   paths:
   - python/sglang/srt/mem_cache/pool_host/common.py
   - test/registered/unit/mem_cache/test_hicache_host_register.py
+- sha: a9a5e0af5739f05453b50eeab122a7e5f4faf379
+  family: QFN-U2-SPEC
+  card: G1-FIX2
+  paths:
+  - python/sglang/srt/speculative/dl_graph.py
+  - python/sglang/srt/speculative/dl_kernels.py
 excluded: []
 families:
 - id: QFN-U2-F1
@@ -81508,8 +81514,8 @@ cpu_gates:
   result: pass
   evidence: G1 preflight command
 engine:
-  source_repo: /srv/llm-cache/speedy/u2/worktree-3630d016e75
-  sha: 3630d016e754d3a439f7837f6567aea2e81eadb4
+  source_repo: /srv/llm-cache/speedy/u2/worktree-a9a5e0af573
+  sha: a9a5e0af5739f05453b50eeab122a7e5f4faf379
   boot_ts: PENDING
   boot_fingerprint: PENDING
 image:
@@ -81521,13 +81527,13 @@ container:
 reviews:
 - reviewer: mai-code-2
   role: orchestrator
-  content_hash: 0f2ae987c762a6195b2b58bfb36a90a9a5f6900dc63c48d7d548c24cde8626db
+  content_hash: dcb816c67ddd8207392e36c94c3965cbadb91f2b03f0c25f197fd446db967c43
   verdict: PASS
   date: '2026-12-06'
-  record: docs/u2/reports/U2-G1-boot-fix-review.md
+  record: docs/u2/reports/U2-G1-boot-fix2-review.md
 - reviewer: local/qwen3.8
   role: independent
-  content_hash: 0f2ae987c762a6195b2b58bfb36a90a9a5f6900dc63c48d7d548c24cde8626db
+  content_hash: dcb816c67ddd8207392e36c94c3965cbadb91f2b03f0c25f197fd446db967c43
   verdict: PENDING
   date: PENDING
   record: docs/u2/reports/U2-G1-local-review.md
@@ -81538,7 +81544,7 @@ traffic_quiet:
   monitor_snapshot: PENDING
 abba:
   control_sha: N/A
-  candidate_sha: 3630d016e754d3a439f7837f6567aea2e81eadb4
+  candidate_sha: a9a5e0af5739f05453b50eeab122a7e5f4faf379
   arms: []
   concurrencies: G1 smoke only
   runs: []
@@ -81559,5 +81565,5 @@ metrics:
   run: PENDING
 decision: draft
 decision_by: N/A
-next_proof: Reboot newest fix-forward candidate and complete boot.tsv plus 20/20 smoke.
-notes: Owner-authorized failed-boot fix-forward member 3630d016e75 after ImportError. Original MAI/local reviews cover the immutable 107-member stack; MAI + HP/Qwen4 reviewed the one-member PLE allocator repair because :30000 local Qwen was unavailable after the failed boot. No older fallback.
+next_proof: Boot newest second fix-forward candidate and complete boot.tsv plus smoke.
+notes: Failed boot one fixed PLE allocator imports; retry then exposed missing A09 DL helper modules. This one-member COPY repair a9a5e0af573 restores exact donor files. Local reviewer resumes when newest candidate is healthy; no older fallback.
