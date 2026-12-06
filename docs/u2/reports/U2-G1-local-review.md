@@ -23,3 +23,11 @@
 - P3: image identity is pinned by local ID; RepoDigest naming difference is non-blocking. Family-register HOLD-REWORK versus card-level ACCEPT should be reconciled in the schema.
 
 The G1 boot gate passes. The P1/P2 terminal conditions must be closed before `BLN-0001` becomes measured/PASS-DEPLOY.
+
+## Post-Opus launcher delta
+
+After the Opus identity finding, `c674acd` made real boots require an exact full
+`SPEEDY_EXPECT_SHA`; `--print` remains exempt. A fresh local review returned PASS:
+the 4/4 launcher tests cover missing, short and wrong SHAs, static checks pass,
+and the engine worktree remains clean. `launch.env` now records full SHA, path and
+full image ID. This strengthens rather than changes the reviewed candidate.

@@ -30,3 +30,11 @@
 - P1: none.
 - P2: T2 GDN donor strided-T16 patch is absent, so it is explicitly excluded and deferred to C03 rather than claimed.
 - P3: T2 microbench CV is host-noisy; it is evidence identity, not an acceptance threshold. G1 makes no throughput claim from those windows.
+
+## Post-review launcher identity
+
+Opus review `c674acd` found and fixed a real boot-identity gap. `run-u2.sh` now
+requires the full expected SHA before any cache directory/container action;
+`launch.env` records the full SHA, source path and image ID. The orchestrator reran
+4/4 launcher tests plus Bash/ShellCheck; independent local re-review returned PASS.
+The G1 command is therefore cleared with explicit immutable worktree and full SHA.

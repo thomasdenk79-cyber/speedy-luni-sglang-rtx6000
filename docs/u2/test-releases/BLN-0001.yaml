@@ -1,7 +1,7 @@
 id: BLN-0001
 title: 'u2-g1: first clean-stack bring-up and exactness release'
 date: '2026-12-06'
-state: draft
+state: cleared
 content_hash: 353a83c500d340d8b78f70334d748664bfa4668ec17b03bc4dcf5e8c65cde6c6
 supersedes: N/A
 commits:
@@ -81551,7 +81551,14 @@ metrics:
   delta: N/A
   verdict: PENDING
   run: PENDING
-decision: draft
-decision_by: N/A
-next_proof: Run cleared G1 candidate and record full smoke/boot evidence.
-notes: First-stack owner-approved waivers; newest-head only; no older fallback.
+decision: cleared
+decision_by: mai-code-2 + local/qwen3.8 + Opus 5.5
+next_proof: Boot the cleared G1 candidate and record full smoke/boot evidence.
+notes: >-
+  First-stack owner-approved waivers; newest-head only; no older fallback.
+  Opus c674acd rechecked the switch contract and fixed exact full-SHA boot
+  identity. MAI and local re-reviewed that launcher delta as PASS. Terminal
+  measured/ACCEPT remains blocked until the historical truncation, file-overlap
+  waiver, and T2 attribution findings are closed. Overlay tree hashes at switch:
+  flashinfer-vt=a16cef001f90a6b8ddfed9fa926b1031569c70f19e50ca61915c29a0c5a2c8da,
+  flashinfer-vtoea=008f83aae989c318a45f13fdbfc02c2910f400e0f929820d35ea064b01938e25.
