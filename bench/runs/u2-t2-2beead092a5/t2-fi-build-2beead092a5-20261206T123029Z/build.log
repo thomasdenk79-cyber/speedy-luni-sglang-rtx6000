@@ -1,0 +1,86 @@
+BUILD flashinfer-vt
+/opt/sglang/flashinfer-vt/flashinfer/fused_moe/cute_dsl/blackwell/blockscaled_contiguous_gather_grouped_gemm_act_fusion.py:3616: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/opt/sglang/flashinfer-vt/flashinfer/fused_moe/cute_dsl/blackwell/moe_w4a16_kernel.py:2893: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/opt/sglang/flashinfer-vt/flashinfer/fused_moe/cute_dsl/hopper/utils.py:29: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  a_layout: utils.LayoutEnum,
+/opt/sglang/flashinfer-vt/flashinfer/fused_moe/cute_dsl/hopper/utils.py:31: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  b_layout: utils.LayoutEnum,
+/opt/sglang/flashinfer-vt/flashinfer/fused_moe/cute_dsl/hopper/utils.py:34: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/opt/sglang/flashinfer-vt/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:968: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  a_layout: utils.LayoutEnum,
+/opt/sglang/flashinfer-vt/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:970: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  b_layout: utils.LayoutEnum,
+/opt/sglang/flashinfer-vt/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_kernel_builder.py:407: DSLDeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator.capacity_in_bytes is deprecated; use cutlass.memory.SmemAllocator.capacity_in_bytes instead. It will be removed in a future release.
+  capacity = cutlass.utils.SmemAllocator.capacity_in_bytes() - cls.MBAR_RESERVE
+/opt/sglang/flashinfer-vt/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_epilogue.py:332: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  cutlass.utils.LayoutEnum.COL_MAJOR, out_dtype, tile[0]
+/opt/sglang/flashinfer-vt/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_kernel_builder.py:225: DSLDeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator.capacity_in_bytes is deprecated; use cutlass.memory.SmemAllocator.capacity_in_bytes instead. It will be removed in a future release.
+  assert self.smem_bytes <= cutlass.utils.SmemAllocator.capacity_in_bytes()
+/opt/sglang/flashinfer-vt/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_kernel_builder.py:259: DSLDeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator.capacity_in_bytes is deprecated; use cutlass.memory.SmemAllocator.capacity_in_bytes instead. It will be removed in a future release.
+  > cutlass.utils.SmemAllocator.capacity_in_bytes()
+/opt/sglang/flashinfer-vt/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_epilogue.py:376: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  cutlass.utils.LayoutEnum.COL_MAJOR, out_dtype, tile[0]
+/opt/sglang/flashinfer-vt/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:427: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  epi_layout: utils.LayoutEnum,
+/opt/sglang/flashinfer-vt/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2391: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/opt/sglang/flashinfer-vt/flashinfer/gemm/kernels/cute_dsl/low_latency_blockscaled_gemm.py:103: DSLDeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+  _SMEM_CAPACITY_BYTES = cutlass.utils.get_smem_capacity_in_bytes("sm_100")
+/opt/sglang/flashinfer-vt/flashinfer/gemm/kernels/grouped_gemm_masked_rubin.py:218: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/opt/sglang/flashinfer-vt/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95: DSLDeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+/opt/sglang/flashinfer-vt/flashinfer/gdn_kernels/delta_rule_dsl/collective_store_tma.py:6: DSLDeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+/opt/sglang/flashinfer-vt/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55: DSLDeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+/opt/sglang/flashinfer-vt/flashinfer/cute_dsl/availability.py:136: DSLDeprecationWarning: Arch from arch.py is deprecated. Use Arch from enums.py instead.
+  from cutlass.base_dsl.arch import Arch
+2026-12-06 12:30:34,590 - INFO - core.py:635 - flashinfer.jit: Building JIT module fused_moe_120_u2_vt; this can take several minutes on first use.
+PASS flashinfer-vt 0.7.5.post1 SimpleNamespace (12, 0)
+BUILD flashinfer-vtoea
+/opt/sglang/flashinfer-vtoea/flashinfer/fused_moe/cute_dsl/blackwell/blockscaled_contiguous_gather_grouped_gemm_act_fusion.py:3616: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/opt/sglang/flashinfer-vtoea/flashinfer/fused_moe/cute_dsl/blackwell/moe_w4a16_kernel.py:2893: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/opt/sglang/flashinfer-vtoea/flashinfer/fused_moe/cute_dsl/hopper/utils.py:29: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  a_layout: utils.LayoutEnum,
+/opt/sglang/flashinfer-vtoea/flashinfer/fused_moe/cute_dsl/hopper/utils.py:31: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  b_layout: utils.LayoutEnum,
+/opt/sglang/flashinfer-vtoea/flashinfer/fused_moe/cute_dsl/hopper/utils.py:34: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/opt/sglang/flashinfer-vtoea/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:968: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  a_layout: utils.LayoutEnum,
+/opt/sglang/flashinfer-vtoea/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:970: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  b_layout: utils.LayoutEnum,
+/opt/sglang/flashinfer-vtoea/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_kernel_builder.py:407: DSLDeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator.capacity_in_bytes is deprecated; use cutlass.memory.SmemAllocator.capacity_in_bytes instead. It will be removed in a future release.
+  capacity = cutlass.utils.SmemAllocator.capacity_in_bytes() - cls.MBAR_RESERVE
+/opt/sglang/flashinfer-vtoea/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_epilogue.py:332: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  cutlass.utils.LayoutEnum.COL_MAJOR, out_dtype, tile[0]
+/opt/sglang/flashinfer-vtoea/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_kernel_builder.py:225: DSLDeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator.capacity_in_bytes is deprecated; use cutlass.memory.SmemAllocator.capacity_in_bytes instead. It will be removed in a future release.
+  assert self.smem_bytes <= cutlass.utils.SmemAllocator.capacity_in_bytes()
+/opt/sglang/flashinfer-vtoea/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_kernel_builder.py:259: DSLDeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator.capacity_in_bytes is deprecated; use cutlass.memory.SmemAllocator.capacity_in_bytes instead. It will be removed in a future release.
+  > cutlass.utils.SmemAllocator.capacity_in_bytes()
+/opt/sglang/flashinfer-vtoea/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_epilogue.py:376: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  cutlass.utils.LayoutEnum.COL_MAJOR, out_dtype, tile[0]
+/opt/sglang/flashinfer-vtoea/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:427: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  epi_layout: utils.LayoutEnum,
+/opt/sglang/flashinfer-vtoea/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2391: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/opt/sglang/flashinfer-vtoea/flashinfer/gemm/kernels/cute_dsl/low_latency_blockscaled_gemm.py:103: DSLDeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+  _SMEM_CAPACITY_BYTES = cutlass.utils.get_smem_capacity_in_bytes("sm_100")
+/opt/sglang/flashinfer-vtoea/flashinfer/gemm/kernels/grouped_gemm_masked_rubin.py:218: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/opt/sglang/flashinfer-vtoea/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95: DSLDeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+/opt/sglang/flashinfer-vtoea/flashinfer/gdn_kernels/delta_rule_dsl/collective_store_tma.py:6: DSLDeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+/opt/sglang/flashinfer-vtoea/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55: DSLDeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+/opt/sglang/flashinfer-vtoea/flashinfer/cute_dsl/availability.py:136: DSLDeprecationWarning: Arch from arch.py is deprecated. Use Arch from enums.py instead.
+  from cutlass.base_dsl.arch import Arch
+2026-12-06 12:57:20,826 - INFO - core.py:635 - flashinfer.jit: Building JIT module fused_moe_120_u2_vtoea; this can take several minutes on first use.
+PASS flashinfer-vtoea 0.7.5.post1 SimpleNamespace (12, 0)

@@ -14,6 +14,7 @@ The pinned image ran these GPU-visible, no-server microtests under `/srv/llm-cac
 - GDN RecoverSSM: 4/4 suite PASS for B1–4, accepted lengths, boundary, long continuation/replay and graph capture.
 - QSA NVFP4: 15/15 PASS; FP8/BF16 attention rel 0.04798, swapped-fold rel 0.4975; gather microbench 18.7–19.6 us.
 - causal conv1d: 28/28 bitwise JIT=AOT cases, forward and update paths.
+- FlashInfer SM120: VT and VTOEA full fused-MoE modules both linked and loaded as 0.7.5.post1 on SM120; routes remain default-off.
 
 Raw logs are `bench/runs/u2-t2-2beead092a5/`; row attribution is `docs/u2/kernel-tests.tsv`.
 
@@ -29,9 +30,9 @@ The owner approved a first-stack exception for `BLN-0001`:
 
 ## Remaining before switch
 
-1. Complete and retain the SM120 VT/VTOEA full fused-MoE JIT link proof (default route remains off).
-2. Land this draft evidence and the immutable manifest.
-3. MAI and independent `local/qwen3.8` review the same content hash.
-4. Set both reviews PASS, switch `BLN-0001` to `cleared`, record quiet state, stop A05, and boot newest candidate via `SPEEDY_ENGINE=... run-u2.sh`.
+1. MAI and independent `local/qwen3.8` review the same content hash `353a83c500d340d8b78f70334d748664bfa4668ec17b03bc4dcf5e8c65cde6c6`.
+2. Set both reviews PASS, switch `BLN-0001` to `cleared`, record quiet state, stop A05, and boot newest candidate only.
+3. Require health 200, `boot.tsv`, first inference, and 20/20 smoke JSONL including long-prefill and prefix reuse.
+4. Commit every run artifact, update BLN-0001 to measured/decision, then G1 ACCEPT only with complete evidence.
 
 No port 30000 stop/boot occurred in this preflight.

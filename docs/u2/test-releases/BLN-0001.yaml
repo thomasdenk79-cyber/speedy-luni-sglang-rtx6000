@@ -2,7 +2,7 @@ id: BLN-0001
 title: 'u2-g1: first clean-stack bring-up and exactness release'
 date: '2026-12-06'
 state: draft
-content_hash: 493690ec4497f3154b2aef341e8f61ab1aeb4aad693a8fa233a8dad35480b178
+content_hash: 353a83c500d340d8b78f70334d748664bfa4668ec17b03bc4dcf5e8c65cde6c6
 supersedes: N/A
 commits:
 - sha: be9012ade57cf34e42b8f1851bdbe250c8221a44
@@ -81481,9 +81481,9 @@ kernels:
   - A08 overlay contract
   microbench_runs:
   - bench/runs/u2-t2-2beead092a5
-  exactness: PENDING live link
+  exactness: SM120f VT+VTOEA full JIT load PASS
   baseline: stock 0.7.5.post1
-  current: PENDING build review
+  current: VT+VTOEA 0.7.5.post1 linked on SM120
 cpu_gates:
 - name: accepted-card-tests
   command: see accepted A03-A12/C01 reports
@@ -81515,13 +81515,13 @@ container:
 reviews:
 - reviewer: mai-code-2
   role: orchestrator
-  content_hash: 493690ec4497f3154b2aef341e8f61ab1aeb4aad693a8fa233a8dad35480b178
+  content_hash: 353a83c500d340d8b78f70334d748664bfa4668ec17b03bc4dcf5e8c65cde6c6
   verdict: PENDING
   date: PENDING
   record: docs/u2/reports/U2-G1-orchestrator-review.md
 - reviewer: local/qwen3.8
   role: independent
-  content_hash: 493690ec4497f3154b2aef341e8f61ab1aeb4aad693a8fa233a8dad35480b178
+  content_hash: 353a83c500d340d8b78f70334d748664bfa4668ec17b03bc4dcf5e8c65cde6c6
   verdict: PENDING
   date: PENDING
   record: docs/u2/reports/U2-G1-local-review.md
