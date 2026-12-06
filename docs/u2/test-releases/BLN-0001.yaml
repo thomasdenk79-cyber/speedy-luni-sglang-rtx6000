@@ -81565,9 +81565,10 @@ reviews:
   record: docs/u2/reports/U2-G1-boot-fix5-review.md
 traffic_quiet:
   lock: /srv/llm-cache/speedy/gpu.lock
-  agent_sessions_stopped: false
-  stopped_ts: []
-  monitor_snapshot: PENDING next approved boot
+  agent_sessions_stopped: true
+  stopped_ts:
+  - '2026-12-06T17:44:44Z'
+  monitor_snapshot: HP agent temporarily not used; no agent dispatch; newest-head boot
 abba:
   control_sha: N/A
   candidate_sha: c244dc7c2ee73c0de69cf68b927bef608e4c1e9d
