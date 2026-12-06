@@ -2,7 +2,7 @@ id: BLN-0002
 title: 'u2-g2: ABBA A05/U2 non-inferiority release'
 date: '2026-12-06'
 state: cleared
-content_hash: cc9c0ba8e6912cc441c53473dfe6e69f4f893c161f8cedae132c1e8094fa518a
+content_hash: 4c1dc75a113f398981c7337d80e9229b0d3062298cef85ca314539648a263cf0
 supersedes: BLN-0001
 commits:
 - sha: be9012ade57cf34e42b8f1851bdbe250c8221a44
@@ -81556,16 +81556,16 @@ container:
 reviews:
 - reviewer: mai-code-2
   role: orchestrator
-  content_hash: cc9c0ba8e6912cc441c53473dfe6e69f4f893c161f8cedae132c1e8094fa518a
+  content_hash: 4c1dc75a113f398981c7337d80e9229b0d3062298cef85ca314539648a263cf0
   verdict: PASS
   date: '2026-12-06'
-  record: docs/u2/reports/U2-G2.md
+  record: docs/u2/reports/U2-G2.md + MAI subagent ses_db33e79b2ffel5Hxwtivdpq7wy
 - reviewer: local/qwen3.8
   role: independent
-  content_hash: cc9c0ba8e6912cc441c53473dfe6e69f4f893c161f8cedae132c1e8094fa518a
+  content_hash: 4c1dc75a113f398981c7337d80e9229b0d3062298cef85ca314539648a263cf0
   verdict: PASS
   date: '2026-12-06'
-  record: docs/u2/reports/U2-G2.md
+  record: docs/u2/evidence/g2-local-review.json
 traffic_quiet:
   lock: /srv/llm-cache/speedy/gpu.lock
   agent_sessions_stopped: false
@@ -81622,7 +81622,7 @@ abba:
     vt_tree_sha256: be9e97d98bbe7c05077d029f6ccb9e616e2a3e4934ee5d1326325fd84f9fd31b
     vtoea_tree_sha256: 20164adc67c5400ea470f0069c2b4b388b47c0225bcd70f6ff84293bf69ac058
     check: pinned-image tools/assemble_flashinfer.py; require both already identical
-  quiet_command: tools/u2_quiet_snapshot.py --arm <A1|B1|B2|A2|A3|B3|B4|A4|B-final> --lock-holder-pid $$ --output <arm-evidence>/quiet.json; lslocks must prove kernel FLOCK
+  quiet_command: tools/u2_quiet_snapshot.py --arm <A1|B1|B2|A2|A3|B3|B4|A4|B-final> --lock-holder-pid $$ --output <arm-evidence>/quiet.json; /proc/locks must prove kernel FLOCK by device/inode despite helper PID
   evidence_plan:
   - sequence: 1
     code: A1
@@ -81766,6 +81766,6 @@ metrics:
   verdict: PENDING
   run: PENDING
 decision: cleared
-decision_by: mai-code-2 + local/qwen3.8 2026-12-06; PASS/PASS pre-run
-next_proof: Acquire quiet lock, record A1 snapshot, launch exact frozen A05 control, and execute full A1 matrix.
+decision_by: mai-code-2 + local/qwen3.8 PASS/PASS 2026-12-06
+next_proof: Commit A1 quiet snapshot, launch frozen A05 and execute C1/C2/C4/C6/C8 plus A accuracy/exactness.
 notes: G2 compares U2 64728c to frozen A05 071fe46 with explicit exact profile and effective fraction 0.806066945607. No rollback; A05 is measurement control only.
