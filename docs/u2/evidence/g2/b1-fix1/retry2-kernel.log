@@ -1,0 +1,2064 @@
+Dez 06 21:36:00 P16 kernel: filter_write: 15 callbacks suppressed
+Dez 06 21:36:00 P16 kernel: msr: Write to unrecognized MSR 0x610 by python3 (pid: 2321), tainting CPU_OUT_OF_SPEC.
+Dez 06 21:36:00 P16 kernel: msr: See https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/about for details.
+Dez 06 21:36:04 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/JXRPNPXBF4H43AODU44CYGY5YH' does not support file handles, falling back to xino=off.
+Dez 06 21:36:04 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:36:04 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:36:04 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:36:04 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:36:04 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:36:04 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:36:04 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:36:04 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:36:04 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:36:06 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:36:06 P16 kernel: podman2: port 6(veth8) entered blocking state
+Dez 06 21:36:06 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:36:06 P16 kernel: veth8: entered allmulticast mode
+Dez 06 21:36:06 P16 kernel: veth8: entered promiscuous mode
+Dez 06 21:36:06 P16 kernel: podman2: port 6(veth8) entered blocking state
+Dez 06 21:36:06 P16 kernel: podman2: port 6(veth8) entered forwarding state
+Dez 06 21:36:06 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:36:06 P16 kernel: veth8 (unregistering): left allmulticast mode
+Dez 06 21:36:06 P16 kernel: veth8 (unregistering): left promiscuous mode
+Dez 06 21:36:06 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:36:08 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:36:08 P16 kernel: podman2: port 6(veth8) entered blocking state
+Dez 06 21:36:08 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:36:08 P16 kernel: veth8: entered allmulticast mode
+Dez 06 21:36:08 P16 kernel: veth8: entered promiscuous mode
+Dez 06 21:36:08 P16 kernel: podman2: port 6(veth8) entered blocking state
+Dez 06 21:36:08 P16 kernel: podman2: port 6(veth8) entered forwarding state
+Dez 06 21:36:08 P16 kernel: podman1: port 4(veth9) entered blocking state
+Dez 06 21:36:08 P16 kernel: podman1: port 4(veth9) entered disabled state
+Dez 06 21:36:08 P16 kernel: veth9: entered allmulticast mode
+Dez 06 21:36:08 P16 kernel: veth9: entered promiscuous mode
+Dez 06 21:36:08 P16 kernel: podman1: port 4(veth9) entered blocking state
+Dez 06 21:36:08 P16 kernel: podman1: port 4(veth9) entered forwarding state
+Dez 06 21:36:08 P16 kernel: podman1: port 4(veth9) entered disabled state
+Dez 06 21:36:08 P16 kernel: veth9 (unregistering): left allmulticast mode
+Dez 06 21:36:08 P16 kernel: veth9 (unregistering): left promiscuous mode
+Dez 06 21:36:08 P16 kernel: podman1: port 4(veth9) entered disabled state
+Dez 06 21:36:08 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:36:08 P16 kernel: veth8 (unregistering): left allmulticast mode
+Dez 06 21:36:08 P16 kernel: veth8 (unregistering): left promiscuous mode
+Dez 06 21:36:08 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:36:09 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:36:09 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:36:09 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:36:09 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:36:12 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:36:12 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:36:12 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:36:12 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:36:12 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:36:12 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:36:12 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:36:13 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:36:13 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:36:13 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:36:13 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:36:17 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:36:17 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:36:17 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:36:17 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:36:22 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:36:22 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:36:22 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:36:22 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:36:22 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:36:22 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:36:22 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:36:22 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:36:22 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:36:22 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:36:22 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:36:23 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:36:23 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:36:23 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:36:23 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:36:23 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:36:23 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:36:23 P16 kernel: podman1: port 3(veth6) entered forwarding state
+Dez 06 21:36:23 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:36:23 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:36:23 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:36:23 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:36:23 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:36:23 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:36:24 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:36:24 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:36:24 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:36:24 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:36:24 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:36:24 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:36:24 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:36:24 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:36:24 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/JXRPNPXBF4H43AODU44CYGY5YH' does not support file handles, falling back to xino=off.
+Dez 06 21:36:24 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:36:24 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:36:24 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:36:24 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:36:24 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:36:24 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:36:28 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:36:28 P16 kernel: podman2: port 6(veth7) entered blocking state
+Dez 06 21:36:28 P16 kernel: podman2: port 6(veth7) entered disabled state
+Dez 06 21:36:28 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:36:28 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:36:28 P16 kernel: podman2: port 6(veth7) entered blocking state
+Dez 06 21:36:28 P16 kernel: podman2: port 6(veth7) entered forwarding state
+Dez 06 21:36:28 P16 kernel: podman2: port 6(veth7) entered disabled state
+Dez 06 21:36:28 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:36:28 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:36:28 P16 kernel: podman2: port 6(veth7) entered disabled state
+Dez 06 21:36:30 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:36:30 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:36:30 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:36:30 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:36:32 P16 kernel: filter_write: 15 callbacks suppressed
+Dez 06 21:36:32 P16 kernel: msr: Write to unrecognized MSR 0x610 by python3 (pid: 2321), tainting CPU_OUT_OF_SPEC.
+Dez 06 21:36:32 P16 kernel: msr: See https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/about for details.
+Dez 06 21:36:32 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/3TZZP2SH2CKDRBVW4GK7FAWGYY' does not support file handles, falling back to xino=off.
+Dez 06 21:36:32 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:36:32 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:36:32 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:36:32 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:36:32 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:36:32 P16 kernel: podman1: port 3(veth6) entered forwarding state
+Dez 06 21:36:37 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:36:37 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:36:37 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:36:37 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:36:37 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:36:37 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:36:37 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:36:37 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:36:37 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:36:37 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:36:37 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:36:39 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:36:39 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:36:39 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:36:39 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:36:39 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:36:39 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:36:39 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:36:39 P16 kernel: podman1: port 4(veth8) entered blocking state
+Dez 06 21:36:39 P16 kernel: podman1: port 4(veth8) entered disabled state
+Dez 06 21:36:39 P16 kernel: veth8: entered allmulticast mode
+Dez 06 21:36:39 P16 kernel: veth8: entered promiscuous mode
+Dez 06 21:36:39 P16 kernel: podman1: port 4(veth8) entered blocking state
+Dez 06 21:36:39 P16 kernel: podman1: port 4(veth8) entered forwarding state
+Dez 06 21:36:39 P16 kernel: podman1: port 4(veth8) entered disabled state
+Dez 06 21:36:39 P16 kernel: veth8 (unregistering): left allmulticast mode
+Dez 06 21:36:39 P16 kernel: veth8 (unregistering): left promiscuous mode
+Dez 06 21:36:39 P16 kernel: podman1: port 4(veth8) entered disabled state
+Dez 06 21:36:39 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:36:39 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:36:39 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:36:39 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:36:44 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:36:44 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:36:44 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:36:44 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:36:44 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:36:44 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:36:44 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:36:44 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:36:44 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:36:44 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:36:44 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:36:45 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/JXRPNPXBF4H43AODU44CYGY5YH' does not support file handles, falling back to xino=off.
+Dez 06 21:36:45 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:36:45 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:36:45 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:36:45 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:36:45 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:36:45 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:36:50 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:36:50 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:36:50 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:36:50 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:36:50 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:36:50 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:36:50 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:36:50 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:36:53 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:36:53 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:36:53 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:36:53 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:36:53 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:36:53 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:36:53 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:36:53 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:36:53 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:36:53 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:36:53 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:36:55 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:36:55 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:36:55 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:36:55 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:36:55 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:36:55 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:36:55 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:36:55 P16 kernel: podman1: port 3(veth7) entered blocking state
+Dez 06 21:36:55 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:36:55 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:36:55 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:36:55 P16 kernel: podman1: port 3(veth7) entered blocking state
+Dez 06 21:36:55 P16 kernel: podman1: port 3(veth7) entered forwarding state
+Dez 06 21:36:55 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:36:55 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:36:55 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:36:55 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:36:55 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:36:55 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:36:55 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:36:55 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:36:59 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:36:59 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:36:59 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:36:59 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:36:59 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:36:59 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:36:59 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:37:00 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:37:00 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:37:00 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:37:00 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:37:04 P16 kernel: filter_write: 15 callbacks suppressed
+Dez 06 21:37:04 P16 kernel: msr: Write to unrecognized MSR 0x610 by python3 (pid: 2321), tainting CPU_OUT_OF_SPEC.
+Dez 06 21:37:04 P16 kernel: msr: See https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/about for details.
+Dez 06 21:37:06 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/3TZZP2SH2CKDRBVW4GK7FAWGYY' does not support file handles, falling back to xino=off.
+Dez 06 21:37:06 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:37:06 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:37:06 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:37:06 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:37:06 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:37:06 P16 kernel: podman1: port 3(veth6) entered forwarding state
+Dez 06 21:37:06 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:37:06 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:37:06 P16 kernel: podman1: port 3(veth6) entered forwarding state
+Dez 06 21:37:06 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/JXRPNPXBF4H43AODU44CYGY5YH' does not support file handles, falling back to xino=off.
+Dez 06 21:37:06 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:37:06 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:37:06 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:37:06 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:37:06 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:37:06 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:37:08 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:37:08 P16 kernel: podman2: port 6(veth8) entered blocking state
+Dez 06 21:37:08 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:37:08 P16 kernel: veth8: entered allmulticast mode
+Dez 06 21:37:08 P16 kernel: veth8: entered promiscuous mode
+Dez 06 21:37:08 P16 kernel: podman2: port 6(veth8) entered blocking state
+Dez 06 21:37:08 P16 kernel: podman2: port 6(veth8) entered forwarding state
+Dez 06 21:37:08 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:37:08 P16 kernel: podman2: port 6(veth8) entered blocking state
+Dez 06 21:37:08 P16 kernel: podman2: port 6(veth8) entered forwarding state
+Dez 06 21:37:09 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:37:09 P16 kernel: veth8 (unregistering): left allmulticast mode
+Dez 06 21:37:09 P16 kernel: veth8 (unregistering): left promiscuous mode
+Dez 06 21:37:09 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:37:11 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:37:11 P16 kernel: podman2: port 6(veth8) entered blocking state
+Dez 06 21:37:11 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:37:11 P16 kernel: veth8: entered allmulticast mode
+Dez 06 21:37:11 P16 kernel: veth8: entered promiscuous mode
+Dez 06 21:37:11 P16 kernel: podman2: port 6(veth8) entered blocking state
+Dez 06 21:37:11 P16 kernel: podman2: port 6(veth8) entered forwarding state
+Dez 06 21:37:11 P16 kernel: podman1: port 4(veth9) entered blocking state
+Dez 06 21:37:11 P16 kernel: podman1: port 4(veth9) entered disabled state
+Dez 06 21:37:11 P16 kernel: veth9: entered allmulticast mode
+Dez 06 21:37:11 P16 kernel: veth9: entered promiscuous mode
+Dez 06 21:37:11 P16 kernel: podman1: port 4(veth9) entered blocking state
+Dez 06 21:37:11 P16 kernel: podman1: port 4(veth9) entered forwarding state
+Dez 06 21:37:11 P16 kernel: podman1: port 4(veth9) entered disabled state
+Dez 06 21:37:11 P16 kernel: veth9 (unregistering): left allmulticast mode
+Dez 06 21:37:11 P16 kernel: veth9 (unregistering): left promiscuous mode
+Dez 06 21:37:11 P16 kernel: podman1: port 4(veth9) entered disabled state
+Dez 06 21:37:11 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:37:11 P16 kernel: veth8 (unregistering): left allmulticast mode
+Dez 06 21:37:11 P16 kernel: veth8 (unregistering): left promiscuous mode
+Dez 06 21:37:11 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:37:11 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:37:11 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:37:11 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:37:11 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:37:15 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:37:15 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:37:15 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:37:15 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:37:15 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:37:15 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:37:15 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:37:15 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:37:15 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:37:15 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:37:15 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:37:24 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:37:24 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:37:24 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:37:24 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:37:24 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:37:24 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:37:24 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:37:24 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:37:24 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:37:24 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:37:24 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:37:24 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:37:24 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:37:24 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:37:24 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:37:26 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/JXRPNPXBF4H43AODU44CYGY5YH' does not support file handles, falling back to xino=off.
+Dez 06 21:37:26 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:37:26 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:37:26 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:37:26 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:37:26 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:37:26 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:37:26 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:37:26 P16 kernel: podman1: port 3(veth7) entered blocking state
+Dez 06 21:37:26 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:37:26 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:37:26 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:37:26 P16 kernel: podman1: port 3(veth7) entered blocking state
+Dez 06 21:37:26 P16 kernel: podman1: port 3(veth7) entered forwarding state
+Dez 06 21:37:26 P16 kernel: podman2: port 6(veth8) entered blocking state
+Dez 06 21:37:26 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:37:26 P16 kernel: veth8: entered allmulticast mode
+Dez 06 21:37:26 P16 kernel: veth8: entered promiscuous mode
+Dez 06 21:37:26 P16 kernel: podman2: port 6(veth8) entered blocking state
+Dez 06 21:37:26 P16 kernel: podman2: port 6(veth8) entered forwarding state
+Dez 06 21:37:27 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:37:27 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:37:27 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:37:27 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:37:27 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:37:27 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:37:27 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:37:27 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:37:29 P16 kernel: [UFW BLOCK] IN=enx9cebe897d1a7 OUT= MAC=01:00:5e:00:00:01:f0:af:85:98:5b:e0:08:00 SRC=0.0.0.0 DST=224.0.0.1 LEN=36 TOS=0x00 PREC=0xC0 TTL=1 ID=0 DF PROTO=2 
+Dez 06 21:37:29 P16 kernel: [UFW BLOCK] IN=wlp0s20f3 OUT= MAC=01:00:5e:00:00:01:f0:af:85:98:5b:e0:08:00 SRC=0.0.0.0 DST=224.0.0.1 LEN=36 TOS=0x00 PREC=0xC0 TTL=1 ID=0 DF PROTO=2 
+Dez 06 21:37:31 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:37:31 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:37:31 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:37:31 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:37:31 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:37:31 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:37:31 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:37:31 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:37:31 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:37:31 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:37:31 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:37:31 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:37:31 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:37:31 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:37:32 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:37:32 P16 kernel: veth8 (unregistering): left allmulticast mode
+Dez 06 21:37:32 P16 kernel: veth8 (unregistering): left promiscuous mode
+Dez 06 21:37:32 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:37:36 P16 kernel: filter_write: 15 callbacks suppressed
+Dez 06 21:37:36 P16 kernel: msr: Write to unrecognized MSR 0x610 by python3 (pid: 2321), tainting CPU_OUT_OF_SPEC.
+Dez 06 21:37:36 P16 kernel: msr: See https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/about for details.
+Dez 06 21:37:39 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/3TZZP2SH2CKDRBVW4GK7FAWGYY' does not support file handles, falling back to xino=off.
+Dez 06 21:37:39 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:37:39 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:37:39 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:37:39 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:37:39 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:37:39 P16 kernel: podman1: port 3(veth6) entered forwarding state
+Dez 06 21:37:40 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:37:40 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:37:40 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:37:40 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:37:40 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:37:40 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:37:40 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:37:40 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:37:40 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:37:40 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:37:40 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:37:42 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:37:42 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:37:42 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:37:42 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:37:42 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:37:42 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:37:42 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:37:42 P16 kernel: podman1: port 4(veth8) entered blocking state
+Dez 06 21:37:42 P16 kernel: podman1: port 4(veth8) entered disabled state
+Dez 06 21:37:42 P16 kernel: veth8: entered allmulticast mode
+Dez 06 21:37:42 P16 kernel: veth8: entered promiscuous mode
+Dez 06 21:37:42 P16 kernel: podman1: port 4(veth8) entered blocking state
+Dez 06 21:37:42 P16 kernel: podman1: port 4(veth8) entered forwarding state
+Dez 06 21:37:42 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:37:42 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:37:42 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:37:42 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:37:42 P16 kernel: podman1: port 4(veth8) entered disabled state
+Dez 06 21:37:42 P16 kernel: veth8 (unregistering): left allmulticast mode
+Dez 06 21:37:42 P16 kernel: veth8 (unregistering): left promiscuous mode
+Dez 06 21:37:42 P16 kernel: podman1: port 4(veth8) entered disabled state
+Dez 06 21:37:46 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:37:46 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:37:46 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:37:46 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:37:46 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:37:46 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:37:46 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:37:46 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:37:46 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:37:46 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:37:46 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:37:47 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/JXRPNPXBF4H43AODU44CYGY5YH' does not support file handles, falling back to xino=off.
+Dez 06 21:37:47 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:37:47 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:37:47 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:37:47 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:37:47 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:37:47 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:37:52 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:37:52 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:37:52 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:37:52 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:37:55 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:37:55 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:37:55 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:37:55 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:37:55 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:37:55 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:37:55 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:37:55 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:37:55 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:37:55 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:37:56 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:37:56 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:37:56 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:37:56 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:37:58 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:37:58 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:37:58 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:37:58 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:37:58 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:37:58 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:37:58 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:37:58 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:37:58 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:37:58 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:37:58 P16 kernel: podman1: port 4(veth8) entered blocking state
+Dez 06 21:37:58 P16 kernel: podman1: port 4(veth8) entered disabled state
+Dez 06 21:37:58 P16 kernel: veth8: entered allmulticast mode
+Dez 06 21:37:58 P16 kernel: veth8: entered promiscuous mode
+Dez 06 21:37:58 P16 kernel: podman1: port 4(veth8) entered blocking state
+Dez 06 21:37:58 P16 kernel: podman1: port 4(veth8) entered forwarding state
+Dez 06 21:37:58 P16 kernel: podman1: port 4(veth8) entered disabled state
+Dez 06 21:37:58 P16 kernel: veth8 (unregistering): left allmulticast mode
+Dez 06 21:37:58 P16 kernel: veth8 (unregistering): left promiscuous mode
+Dez 06 21:37:58 P16 kernel: podman1: port 4(veth8) entered disabled state
+Dez 06 21:37:58 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:37:58 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:37:58 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:37:58 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:38:02 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:38:02 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:38:02 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:38:02 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:38:02 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:38:02 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:38:02 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:38:02 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:38:02 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:38:02 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:38:02 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:38:02 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:38:02 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:38:02 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:38:02 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:38:08 P16 kernel: filter_write: 15 callbacks suppressed
+Dez 06 21:38:08 P16 kernel: msr: Write to unrecognized MSR 0x610 by python3 (pid: 2321), tainting CPU_OUT_OF_SPEC.
+Dez 06 21:38:08 P16 kernel: msr: See https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/about for details.
+Dez 06 21:38:08 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/JXRPNPXBF4H43AODU44CYGY5YH' does not support file handles, falling back to xino=off.
+Dez 06 21:38:08 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:38:08 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:38:08 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:38:08 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:38:08 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:38:08 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:38:08 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:38:08 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:38:08 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:38:11 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:38:11 P16 kernel: podman2: port 6(veth7) entered blocking state
+Dez 06 21:38:11 P16 kernel: podman2: port 6(veth7) entered disabled state
+Dez 06 21:38:11 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:38:11 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:38:11 P16 kernel: podman2: port 6(veth7) entered blocking state
+Dez 06 21:38:11 P16 kernel: podman2: port 6(veth7) entered forwarding state
+Dez 06 21:38:11 P16 kernel: podman2: port 6(veth7) entered disabled state
+Dez 06 21:38:11 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:38:11 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:38:11 P16 kernel: podman2: port 6(veth7) entered disabled state
+Dez 06 21:38:13 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:38:13 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:38:13 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:38:13 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:38:14 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:38:14 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:38:14 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:38:14 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:38:14 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:38:14 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:38:14 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:38:14 P16 kernel: podman1: port 3(veth7) entered blocking state
+Dez 06 21:38:14 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:38:14 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:38:14 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:38:14 P16 kernel: podman1: port 3(veth7) entered blocking state
+Dez 06 21:38:14 P16 kernel: podman1: port 3(veth7) entered forwarding state
+Dez 06 21:38:14 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:38:14 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:38:14 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:38:14 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:38:14 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:38:14 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:38:14 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:38:14 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:38:17 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/3TZZP2SH2CKDRBVW4GK7FAWGYY' does not support file handles, falling back to xino=off.
+Dez 06 21:38:17 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:38:17 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:38:17 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:38:17 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:38:17 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:38:17 P16 kernel: podman1: port 3(veth6) entered forwarding state
+Dez 06 21:38:17 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:38:17 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:38:17 P16 kernel: podman1: port 3(veth6) entered forwarding state
+Dez 06 21:38:17 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:38:18 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:38:18 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:38:18 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:38:18 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:38:18 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:38:18 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:38:18 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:38:18 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:38:18 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:38:18 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:38:27 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:38:27 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:38:27 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:38:27 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:38:27 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:38:27 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:38:27 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:38:27 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:38:27 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:38:27 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:38:27 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:38:28 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/JXRPNPXBF4H43AODU44CYGY5YH' does not support file handles, falling back to xino=off.
+Dez 06 21:38:28 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:38:28 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:38:28 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:38:28 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:38:28 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:38:28 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:38:29 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:38:29 P16 kernel: podman1: port 4(veth8) entered blocking state
+Dez 06 21:38:29 P16 kernel: podman1: port 4(veth8) entered disabled state
+Dez 06 21:38:29 P16 kernel: veth8: entered allmulticast mode
+Dez 06 21:38:29 P16 kernel: veth8: entered promiscuous mode
+Dez 06 21:38:29 P16 kernel: podman1: port 4(veth8) entered blocking state
+Dez 06 21:38:29 P16 kernel: podman1: port 4(veth8) entered forwarding state
+Dez 06 21:38:29 P16 kernel: podman2: port 6(veth9) entered blocking state
+Dez 06 21:38:29 P16 kernel: podman2: port 6(veth9) entered disabled state
+Dez 06 21:38:29 P16 kernel: veth9: entered allmulticast mode
+Dez 06 21:38:29 P16 kernel: veth9: entered promiscuous mode
+Dez 06 21:38:29 P16 kernel: podman2: port 6(veth9) entered blocking state
+Dez 06 21:38:29 P16 kernel: podman2: port 6(veth9) entered forwarding state
+Dez 06 21:38:30 P16 kernel: podman1: port 4(veth8) entered disabled state
+Dez 06 21:38:30 P16 kernel: veth8 (unregistering): left allmulticast mode
+Dez 06 21:38:30 P16 kernel: veth8 (unregistering): left promiscuous mode
+Dez 06 21:38:30 P16 kernel: podman1: port 4(veth8) entered disabled state
+Dez 06 21:38:30 P16 kernel: podman2: port 6(veth9) entered disabled state
+Dez 06 21:38:30 P16 kernel: veth9 (unregistering): left allmulticast mode
+Dez 06 21:38:30 P16 kernel: veth9 (unregistering): left promiscuous mode
+Dez 06 21:38:30 P16 kernel: podman2: port 6(veth9) entered disabled state
+Dez 06 21:38:33 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:38:33 P16 kernel: podman2: port 6(veth8) entered blocking state
+Dez 06 21:38:33 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:38:33 P16 kernel: veth8: entered allmulticast mode
+Dez 06 21:38:33 P16 kernel: veth8: entered promiscuous mode
+Dez 06 21:38:33 P16 kernel: podman2: port 6(veth8) entered blocking state
+Dez 06 21:38:33 P16 kernel: podman2: port 6(veth8) entered forwarding state
+Dez 06 21:38:33 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:38:33 P16 kernel: podman2: port 6(veth8) entered blocking state
+Dez 06 21:38:33 P16 kernel: podman2: port 6(veth8) entered forwarding state
+Dez 06 21:38:33 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:38:33 P16 kernel: veth8 (unregistering): left allmulticast mode
+Dez 06 21:38:33 P16 kernel: veth8 (unregistering): left promiscuous mode
+Dez 06 21:38:33 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:38:34 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:38:34 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:38:34 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:38:34 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:38:35 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:38:35 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:38:35 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:38:35 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:38:40 P16 kernel: filter_write: 15 callbacks suppressed
+Dez 06 21:38:40 P16 kernel: msr: Write to unrecognized MSR 0x610 by python3 (pid: 2321), tainting CPU_OUT_OF_SPEC.
+Dez 06 21:38:40 P16 kernel: msr: See https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/about for details.
+Dez 06 21:38:42 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:38:42 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:38:42 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:38:42 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:38:42 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:38:42 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:38:42 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:38:42 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:38:42 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:38:42 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:38:42 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:38:42 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:38:42 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:38:42 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:38:45 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:38:45 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:38:45 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:38:45 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:38:45 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:38:45 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:38:45 P16 kernel: podman1: port 3(veth6) entered forwarding state
+Dez 06 21:38:45 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:38:45 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:38:45 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:38:45 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:38:45 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:38:45 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:38:45 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:38:45 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:38:45 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:38:45 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:38:45 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:38:45 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:38:45 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:38:45 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:38:49 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/JXRPNPXBF4H43AODU44CYGY5YH' does not support file handles, falling back to xino=off.
+Dez 06 21:38:49 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:38:49 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:38:49 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:38:49 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:38:49 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:38:49 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:38:49 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:38:49 P16 kernel: podman2: port 6(veth7) entered blocking state
+Dez 06 21:38:49 P16 kernel: podman2: port 6(veth7) entered disabled state
+Dez 06 21:38:49 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:38:49 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:38:49 P16 kernel: podman2: port 6(veth7) entered blocking state
+Dez 06 21:38:49 P16 kernel: podman2: port 6(veth7) entered forwarding state
+Dez 06 21:38:49 P16 kernel: podman2: port 6(veth7) entered disabled state
+Dez 06 21:38:49 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:38:49 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:38:49 P16 kernel: podman2: port 6(veth7) entered disabled state
+Dez 06 21:38:51 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/3TZZP2SH2CKDRBVW4GK7FAWGYY' does not support file handles, falling back to xino=off.
+Dez 06 21:38:51 P16 kernel: podman1: port 3(veth7) entered blocking state
+Dez 06 21:38:51 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:38:51 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:38:51 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:38:51 P16 kernel: podman1: port 3(veth7) entered blocking state
+Dez 06 21:38:51 P16 kernel: podman1: port 3(veth7) entered forwarding state
+Dez 06 21:38:54 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:38:54 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:38:54 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:38:54 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:38:58 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:38:58 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:38:58 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:38:58 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:38:58 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:38:58 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:38:58 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:38:58 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:38:58 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:38:58 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:38:58 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:39:01 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:39:01 P16 kernel: podman1: port 4(veth6) entered blocking state
+Dez 06 21:39:01 P16 kernel: podman1: port 4(veth6) entered disabled state
+Dez 06 21:39:01 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:39:01 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:39:01 P16 kernel: podman1: port 4(veth6) entered blocking state
+Dez 06 21:39:01 P16 kernel: podman1: port 4(veth6) entered forwarding state
+Dez 06 21:39:01 P16 kernel: podman2: port 5(veth8) entered blocking state
+Dez 06 21:39:01 P16 kernel: podman2: port 5(veth8) entered disabled state
+Dez 06 21:39:01 P16 kernel: veth8: entered allmulticast mode
+Dez 06 21:39:01 P16 kernel: veth8: entered promiscuous mode
+Dez 06 21:39:01 P16 kernel: podman2: port 5(veth8) entered blocking state
+Dez 06 21:39:01 P16 kernel: podman2: port 5(veth8) entered forwarding state
+Dez 06 21:39:01 P16 kernel: podman2: port 5(veth8) entered disabled state
+Dez 06 21:39:01 P16 kernel: veth8 (unregistering): left allmulticast mode
+Dez 06 21:39:01 P16 kernel: veth8 (unregistering): left promiscuous mode
+Dez 06 21:39:01 P16 kernel: podman2: port 5(veth8) entered disabled state
+Dez 06 21:39:01 P16 kernel: podman1: port 4(veth6) entered disabled state
+Dez 06 21:39:01 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:39:01 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:39:01 P16 kernel: podman1: port 4(veth6) entered disabled state
+Dez 06 21:39:05 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:39:05 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:39:05 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:39:05 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:39:05 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:39:05 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:39:05 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:39:05 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:39:05 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:39:05 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:39:05 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:39:09 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:39:09 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:39:09 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:39:09 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:39:10 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/JXRPNPXBF4H43AODU44CYGY5YH' does not support file handles, falling back to xino=off.
+Dez 06 21:39:10 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:39:10 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:39:10 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:39:10 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:39:10 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:39:10 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:39:12 P16 kernel: filter_write: 15 callbacks suppressed
+Dez 06 21:39:12 P16 kernel: msr: Write to unrecognized MSR 0x610 by python3 (pid: 2321), tainting CPU_OUT_OF_SPEC.
+Dez 06 21:39:12 P16 kernel: msr: See https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/about for details.
+Dez 06 21:39:13 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:39:13 P16 kernel: podman2: port 6(veth7) entered blocking state
+Dez 06 21:39:13 P16 kernel: podman2: port 6(veth7) entered disabled state
+Dez 06 21:39:13 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:39:13 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:39:13 P16 kernel: podman2: port 6(veth7) entered blocking state
+Dez 06 21:39:13 P16 kernel: podman2: port 6(veth7) entered forwarding state
+Dez 06 21:39:14 P16 kernel: podman2: port 6(veth7) entered disabled state
+Dez 06 21:39:14 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:39:14 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:39:14 P16 kernel: podman2: port 6(veth7) entered disabled state
+Dez 06 21:39:15 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:39:15 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:39:15 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:39:15 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:39:17 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:39:17 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:39:17 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:39:17 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:39:17 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:39:17 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:39:17 P16 kernel: podman1: port 3(veth6) entered forwarding state
+Dez 06 21:39:17 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:39:17 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:39:17 P16 kernel: podman1: port 3(veth6) entered forwarding state
+Dez 06 21:39:17 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:39:17 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:39:17 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:39:17 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:39:17 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:39:17 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:39:17 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:39:17 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:39:17 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:39:17 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:39:17 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:39:17 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:39:17 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:39:17 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:39:20 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:39:20 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:39:20 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:39:20 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:39:20 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:39:20 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:39:20 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:39:21 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:39:21 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:39:21 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:39:21 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:39:25 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/3TZZP2SH2CKDRBVW4GK7FAWGYY' does not support file handles, falling back to xino=off.
+Dez 06 21:39:25 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:39:25 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:39:25 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:39:25 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:39:25 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:39:25 P16 kernel: podman1: port 3(veth6) entered forwarding state
+Dez 06 21:39:25 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:39:25 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:39:25 P16 kernel: podman1: port 3(veth6) entered forwarding state
+Dez 06 21:39:29 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:39:29 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:39:29 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:39:29 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:39:29 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:39:29 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:39:29 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:39:29 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:39:29 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:39:29 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:39:29 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:39:29 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:39:29 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:39:29 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:39:30 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/JXRPNPXBF4H43AODU44CYGY5YH' does not support file handles, falling back to xino=off.
+Dez 06 21:39:30 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:39:30 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:39:30 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:39:30 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:39:30 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:39:30 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:39:32 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:39:32 P16 kernel: podman1: port 4(veth8) entered blocking state
+Dez 06 21:39:32 P16 kernel: podman1: port 4(veth8) entered disabled state
+Dez 06 21:39:32 P16 kernel: veth8: entered allmulticast mode
+Dez 06 21:39:32 P16 kernel: veth8: entered promiscuous mode
+Dez 06 21:39:32 P16 kernel: podman1: port 4(veth8) entered blocking state
+Dez 06 21:39:32 P16 kernel: podman1: port 4(veth8) entered forwarding state
+Dez 06 21:39:32 P16 kernel: podman2: port 6(veth9) entered blocking state
+Dez 06 21:39:32 P16 kernel: podman2: port 6(veth9) entered disabled state
+Dez 06 21:39:32 P16 kernel: veth9: entered allmulticast mode
+Dez 06 21:39:32 P16 kernel: veth9: entered promiscuous mode
+Dez 06 21:39:32 P16 kernel: podman2: port 6(veth9) entered blocking state
+Dez 06 21:39:32 P16 kernel: podman2: port 6(veth9) entered forwarding state
+Dez 06 21:39:33 P16 kernel: podman1: port 4(veth8) entered disabled state
+Dez 06 21:39:33 P16 kernel: veth8 (unregistering): left allmulticast mode
+Dez 06 21:39:33 P16 kernel: veth8 (unregistering): left promiscuous mode
+Dez 06 21:39:33 P16 kernel: podman1: port 4(veth8) entered disabled state
+Dez 06 21:39:33 P16 kernel: podman2: port 6(veth9) entered disabled state
+Dez 06 21:39:33 P16 kernel: veth9 (unregistering): left allmulticast mode
+Dez 06 21:39:33 P16 kernel: veth9 (unregistering): left promiscuous mode
+Dez 06 21:39:33 P16 kernel: podman2: port 6(veth9) entered disabled state
+Dez 06 21:39:35 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:39:35 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:39:35 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:39:35 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:39:36 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:39:36 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:39:36 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:39:36 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:39:36 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:39:36 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:39:36 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:39:36 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:39:36 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:39:36 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:39:36 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:39:36 P16 kernel: [UFW BLOCK] IN=enx9cebe897d1a7 OUT= MAC=01:00:5e:00:00:01:f0:af:85:98:5b:e0:08:00 SRC=0.0.0.0 DST=224.0.0.1 LEN=36 TOS=0x00 PREC=0xC0 TTL=1 ID=0 DF PROTO=2 
+Dez 06 21:39:42 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:39:42 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:39:42 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:39:42 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:39:44 P16 kernel: filter_write: 15 callbacks suppressed
+Dez 06 21:39:44 P16 kernel: msr: Write to unrecognized MSR 0x610 by python3 (pid: 2321), tainting CPU_OUT_OF_SPEC.
+Dez 06 21:39:44 P16 kernel: msr: See https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/about for details.
+Dez 06 21:39:45 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:39:45 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:39:45 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:39:45 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:39:45 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:39:45 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:39:45 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:39:45 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:39:45 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:39:45 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:39:45 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:39:48 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:39:48 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:39:48 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:39:48 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:39:48 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:39:48 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:39:48 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:39:48 P16 kernel: podman1: port 3(veth7) entered blocking state
+Dez 06 21:39:48 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:39:48 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:39:48 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:39:48 P16 kernel: podman1: port 3(veth7) entered blocking state
+Dez 06 21:39:48 P16 kernel: podman1: port 3(veth7) entered forwarding state
+Dez 06 21:39:48 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:39:48 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:39:48 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:39:48 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:39:48 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:39:48 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:39:48 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:39:48 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:39:51 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/JXRPNPXBF4H43AODU44CYGY5YH' does not support file handles, falling back to xino=off.
+Dez 06 21:39:51 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:39:51 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:39:51 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:39:51 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:39:51 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:39:51 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:39:52 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:39:52 P16 kernel: podman2: port 6(veth7) entered blocking state
+Dez 06 21:39:52 P16 kernel: podman2: port 6(veth7) entered disabled state
+Dez 06 21:39:52 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:39:52 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:39:52 P16 kernel: podman2: port 6(veth7) entered blocking state
+Dez 06 21:39:52 P16 kernel: podman2: port 6(veth7) entered forwarding state
+Dez 06 21:39:52 P16 kernel: podman2: port 6(veth7) entered disabled state
+Dez 06 21:39:52 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:39:52 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:39:52 P16 kernel: podman2: port 6(veth7) entered disabled state
+Dez 06 21:39:56 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:39:56 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:39:56 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:39:56 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:39:58 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/3TZZP2SH2CKDRBVW4GK7FAWGYY' does not support file handles, falling back to xino=off.
+Dez 06 21:39:58 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:39:58 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:39:58 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:39:58 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:39:58 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:39:58 P16 kernel: podman1: port 3(veth6) entered forwarding state
+Dez 06 21:40:00 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:40:00 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:40:00 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:40:00 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:40:00 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:40:00 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:40:00 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:40:00 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:40:00 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:40:00 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:40:00 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:40:04 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:40:04 P16 kernel: podman1: port 4(veth7) entered blocking state
+Dez 06 21:40:04 P16 kernel: podman1: port 4(veth7) entered disabled state
+Dez 06 21:40:04 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:40:04 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:40:04 P16 kernel: podman1: port 4(veth7) entered blocking state
+Dez 06 21:40:04 P16 kernel: podman1: port 4(veth7) entered forwarding state
+Dez 06 21:40:04 P16 kernel: podman1: port 4(veth7) entered disabled state
+Dez 06 21:40:04 P16 kernel: podman1: port 4(veth7) entered blocking state
+Dez 06 21:40:04 P16 kernel: podman1: port 4(veth7) entered forwarding state
+Dez 06 21:40:04 P16 kernel: podman2: port 5(veth8) entered blocking state
+Dez 06 21:40:04 P16 kernel: podman2: port 5(veth8) entered disabled state
+Dez 06 21:40:04 P16 kernel: veth8: entered allmulticast mode
+Dez 06 21:40:04 P16 kernel: veth8: entered promiscuous mode
+Dez 06 21:40:04 P16 kernel: podman2: port 5(veth8) entered blocking state
+Dez 06 21:40:04 P16 kernel: podman2: port 5(veth8) entered forwarding state
+Dez 06 21:40:04 P16 kernel: podman2: port 5(veth8) entered disabled state
+Dez 06 21:40:04 P16 kernel: veth8 (unregistering): left allmulticast mode
+Dez 06 21:40:04 P16 kernel: veth8 (unregistering): left promiscuous mode
+Dez 06 21:40:04 P16 kernel: podman2: port 5(veth8) entered disabled state
+Dez 06 21:40:04 P16 kernel: podman1: port 4(veth7) entered disabled state
+Dez 06 21:40:04 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:40:04 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:40:04 P16 kernel: podman1: port 4(veth7) entered disabled state
+Dez 06 21:40:07 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:40:07 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:40:07 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:40:07 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:40:07 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:40:07 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:40:07 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:40:08 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:40:08 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:40:08 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:40:08 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:40:11 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/JXRPNPXBF4H43AODU44CYGY5YH' does not support file handles, falling back to xino=off.
+Dez 06 21:40:11 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:40:11 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:40:11 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:40:11 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:40:11 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:40:11 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:40:16 P16 kernel: filter_write: 15 callbacks suppressed
+Dez 06 21:40:16 P16 kernel: msr: Write to unrecognized MSR 0x610 by python3 (pid: 2321), tainting CPU_OUT_OF_SPEC.
+Dez 06 21:40:16 P16 kernel: msr: See https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/about for details.
+Dez 06 21:40:16 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:40:16 P16 kernel: podman2: port 6(veth8) entered blocking state
+Dez 06 21:40:16 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:40:16 P16 kernel: veth8: entered allmulticast mode
+Dez 06 21:40:16 P16 kernel: veth8: entered promiscuous mode
+Dez 06 21:40:16 P16 kernel: podman2: port 6(veth8) entered blocking state
+Dez 06 21:40:16 P16 kernel: podman2: port 6(veth8) entered forwarding state
+Dez 06 21:40:16 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:40:16 P16 kernel: veth8 (unregistering): left allmulticast mode
+Dez 06 21:40:16 P16 kernel: veth8 (unregistering): left promiscuous mode
+Dez 06 21:40:16 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:40:16 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:40:16 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:40:16 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:40:16 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:40:16 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:40:16 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:40:16 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:40:16 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:40:20 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:40:20 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:40:20 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:40:20 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:40:20 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:40:20 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:40:20 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:40:20 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:40:20 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:40:20 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:40:20 P16 kernel: podman1: port 3(veth7) entered blocking state
+Dez 06 21:40:20 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:40:20 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:40:20 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:40:20 P16 kernel: podman1: port 3(veth7) entered blocking state
+Dez 06 21:40:20 P16 kernel: podman1: port 3(veth7) entered forwarding state
+Dez 06 21:40:20 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:40:20 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:40:20 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:40:20 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:40:20 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:40:20 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:40:20 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:40:20 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:40:23 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:40:23 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:40:23 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:40:23 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:40:23 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:40:23 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:40:23 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:40:23 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:40:23 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:40:23 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:40:23 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:40:32 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:40:32 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:40:32 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:40:32 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:40:32 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:40:32 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:40:32 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:40:32 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/3TZZP2SH2CKDRBVW4GK7FAWGYY' does not support file handles, falling back to xino=off.
+Dez 06 21:40:32 P16 kernel: podman1: port 3(veth7) entered blocking state
+Dez 06 21:40:32 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:40:32 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:40:32 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:40:32 P16 kernel: podman1: port 3(veth7) entered blocking state
+Dez 06 21:40:32 P16 kernel: podman1: port 3(veth7) entered forwarding state
+Dez 06 21:40:32 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:40:32 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:40:32 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:40:32 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:40:32 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/JXRPNPXBF4H43AODU44CYGY5YH' does not support file handles, falling back to xino=off.
+Dez 06 21:40:32 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:40:32 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:40:32 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:40:32 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:40:32 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:40:32 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:40:35 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:40:35 P16 kernel: podman2: port 6(veth8) entered blocking state
+Dez 06 21:40:35 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:40:35 P16 kernel: veth8: entered allmulticast mode
+Dez 06 21:40:35 P16 kernel: veth8: entered promiscuous mode
+Dez 06 21:40:35 P16 kernel: podman2: port 6(veth8) entered blocking state
+Dez 06 21:40:35 P16 kernel: podman2: port 6(veth8) entered forwarding state
+Dez 06 21:40:35 P16 kernel: podman1: port 4(veth9) entered blocking state
+Dez 06 21:40:35 P16 kernel: podman1: port 4(veth9) entered disabled state
+Dez 06 21:40:35 P16 kernel: veth9: entered allmulticast mode
+Dez 06 21:40:35 P16 kernel: veth9: entered promiscuous mode
+Dez 06 21:40:35 P16 kernel: podman1: port 4(veth9) entered blocking state
+Dez 06 21:40:35 P16 kernel: podman1: port 4(veth9) entered forwarding state
+Dez 06 21:40:36 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:40:36 P16 kernel: veth8 (unregistering): left allmulticast mode
+Dez 06 21:40:36 P16 kernel: veth8 (unregistering): left promiscuous mode
+Dez 06 21:40:36 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:40:36 P16 kernel: podman1: port 4(veth9) entered disabled state
+Dez 06 21:40:36 P16 kernel: veth9 (unregistering): left allmulticast mode
+Dez 06 21:40:36 P16 kernel: veth9 (unregistering): left promiscuous mode
+Dez 06 21:40:36 P16 kernel: podman1: port 4(veth9) entered disabled state
+Dez 06 21:40:37 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:40:37 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:40:37 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:40:37 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:40:39 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:40:39 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:40:39 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:40:39 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:40:39 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:40:39 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:40:39 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:40:39 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:40:39 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:40:39 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:40:39 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:40:39 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:40:39 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:40:39 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:40:47 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:40:47 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:40:47 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:40:47 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:40:47 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:40:47 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:40:47 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:40:48 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:40:48 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:40:48 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:40:48 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:40:48 P16 kernel: filter_write: 15 callbacks suppressed
+Dez 06 21:40:48 P16 kernel: msr: Write to unrecognized MSR 0x610 by python3 (pid: 2321), tainting CPU_OUT_OF_SPEC.
+Dez 06 21:40:48 P16 kernel: msr: See https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/about for details.
+Dez 06 21:40:50 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:40:50 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:40:50 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:40:50 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:40:51 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:40:51 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:40:51 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:40:51 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:40:51 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:40:51 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:40:51 P16 kernel: podman1: port 3(veth6) entered forwarding state
+Dez 06 21:40:51 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:40:51 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:40:51 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:40:51 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:40:51 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:40:51 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:40:51 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:40:51 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:40:51 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:40:51 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:40:51 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:40:51 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:40:51 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:40:51 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:40:53 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/JXRPNPXBF4H43AODU44CYGY5YH' does not support file handles, falling back to xino=off.
+Dez 06 21:40:53 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:40:53 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:40:53 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:40:53 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:40:53 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:40:53 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:40:54 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:40:54 P16 kernel: podman2: port 6(veth7) entered blocking state
+Dez 06 21:40:54 P16 kernel: podman2: port 6(veth7) entered disabled state
+Dez 06 21:40:54 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:40:54 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:40:54 P16 kernel: podman2: port 6(veth7) entered blocking state
+Dez 06 21:40:54 P16 kernel: podman2: port 6(veth7) entered forwarding state
+Dez 06 21:40:55 P16 kernel: podman2: port 6(veth7) entered disabled state
+Dez 06 21:40:55 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:40:55 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:40:55 P16 kernel: podman2: port 6(veth7) entered disabled state
+Dez 06 21:40:58 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:40:58 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:40:58 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:40:58 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:41:03 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:41:03 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:41:03 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:41:03 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:41:03 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:41:03 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:41:03 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:41:03 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:41:03 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:41:03 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:41:03 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:41:05 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/3TZZP2SH2CKDRBVW4GK7FAWGYY' does not support file handles, falling back to xino=off.
+Dez 06 21:41:05 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:41:05 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:41:05 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:41:05 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:41:05 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:41:05 P16 kernel: podman1: port 3(veth6) entered forwarding state
+Dez 06 21:41:07 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:41:07 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:41:07 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:41:07 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:41:07 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:41:07 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:41:07 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:41:07 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:41:07 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:41:07 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:41:07 P16 kernel: podman1: port 4(veth8) entered blocking state
+Dez 06 21:41:07 P16 kernel: podman1: port 4(veth8) entered disabled state
+Dez 06 21:41:07 P16 kernel: veth8: entered allmulticast mode
+Dez 06 21:41:07 P16 kernel: veth8: entered promiscuous mode
+Dez 06 21:41:07 P16 kernel: podman1: port 4(veth8) entered blocking state
+Dez 06 21:41:07 P16 kernel: podman1: port 4(veth8) entered forwarding state
+Dez 06 21:41:07 P16 kernel: podman1: port 4(veth8) entered disabled state
+Dez 06 21:41:07 P16 kernel: veth8 (unregistering): left allmulticast mode
+Dez 06 21:41:07 P16 kernel: veth8 (unregistering): left promiscuous mode
+Dez 06 21:41:07 P16 kernel: podman1: port 4(veth8) entered disabled state
+Dez 06 21:41:07 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:41:07 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:41:07 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:41:07 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:41:10 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:41:10 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:41:10 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:41:10 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:41:10 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:41:10 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:41:10 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:41:10 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:41:10 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:41:10 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:41:10 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:41:13 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/JXRPNPXBF4H43AODU44CYGY5YH' does not support file handles, falling back to xino=off.
+Dez 06 21:41:13 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:41:13 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:41:13 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:41:13 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:41:13 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:41:13 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:41:18 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:41:18 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:41:18 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:41:18 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:41:18 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:41:18 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:41:18 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:41:18 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:41:18 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:41:18 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:41:18 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:41:19 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:41:19 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:41:19 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:41:19 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:41:20 P16 kernel: filter_write: 15 callbacks suppressed
+Dez 06 21:41:20 P16 kernel: msr: Write to unrecognized MSR 0x610 by python3 (pid: 2321), tainting CPU_OUT_OF_SPEC.
+Dez 06 21:41:20 P16 kernel: msr: See https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/about for details.
+Dez 06 21:41:23 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:41:23 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:41:23 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:41:23 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:41:23 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:41:23 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:41:23 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:41:23 P16 kernel: podman1: port 4(veth8) entered blocking state
+Dez 06 21:41:23 P16 kernel: podman1: port 4(veth8) entered disabled state
+Dez 06 21:41:23 P16 kernel: veth8: entered allmulticast mode
+Dez 06 21:41:23 P16 kernel: veth8: entered promiscuous mode
+Dez 06 21:41:23 P16 kernel: podman1: port 4(veth8) entered blocking state
+Dez 06 21:41:23 P16 kernel: podman1: port 4(veth8) entered forwarding state
+Dez 06 21:41:23 P16 kernel: podman1: port 4(veth8) entered disabled state
+Dez 06 21:41:23 P16 kernel: veth8 (unregistering): left allmulticast mode
+Dez 06 21:41:23 P16 kernel: veth8 (unregistering): left promiscuous mode
+Dez 06 21:41:23 P16 kernel: podman1: port 4(veth8) entered disabled state
+Dez 06 21:41:23 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:41:23 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:41:23 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:41:23 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:41:23 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:41:23 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:41:23 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:41:23 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:41:26 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:41:26 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:41:26 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:41:26 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:41:26 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:41:26 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:41:26 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:41:26 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:41:26 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:41:26 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:41:26 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:41:34 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/JXRPNPXBF4H43AODU44CYGY5YH' does not support file handles, falling back to xino=off.
+Dez 06 21:41:34 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:41:34 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:41:34 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:41:34 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:41:34 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:41:34 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:41:34 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:41:34 P16 kernel: podman2: port 6(veth7) entered blocking state
+Dez 06 21:41:34 P16 kernel: podman2: port 6(veth7) entered disabled state
+Dez 06 21:41:34 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:41:34 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:41:34 P16 kernel: podman2: port 6(veth7) entered blocking state
+Dez 06 21:41:34 P16 kernel: podman2: port 6(veth7) entered forwarding state
+Dez 06 21:41:34 P16 kernel: podman2: port 6(veth7) entered disabled state
+Dez 06 21:41:34 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:41:34 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:41:34 P16 kernel: podman2: port 6(veth7) entered disabled state
+Dez 06 21:41:38 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:41:38 P16 kernel: podman1: port 3(veth7) entered blocking state
+Dez 06 21:41:38 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:41:38 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:41:38 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:41:38 P16 kernel: podman1: port 3(veth7) entered blocking state
+Dez 06 21:41:38 P16 kernel: podman1: port 3(veth7) entered forwarding state
+Dez 06 21:41:38 P16 kernel: podman2: port 6(veth8) entered blocking state
+Dez 06 21:41:38 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:41:38 P16 kernel: veth8: entered allmulticast mode
+Dez 06 21:41:38 P16 kernel: veth8: entered promiscuous mode
+Dez 06 21:41:38 P16 kernel: podman2: port 6(veth8) entered blocking state
+Dez 06 21:41:38 P16 kernel: podman2: port 6(veth8) entered forwarding state
+Dez 06 21:41:39 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:41:39 P16 kernel: veth8 (unregistering): left allmulticast mode
+Dez 06 21:41:39 P16 kernel: veth8 (unregistering): left promiscuous mode
+Dez 06 21:41:39 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:41:39 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:41:39 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:41:39 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:41:39 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:41:39 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/3TZZP2SH2CKDRBVW4GK7FAWGYY' does not support file handles, falling back to xino=off.
+Dez 06 21:41:39 P16 kernel: podman1: port 3(veth7) entered blocking state
+Dez 06 21:41:39 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:41:39 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:41:39 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:41:39 P16 kernel: podman1: port 3(veth7) entered blocking state
+Dez 06 21:41:39 P16 kernel: podman1: port 3(veth7) entered forwarding state
+Dez 06 21:41:39 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:41:39 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:41:39 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:41:39 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:41:41 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:41:41 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:41:41 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:41:41 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:41:41 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:41:41 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:41:41 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:41:42 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:41:42 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:41:42 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:41:42 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:41:43 P16 kernel: [UFW BLOCK] IN=enx9cebe897d1a7 OUT= MAC=01:00:5e:00:00:01:f0:af:85:98:5b:e0:08:00 SRC=0.0.0.0 DST=224.0.0.1 LEN=36 TOS=0x00 PREC=0xC0 TTL=1 ID=0 DF PROTO=2 
+Dez 06 21:41:43 P16 kernel: [UFW BLOCK] IN=wlp0s20f3 OUT= MAC=01:00:5e:00:00:01:f0:af:85:98:5b:e0:08:00 SRC=0.0.0.0 DST=224.0.0.1 LEN=36 TOS=0x00 PREC=0xC0 TTL=1 ID=0 DF PROTO=2 
+Dez 06 21:41:50 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:41:50 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:41:50 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:41:50 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:41:50 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:41:50 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:41:50 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:41:50 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:41:50 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:41:50 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:41:50 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:41:52 P16 kernel: filter_write: 15 callbacks suppressed
+Dez 06 21:41:52 P16 kernel: msr: Write to unrecognized MSR 0x610 by python3 (pid: 2321), tainting CPU_OUT_OF_SPEC.
+Dez 06 21:41:52 P16 kernel: msr: See https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/about for details.
+Dez 06 21:41:54 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:41:54 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:41:54 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:41:54 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:41:54 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:41:54 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:41:54 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:41:54 P16 kernel: podman1: port 4(veth8) entered blocking state
+Dez 06 21:41:54 P16 kernel: podman1: port 4(veth8) entered disabled state
+Dez 06 21:41:54 P16 kernel: veth8: entered allmulticast mode
+Dez 06 21:41:54 P16 kernel: veth8: entered promiscuous mode
+Dez 06 21:41:54 P16 kernel: podman1: port 4(veth8) entered blocking state
+Dez 06 21:41:54 P16 kernel: podman1: port 4(veth8) entered forwarding state
+Dez 06 21:41:54 P16 kernel: podman1: port 4(veth8) entered disabled state
+Dez 06 21:41:54 P16 kernel: veth8 (unregistering): left allmulticast mode
+Dez 06 21:41:54 P16 kernel: veth8 (unregistering): left promiscuous mode
+Dez 06 21:41:54 P16 kernel: podman1: port 4(veth8) entered disabled state
+Dez 06 21:41:54 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:41:54 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:41:54 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:41:54 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:41:55 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/JXRPNPXBF4H43AODU44CYGY5YH' does not support file handles, falling back to xino=off.
+Dez 06 21:41:55 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:41:55 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:41:55 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:41:55 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:41:55 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:41:55 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:41:57 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:41:57 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:41:57 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:41:57 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:41:57 P16 kernel: podman2: port 6(veth7) entered blocking state
+Dez 06 21:41:57 P16 kernel: podman2: port 6(veth7) entered disabled state
+Dez 06 21:41:57 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:41:57 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:41:57 P16 kernel: podman2: port 6(veth7) entered blocking state
+Dez 06 21:41:57 P16 kernel: podman2: port 6(veth7) entered forwarding state
+Dez 06 21:41:57 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:41:57 P16 kernel: podman2: port 6(veth7) entered disabled state
+Dez 06 21:41:57 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:41:57 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:41:57 P16 kernel: podman2: port 6(veth7) entered disabled state
+Dez 06 21:42:00 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:42:00 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:42:00 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:42:00 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:42:05 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:42:05 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:42:05 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:42:05 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:42:05 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:42:05 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:42:05 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:42:05 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:42:05 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:42:05 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:42:05 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:42:10 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:42:10 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:42:10 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:42:10 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:42:10 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:42:10 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:42:10 P16 kernel: podman1: port 3(veth6) entered forwarding state
+Dez 06 21:42:10 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:42:10 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:42:10 P16 kernel: podman1: port 3(veth6) entered forwarding state
+Dez 06 21:42:10 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:42:10 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:42:10 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:42:10 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:42:10 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:42:10 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:42:10 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:42:10 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:42:10 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:42:10 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:42:10 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:42:10 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:42:10 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:42:10 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:42:12 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/3TZZP2SH2CKDRBVW4GK7FAWGYY' does not support file handles, falling back to xino=off.
+Dez 06 21:42:12 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:42:12 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:42:12 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:42:12 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:42:12 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:42:12 P16 kernel: podman1: port 3(veth6) entered forwarding state
+Dez 06 21:42:13 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:42:13 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:42:13 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:42:13 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:42:13 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:42:13 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:42:13 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:42:13 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:42:13 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:42:13 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:42:13 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:42:15 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/JXRPNPXBF4H43AODU44CYGY5YH' does not support file handles, falling back to xino=off.
+Dez 06 21:42:15 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:42:15 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:42:15 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:42:15 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:42:15 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:42:15 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:42:20 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:42:20 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:42:20 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:42:20 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:42:21 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:42:21 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:42:21 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:42:21 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:42:21 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:42:21 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:42:21 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:42:21 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:42:21 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:42:21 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:42:21 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:42:24 P16 kernel: filter_write: 15 callbacks suppressed
+Dez 06 21:42:24 P16 kernel: msr: Write to unrecognized MSR 0x610 by python3 (pid: 2321), tainting CPU_OUT_OF_SPEC.
+Dez 06 21:42:24 P16 kernel: msr: See https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/about for details.
+Dez 06 21:42:26 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:42:26 P16 kernel: podman1: port 4(veth7) entered blocking state
+Dez 06 21:42:26 P16 kernel: podman1: port 4(veth7) entered disabled state
+Dez 06 21:42:26 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:42:26 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:42:26 P16 kernel: podman1: port 4(veth7) entered blocking state
+Dez 06 21:42:26 P16 kernel: podman1: port 4(veth7) entered forwarding state
+Dez 06 21:42:26 P16 kernel: podman2: port 5(veth8) entered blocking state
+Dez 06 21:42:26 P16 kernel: podman2: port 5(veth8) entered disabled state
+Dez 06 21:42:26 P16 kernel: veth8: entered allmulticast mode
+Dez 06 21:42:26 P16 kernel: veth8: entered promiscuous mode
+Dez 06 21:42:26 P16 kernel: podman2: port 5(veth8) entered blocking state
+Dez 06 21:42:26 P16 kernel: podman2: port 5(veth8) entered forwarding state
+Dez 06 21:42:26 P16 kernel: podman2: port 5(veth8) entered disabled state
+Dez 06 21:42:26 P16 kernel: veth8 (unregistering): left allmulticast mode
+Dez 06 21:42:26 P16 kernel: veth8 (unregistering): left promiscuous mode
+Dez 06 21:42:26 P16 kernel: podman2: port 5(veth8) entered disabled state
+Dez 06 21:42:26 P16 kernel: podman1: port 4(veth7) entered disabled state
+Dez 06 21:42:26 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:42:26 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:42:26 P16 kernel: podman1: port 4(veth7) entered disabled state
+Dez 06 21:42:28 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:42:28 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:42:28 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:42:28 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:42:28 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:42:28 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:42:28 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:42:28 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:42:28 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:42:28 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:42:29 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:42:29 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:42:29 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:42:29 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:42:30 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:42:30 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:42:30 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:42:30 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:42:36 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/JXRPNPXBF4H43AODU44CYGY5YH' does not support file handles, falling back to xino=off.
+Dez 06 21:42:36 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:42:36 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:42:36 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:42:36 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:42:36 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:42:36 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:42:36 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:42:36 P16 kernel: podman2: port 6(veth7) entered blocking state
+Dez 06 21:42:36 P16 kernel: podman2: port 6(veth7) entered disabled state
+Dez 06 21:42:36 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:42:36 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:42:36 P16 kernel: podman2: port 6(veth7) entered blocking state
+Dez 06 21:42:36 P16 kernel: podman2: port 6(veth7) entered forwarding state
+Dez 06 21:42:36 P16 kernel: podman2: port 6(veth7) entered disabled state
+Dez 06 21:42:36 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:42:36 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:42:36 P16 kernel: podman2: port 6(veth7) entered disabled state
+Dez 06 21:42:41 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:42:41 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:42:41 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:42:41 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:42:41 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:42:41 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:42:41 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:42:41 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:42:41 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:42:41 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:42:41 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:42:41 P16 kernel: podman1: port 3(veth7) entered blocking state
+Dez 06 21:42:41 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:42:41 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:42:41 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:42:41 P16 kernel: podman1: port 3(veth7) entered blocking state
+Dez 06 21:42:41 P16 kernel: podman1: port 3(veth7) entered forwarding state
+Dez 06 21:42:42 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:42:42 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:42:42 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:42:42 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:42:42 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:42:42 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:42:42 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:42:42 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:42:44 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:42:44 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:42:44 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:42:44 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:42:44 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:42:44 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:42:44 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:42:44 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:42:44 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:42:44 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:42:44 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:42:46 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/3TZZP2SH2CKDRBVW4GK7FAWGYY' does not support file handles, falling back to xino=off.
+Dez 06 21:42:46 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:42:46 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:42:46 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:42:46 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:42:46 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:42:46 P16 kernel: podman1: port 3(veth6) entered forwarding state
+Dez 06 21:42:52 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:42:52 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:42:52 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:42:52 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:42:52 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:42:52 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:42:52 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:42:52 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:42:52 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:42:52 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:42:52 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:42:52 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:42:52 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:42:52 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:42:56 P16 kernel: filter_write: 15 callbacks suppressed
+Dez 06 21:42:56 P16 kernel: msr: Write to unrecognized MSR 0x610 by python3 (pid: 2321), tainting CPU_OUT_OF_SPEC.
+Dez 06 21:42:56 P16 kernel: msr: See https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/about for details.
+Dez 06 21:42:57 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/JXRPNPXBF4H43AODU44CYGY5YH' does not support file handles, falling back to xino=off.
+Dez 06 21:42:57 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:42:57 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:42:57 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:42:57 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:42:57 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:42:57 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:42:57 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:42:57 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:42:57 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:42:57 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:42:57 P16 kernel: podman1: port 4(veth8) entered blocking state
+Dez 06 21:42:57 P16 kernel: podman1: port 4(veth8) entered disabled state
+Dez 06 21:42:57 P16 kernel: veth8: entered allmulticast mode
+Dez 06 21:42:57 P16 kernel: veth8: entered promiscuous mode
+Dez 06 21:42:57 P16 kernel: podman1: port 4(veth8) entered blocking state
+Dez 06 21:42:57 P16 kernel: podman1: port 4(veth8) entered forwarding state
+Dez 06 21:42:57 P16 kernel: podman2: port 6(veth9) entered blocking state
+Dez 06 21:42:57 P16 kernel: podman2: port 6(veth9) entered disabled state
+Dez 06 21:42:57 P16 kernel: veth9: entered allmulticast mode
+Dez 06 21:42:57 P16 kernel: veth9: entered promiscuous mode
+Dez 06 21:42:57 P16 kernel: podman2: port 6(veth9) entered blocking state
+Dez 06 21:42:57 P16 kernel: podman2: port 6(veth9) entered forwarding state
+Dez 06 21:42:57 P16 kernel: podman2: port 6(veth9) entered disabled state
+Dez 06 21:42:57 P16 kernel: veth9 (unregistering): left allmulticast mode
+Dez 06 21:42:57 P16 kernel: veth9 (unregistering): left promiscuous mode
+Dez 06 21:42:57 P16 kernel: podman2: port 6(veth9) entered disabled state
+Dez 06 21:42:57 P16 kernel: podman1: port 4(veth8) entered disabled state
+Dez 06 21:42:57 P16 kernel: veth8 (unregistering): left allmulticast mode
+Dez 06 21:42:57 P16 kernel: veth8 (unregistering): left promiscuous mode
+Dez 06 21:42:57 P16 kernel: podman1: port 4(veth8) entered disabled state
+Dez 06 21:43:00 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:43:00 P16 kernel: podman2: port 6(veth8) entered blocking state
+Dez 06 21:43:00 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:43:00 P16 kernel: veth8: entered allmulticast mode
+Dez 06 21:43:00 P16 kernel: veth8: entered promiscuous mode
+Dez 06 21:43:00 P16 kernel: podman2: port 6(veth8) entered blocking state
+Dez 06 21:43:00 P16 kernel: podman2: port 6(veth8) entered forwarding state
+Dez 06 21:43:00 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:43:00 P16 kernel: podman2: port 6(veth8) entered blocking state
+Dez 06 21:43:00 P16 kernel: podman2: port 6(veth8) entered forwarding state
+Dez 06 21:43:00 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:43:00 P16 kernel: veth8 (unregistering): left allmulticast mode
+Dez 06 21:43:00 P16 kernel: veth8 (unregistering): left promiscuous mode
+Dez 06 21:43:00 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:43:02 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:43:02 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:43:02 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:43:02 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:43:04 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:43:04 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:43:04 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:43:04 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:43:07 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:43:07 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:43:07 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:43:07 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:43:07 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:43:07 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:43:07 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:43:07 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:43:07 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:43:07 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:43:08 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:43:08 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:43:08 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:43:08 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:43:13 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:43:13 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:43:13 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:43:13 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:43:13 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:43:13 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:43:13 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:43:13 P16 kernel: podman1: port 3(veth7) entered blocking state
+Dez 06 21:43:13 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:43:13 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:43:13 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:43:13 P16 kernel: podman1: port 3(veth7) entered blocking state
+Dez 06 21:43:13 P16 kernel: podman1: port 3(veth7) entered forwarding state
+Dez 06 21:43:13 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:43:13 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:43:13 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:43:13 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:43:13 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:43:13 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:43:13 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:43:13 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:43:15 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:43:15 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:43:15 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:43:15 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:43:15 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:43:15 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:43:15 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:43:16 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:43:16 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:43:16 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:43:16 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:43:17 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/JXRPNPXBF4H43AODU44CYGY5YH' does not support file handles, falling back to xino=off.
+Dez 06 21:43:17 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:43:17 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:43:17 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:43:17 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:43:17 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:43:17 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:43:19 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/3TZZP2SH2CKDRBVW4GK7FAWGYY' does not support file handles, falling back to xino=off.
+Dez 06 21:43:19 P16 kernel: podman1: port 3(veth7) entered blocking state
+Dez 06 21:43:19 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:43:19 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:43:19 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:43:19 P16 kernel: podman1: port 3(veth7) entered blocking state
+Dez 06 21:43:19 P16 kernel: podman1: port 3(veth7) entered forwarding state
+Dez 06 21:43:23 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:43:23 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:43:23 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:43:23 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:43:23 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:43:23 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:43:23 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:43:23 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:43:23 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:43:23 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:43:23 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:43:23 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:43:23 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:43:23 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:43:23 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:43:28 P16 kernel: filter_write: 15 callbacks suppressed
+Dez 06 21:43:28 P16 kernel: msr: Write to unrecognized MSR 0x610 by python3 (pid: 2321), tainting CPU_OUT_OF_SPEC.
+Dez 06 21:43:28 P16 kernel: msr: See https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/about for details.
+Dez 06 21:43:29 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:43:29 P16 kernel: podman1: port 4(veth6) entered blocking state
+Dez 06 21:43:29 P16 kernel: podman1: port 4(veth6) entered disabled state
+Dez 06 21:43:29 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:43:29 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:43:29 P16 kernel: podman1: port 4(veth6) entered blocking state
+Dez 06 21:43:29 P16 kernel: podman1: port 4(veth6) entered forwarding state
+Dez 06 21:43:29 P16 kernel: podman2: port 5(veth8) entered blocking state
+Dez 06 21:43:29 P16 kernel: podman2: port 5(veth8) entered disabled state
+Dez 06 21:43:29 P16 kernel: veth8: entered allmulticast mode
+Dez 06 21:43:29 P16 kernel: veth8: entered promiscuous mode
+Dez 06 21:43:29 P16 kernel: podman2: port 5(veth8) entered blocking state
+Dez 06 21:43:29 P16 kernel: podman2: port 5(veth8) entered forwarding state
+Dez 06 21:43:29 P16 kernel: podman1: port 4(veth6) entered disabled state
+Dez 06 21:43:29 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:43:29 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:43:29 P16 kernel: podman1: port 4(veth6) entered disabled state
+Dez 06 21:43:29 P16 kernel: podman2: port 5(veth8) entered disabled state
+Dez 06 21:43:29 P16 kernel: veth8 (unregistering): left allmulticast mode
+Dez 06 21:43:29 P16 kernel: veth8 (unregistering): left promiscuous mode
+Dez 06 21:43:29 P16 kernel: podman2: port 5(veth8) entered disabled state
+Dez 06 21:43:31 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:43:31 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:43:31 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:43:31 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:43:31 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:43:31 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:43:31 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:43:31 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:43:31 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:43:31 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:43:31 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:43:31 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:43:31 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:43:31 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:43:37 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:43:37 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:43:37 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:43:37 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:43:38 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/JXRPNPXBF4H43AODU44CYGY5YH' does not support file handles, falling back to xino=off.
+Dez 06 21:43:38 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:43:38 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:43:38 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:43:38 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:43:38 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:43:38 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:43:38 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:43:38 P16 kernel: podman2: port 6(veth7) entered blocking state
+Dez 06 21:43:38 P16 kernel: podman2: port 6(veth7) entered disabled state
+Dez 06 21:43:38 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:43:38 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:43:38 P16 kernel: podman2: port 6(veth7) entered blocking state
+Dez 06 21:43:38 P16 kernel: podman2: port 6(veth7) entered forwarding state
+Dez 06 21:43:39 P16 kernel: podman2: port 6(veth7) entered disabled state
+Dez 06 21:43:39 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:43:39 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:43:39 P16 kernel: podman2: port 6(veth7) entered disabled state
+Dez 06 21:43:43 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:43:43 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:43:43 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:43:43 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:43:44 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:43:44 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:43:44 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:43:44 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:43:44 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:43:44 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:43:44 P16 kernel: podman1: port 3(veth6) entered forwarding state
+Dez 06 21:43:44 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:43:44 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:43:44 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:43:44 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:43:44 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:43:44 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:43:45 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:43:45 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:43:45 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:43:45 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:43:45 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:43:45 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:43:45 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:43:45 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:43:47 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:43:47 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:43:47 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:43:47 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:43:47 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:43:47 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:43:47 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:43:47 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:43:47 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:43:47 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:43:47 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:43:50 P16 kernel: [UFW BLOCK] IN=enx9cebe897d1a7 OUT= MAC=01:00:5e:00:00:01:f0:af:85:98:5b:e0:08:00 SRC=0.0.0.0 DST=224.0.0.1 LEN=36 TOS=0x00 PREC=0xC0 TTL=1 ID=0 DF PROTO=2 
+Dez 06 21:43:50 P16 kernel: [UFW BLOCK] IN=wlp0s20f3 OUT= MAC=01:00:5e:00:00:01:f0:af:85:98:5b:e0:08:00 SRC=0.0.0.0 DST=224.0.0.1 LEN=36 TOS=0x00 PREC=0xC0 TTL=1 ID=0 DF PROTO=2 
+Dez 06 21:43:53 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/3TZZP2SH2CKDRBVW4GK7FAWGYY' does not support file handles, falling back to xino=off.
+Dez 06 21:43:53 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:43:53 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:43:53 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:43:53 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:43:53 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:43:53 P16 kernel: podman1: port 3(veth6) entered forwarding state
+Dez 06 21:43:54 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:43:54 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:43:54 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:43:54 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:43:54 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:43:54 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:43:54 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:43:54 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:43:54 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:43:54 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:43:54 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:43:59 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/JXRPNPXBF4H43AODU44CYGY5YH' does not support file handles, falling back to xino=off.
+Dez 06 21:43:59 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:43:59 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:43:59 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:43:59 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:43:59 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:43:59 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:44:00 P16 kernel: filter_write: 15 callbacks suppressed
+Dez 06 21:44:00 P16 kernel: msr: Write to unrecognized MSR 0x610 by python3 (pid: 2321), tainting CPU_OUT_OF_SPEC.
+Dez 06 21:44:00 P16 kernel: msr: See https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/about for details.
+Dez 06 21:44:00 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:44:00 P16 kernel: podman2: port 6(veth8) entered blocking state
+Dez 06 21:44:00 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:44:00 P16 kernel: veth8: entered allmulticast mode
+Dez 06 21:44:00 P16 kernel: veth8: entered promiscuous mode
+Dez 06 21:44:00 P16 kernel: podman2: port 6(veth8) entered blocking state
+Dez 06 21:44:00 P16 kernel: podman2: port 6(veth8) entered forwarding state
+Dez 06 21:44:00 P16 kernel: podman1: port 4(veth9) entered blocking state
+Dez 06 21:44:00 P16 kernel: podman1: port 4(veth9) entered disabled state
+Dez 06 21:44:00 P16 kernel: veth9: entered allmulticast mode
+Dez 06 21:44:00 P16 kernel: veth9: entered promiscuous mode
+Dez 06 21:44:00 P16 kernel: podman1: port 4(veth9) entered blocking state
+Dez 06 21:44:00 P16 kernel: podman1: port 4(veth9) entered forwarding state
+Dez 06 21:44:00 P16 kernel: podman1: port 4(veth9) entered disabled state
+Dez 06 21:44:00 P16 kernel: veth9 (unregistering): left allmulticast mode
+Dez 06 21:44:00 P16 kernel: veth9 (unregistering): left promiscuous mode
+Dez 06 21:44:00 P16 kernel: podman1: port 4(veth9) entered disabled state
+Dez 06 21:44:00 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:44:00 P16 kernel: veth8 (unregistering): left allmulticast mode
+Dez 06 21:44:00 P16 kernel: veth8 (unregistering): left promiscuous mode
+Dez 06 21:44:00 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:44:02 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:44:02 P16 kernel: podman2: port 6(veth8) entered blocking state
+Dez 06 21:44:02 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:44:02 P16 kernel: veth8: entered allmulticast mode
+Dez 06 21:44:02 P16 kernel: veth8: entered promiscuous mode
+Dez 06 21:44:02 P16 kernel: podman2: port 6(veth8) entered blocking state
+Dez 06 21:44:02 P16 kernel: podman2: port 6(veth8) entered forwarding state
+Dez 06 21:44:02 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:44:02 P16 kernel: podman2: port 6(veth8) entered blocking state
+Dez 06 21:44:02 P16 kernel: podman2: port 6(veth8) entered forwarding state
+Dez 06 21:44:03 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:44:03 P16 kernel: veth8 (unregistering): left allmulticast mode
+Dez 06 21:44:03 P16 kernel: veth8 (unregistering): left promiscuous mode
+Dez 06 21:44:03 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:44:04 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:44:04 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:44:04 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:44:04 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:44:10 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:44:10 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:44:10 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:44:10 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:44:10 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:44:10 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:44:10 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:44:10 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:44:10 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:44:10 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:44:10 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:44:11 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:44:11 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:44:11 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:44:11 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:44:16 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:44:16 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:44:16 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:44:16 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:44:16 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:44:16 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:44:16 P16 kernel: podman1: port 3(veth6) entered forwarding state
+Dez 06 21:44:16 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:44:16 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:44:16 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:44:16 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:44:16 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:44:16 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:44:16 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:44:16 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:44:16 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:44:16 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:44:16 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:44:16 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:44:16 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:44:16 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:44:18 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:44:18 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:44:18 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:44:18 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:44:18 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:44:18 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:44:18 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:44:18 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:44:18 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:44:18 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:44:18 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:44:19 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/JXRPNPXBF4H43AODU44CYGY5YH' does not support file handles, falling back to xino=off.
+Dez 06 21:44:19 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:44:19 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:44:19 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:44:19 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:44:19 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:44:19 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:44:25 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:44:25 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:44:25 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:44:25 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:44:25 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:44:25 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:44:25 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:44:25 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:44:25 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:44:25 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:44:25 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:44:26 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:44:26 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:44:26 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:44:26 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:44:26 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/3TZZP2SH2CKDRBVW4GK7FAWGYY' does not support file handles, falling back to xino=off.
+Dez 06 21:44:26 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:44:26 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:44:26 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:44:26 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:44:26 P16 kernel: podman1: port 3(veth6) entered blocking state
+Dez 06 21:44:26 P16 kernel: podman1: port 3(veth6) entered forwarding state
+Dez 06 21:44:32 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:44:32 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:44:32 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:44:32 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:44:32 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:44:32 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:44:32 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:44:32 P16 kernel: podman1: port 4(veth8) entered blocking state
+Dez 06 21:44:32 P16 kernel: podman1: port 4(veth8) entered disabled state
+Dez 06 21:44:32 P16 kernel: veth8: entered allmulticast mode
+Dez 06 21:44:32 P16 kernel: veth8: entered promiscuous mode
+Dez 06 21:44:32 P16 kernel: podman1: port 4(veth8) entered blocking state
+Dez 06 21:44:32 P16 kernel: podman1: port 4(veth8) entered forwarding state
+Dez 06 21:44:32 P16 kernel: filter_write: 15 callbacks suppressed
+Dez 06 21:44:32 P16 kernel: msr: Write to unrecognized MSR 0x610 by python3 (pid: 2321), tainting CPU_OUT_OF_SPEC.
+Dez 06 21:44:32 P16 kernel: msr: See https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/about for details.
+Dez 06 21:44:32 P16 kernel: podman1: port 4(veth8) entered disabled state
+Dez 06 21:44:32 P16 kernel: veth8 (unregistering): left allmulticast mode
+Dez 06 21:44:32 P16 kernel: veth8 (unregistering): left promiscuous mode
+Dez 06 21:44:32 P16 kernel: podman1: port 4(veth8) entered disabled state
+Dez 06 21:44:32 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:44:32 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:44:32 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:44:32 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:44:34 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:44:34 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:44:34 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:44:34 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:44:34 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:44:34 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:44:34 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:44:34 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:44:34 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:44:34 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:44:34 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:44:40 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/JXRPNPXBF4H43AODU44CYGY5YH' does not support file handles, falling back to xino=off.
+Dez 06 21:44:40 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:44:40 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:44:40 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:44:40 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:44:40 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:44:40 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:44:40 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:44:40 P16 kernel: podman2: port 5(veth7) entered blocking state
+Dez 06 21:44:40 P16 kernel: podman2: port 5(veth7) entered forwarding state
+Dez 06 21:44:41 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:44:41 P16 kernel: podman2: port 6(veth8) entered blocking state
+Dez 06 21:44:41 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:44:41 P16 kernel: veth8: entered allmulticast mode
+Dez 06 21:44:41 P16 kernel: veth8: entered promiscuous mode
+Dez 06 21:44:41 P16 kernel: podman2: port 6(veth8) entered blocking state
+Dez 06 21:44:41 P16 kernel: podman2: port 6(veth8) entered forwarding state
+Dez 06 21:44:41 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:44:41 P16 kernel: veth8 (unregistering): left allmulticast mode
+Dez 06 21:44:41 P16 kernel: veth8 (unregistering): left promiscuous mode
+Dez 06 21:44:41 P16 kernel: podman2: port 6(veth8) entered disabled state
+Dez 06 21:44:44 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:44:44 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:44:44 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:44:44 P16 kernel: podman1: port 3(veth6) entered disabled state
+Dez 06 21:44:45 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:44:45 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:44:45 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:44:45 P16 kernel: podman2: port 5(veth7) entered disabled state
+Dez 06 21:44:47 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/AUQZI5CKM6KCLZJPE5KORZ2COT' does not support file handles, falling back to xino=off.
+Dez 06 21:44:47 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:44:47 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:44:47 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:44:47 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:44:47 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:44:47 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:44:47 P16 kernel: podman1: port 3(veth7) entered blocking state
+Dez 06 21:44:47 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:44:47 P16 kernel: veth7: entered allmulticast mode
+Dez 06 21:44:47 P16 kernel: veth7: entered promiscuous mode
+Dez 06 21:44:47 P16 kernel: podman1: port 3(veth7) entered blocking state
+Dez 06 21:44:47 P16 kernel: podman1: port 3(veth7) entered forwarding state
+Dez 06 21:44:48 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:44:48 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:44:48 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:44:48 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:44:48 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:44:48 P16 kernel: veth7 (unregistering): left allmulticast mode
+Dez 06 21:44:48 P16 kernel: veth7 (unregistering): left promiscuous mode
+Dez 06 21:44:48 P16 kernel: podman1: port 3(veth7) entered disabled state
+Dez 06 21:44:49 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/QBNHULI3JNHQILIXHC3SA7UO35' does not support file handles, falling back to xino=off.
+Dez 06 21:44:49 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:44:49 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:44:49 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:44:49 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:44:49 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:44:49 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:44:50 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:44:50 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:44:50 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:44:50 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:44:56 P16 kernel: overlayfs: fs on '/home/z000g9hu/.local/share/containers/storage/overlay/l/BUO7FCHY5UKD4TAI3QI4JJLWIN' does not support file handles, falling back to xino=off.
+Dez 06 21:44:56 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:44:56 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:44:56 P16 kernel: veth6: entered allmulticast mode
+Dez 06 21:44:56 P16 kernel: veth6: entered promiscuous mode
+Dez 06 21:44:56 P16 kernel: podman2: port 5(veth6) entered blocking state
+Dez 06 21:44:56 P16 kernel: podman2: port 5(veth6) entered forwarding state
+Dez 06 21:44:57 P16 kernel: podman2: port 5(veth6) entered disabled state
+Dez 06 21:44:57 P16 kernel: veth6 (unregistering): left allmulticast mode
+Dez 06 21:44:57 P16 kernel: veth6 (unregistering): left promiscuous mode
+Dez 06 21:44:57 P16 kernel: podman2: port 5(veth6) entered disabled state
