@@ -1,0 +1,20 @@
+{"completion_tokens": 2, "kind": "ready", "latency_s": 0.194492, "prompt_tokens": 4, "request": 1, "text": "\n\n<think>"}
+{"completion_tokens": 8, "kind": "long_prefill", "latency_s": 9.806982, "prompt_tokens": 6417, "request": 2, "text": "\n\n<think>\nThe user is asking me"}
+{"completion_tokens": 8, "kind": "slot_reuse", "latency_s": 4.817979, "prompt_tokens": 6417, "request": 3, "text": "\n\n<think>\nThe user is asking me"}
+{"completion_tokens": 8, "kind": "verify", "latency_s": 0.277313, "prompt_tokens": 11, "request": 4, "text": "\n\n<think>\nThe user wants a very"}
+{"completion_tokens": 4, "kind": "repeated_decode", "latency_s": 0.160504, "prompt_tokens": 11, "request": 5, "text": "\n\n<think>\nThe"}
+{"completion_tokens": 4, "kind": "repeated_decode", "latency_s": 0.164142, "prompt_tokens": 11, "request": 6, "text": "\n\n<think>\nThe"}
+{"completion_tokens": 4, "kind": "repeated_decode", "latency_s": 0.81629, "prompt_tokens": 11, "request": 7, "text": "\n\n<think>\nThe"}
+{"completion_tokens": 4, "kind": "repeated_decode", "latency_s": 0.148376, "prompt_tokens": 11, "request": 8, "text": "\n\n<think>\nThe"}
+{"completion_tokens": 4, "kind": "repeated_decode", "latency_s": 0.154678, "prompt_tokens": 11, "request": 9, "text": "\n\n<think>\nThe"}
+{"completion_tokens": 4, "kind": "repeated_decode", "latency_s": 0.135556, "prompt_tokens": 11, "request": 10, "text": "\n\n<think>\nThe"}
+{"completion_tokens": 4, "kind": "repeated_decode", "latency_s": 0.157975, "prompt_tokens": 12, "request": 11, "text": "\n\n<think>\nThe"}
+{"completion_tokens": 4, "kind": "repeated_decode", "latency_s": 0.133569, "prompt_tokens": 12, "request": 12, "text": "\n\n<think>\nThe"}
+{"completion_tokens": 4, "kind": "repeated_decode", "latency_s": 0.161043, "prompt_tokens": 12, "request": 13, "text": "\n\n<think>\nThe"}
+{"completion_tokens": 4, "kind": "repeated_decode", "latency_s": 0.154615, "prompt_tokens": 12, "request": 14, "text": "\n\n<think>\nThe"}
+{"completion_tokens": 4, "kind": "repeated_decode", "latency_s": 0.166514, "prompt_tokens": 12, "request": 15, "text": "\n\n<think>\nThe"}
+{"completion_tokens": 4, "kind": "repeated_decode", "latency_s": 0.165119, "prompt_tokens": 12, "request": 16, "text": "\n\n<think>\nThe"}
+{"completion_tokens": 4, "kind": "repeated_decode", "latency_s": 0.13831, "prompt_tokens": 12, "request": 17, "text": "\n\n<think>\nThe"}
+{"completion_tokens": 4, "kind": "repeated_decode", "latency_s": 0.166133, "prompt_tokens": 12, "request": 18, "text": "\n\n<think>\nThe"}
+{"completion_tokens": 4, "kind": "repeated_decode", "latency_s": 0.150849, "prompt_tokens": 12, "request": 19, "text": "\n\n<think>\nThe"}
+{"completion_tokens": 4, "kind": "repeated_decode", "latency_s": 0.140241, "prompt_tokens": 12, "request": 20, "text": "\n\n<think>\nThe"}

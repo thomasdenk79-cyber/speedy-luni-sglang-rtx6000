@@ -1,0 +1,1 @@
+{"requests": 20, "kinds": ["long_prefill", "ready", "repeated_decode", "slot_reuse", "verify"], "output": "/srv/llm-cache/speedy/u2-logs/run-64728c8b6205-20261206T180233Z/smoke-20.jsonl"}

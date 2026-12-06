@@ -1,7 +1,7 @@
 id: BLN-0001
 title: 'u2-g1: first clean-stack bring-up and exactness release'
 date: '2026-12-06'
-state: cleared
+state: measured
 content_hash: 76e3a4442fbd5435c97102ddc7407714cb40cb1abe270d3021cd1a61515ba08c
 supersedes: N/A
 commits:
@@ -81544,8 +81544,8 @@ cpu_gates:
 engine:
   source_repo: /srv/llm-cache/speedy/u2/worktree-64728c8b620
   sha: 64728c8b62052ebfc6d288d0ce3ea722efb7c8da
-  boot_ts: PENDING
-  boot_fingerprint: PENDING
+  boot_ts: '2026-12-06T18:02:33Z'
+  boot_fingerprint: sha=64728c8b62052ebfc6d288d0ce3ea722efb7c8da image=13a05020f335 mem_fraction=0.806066945607 container=speedy-prod port=30000
 image:
   id: 13a05020f335
   digest: sha256:13a05020f335f5633be2da5b59b53bf73af6f111d4444e2909019ae0e6ebffc8
@@ -81583,19 +81583,19 @@ abba:
 metrics:
 - metric: smoke
   arm: candidate
-  expected: 20/20,health=200
-  observed: PENDING
+  expected: 20/20,health=200,long-prefill,prefix reuse
+  observed: 20/20; 6417-token prompt 9.807s, repeated 6417-token prompt reused 6400 cached tokens in 4.818s; health=200
   delta: N/A
-  verdict: PENDING
-  run: PENDING
+  verdict: PASS
+  run: docs/u2/evidence/g1-64728c8b620
 - metric: boot
   arm: candidate
-  expected: boot.tsv incl first inference
-  observed: Sixth c244dc boot passed target/draft loading, kernels, pools, vocab preparation; failed DL storage registration
+  expected: boot.tsv incl first inference; no OOM
+  observed: HTTP ready 2353.736s and first inference 2355.976s; initial SM120 JIT cache build; OOM false; 317248 target/draft KV tokens
   delta: N/A
-  verdict: FAIL
-  run: /srv/llm-cache/speedy/u2-logs/run-c244dc7c2ee7-20261206T174503Z
-decision: cleared
-decision_by: mai-code-2 + independent mai-code-2 2026-12-06; newest-head boot
-next_proof: Independent review of 64728c target VT registration, then newest-head boot and smoke.
-notes: c244 reached graph init then failed DL target no registered length storage. 64728 restores donor target-side VT preconditions and shared _vt_lengths buffer. HP temporarily reserved by another agent; independent MAI review used.
+  verdict: PASS
+  run: docs/u2/evidence/g1-64728c8b620
+decision: ACCEPT
+decision_by: mai-code-2 2026-12-06; G1 measured gate PASS
+next_proof: Start G2 ABBA product comparison against A05 071fe46a3c5 after dual review and quiet-window gate.
+notes: 'Candidate 64728c8b620 passes G1: first newest-head boot healthy; first inference; 20/20 smoke; long prefill and 6400/6417-token radix reuse; no OOM. Initial boot is dominated by first-use FlashInfer/CUTLASS SM120 JIT; persistent SHA cache remains available. Late-loaded Triton kernels reached 0.05 GiB free but did not OOM; record as startup/memory-accounting HOLD for C03/C06/G3 investigation, not a G1 failure.'
