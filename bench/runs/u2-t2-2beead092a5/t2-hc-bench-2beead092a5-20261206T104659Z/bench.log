@@ -1,0 +1,8 @@
+dtype=torch.bfloat16 tokens=1 mean_us=40.026 cv=0.1230 reps=15
+dtype=torch.bfloat16 tokens=4 mean_us=39.804 cv=0.1941 reps=15
+dtype=torch.bfloat16 tokens=7 mean_us=38.466 cv=0.1693 reps=15
+dtype=torch.bfloat16 tokens=16 mean_us=41.340 cv=0.1902 reps=15
+dtype=torch.float16 tokens=1 mean_us=41.628 cv=0.2060 reps=15
+dtype=torch.float16 tokens=4 mean_us=38.421 cv=0.1298 reps=15
+dtype=torch.float16 tokens=7 mean_us=38.914 cv=0.1530 reps=15
+dtype=torch.float16 tokens=16 mean_us=42.925 cv=0.1324 reps=15

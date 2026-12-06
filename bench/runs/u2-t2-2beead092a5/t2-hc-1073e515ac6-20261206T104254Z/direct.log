@@ -1,0 +1,10 @@
+PASS hc_reference dtype=torch.bfloat16 tokens=1
+PASS hc_reference dtype=torch.bfloat16 tokens=4
+PASS hc_reference dtype=torch.bfloat16 tokens=7
+PASS hc_reference dtype=torch.bfloat16 tokens=16
+PASS hc_reference dtype=torch.float16 tokens=1
+PASS hc_reference dtype=torch.float16 tokens=4
+PASS hc_reference dtype=torch.float16 tokens=7
+PASS hc_reference dtype=torch.float16 tokens=16
+PASS hc_accuracy
+PASS hc_gate

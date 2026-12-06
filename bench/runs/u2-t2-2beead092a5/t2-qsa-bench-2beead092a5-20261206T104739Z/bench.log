@@ -1,0 +1,4 @@
+rows=1 heads=2 dim=256 mean_us=19.125 cv=0.2645 reps=20
+rows=32 heads=2 dim=256 mean_us=19.235 cv=0.1611 reps=20
+rows=128 heads=2 dim=256 mean_us=18.722 cv=0.0522 reps=20
+rows=256 heads=2 dim=256 mean_us=19.600 cv=0.2732 reps=20

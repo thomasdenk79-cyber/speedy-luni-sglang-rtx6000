@@ -1,0 +1,106 @@
+be9012ade57cf34e42b8f1851bdbe250c8221a44	be9012ade57	U2-F1: NVFP4 KV cache for Qwen compressed-QSA models
+7f16c2d2cdb9a044e1a6865dfebae8ceeae2ed9b	7f16c2d2cdb	U2-F1: flag-gated Cake NVFP4 decode for QSA (SGLANG_QSA_NVFP4_DECODE=cake)
+3f3def8be31dc3b4d9f9f72d4b5c840c92364754	3f3def8be31	U2-F1: FP4-Local loader: CSF NVFP4 scales, mixed MXFP8 scale rename, nested shards
+09ce273be2d67e411dde56b9d3ee6f5a4444c0af	09ce273be2d	U2-F1: NVFP4 PLE host tables for FP4-Local (Qwen4-Exp)
+4f559cb5435ec70e351480ce32019ae549168610	4f559cb5435	U2-A03: add pinned host-to-device stager
+5fbee6be24c11df2729cc8bae88fe1acc334cb85	5fbee6be24c	U2-A03: add loader quantization kernels
+f018975ef345f91a6800a4fbbd2f713084f521df	f018975ef34	U2-A03: add PLE early loading modules
+1ac48464a3c962f97bacbce2eecc73989ce75b62	1ac48464a3c	U2-A03b: add generic indexed shard filtering
+5949e8bf805b798b4f635f441b5996ce68cdd7e2	5949e8bf805	U2-A03b: wire generic shard filtering
+4055fbae1a62b75f3666a411de82566e1b32c760	4055fbae1a6	U2-A03b: reconcile staged H2D loading
+2e03d003ac26713ff12213891408fb52eda41973	2e03d003ac2	qsa: add Triton PDL decode attention helpers
+10e418b8547efdc591971268f88ea9da4cdee00e	10e418b8547	qsa: add Mamba recovery fencing helper
+34ad66797193fb4b9363de9ca4bd0f0b57601edb	34ad6679719	test(qsa): use weak-referenceable fence owner
+bde14d551a9137f1668df9348431e4f6ff46e48b	bde14d551a9	qsa: add fused FP8 KV store kernel
+9a3428cecd8eeab8c863f12f0c49cdebddb22e14	9a3428cecd8	qsa: avoid dequantized KV reads for value width
+8bc0aab674c7384729a46371d9b71352487b6c79	8bc0aab674c	qsa: port graph metadata and pending rings
+f3c3b54ea10f5baeebe0a0937017fe5bab46fa43	f3c3b54ea10	qsa: port indexer prefill and sparse attention
+50bc24bca176c02dbbd68382a083acaa00f16837	50bc24bca17	qsa: port compressed KV pool indexing
+5adf2dd6e6631a48935cbd51eb2863fa0e751775	5adf2dd6e66	qsa: port allocator sizing and host pool guard
+11160ea1f55084b4bb3b6ebb75503f1206d5eec7	11160ea1f55	qsa: fence staged Mamba cache transfers
+e774eca1d732b7ef7e15d7735397aff3b2dc3a0e	e774eca1d73	qsa: register QSA runtime environment switches
+17219bd74879f5d39f4d6c6ce54d7358e7b88d80	17219bd7487	qsa: wire fused FP8 KV cache writes
+593789f05d54ffde22693e61b2bc89c5b40b2aed	593789f05d5	qsa: verify staged Mamba transfer fence
+a39b71e046c5f7b619b33f239315af6c50277e7d	a39b71e046c	qsa: size pending KV index ring for draft width
+aeee62eb4d49be4d441665154e69863e7693b02c	aeee62eb4d4	qsa: add indexer benchmark source
+0e21d33605c30953d97b3e1dbef366ea5201282c	0e21d33605c	U2-A04: defer none-mode sizing test to A06
+3be2a632e73e6962f4e97054ada4f6b55c83c6c0	3be2a632e73	U2-A05: integrate PLE model and table loading
+a8745e71230e01ba7041ba482de0a1e284177cc1	a8745e71230	U2-A05: add exact HC unit
+0e434486a6d996805747bcb91a4fbc8f51e1dafe	0e434486a6d	U2-A05: add GDN qkvz NVFP4 projection unit
+5451e6fd7789f01a328ef39a99df9cc77a5ac915	5451e6fd778	U2-A05: port GDN backends and mamba kernels (C4)
+2b99edb9fef478253d18a86a20d942b20ec76237	2b99edb9fef	U2-A05: publish runtime context in GDN flashinfer alignment test
+804167bfd30860afa469aa9ba372a3baf38f4872	804167bfd30	U2-A05: wire dense-FP8 modelopt consumers
+2100fd76f06d56353f8aeb8c8f918b75f2b72a2c	2100fd76f06	U2-A05: complete dense-FP8 tree (C5a restore)
+7fc644bbf983c44706aa96b4ac747d33d9bf763b	7fc644bbf98	U2-A05: port MTP embed-table and GDN model paths
+1b0b05c3d02419a8d5c541c25057d8bb9e86f961	1b0b05c3d02	U2-A06: add gdn_mtp_cache_mode field and none-mode validator
+52c6066cf1511212adfb144c21d563eacb40e03f	52c6066cf15	U2-A06: repair FC-1 tip after private-index seeding error
+38e3fde2113d796edbb768faf0ed1d1f5d912ab0	38e3fde2113	U2-A06: port none-mode Mamba intermediate sizing producer
+02bf06016fc34592e198608a3d01353b9ec5b045	02bf06016fc	U2-A06: tighten none-mode draft-chain guard to accept only unset or 1
+f0bb89a0c0224823d3caa3349b270f4cb6295b35	f0bb89a0c02	U2-A06: land none-mode Mamba sizing CPU test with adaptive fixture
+78ba3fa39a1b61ca8778b46232260fbf96477862	78ba3fa39a1	U2-A06: register speculative and Qwen4-Exp runtime policy
+052a7a346e3faf463bfd8ba7dcf22a6a58e52761	052a7a346e3	U2-A06 R2: declare the seven startup-runtime environment keys
+2e4406aa469021b2e1f02f6853caebb0f0ba8c19	2e4406aa469	U2-A06 R2: publish forward phase and replay padding through the context
+728c0b5ac8862063253139068a8701475073aa6e	728c0b5ac88	U2-A06 R2: coalesce startup graph-capture GC on the capture thread
+a1870a2114d93387e9af0cabca0936caea6cef3d	a1870a2114d	U2-A06 R2: replay FlashInfer autotune from a valid cache; land splitK GEMM
+17d87fa9b4f5298ae6a64c94670a114b3eb11095	17d87fa9b4f	U2-A06 R2: add opt-in private input buffers to the share pool
+ec5027904114574f7f480bd8ddc0fcd31eb36376	ec502790411	U2-A06 R2: publish forward phase around the model forward dispatch
+41f37db40fa1ebb6c4561052aa178f9769dfb672	41f37db40fa	U2-A06 R2: boot GC setup, lazy CuTe cache, GDN prepare, HiCache COW wait
+7e6abe2e87579bc270d6473533a80ceeec2a5484	7e6abe2e875	U2-A06: capture FlashInfer SSM recovery graphs after target capture
+6a64ec4e98b152109342b20173d228c213771954	6a64ec4e98b	U2-A06: log distinct BF16 GEMM shapes for allowlist tuning
+6e14a5c96541607e1dc5132a55c84388ae700a05	6e14a5c9654	U2-A06: route the CuTe DSL cache into the managed cache dir
+a71536497925256a9d96b9c0d5abda27c802aa6f	a7153649792	U2-A06 R3: coalesce init_all_cuda_graphs capture under the GC phase
+831dd07e0488acc291f1a22f4c753c5419ecf17b	831dd07e048	U2-A06 R3: join deferred PLE tables before scheduler ready
+23e2818f3f92761ede55f1c18eaefb12ddd1102e	23e2818f3f9	U2-A06 R3: re-enable GC after import-off boot in launcher and detokenizer
+b5df82be9531b99201c9cee6a73cd4c529205a4e	b5df82be953	U2-A06 R3: fence pending Mamba commits at weight release and PD transfer
+91628225961e705ddbbd3983a44c12f1b4f305d8	91628225961	U2-A06 R4: land the front timing module with CPU contract tests
+97961cb1c452d7f29ae8b106f0a99e00a7ca85d3	97961cb1c45	U2-A06 R4: land fused gate producer, elementwise fast_topk and FLA recover shim
+dc3215e41fb41e3a52bcca5fd0ec98cb6040aaef	dc3215e41fb	U2-A06 R4: pin the nvcc host compiler and quote the -ccbin path atomically
+6e83968b5e13315ca5b51c962008d179a4c909e1	6e83968b5e1	U2-A06 R4: draft-independent model overrides and Qwen3.5 dense expert default
+84bb0a0d6a14a204a429377d937bbd63b841ca0e	84bb0a0d6a1	U2-A06 R4: QKV prefix attribution and Qwen4ExpDenseFp8 v2 weight loader
+dba425bed50e59e0836eaf378d56c44e0a3bd73c	dba425bed50	U2-A06 R4: gated residual fused combine-then-mix fast path
+b824542a2f18269b479e04584eaed81f1c5a7244	b824542a2f1	U2-A06 R4: fast-front model registry with front-phase marks
+2e21b39ab81c1b56b442e56463a18ad56810cbf8	2e21b39ab81	U2-A06 R4: hybrid linear backend RecoverSSM producer + fused commit glue
+7893f8c7a286b882eeb01abd6a48d542dabc3adf	7893f8c7a28	U2-A06 R4: QSA backend 43-hunk port + SGLANG_ENABLE_QSA_SHARED_TAIL_PREFIX first consumer
+fb5bc7f5855683d70521f3942f0f113e44e07f49	fb5bc7f5855	U2-A06 R5: COPY fused Qwen4-Exp MTP entry layer from REF (exact)
+aad561cb66a964c49094c7104add20d3758003ed	aad561cb66a	U2-A06 R5: land fused MTP entry kernel module
+e03f4ccecd8b6766bb5933eed7ba81034aeaec3d	e03f4ccecd8	U2-A06 R6: land Pennyroyal namespace deriver and CPU tests
+a34e41b0155ff40057d60fd16f5916e9b1f9db8c	a34e41b0155	U2-A06 R6: land Pennyroyal reference serve scripts
+491de760626afd6962f59d927dc565865282d458	491de760626	U2-A06: restore full runtime tree after private-index truncation
+1e54107dfb4c3a8f98c04e1266bf851ed2a8515f	1e54107dfb4	U2-A06 R6: land hot-set and venv-next build tooling
+e38550bca367894b24581a9ccbd2228eef4c9774	e38550bca36	U2-A06 R6: land thinkingcap overlay tooling
+eed7f5813c30a3853e3b912dd32debc307d73cf9	eed7f5813c3	U2-A06 R6: preserve REF COPY file modes
+33655977d5cb749ed4d5f79b5575e2bfb2cc2bde	33655977d5c	U2-A07: land gated SM120 NVFP4 MoE SwiGLU kernel and exactness test
+43ca347e144b5bb4d025cd03ae1cdf1a9a3cea07	43ca347e144	U2-A07: gate donor SM120 SwiGLU in FlashInfer CUTLASS
+4697822cb0ebb07d4ef3807c34dd3c3990faa302	4697822cb0e	U2-A07: add default-off packed-key softmax router
+48bcfc1ff93d75898338f0a18c624b9632133dd0	48bcfc1ff93	U2-A07: wire default-off singleton-route pruning
+34bcd0602ec3d1957229b17da0bcfa03a67a3a2b	34bcd0602ec	U2-A07: add default-off BF16 router GEMV path
+0537ac8488168fccd31a4480cbce72c8cd55e8d5	0537ac84881	U2-A07: add default-off expert tier integration
+614eff5ca18c93be41f1422a0e14b9b0a90d8152	614eff5ca18	U2-A07: close MOE opt-in eligibility gaps
+f2d40cbbdf4912e47c493bf8541513538e402fe6	f2d40cbbdf4	U2-A08: pin FlashInfer 0.7.5 overlays
+2be7d59411148744d17ee07add65ee1b16b8192c	2be7d594111	U2-A09: add DL/VT tau policy modules for adaptive NEXTN
+81ff1f4957f89d4201009eae47c2b53bce5845c7	81ff1f4957f	U2-A09: add host-selected DL verify-width policy
+cfe3c2757f954c98379fac67d9d42a2f048a4876	cfe3c2757f9	U2-A09: add sparse reject-sampling kernels and RS dump writer
+1e70159de55eca65a3f29af47ec4b5c944b15466	1e70159de55	U2-A09: extend topk-1 draft kernels and register chain-tree entries
+2ce2d4d4155ce14be3f387c0dfbe4171ae508023	2ce2d4d4155	U2-A09: land adaptive NEXTN runtime states, config and CPU gates
+e83d241a7144859d0592ed567556dd7d2d477298	e83d241a714	U2-A09: port spec verify/accept runtime and sparse-RS wiring
+09c3ebeb8ad650f77242fe599f2741f042b9d6d5	09c3ebeb8ad	U2-A09: wire draft-override args, dspark config and KDA guard
+1fcc96e737d71851d9df71bbb6eb517f4c6550bc	1fcc96e737d	U2-A09: land adaptive NEXTN worker, recur head and draft vocab heads
+b5a11351c1f5069e721eb0698909d2efeb82b27b	b5a11351c1f	U2-A09: wire adaptive capture and draft-tail paths into the runners
+748d8d8271ffe822f4eed7000ae0beb374552d16	748d8d8271f	U2-A09: add draft-context logits path and VT grammar refusal
+240166f14cf03dcd3d5d59e82921e61c2a353698	240166f14cf	U2-A09: port draft graph runners for tail glue and shared tails
+8c6baab036041dca818aeb8072252c82f52ea5e8	8c6baab0360	U2-A09: add draft MoE NVFP4 GEMV with its W8A16 kernel closure
+b3b61716214c07c4adc49fa4708d55713d38e9f8	b3b61716214	U2-A09: re-port the VT tau closure into qwen4_exp
+6523ec322a39a464f16ad1dc53c827b84bbcbd14	6523ec322a3	U2-A09: ship public recur-head token maps with CPU data gates
+1a8afa6398c3cff4dab5ede01c9ce94612a26124	1a8afa6398c	U2-A09: adapt the eagle adaptive-context stubs to the REF worker
+bd2d1f6880a3e26b3f5a00e49b361d43099e6b7f	bd2d1f6880a	U2-A09: close draft logits output gate coverage
+b1c0a0aa1c9f51fb706831afea64d7976936888d	b1c0a0aa1c9	U2-A12: pin protected QSA NVFP4 selections
+a136797c9697ff7e318465eb1834f410f1e81a38	a136797c969	U2-A10: COPY the launcher chain from the REF integration reference
+30794f2269cc0b85828b37ee71d94861d810d62a	30794f2269c	U2-A10: port the fast-front launch hooks into launch_server and http_server
+8ae50e8d2eddf83aa082d54d62023c6d1e64a9fc	8ae50e8d2ed	U2-A10: make serve-local.sh the single --mem-fraction-static source
+4fe378f88a631a5e386830094ad8456048673eaf	4fe378f88a6	U2-A10: pin the exact-profile canonical env and the single fraction base
+f7ee3e9a1816a4bb5eaecb5ae3736a5097f01b84	f7ee3e9a181	U2-A10: COPY the four launcher verification tests from REF
+a5da3665c16289b2a6f294081208cdf4050fb181	a5da3665c16	U2-A10: add CPU contract gates for the exact profile and the TR loader
+68e9c532a9de07d07281fe92226b9c60416b6561	68e9c532a9d	U2-A10: snapshot the flashinfer module set in the TR no-op gate
+e00d0085aaedd76524af7b26efb08ac939ce6628	e00d0085aae	U2-A10: keep the deferred CuTe cache opt-in off
+c027ea6d6abeb11fa5efe677ee441f6c8d9b302f	c027ea6d6ab	U2-A11: add the REF front_phase startup markers to the launcher path
+1073e515ac61150df2060e8e959cdab8dae6a8e6	1073e515ac6	U2-C01: provide the CuTe DSL persistence cache

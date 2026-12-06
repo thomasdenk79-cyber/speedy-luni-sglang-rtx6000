@@ -1,0 +1,4 @@
+tokens=1 mean_us=32.102 cv=0.1545 reps=20
+tokens=16 mean_us=32.822 cv=0.1302 reps=20
+tokens=64 mean_us=29.096 cv=0.1627 reps=20
+tokens=256 mean_us=36.602 cv=0.2290 reps=20

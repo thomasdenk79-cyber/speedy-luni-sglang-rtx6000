@@ -1,0 +1,24 @@
+[CI Test Method] TestRecoverSSMSM120.test_captured_recovery_graph_batches_1_to_4
+test_captured_recovery_graph_batches_1_to_4 (test.registered.attention.unittests.gdn.test_recover_ssm_sm120.TestRecoverSSMSM120.test_captured_recovery_graph_batches_1_to_4) ... 2026-12-06 12:29:10,647 - INFO - cute_dsl_core.py:206 - flashinfer.jit: Compiling CuTe-DSL kernel gdn_decode_bf16_state_sm120a_cute_dsl/mtp_ilp4_sm_120a_mtp_bf16_dynB_4_4_16_48_128_128_m1_tm1_16_4_1_1_1_0_08838834764831843_1_0_20_0_1_1_0_0_0_0_tfloat32xfloat32xint32
+2026-12-06 12:29:11,731 - INFO - cute_dsl_core.py:308 - flashinfer.jit: Persisted CuTe-DSL kernel to /root/.cache/sglang/.cache/flashinfer/0.7.5.post1/120f/cached_ops/gdn_decode_bf16_state_sm120a_cute_dsl/mtp_ilp4_sm_120a_mtp_bf16_dynB_4_4_16_48_128_128_m1_tm1_16_4_1_1_1_0_08838834764831843_1_0_20_0_1_1_0_0_0_0_tfloat32xfloat32xint32.o
+2026-12-06 12:29:11,749 - INFO - cute_dsl_core.py:206 - flashinfer.jit: Compiling CuTe-DSL kernel gdn_decode_bf16_state_sm120a_cute_dsl/mtp_ilp4_sm_120a_mtp_bf16_dynB_4_4_16_48_128_128_m1_tm1_16_4_0_0_1_0_08838834764831843_1_0_20_0_1_1_1_1_0_0_tfloat32xfloat32xint32
+2026-12-06 12:29:12,279 - INFO - cute_dsl_core.py:308 - flashinfer.jit: Persisted CuTe-DSL kernel to /root/.cache/sglang/.cache/flashinfer/0.7.5.post1/120f/cached_ops/gdn_decode_bf16_state_sm120a_cute_dsl/mtp_ilp4_sm_120a_mtp_bf16_dynB_4_4_16_48_128_128_m1_tm1_16_4_0_0_1_0_08838834764831843_1_0_20_0_1_1_1_1_0_0_tfloat32xfloat32xint32.o
+2026-12-06 12:29:12,370 - INFO - cute_dsl_core.py:206 - flashinfer.jit: Compiling CuTe-DSL kernel gdn_decode_bf16_state_sm120a_cute_dsl/wide_vec_sm_120a_v3_mtp_bf16_tiled_dynB_4_4_16_48_128_128_m1_tm1_32_1_1_1_0_08838834764831843_1_0_20_0_1_1_0_0_0_0_0_tfloat32xfloat32xint32
+2026-12-06 12:29:13,787 - INFO - cute_dsl_core.py:308 - flashinfer.jit: Persisted CuTe-DSL kernel to /root/.cache/sglang/.cache/flashinfer/0.7.5.post1/120f/cached_ops/gdn_decode_bf16_state_sm120a_cute_dsl/wide_vec_sm_120a_v3_mtp_bf16_tiled_dynB_4_4_16_48_128_128_m1_tm1_32_1_1_1_0_08838834764831843_1_0_20_0_1_1_0_0_0_0_0_tfloat32xfloat32xint32.o
+2026-12-06 12:29:13,790 - INFO - cute_dsl_core.py:206 - flashinfer.jit: Compiling CuTe-DSL kernel gdn_decode_bf16_state_sm120a_cute_dsl/wide_vec_sm_120a_v3_mtp_bf16_tiled_dynB_4_4_16_48_128_128_m1_tm1_32_0_0_1_0_08838834764831843_1_0_20_0_1_1_1_0_1_0_0_tfloat32xfloat32xint32
+2026-12-06 12:29:14,679 - INFO - cute_dsl_core.py:308 - flashinfer.jit: Persisted CuTe-DSL kernel to /root/.cache/sglang/.cache/flashinfer/0.7.5.post1/120f/cached_ops/gdn_decode_bf16_state_sm120a_cute_dsl/wide_vec_sm_120a_v3_mtp_bf16_tiled_dynB_4_4_16_48_128_128_m1_tm1_32_0_0_1_0_08838834764831843_1_0_20_0_1_1_1_0_1_0_0_tfloat32xfloat32xint32.o
+ok
+test_extra_buffer_boundary_positions_63_64_65 (test.registered.attention.unittests.gdn.test_recover_ssm_sm120.TestRecoverSSMSM120.test_extra_buffer_boundary_positions_63_64_65) ... [CI Test Method] TestRecoverSSMSM120.test_extra_buffer_boundary_positions_63_64_65
+2026-12-06 12:29:14,703 - INFO - cute_dsl_core.py:206 - flashinfer.jit: Compiling CuTe-DSL kernel gdn_decode_bf16_state_sm120a_cute_dsl/wide_vec_sm_120a_v3_mtp_bf16_tiled_dynB_4_4_16_48_128_128_m1_tm1_32_0_0_1_0_08838834764831843_1_0_20_0_1_0_1_0_1_0_0_tfloat32xfloat32xint32
+2026-12-06 12:29:15,601 - INFO - cute_dsl_core.py:308 - flashinfer.jit: Persisted CuTe-DSL kernel to /root/.cache/sglang/.cache/flashinfer/0.7.5.post1/120f/cached_ops/gdn_decode_bf16_state_sm120a_cute_dsl/wide_vec_sm_120a_v3_mtp_bf16_tiled_dynB_4_4_16_48_128_128_m1_tm1_32_0_0_1_0_08838834764831843_1_0_20_0_1_0_1_0_1_0_0_tfloat32xfloat32xint32.o
+[CI Test Method] TestRecoverSSMSM120.test_prefix_restore_and_long_continuation
+ok
+test_prefix_restore_and_long_continuation (test.registered.attention.unittests.gdn.test_recover_ssm_sm120.TestRecoverSSMSM120.test_prefix_restore_and_long_continuation) ... [CI Test Method] TestRecoverSSMSM120.test_wy_and_recovered_state_all_batches_and_accept_lengths
+ok
+test_wy_and_recovered_state_all_batches_and_accept_lengths (test.registered.attention.unittests.gdn.test_recover_ssm_sm120.TestRecoverSSMSM120.test_wy_and_recovered_state_all_batches_and_accept_lengths) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 9.083s
+
+OK
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

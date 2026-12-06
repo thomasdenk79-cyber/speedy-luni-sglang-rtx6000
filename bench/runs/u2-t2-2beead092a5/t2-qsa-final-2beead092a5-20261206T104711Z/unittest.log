@@ -1,0 +1,29 @@
+[CI Test Method] TestQSANVFP4FP8Scratch.test_fp8_compact_and_prefill_descale_roundtrip
+[CI Test Method] TestQSANVFP4FP8Scratch.test_fp8_roundtrip_error_table
+
+FP8 scratch error table (case, max_abs, mean_abs, max_rel, mean_rel, zero_rows):
+      random  3.000e+00  4.924e-02  1.000e+00  4.139e-02  6324
+      max-sf  0.000e+00  0.000e+00  0.000e+00  0.000e+00  0
+     zero-sf  0.000e+00  0.000e+00  0.000e+00  0.000e+00  81920
+   subnormal  7.324e-04  2.289e-05  1.000e+00  1.000e+00  81920
+  mixed-sign  0.000e+00  0.000e+00  0.000e+00  0.000e+00  40960
+[CI Test Method] TestQSANVFP4FP8Scratch.test_fp8_scratch_attention_matches_bf16_scratch
+
+fp8-vs-bf16 attention: rel=4.798e-02 swapped-folds rel=4.975e-01
+[CI Test Method] TestQSANVFP4Gathers.test_compact_matches_reference
+[CI Test Method] TestQSANVFP4Gathers.test_compact_zero_fills_page_stride
+[CI Test Method] TestQSANVFP4Gathers.test_gather_dequant_matches_reference
+[CI Test Method] TestQSANVFP4Gathers.test_prefill_pack_matches_reference
+[CI Test Method] TestQSANVFP4Gathers.test_reference_layout_roundtrip
+[CI Test Method] TestQSANVFP4Gathers.test_rejects_mismatched_scales
+[CI Test Method] TestQSANVFP4Recipe.test_block_format_constants_match_the_quantizer
+[CI Test Method] TestQSANVFP4Recipe.test_buffers_have_linear_scales_and_no_workspace
+[CI Test Method] TestQSANVFP4Recipe.test_cell_size_counts_codes_and_scales_only
+[CI Test Method] TestQSANVFP4Recipe.test_global_scale_rows_cover_model_layer_ids
+[CI Test Method] TestQSANVFP4Recipe.test_plain_reads_fail_loudly
+[CI Test Method] TestQSANVFP4Recipe.test_rejects_other_fp4_recipes
+----------------------------------------------------------------------
+Ran 15 tests in 8.246s
+
+OK
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

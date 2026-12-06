@@ -1,0 +1,2 @@
+bundle	state	date	engine_sha	image	content_hash	reviews	decision	next_proof
+BLN-0001	draft	2026-12-06	2beead092a5	13a05020f335	8a59f42631787fc42988d78f5991a023a3bb7f91b80d93c2f18d5c23dcd09671	PENDING/PENDING	draft	Complete VT/VTOEA T2 build, dual review, then G1 boot.

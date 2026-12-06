@@ -1,0 +1,4 @@
+PASS ple_bitwise tokens=1
+PASS ple_bitwise tokens=16
+PASS ple_bitwise tokens=64
+PASS ple_bitwise tokens=256
