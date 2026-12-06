@@ -1,0 +1,120 @@
+  File "/opt/speedy/venv/lib/python3.12/site-packages/starlette/routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/opt/speedy/venv/lib/python3.12/site-packages/fastapi/routing.py", line 2930, in app
+    await route.handle(scope, receive, send)
+  File "/opt/speedy/venv/lib/python3.12/site-packages/fastapi/routing.py", line 1376, in handle
+    await super().handle(scope, receive, send)
+  File "/opt/speedy/venv/lib/python3.12/site-packages/starlette/routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "/opt/speedy/venv/lib/python3.12/site-packages/fastapi/routing.py", line 176, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/opt/speedy/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/speedy/venv/lib/python3.12/site-packages/fastapi/routing.py", line 162, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/opt/sglang/python/sglang/srt/entrypoints/http_server.py", line 494, in custom_handler
+    return await original_handler(ORJSONRequest(request.scope, request.receive))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/speedy/venv/lib/python3.12/site-packages/fastapi/routing.py", line 763, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/speedy/venv/lib/python3.12/site-packages/fastapi/routing.py", line 382, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/python/sglang/srt/entrypoints/http_server.py", line 1909, in openai_v1_chat_completions
+    await raw_request.app.state.openai_serving_chat.handle_request(
+  File "/opt/sglang/python/sglang/srt/entrypoints/openai/serving_chat.py", line 394, in handle_request
+    return await super().handle_request(request, raw_request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/python/sglang/srt/entrypoints/openai/serving_base.py", line 112, in handle_request
+    return await self._handle_streaming_request(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/python/sglang/srt/entrypoints/openai/serving_chat.py", line 2447, in _handle_streaming_request
+    first_chunk = await generator.__anext__()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/python/sglang/srt/entrypoints/openai/serving_chat.py", line 2564, in _generate_chat_stream
+    async for content in stream:
+  File "/opt/sglang/python/sglang/srt/managers/tokenizer_manager.py", line 1205, in generate_request
+    async for response in self._wait_one_response(
+  File "/opt/sglang/python/sglang/srt/managers/tokenizer_manager.py", line 2811, in _stream_one_response
+    and await request.is_disconnected()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/speedy/venv/lib/python3.12/site-packages/starlette/requests.py", line 339, in is_disconnected
+    message = await self._receive()
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/speedy/venv/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 528, in receive
+    await self.message_event.wait()
+  File "/root/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/locks.py", line 212, in wait
+    await fut
+asyncio.exceptions.CancelledError
+[2026-12-06 23:26:13] INFO:     127.0.0.1:39154 - "POST /v1/chat/completions HTTP/1.1" 500 Internal Server Error
+[2026-12-06 23:26:13] ERROR:    Traceback (most recent call last):
+  File "/root/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "uvloop/loop.pyx", line 1509, in uvloop.loop.Loop.run_until_complete
+  File "uvloop/loop.pyx", line 1502, in uvloop.loop.Loop.run_until_complete
+  File "uvloop/loop.pyx", line 1371, in uvloop.loop.Loop.run_forever
+  File "uvloop/loop.pyx", line 551, in uvloop.loop.Loop._run
+  File "uvloop/loop.pyx", line 471, in uvloop.loop.Loop._on_idle
+  File "uvloop/cbhandles.pyx", line 86, in uvloop.loop.Handle._run
+  File "uvloop/cbhandles.pyx", line 64, in uvloop.loop.Handle._run
+  File "/opt/sglang/python/sglang/srt/managers/tokenizer_manager.py", line 5225, in running_phase_sigquit_handler
+    kill_process_tree(os.getpid())
+  File "/opt/sglang/python/sglang/srt/utils/process.py", line 147, in kill_process_tree
+    sys.exit(0)
+SystemExit: 0
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/speedy/venv/lib/python3.12/site-packages/starlette/routing.py", line 668, in lifespan
+    await receive()
+  File "/opt/speedy/venv/lib/python3.12/site-packages/fastapi/telemetry/_runtime.py", line 214, in wrapped_receive
+    message = await receive()
+              ^^^^^^^^^^^^^^^
+  File "/opt/speedy/venv/lib/python3.12/site-packages/uvicorn/lifespan/on.py", line 137, in receive
+    return await self.receive_queue.get()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/queues.py", line 158, in get
+    await getter
+asyncio.exceptions.CancelledError
+
+[2026-12-06 23:26:13.435] Error in request: Executor shutdown has been called
+Traceback (most recent call last):
+  File "/root/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "uvloop/loop.pyx", line 1509, in uvloop.loop.Loop.run_until_complete
+  File "uvloop/loop.pyx", line 1502, in uvloop.loop.Loop.run_until_complete
+  File "uvloop/loop.pyx", line 1371, in uvloop.loop.Loop.run_forever
+  File "uvloop/loop.pyx", line 551, in uvloop.loop.Loop._run
+  File "uvloop/loop.pyx", line 471, in uvloop.loop.Loop._on_idle
+  File "uvloop/cbhandles.pyx", line 86, in uvloop.loop.Handle._run
+  File "uvloop/cbhandles.pyx", line 64, in uvloop.loop.Handle._run
+  File "/opt/sglang/python/sglang/srt/managers/tokenizer_manager.py", line 5225, in running_phase_sigquit_handler
+    kill_process_tree(os.getpid())
+  File "/opt/sglang/python/sglang/srt/utils/process.py", line 147, in kill_process_tree
+    sys.exit(0)
+SystemExit: 0
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/sglang/python/sglang/srt/entrypoints/openai/serving_base.py", line 102, in handle_request
+    adapted_request, processed_request = await loop.run_in_executor(
+                                               ^^^^^^^^^^^^^^^^^^^^^
+  File "uvloop/loop.pyx", line 2753, in uvloop.loop.Loop.run_in_executor
+  File "uvloop/loop.pyx", line 3193, in uvloop.loop.Loop._check_default_executor
+RuntimeError: Executor shutdown has been called
+/opt/sglang/python/sglang/srt/entrypoints/openai/serving_chat.py:3264: FastAPIDeprecationWarning: ORJSONResponse is deprecated, FastAPI now serializes data directly to JSON bytes via Pydantic when a return type or response model is set, which is faster and doesn't need a custom response class. Read more in the FastAPI docs: https://fastapi.tiangolo.com/advanced/custom-response/#orjson-or-response-model and https://fastapi.tiangolo.com/tutorial/response-model/
+  return super().create_error_response(message, err_type, status_code, param)
+[2026-12-06 23:26:13] INFO:     127.0.0.1:33468 - "POST /v1/chat/completions HTTP/1.1" 500 Internal Server Error
+[2026-12-06 23:26:13.438] kill_process_tree called: parent_pid=1, include_parent=False, pid=1

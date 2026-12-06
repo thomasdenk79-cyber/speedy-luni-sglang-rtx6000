@@ -1,0 +1,29 @@
+00:19:55 START url=http://127.0.0.1:30000 model=qwen3.8-flash-next modes=bb label=2026-12-06-u2-g2-b1-fix2-c1
+00:19:55 DETECT pid=1048066 hicache_gb=0 hicache_metrics=0  hicache_on=0 max_running=4 max_total_tokens=317248.0
+00:19:55 CAP: HiCache off -> default sessions=4
+00:19:55 AUTO-CAP: sessions*ctx_max=800000 > 90% KV budget=285523 -> context_max 200000 -> 71380 (no KV-overload test)
+00:19:55 RAMP levels=1,2,3,4 duration=180s each
+00:19:55 MODE START bb -> bb-001955
+00:19:55 BB levels=1 config=/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/g2-b1-fix2/2026-12-06-u2-g2-b1-fix2-c1/bb-001955/bb-levels.json (greedy via CLI overrides template)
+00:19:55 BB repeat 1/1
+## Concurrency sweep
+
+| level | ok/req | aggregate t/s | TTFT p50 | TTFT p99 | per-req decode t/s (med) |
+|--:|--:|--:|--:|--:|--:|
+| 1 | 0/48 | 0.0 | 0.0 | 0.0† | 0.0 |
+
+## Prompt processing (prefill) sweep
+
+BB-AGG runs=1 levels=[1]
+BB-AGG c=1 runs=1 aggregate_tps min/med/max=0.0/0.0/0.0
+BB-AGG PREFILL depth=2000 n=8 pp_tps min/med/max=6495/6750/10879
+BB-AGG PREFILL depth=8000 n=8 pp_tps min/med/max=11645/11948/14145
+00:26:13 MODE END bb rc=0 dir=/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/g2-b1-fix2/2026-12-06-u2-g2-b1-fix2-c1/bb-001955
+{
+  "identity": "/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/g2-b1-fix2/2026-12-06-u2-g2-b1-fix2-c1/benchmark-identity.json",
+  "status": "qualified",
+  "tool_sha": "04a0121c34322014eedce444e491b6df432d801b",
+  "engine_sha": "unknown",
+  "artifacts": 7
+}
+00:26:13 DONE fail=0 root=/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/g2-b1-fix2/2026-12-06-u2-g2-b1-fix2-c1
