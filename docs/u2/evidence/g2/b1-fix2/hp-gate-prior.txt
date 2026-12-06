@@ -1,0 +1,2 @@
+{"base_url": "http://hp.local:8080", "loaded": true, "loading": false, "max_running": 1, "model": "Qwen4-35B-A3B", "queued": 0, "recent_errors": 0, "slots": 1, "state": "idle"}
+HP Basalt gate: PASS
