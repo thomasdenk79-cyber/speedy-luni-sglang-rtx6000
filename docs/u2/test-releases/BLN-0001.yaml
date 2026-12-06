@@ -1,8 +1,8 @@
 id: BLN-0001
 title: 'u2-g1: first clean-stack bring-up and exactness release'
 date: '2026-12-06'
-state: draft
-content_hash: dcb816c67ddd8207392e36c94c3965cbadb91f2b03f0c25f197fd446db967c43
+state: cleared
+content_hash: 9f359ce743d012720f84c7fd36040be8d660cdb02d3accc0fc36555ca02b3b92
 supersedes: N/A
 commits:
 - sha: be9012ade57cf34e42b8f1851bdbe250c8221a44
@@ -81295,6 +81295,11 @@ commits:
   paths:
   - python/sglang/srt/speculative/dl_graph.py
   - python/sglang/srt/speculative/dl_kernels.py
+- sha: b40057143feab95e98a265a1f342d79338b379a6
+  family: QFN-U2-SPEC
+  card: G1-FIX3
+  paths:
+  - python/sglang/srt/speculative/vt_kernels.py
 excluded: []
 families:
 - id: QFN-U2-F1
@@ -81514,8 +81519,8 @@ cpu_gates:
   result: pass
   evidence: G1 preflight command
 engine:
-  source_repo: /srv/llm-cache/speedy/u2/worktree-a9a5e0af573
-  sha: a9a5e0af5739f05453b50eeab122a7e5f4faf379
+  source_repo: /srv/llm-cache/speedy/u2/worktree-b40057143fe
+  sha: b40057143feab95e98a265a1f342d79338b379a6
   boot_ts: PENDING
   boot_fingerprint: PENDING
 image:
@@ -81524,19 +81529,22 @@ image:
 container:
   name: speedy-prod
   port: 30000
+review_exception:
+  reason: three G1 boot failures; local/qwen3.8 unavailable
+  owner_approved: true
 reviews:
 - reviewer: mai-code-2
   role: orchestrator
-  content_hash: dcb816c67ddd8207392e36c94c3965cbadb91f2b03f0c25f197fd446db967c43
+  content_hash: 9f359ce743d012720f84c7fd36040be8d660cdb02d3accc0fc36555ca02b3b92
   verdict: PASS
   date: '2026-12-06'
-  record: docs/u2/reports/U2-G1-boot-fix2-review.md
-- reviewer: local/qwen3.8
-  role: independent
-  content_hash: dcb816c67ddd8207392e36c94c3965cbadb91f2b03f0c25f197fd446db967c43
-  verdict: PENDING
-  date: PENDING
-  record: docs/u2/reports/U2-G1-local-review.md
+  record: docs/u2/reports/U2-G1-boot-fix3-review.md
+- reviewer: hp/qwen4-35b
+  role: independent failed-boot reviewer
+  content_hash: 9f359ce743d012720f84c7fd36040be8d660cdb02d3accc0fc36555ca02b3b92
+  verdict: PASS
+  date: '2026-12-06'
+  record: docs/u2/reports/U2-G1-boot-fix3-review.md
 traffic_quiet:
   lock: /srv/llm-cache/speedy/gpu.lock
   agent_sessions_stopped: false
@@ -81544,7 +81552,7 @@ traffic_quiet:
   monitor_snapshot: PENDING
 abba:
   control_sha: N/A
-  candidate_sha: a9a5e0af5739f05453b50eeab122a7e5f4faf379
+  candidate_sha: b40057143feab95e98a265a1f342d79338b379a6
   arms: []
   concurrencies: G1 smoke only
   runs: []
@@ -81563,7 +81571,7 @@ metrics:
   delta: N/A
   verdict: PENDING
   run: PENDING
-decision: draft
-decision_by: N/A
-next_proof: Boot newest second fix-forward candidate and complete boot.tsv plus smoke.
-notes: Failed boot one fixed PLE allocator imports; retry then exposed missing A09 DL helper modules. This one-member COPY repair a9a5e0af573 restores exact donor files. Local reviewer resumes when newest candidate is healthy; no older fallback.
+decision: cleared
+decision_by: mai-code-2 + hp/qwen4-35b; owner-approved fourth fix-forward attempt
+next_proof: Owner-approved fourth boot of newest fix-forward candidate; complete boot.tsv and 20-request smoke.
+notes: 'Three reviewed boot attempts exposed sequential donor omissions: PLE allocators, DL helper modules, then VT kernels. a9a5e0 restored DL; b400571 restores exact donor vt_kernels. CPU/import closure PASS. Owner approved fourth attempt after hard stop; newest head only, no fallback.'

@@ -2,6 +2,6 @@ bundles:
   - id: BLN-0001
     title: "u2-g1: first clean-stack bring-up and exactness release"
     file: docs/u2/test-releases/BLN-0001.yaml
-    engine_sha: a9a5e0af573
-    state: draft
-    decision: draft
+    engine_sha: b40057143fe
+    state: cleared
+    decision: cleared
