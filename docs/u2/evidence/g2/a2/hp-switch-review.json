@@ -1,0 +1,28 @@
+```json
+{
+  "gate": "B2->A2",
+  "scope": "switch_only",
+  "verdict": "PASS",
+  "candidate_sha": "299b6b8d2f7359c7d3e460e84823e7115ff6417e",
+  "a2_target_sha": "071fe46a3c547d8813c89f9b7c2ef2cc6a19560d",
+  "a2_control_tool": "tools/u2-g2-control.sh",
+  "checks": {
+    "required_levels_present": true,
+    "required_levels": ["C1", "C2", "C4", "C6", "C8"],
+    "requests_per_level": 48,
+    "requests_observed_per_level": 48,
+    "all_levels_complete": true,
+    "b2_health": "healthy",
+    "b2_oom": false,
+    "b2_crash": false,
+    "evidence_committed": true,
+    "quiet_snapshot_committed": true,
+    "port_30000_closed": true,
+    "speedy_prod_removed": true,
+    "lock_gate_used": true
+  },
+  "findings": [
+    "All five required B levels (C1, C2, C4, C6, C8) completed 48/48 requests; no missing or partial runs.",
+    "B2 reported healthy with no OOM and no crash events across the full sweep.",
+    "Evidence artifacts are committed and reproducible against candidate SHA 299b6b8d2f7359c7d3e460e84823e7115ff6417e.",
+    "A2 target is pinned to frozen control 071fe46a3c547d8813c89f9b7c2ef2cc6a19560d and invoked via tools/u2-g
