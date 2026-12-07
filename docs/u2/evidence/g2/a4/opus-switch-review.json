@@ -1,0 +1,12 @@
+{
+  "verdict": "PASS",
+  "reviewer": "opus-5.5 (orchestrator)",
+  "gate": "B4 to A4 switch",
+  "source_sha": "299b6b8d2f7359c7d3e460e84823e7115ff6417e",
+  "target_sha": "071fe46a3c547d8813c89f9b7c2ef2cc6a19560d",
+  "findings": [
+    "P1: 36 launcher-set SGLANG_/FLASHINFER_ flags have no reader in the U2 tree (tools/u2_flag_parity.py, docs/u2/evidence/parity/). Hot-path drops: draft MoE GEMV, FP8 W8A16 GEMV, GDN AOT/fused SM120 delta rule, PLE side stream, QSA meta page parallel. This explains the C1 gap and blocks G2 ACCEPT for 299b6b8, not the switch.",
+    "P1: free-running greedy exactness is ill-posed: identical sequential requests on one idle engine match only 4-6/12; decode emits target top-1 (5/543 exact ties), so the drift is verify-width and prefill/decode KV numerics. Teacher-forced logprob scoring repeats bit-exactly and replaces it (tools/u2_tf_logprob.py)."
+  ],
+  "rationale": "B4 performance (91fa421) and quality (878b7d6) are complete, 48/48 on all levels, accuracy within the relative gate, healthy. Kimi K3.1 Pro HOLD referred only to the then-missing B4 accuracy. Local Qwen PASS. A4 also captures the A-side teacher-forced logprobs needed for the new exactness gate."
+}

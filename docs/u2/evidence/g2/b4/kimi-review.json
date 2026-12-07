@@ -1,0 +1,1 @@
+{"reviewer":"siemens/kimi-k3.1-pro","verdict":"HOLD","performance_verdict":"PASS","reason":"B4 accuracy/exactness missing at review time (landed later as 878b7d6)","p1":"p99 under-sampled (n=48/8)","p2":["runtime version string names 64728c8b6205, not the candidate SHA","single run per level"]}

@@ -1,0 +1,860 @@
+{
+ "check": "env",
+ "failures": 37,
+ "rows": [
+  {
+   "name": "FLASHINFER_GDN_WY_STRIDED_QKV",
+   "value": "1",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "FLASHINFER_MOE_PACK_GROUPS",
+   "value": "1",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "FLASHINFER_NINJA_JOBS",
+   "value": "2",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "FLASHINFER_NO_DOWNLOAD",
+   "value": "1",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "FLASHINFER_WORKSPACE_BASE",
+   "value": "/srv/llm-cache/speedy/u2/299b6b8d2f73/fi",
+   "status": "read",
+   "readers": 7,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_ADAPTIVE_POLICY",
+   "value": "confidence",
+   "status": "read",
+   "readers": 1,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_ADAPTIVE_STEP_A",
+   "value": "7.943",
+   "status": "read",
+   "readers": 1,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_ADAPTIVE_STEP_B",
+   "value": "0.5554",
+   "status": "read",
+   "readers": 1,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_ADAPTIVE_TARGET_AUTOTUNE",
+   "value": "1",
+   "status": "read",
+   "readers": 1,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_BOOT_GC_TRACE",
+   "value": "0",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_BULK_HEADER_SCRATCH",
+   "value": "1",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_CACHE_DIR",
+   "value": "/srv/llm-cache/speedy/u2/299b6b8d2f73/sglang",
+   "status": "read",
+   "readers": 23,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_CUTE_DSL_PERSIST",
+   "value": "1",
+   "status": "read",
+   "readers": 3,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_DONOR_SM120_SWIGLU",
+   "value": "0",
+   "status": "read",
+   "readers": 1,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_DRAFT_LOGITS_OUT",
+   "value": "1",
+   "status": "read",
+   "readers": 1,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_DRAFT_SKIP_VOCAB_WEIGHTS",
+   "value": "1",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_ENABLE_QSA_SHARED_TAIL_PREFIX",
+   "value": "1",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_EXPERT_MAP_INDEX",
+   "value": "1",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_FAST_FRONT",
+   "value": "1",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_FI_PINNED_SLAB",
+   "value": "1",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_FLASHINFER_MOE_FUSED_FINALIZE",
+   "value": "0",
+   "status": "read",
+   "readers": 7,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_FP8_W8A16_GEMV",
+   "value": "1",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_FP8_W8A16_GEMV_MAX_M",
+   "value": "32",
+   "status": "read",
+   "readers": 1,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_FRONT_TIMING",
+   "value": "1",
+   "status": "read",
+   "readers": 1,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_GDN_AB_STASH_DIRECT",
+   "value": "1",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_GDN_AOT",
+   "value": "1",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_GDN_BA_TRITON_GEMV",
+   "value": "1",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_GDN_CONV_CHAIN_PARALLEL",
+   "value": "1",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_GDN_DSL_PERSIST",
+   "value": "1",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_GDN_PROJ_DIRECT_LAYOUT",
+   "value": "1",
+   "status": "read",
+   "readers": 1,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_GDN_QKVZ_NVFP4",
+   "value": "0",
+   "status": "read",
+   "readers": 3,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_GRAPH_GC_COLLECT",
+   "value": "once",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_HC_APPLY_MIX_FUSED",
+   "value": "1",
+   "status": "read",
+   "readers": 3,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_HC_GATE_EARLY",
+   "value": "2",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_HC_LAYER_APPLY_FUSED",
+   "value": "1",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_HC_MIX2",
+   "value": "0",
+   "status": "read",
+   "readers": 1,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_HC_MIX2_FP8",
+   "value": "0",
+   "status": "read",
+   "readers": 1,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_HICACHE_PACED_POPULATE",
+   "value": "1",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_HICACHE_POPULATE_MIN_FREE_MB",
+   "value": "1024",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_HICACHE_POPULATE_TOUCH",
+   "value": "1",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_HICACHE_POPULATE_TOUCH_THREADS_HICACHE",
+   "value": "4",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_HICACHE_PREPIN_ASYNC",
+   "value": "1",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_HICACHE_PREPIN_LATE",
+   "value": "1",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_HICACHE_PREPIN_REGISTER_EARLY",
+   "value": "1",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_HICACHE_PREPIN_REGISTER_PIECE_MB",
+   "value": "256",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_HICACHE_PREPIN_REGISTER_UNIT",
+   "value": "425984",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_IMPORT_GC_OFF",
+   "value": "1",
+   "status": "read",
+   "readers": 3,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_JIT_CACHE_DIR",
+   "value": "/srv/llm-cache/speedy/u2/299b6b8d2f73/jit",
+   "status": "read",
+   "readers": 3,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_KV_FP8_FUSED_STORE",
+   "value": "1",
+   "status": "read",
+   "readers": 3,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_LMHEAD_NVFP4",
+   "value": "0",
+   "status": "read",
+   "readers": 1,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_LOAD_GC_FREEZE",
+   "value": "1",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_LOG_MS",
+   "value": "1",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_MOE_BULK_LOAD",
+   "value": "1",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_MOE_PRUNE_IN_PROLOGUE",
+   "value": "0",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_MOE_PRUNE_SINGLETON_TAU",
+   "value": "0",
+   "status": "read",
+   "readers": 1,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_MOE_STAGED_H2D",
+   "value": "1",
+   "status": "read",
+   "readers": 3,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_MTP_EMBED_TABLE",
+   "value": "1",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_MTP_EMBED_TABLE_BATCH",
+   "value": "1",
+   "status": "read",
+   "readers": 1,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_MTP_FC_GEMV",
+   "value": "1",
+   "status": "read",
+   "readers": 1,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_MTP_INDEX_PLAN",
+   "value": "1",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_MTP_LMHEAD_NVFP4",
+   "value": "1",
+   "status": "read",
+   "readers": 1,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_MTP_PREFETCH",
+   "value": "1",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_MTP_PREFETCH_LOCK",
+   "value": "1",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_NORM_INTO_GEMV",
+   "value": "1",
+   "status": "read",
+   "readers": 1,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_NVFP4_CACHE_DIR",
+   "value": "/srv/llm-cache/speedy/u2/299b6b8d2f73/nvfp4",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_NVFP4_GEMV_MAX_M",
+   "value": "32",
+   "status": "read",
+   "readers": 1,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_OEA_CTL_FILE",
+   "value": "/srv/llm-cache/speedy/u2/299b6b8d2f73/xdg/flash-next-fast/normal/oea/flash-next.ctl",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_OEA_K0",
+   "value": "0",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_OPT_COMMIT_GLUE_FUSED",
+   "value": "1",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_OPT_DRAFT_EXTEND_LENS",
+   "value": "1",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_OPT_DRAFT_MOE_GEMV",
+   "value": "1",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_OPT_DRAFT_STEP_FUSED_CONF",
+   "value": "1",
+   "status": "read",
+   "readers": 1,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_OPT_DRAFT_TAIL",
+   "value": "1",
+   "status": "read",
+   "readers": 7,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_OPT_GDN_FRONT_OVERLAP",
+   "value": "1",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_OPT_MAMBA_NONE_MODE_SIZING",
+   "value": "1",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_OPT_QSA_DRAFT_META_BATCH",
+   "value": "1",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_OPT_RS_EXTEND_FUSED_CONF",
+   "value": "1",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_OPT_RS_EXTEND_TAIL",
+   "value": "1",
+   "status": "read",
+   "readers": 4,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_OPT_SPEC_SPARSE_RS",
+   "value": "1",
+   "status": "read",
+   "readers": 5,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_OPT_SPEC_SPARSE_TOPK",
+   "value": "1",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_OPT_SPEC_SPARSE_VERIFY",
+   "value": "1",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_OPT_TRITON_DECODE_ATTN",
+   "value": "1",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_PLE_COPY_THREADS",
+   "value": "4",
+   "status": "read",
+   "readers": 3,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_PLE_EARLY_POPULATE_CHUNK_MB",
+   "value": "64",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_PLE_EARLY_READ",
+   "value": "1",
+   "status": "read",
+   "readers": 5,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_PLE_EARLY_REGISTER_CHUNK_MB",
+   "value": "256",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_PLE_HOST_ALLOC",
+   "value": "anon",
+   "status": "read",
+   "readers": 1,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_PLE_HOST_ALLOC_ASYNC",
+   "value": "1",
+   "status": "read",
+   "readers": 1,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_QSA_CAKE_PATH",
+   "value": "/srv/llm-cache/speedy/u2/299b6b8d2f73/cake",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_QSA_META_PAGE_PARALLEL",
+   "value": "1",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_QSA_MQA_KSPLIT",
+   "value": "1",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_QSA_NVFP4_DECODE",
+   "value": "cake",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_QSA_NVFP4_SCRATCH",
+   "value": "bf16",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_RND_DL_HOSTW",
+   "value": "0",
+   "status": "read",
+   "readers": 1,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_RND_DL_STEPUP",
+   "value": "1",
+   "status": "read",
+   "readers": 6,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_RND_DL_STEPUP31",
+   "value": "0",
+   "status": "read",
+   "readers": 1,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_RND_DL_TAU",
+   "value": "0",
+   "status": "read",
+   "readers": 1,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_RND_DL_TAU_BY_S",
+   "value": "3:0.1,7:0.2,15:0.4,31:0.5",
+   "status": "read",
+   "readers": 1,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_RND_DRAFT_CTX_TOPK",
+   "value": "0",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_RND_DRAFT_CTX_VOCAB",
+   "value": "256",
+   "status": "read",
+   "readers": 4,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_RND_MTP_RECUR_HEAD",
+   "value": "tokenmaps/public_32768.pt",
+   "status": "read",
+   "readers": 1,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_RND_PLE_META",
+   "value": "1",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_RND_PLE_SIDE",
+   "value": "1",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_RND_PLE_SIDE_PARTS",
+   "value": "ab",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_RND_VT_GRAMMAR",
+   "value": "1",
+   "status": "read",
+   "readers": 1,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_ROUTER_FAST_TOPK",
+   "value": "1",
+   "status": "read",
+   "readers": 1,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_ROUTER_GEMV",
+   "value": "1",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_RS_BLOCK_VERIFY",
+   "value": "1",
+   "status": "read",
+   "readers": 4,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_RS_DRAFT_ONEHOT_ABOVE",
+   "value": "0.9",
+   "status": "read",
+   "readers": 3,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_RS_DRAFT_TEMP_SCALE",
+   "value": "0.7",
+   "status": "read",
+   "readers": 3,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_RS_DRAFT_TOPK",
+   "value": "16",
+   "status": "read",
+   "readers": 5,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_RS_GREEDY_FAST",
+   "value": "1",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_SHARED_GATE_EARLY",
+   "value": "1",
+   "status": "read",
+   "readers": 3,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_SHARED_GATEUP_FUSED",
+   "value": "0",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_SPEC_MIN_P",
+   "value": "1",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_SWIZZLE_ON_DEVICE",
+   "value": "1",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_TACTIC_ROWS",
+   "value": "0",
+   "status": "read",
+   "readers": 2,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_TRITON_PDL",
+   "value": "1",
+   "status": "read",
+   "readers": 1,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_WARMUP_GDN_PREFILL",
+   "value": "1",
+   "status": "read",
+   "readers": 1,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_WEIGHT_DIRECT_READ",
+   "value": "1",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_WEIGHT_READAHEAD",
+   "value": "1",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  },
+  {
+   "name": "SGLANG_WEIGHT_READAHEAD_TOUCH",
+   "value": "1",
+   "status": "UNREAD",
+   "readers": 0,
+   "waiver": null
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+  "verdict": "PASS",
+  "P0": [],
+  "P1": [],
+  "P2": [
+    "Monitor target top-1 tie rate (5/543) in production to ensure no unexpected divergence from greedy baseline."
+  ],
+  "rationale": "B4 candidate 299b6b8d meets all performance and accuracy gates (C1-C8 throughput stable, GSM8K/MMLU within acceptable delta vs A arms). The previous HOLD reason (missing B4 accuracy) is resolved. The shift to teacher-forced logprob scoring is validated as bit-deterministic, and the new exactness metric (3/12) is within the control band. Health metrics are clean (0 restarts, no OOM). Evidence is committed to origin/main. A4 switch permission is granted."
+}
