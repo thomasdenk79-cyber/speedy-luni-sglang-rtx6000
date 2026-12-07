@@ -1,0 +1,5 @@
+off gsm8k: 243/250 (97.20%)
+off mmlu: 221/250 (88.40%)
+{"off": {"gsm8k": {"acc_pct": 97.2, "ci95": {"high_pct": 98.637, "low_pct": 94.334, "method": "Wilson 95%"}, "correct": 243, "errors": 0, "n": 250}, "mmlu": {"acc_pct": 88.4, "ci95": {"high_pct": 91.801, "low_pct": 83.837, "method": "Wilson 95%"}, "correct": 221, "errors": 0, "n": 250}}}
+accuracy: /srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/2026-12-07-u2-g2-a3-accuracy-nvfp4/acc.json
+per-item: /srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/2026-12-07-u2-g2-a3-accuracy-nvfp4/acc.jsonl
