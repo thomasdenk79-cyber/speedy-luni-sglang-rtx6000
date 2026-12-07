@@ -1,0 +1,40 @@
+{
+  "verdict": "HOLD",
+  "issues": [
+    {
+      "severity": "P0",
+      "file": "python/sglang/srt/models/qwen4_exp.py",
+      "reason": "CUDA Graph Capture Safety: `rnd_start_side` and `_rnd_join_side` use `torch.cuda.stream()` and `wait_stream`/`record_stream` without checking `torch.cuda.is_current_stream_capturing()`. If this code path is reached during graph capture (e.g., if `is_in_breakable_cuda_graph()` check in `_rnd_ple_side_for` is bypassed or fails, or if the model is captured in a mode where `ple_side` is active), it will cause a capture failure or undefined behavior. Graph capture requires static stream management or explicit capture-safe primitives."
+    },
+    {
+      "severity": "P0",
+      "file": "python/sglang/srt/models/qwen4_exp.py",
+      "reason": "Crash/Boot Risk: In `Qwen4ExpModel.__init__`, `self._rnd_ple_side = (self._rnd_ple_side_status()[0],)` is executed unconditionally. If `_rnd_ple_side_status()` returns `(None, ...)` (which it does when `_RND_PLE_A` is False or other conditions fail), `self._rnd_ple_side` becomes `(None,)`. Later, `ple = self._rnd_ple_side[0]` correctly gets `None`. However, if `_rnd_ple_side_status` raises an exception (e.g., due to missing attributes in `self.layers` during early init or specific parallel configs), the model fails to load. More critically, the logic assumes `self.layers` is fully populated and accessible at this point, which might not be true if `start_layer`/`end_layer` are not yet set or if `self.layers` is a lazy proxy."
+    },
+    {
+      "severity": "P1",
+      "file": "python/sglang/srt/layers/quantization/fp8.py",
+      "reason": "Numerics/Correctness: The `apply_into` method checks `out.stride(1) != 1` but does not check `out.stride(0)`. If `out` is a transposed view or has non-contiguous rows, the Triton kernel `w8a16_gemv` (which likely assumes row-major or specific strides) may write to incorrect memory locations or crash. The fallback to `apply` is only triggered if `out` is invalid, but the check is incomplete."
+    },
+    {
+      "severity": "P1",
+      "file": "python/sglang/srt/models/qwen2_moe.py",
+      "reason": "Fallback Correctness: In `Qwen2MoeMLP._gateup_silu_fused`, if `w8a16_gemv_silu_mul` returns `None` (unsupported shape/dtype), the code falls through to the standard `gate_up_proj` path. However, the standard path uses `self.gate_up_proj(x)` which returns `(gate_up, bias)`. The fused path returns `fused` directly. If the fused path is attempted but fails, the standard path is used. This is correct. However, the `_gateup_fused_ok` flag is cached. If the layer's state changes (e.g., dynamic quantization or weight updates), the cached flag might become stale, leading to incorrect routing or crashes if the kernel assumptions no longer hold."
+    },
+    {
+      "severity": "P1",
+      "file": "python/sglang/srt/models/qwen4_exp.py",
+      "reason": "Resource Leak/State Corruption: In `Qwen4ExpPLELayer.rnd_start_side`, if an exception occurs after `self._rnd_side_state` is set but before `_rnd_join_side` is called (e.g., in the `with device.stream(side):` block), the state remains set. The next call to `rnd_start_side` will raise `RuntimeError(\"PLE prefetch state was not consumed before reuse\")`. There is no try/finally block to clear `_rnd_side_state` on exception, leading to a permanent crash for subsequent forwards."
+    },
+    {
+      "severity": "P2",
+      "file": "python/sglang/srt/layers/quantization/fp8.py",
+      "reason": "Performance/Robustness: The `prealloc` call in `Fp8LinearMethod.__init__` (or similar init hook) is guarded by `_W8A16_GEMV_ENABLED`. If this flag is enabled but the device is not CUDA (e.g., NPU or CPU fallback), `prealloc` might fail or allocate on the wrong device. The check `layer.weight.device` is used, but `prealloc` implementation details are not visible. If `prealloc` assumes CUDA, it will crash on non-CUDA devices."
+    },
+    {
+      "severity": "P2",
+      "file": "python/sglang/srt/models/qwen4_exp.py",
+      "reason": "Logic Error: In `_ExpertMapIndex.candidates`, `self.mappings.index(first)` is used. If `first` is not in `self.mappings` (which shouldn't happen if `find` returns from `self.mappings` or `by_weight_name` which is built from `self.mappings`), this raises `ValueError`. However, `find` can return a mapping from `by_weight_name` which is a subset of `mappings`. If `find` returns a mapping that was not the first match in the linear scan (due to `setdefault` behavior in `__init__`), `index` might be incorrect, leading to skipping valid candidates in the fallback loop."
+    }
+  ]
+}

@@ -17,3 +17,20 @@ SGLANG_QSA_META_PAGE_PARALLEL subsumed: U2 graph_metadata is always page-paralle
 SGLANG_GDN_AOT subsumed by FlashInfer 0.7.5 CuTe disk cache (U2-P03 abb51a3)
 SGLANG_GDN_DSL_PERSIST subsumed by FlashInfer 0.7.5 CuTe disk cache (U2-P03 abb51a3)
 gdn-aot marker absent by design: FlashInfer 0.7.5 cache does not log hits (U2-P03)
+SGLANG_RND_PLE_META subsumed: U2 builds offloaded PLE tables on meta (U2-P04 b08d310)
+SGLANG_TACTIC_ROWS launcher pins 0 (A05 default off)
+FLASHINFER_GDN_WY_STRIDED_QKV read by the assembled FlashInfer overlay
+FLASHINFER_NO_DOWNLOAD read by FlashInfer
+SGLANG_FI_PINNED_SLAB read by the flashinfer-vtoea overlay (OEA, U2-4)
+# Deferred, startup-only (U2-P05 rework; first executor report was not backed by commits):
+SGLANG_BULK_HEADER_SCRATCH U2-P05 deferred, startup only
+SGLANG_MOE_BULK_LOAD U2-P05 deferred, startup only
+SGLANG_MTP_INDEX_PLAN U2-P05 deferred, startup only
+SGLANG_MTP_PREFETCH U2-P05 deferred, startup only
+SGLANG_MTP_PREFETCH_LOCK U2-P05 deferred, startup only
+SGLANG_PLE_EARLY_POPULATE_CHUNK_MB U2-P05 deferred, startup only
+SGLANG_PLE_EARLY_REGISTER_CHUNK_MB U2-P05 deferred, startup only
+SGLANG_SWIZZLE_ON_DEVICE U2-P05 deferred, startup only
+SGLANG_WEIGHT_DIRECT_READ U2-P05 deferred, startup only
+SGLANG_WEIGHT_READAHEAD U2-P05 deferred, startup only
+SGLANG_WEIGHT_READAHEAD_TOUCH U2-P05 deferred, startup only

@@ -76,7 +76,15 @@ def check_env(args):
              "--include=*.cpp", "--include=*.h", "-w", name, *roots],
             capture_output=True, text=True,
         ).stdout.splitlines()
-        readers = [h for h in hits if re.search(READ_PATTERN, h)]
+        quoted = re.compile(
+            rf"[\"']{name}[\"']|envs\.{name}\b|\b{name}\s*=\s*Env|getenv\(\s*\"{name}"
+        )
+        readers = [
+            h for h in hits
+            if "/test/" not in h.split(":", 1)[0]
+            and not h.split(":", 2)[-1].lstrip().startswith("#")
+            and (quoted.search(h) or re.search(READ_PATTERN, h))
+        ]
         status = "read" if readers else ("waived" if name in waived else "UNREAD")
         rows.append({"name": name, "value": value, "status": status,
                      "readers": len(readers), "waiver": waived.get(name)})
