@@ -1,0 +1,8 @@
+{
+  "verdict": "PASS",
+  "reviewer": "mai-code-2",
+  "gate": "A2 to A3 switch",
+  "candidate_sha": "071fe46a3c547d8813c89f9b7c2ef2cc6a19560d",
+  "findings": [],
+  "rationale": "A2 completed required C1/C2/C4/C6/C8 at 48/48, remained healthy without OOM/crash, and committed GSM8K 244/250, MMLU 221/250 plus 12-row exactness evidence. A3 is the same frozen control identity and launch profile. This grants switch permission only; final G2 acceptance and determinism interpretation remain pending."
+}
