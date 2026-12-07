@@ -23,7 +23,8 @@ Refs: `u2/wip` = executor backup (every commit), CPU-reviewed work and GPU candi
 | A11 | ACCEPT | mai-code-2 | c027ea6d6ab | reports/U2-A11.md | 20 REF markers + 5 extractor tests; MAI + local PASS |
 | C01 | ACCEPT | mai-code-2 | 1073e515ac6 | reports/U2-C01.md; reports/U2-C01.review.md | CuTe provider 3/3; runner 2/2 + 5/5; CPU print PASS; GPU pending |
 | G1 | ACCEPT | orchestrator | 64728c8b620 | reports/U2-G1.md | health + first inference + 20/20 smoke, including 6400-token prefix reuse; no OOM |
-| G2 | running | orchestrator | | reports/U2-G2.md | ABBA A B B A A B B A vs A05 |
+| G2 | HOLD-REWORK | orchestrator (Opus) | 299b6b8d2f7 | reports/U2-G2.md | C1 0.88 of A05: dropped A05 features (U2-P); A4 running |
+| P01–P08 | running | Opus + subagents | u2/parity 724ebe2 | plan.md U2-P | feature parity; flag/marker gate |
 | B01, B03–B06 | todo | mai-code-2 | | | verify-then-port |
 | C02–C06 | todo | see tasks.md | | | |
 | G3 | todo | orchestrator | | | bulk |

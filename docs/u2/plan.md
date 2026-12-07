@@ -6,7 +6,7 @@
 2. **Ours (checkpoint + KV):** FP4-Local loader/CSF/mixed MXFP8+NVFP4/PLE (A05), NVFP4-KV for QSA + Cake + FP8 scratch.
 3. **HyperBurst family:** SM120 SwiGLU MoE, low-M MoE, W8A16/HC mix2, adaptive MTP 3..16, draft vocab, HotRS, MTP embed, GDN AOT, startup — exact parts only.
 4. **Pennyroyal 3.2:** QSA grouped MQA/syncs/graph table, min_p, loader/RAM, stability fixes.
-5. Then speed (U2-3), lossy opt-ins (U2-4), HiCache (U2-5).
+5. **Feature parity (U2-P)**, then speed (U2-3), lossy opt-ins (U2-4), HiCache (U2-5).
 Porting source priority: **U1 (already adapted to upstream, 250 commits; merged reference `u1/merge-20261205`)** → A05/T1 → donor v3 → Penny/Lesilva. Each family = own commit series, env flag, stock fallback, tests.
 
 ## Memory/OOM rule (owner 2026-12-05, binding)
@@ -68,6 +68,36 @@ Test depth is a **per-case decision** by risk and novelty, not a fixed per-patch
 | U2-23 | Adaptive MTP 3..16, dynamic draft vocab, HotRS, MTP embed table | A05, f04/* |
 | U2-24 | HB v3 exact: GDN WY AOT, low-M MoE, clone gating, startup | 1e281be (exact parts), t1/f-hyperboost-v3-exact |
 | U2-25 | SM120 SwiGLU MoE canonical version (dedupe) | u1/sm120 vs 135a7a0/F08 |
+
+## Phase U2-P — Feature parity (inserted 2026-12-07 by Opus review, blocks G2 ACCEPT and U2-3)
+G2 on `299b6b8` showed C1 at 0.87–0.88 of A05 while C4–C8 reached 0.96–0.99. Root cause is not the speed phase: the A-card port
+left A05 features without call sites, so the launcher sets 36 `SGLANG_*/FLASHINFER_*` flags that nothing reads
+(`tools/u2_flag_parity.py env`, evidence `docs/u2/evidence/parity/`), and six A05 activation markers are missing from the U2 boot log
+(`tools/u2_flag_parity.py markers`). Porting a module plus a "module imports" test is not a port; every card now needs a wiring test.
+| ID | Branch | Feature (A05 reader) | Path | State |
+|---|---|---|---|---|
+| U2-P01 | `u2/parity` 724ebe2 | draft MoE NVFP4 GEMV (`SGLANG_OPT_DRAFT_MOE_GEMV`) | draft decode, C1 | CPU PASS, GPU pending |
+| U2-P02 | `u2/p02-dense` fcc4f7b | FP8 W8A16 GEMV + shared gate_up/SiLU (`SGLANG_FP8_W8A16_GEMV`, `SGLANG_SHARED_GATEUP_FUSED`) | dense/shared expert/lm_head, C1 | CPU PASS; verify alt-stream scratch slot before enabling both |
+| U2-P03 | `u2/p03-gdn` abb51a3 | GDN AOT/DSL persist: subsumed by the FlashInfer 0.7.5 per-SHA CuTe disk cache (prefill kernels only, not decode); conv chain parallel already read. Wiring test only; waive the two dead flags | startup | CPU PASS; confirm cache fill on GPU |
+| U2-P04 | `u2/p04-ple` | PLE side stream + meta, expert map index (`SGLANG_RND_PLE_*`, `SGLANG_EXPERT_MAP_INDEX`) | decode overlap | running |
+| U2-P05 | `u2/p05-loader` | MoE bulk load, direct read/readahead, MTP prefetch/index plan, on-device swizzle | startup only | running |
+| U2-P06 | — | Cake QSA NVFP4 decode: launcher requests it, package `cake_qsa_nvfp4` missing → silent fallback. Build it or make the launcher fail closed | decode | todo |
+| U2-P07 | — | 16 Triton kernels "device-loaded after serving started" (draft/verify/QSA helpers): preload at init | TTFT, OOM risk | todo |
+| U2-P08 | — | version string reports `64728c8b6205` instead of the candidate SHA | identity | todo |
+Waived (not parity): HiCache `SGLANG_HICACHE_*` → U2-5; OEA `SGLANG_OEA_*` and singleton prune → U2-4 (lossy); `FLASHINFER_MOE_PACK_GROUPS` is read by the FlashInfer CUDA overlay; `SGLANG_QSA_META_PAGE_PARALLEL` is subsumed (U2 always page-parallel).
+**Gate (binding from now on):** before every candidate boot, `u2_flag_parity.py env` must have zero `UNREAD` without a waiver; after boot, `markers` must have zero `MISSING` versus the A05 log. Integration: merge P01–P05 into one candidate branch, one boot, short suite (below).
+
+## Exactness gate (revised 2026-12-07)
+Free-running greedy text is not an exactness measure on this stack: identical sequential requests on one idle engine match only 4–6/12
+(adaptive verify width and radix hits change kernel shapes; NVFP4 decode KV vs prefill KV adds up to ~3 nats on rare tokens), while the
+decode path itself emits target top-1 (5/543 mismatches, all exact ties) — greedy is honored. Replace token equality by teacher-forced
+scoring (`tools/u2_tf_logprob.py`) of the pinned A1 sequences: a same-engine repeat must be bit-identical (Δ=0), and A vs B report top-1
+agreement plus mean/p99/max |Δlogprob|. Exact families must match A05 within the A-vs-A noise floor; free-running equality stays informational.
+
+## Measurement cadence (revised 2026-12-07)
+Full ABBA ×8 only for a release candidate (G4). Parity/speed iterations use a short suite on one boot: health, flag/marker parity,
+C1 and C8 (48 req), teacher-forced logprobs, GSM8K 250. Compare against the G2 A-arm medians (A1–A4) instead of re-booting A05 each time.
+C6/C8 are offered load with `max_running_requests=8` and the bench session cap 4; label them cap-limited.
 
 ## Phase U2-3 — Speed, by profile weight (re-profile U2 first: U2-30)
 | ID | Family | Profile block |

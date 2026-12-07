@@ -1,0 +1,19 @@
+# Launcher flags/markers that are intentionally not U2 parity items (tools/u2_flag_parity.py --waive)
+SGLANG_HICACHE_PACED_POPULATE U2-5 HiCache
+SGLANG_HICACHE_POPULATE_MIN_FREE_MB U2-5 HiCache
+SGLANG_HICACHE_POPULATE_TOUCH U2-5 HiCache
+SGLANG_HICACHE_POPULATE_TOUCH_THREADS_HICACHE U2-5 HiCache
+SGLANG_HICACHE_PREPIN_ASYNC U2-5 HiCache
+SGLANG_HICACHE_PREPIN_LATE U2-5 HiCache
+SGLANG_HICACHE_PREPIN_REGISTER_EARLY U2-5 HiCache
+SGLANG_HICACHE_PREPIN_REGISTER_PIECE_MB U2-5 HiCache
+SGLANG_HICACHE_PREPIN_REGISTER_UNIT U2-5 HiCache
+SGLANG_OEA_CTL_FILE U2-4 lossy expert pruning, off in exact profile
+SGLANG_OEA_K0 U2-4 lossy expert pruning, off in exact profile
+SGLANG_MOE_PRUNE_IN_PROLOGUE U2-4 lossy pruning, pinned 0
+FLASHINFER_MOE_PACK_GROUPS read by the FlashInfer CUDA overlay, not Python
+FLASHINFER_NINJA_JOBS read by FlashInfer JIT build
+SGLANG_QSA_META_PAGE_PARALLEL subsumed: U2 graph_metadata is always page-parallel (U2-P02 c122573)
+SGLANG_GDN_AOT subsumed by FlashInfer 0.7.5 CuTe disk cache (U2-P03 abb51a3)
+SGLANG_GDN_DSL_PERSIST subsumed by FlashInfer 0.7.5 CuTe disk cache (U2-P03 abb51a3)
+gdn-aot marker absent by design: FlashInfer 0.7.5 cache does not log hits (U2-P03)
