@@ -1,0 +1,116 @@
+{
+  "prompts": 12,
+  "rows": [
+    {
+      "base_text": "\n\n<think>\nThe user is asking me to return exactly the string \"2+2=4\". This is a simple, straightforward request. I should output exactly that text and nothing else.\n</think>\n\n2+2=4",
+      "candidate_text": "\n\n<think>\nThe user is asking me to return exactly the string \"2+2=4\". This is a simple, straightforward request. I should output exactly that text and nothing else.\n</think>\n\n2+2=4",
+      "id": 1,
+      "prompt": "Return exactly: 2+2=4",
+      "text_equal": true,
+      "token_ids_available": true,
+      "token_ids_equal": true
+    },
+    {
+      "base_text": " WORLD\n\n<think>\nThe user wants me to return exactly the text \"HELLO WORLD\" and nothing else.\n</think>\n\nHELLO WORLD",
+      "candidate_text": " WORLD\n\n<think>\nThe user wants me to return exactly the text \"HELLO WORLD\" and nothing else.\n</think>\n\nHELLO WORLD",
+      "id": 2,
+      "prompt": "Return exactly: HELLO",
+      "text_equal": true,
+      "token_ids_available": true,
+      "token_ids_equal": true
+    },
+    {
+      "base_text": "\n\n<think>\nThe user wants a single sentence explaining why the sky is blue. I need to be concise and accurate. The key concept is Rayleigh scattering \u2014 shorter wavelengths (blue) scatter more than longer wavelengths (red) when sunlight interacts with molecules in the atmosphere. Let me craft one clear, complete sentence.\n",
+      "candidate_text": "\n\n<think>\nThe user wants a single sentence explaining why the sky is blue. I need to be concise and accurate. The key concept is Rayleigh scattering \u2014 shorter wavelengths (blue) scatter more than longer wavelengths (red) when sunlight interacts with molecules in the atmosphere. Let me craft one clear, complete sentence.\n",
+      "id": 3,
+      "prompt": "Write one sentence: why is the sky blue?",
+      "text_equal": true,
+      "token_ids_available": true,
+      "token_ids_equal": true
+    },
+    {
+      "base_text": "\n\n<think>\n\n</think>\n\n4",
+      "candidate_text": "\n\n<think>\n\n</think>\n\n4",
+      "id": 4,
+      "prompt": "In Python, what is len('luni')? Reply with the number only.",
+      "text_equal": true,
+      "token_ids_available": true,
+      "token_ids_equal": true
+    },
+    {
+      "base_text": "\n\n<think>\nThe user asks me to summarize the sentence \"The quick brown fox jumps over the lazy dog.\" in one sentence. This is a pangram (contains every letter of the alphabet). The sentence describes a fox jumping over a dog. I need to summarize it in one sentence.\n</think>\n\nA swift fox",
+      "candidate_text": "\n\n<think>\nThe user asks me to summarize the sentence \"The quick brown fox jumps over the lazy dog\" in one sentence. This is a pangram (contains every letter of the alphabet). The sentence itself is already one sentence, so summarizing it in one sentence is straightforward - I just need to convey its meaning",
+      "id": 5,
+      "prompt": "Summarize in one sentence: The quick brown fox jumps over the lazy dog.",
+      "text_equal": false,
+      "token_ids_available": true,
+      "token_ids_equal": false
+    },
+    {
+      "base_text": "\n\n<think>\nThe user wants me to list the first five positive integers separated by commas. The first five positive integers are 1, 2, 3, 4, 5. Simple request.\n</think>\n\n1, 2, 3, 4, 5",
+      "candidate_text": "\n\n1, 2, 3, 4, 5",
+      "id": 6,
+      "prompt": "List the first five positive integers separated by commas.",
+      "text_equal": false,
+      "token_ids_available": true,
+      "token_ids_equal": false
+    },
+    {
+      "base_text": "\n\n<think>\nThe user wants a translation of \"hello\" into German, with the constraint of using only one word. The most common and direct translation of \"hello\" in German is \"Hallo.\" This is a single word, fits the constraint, and is the standard greeting used in German.\n</think>\n\nHallo.",
+      "candidate_text": "\n\n<think>\nThe user wants a simple translation of \"hello\" to German, with the constraint of one word only. The most common and direct translation of \"hello\" in German is \"Hallo.\" This is a single word and matches the request perfectly.\n</think>\n\nHallo.",
+      "id": 7,
+      "prompt": "Translate 'hello' to German, one word only.",
+      "text_equal": false,
+      "token_ids_available": true,
+      "token_ids_equal": false
+    },
+    {
+      "base_text": "\n\n<think>\nThe user asks for the capital of France and wants a one-word answer. The capital of France is Paris.\n</think>\n\nParis",
+      "candidate_text": "\n\n<think>\nThe user asks for the capital of France with a one-word constraint. The answer is Paris. I need to respond with just that single word.\n</think>\n\nParis",
+      "id": 8,
+      "prompt": "What is the capital of France? One word only.",
+      "text_equal": false,
+      "token_ids_available": true,
+      "token_ids_equal": false
+    },
+    {
+      "base_text": "\n\n<think>\n\n</think>\n\n16",
+      "candidate_text": "\n\n<think>\n\n</think>\n\n16",
+      "id": 9,
+      "prompt": "Complete: 1, 2, 4, 8, ... with the next number only.",
+      "text_equal": true,
+      "token_ids_available": true,
+      "token_ids_equal": true
+    },
+    {
+      "base_text": "\n\nassistant\n<think>\nThe user wants me to return a specific JSON object and nothing else.\n</think>\n\n{\"ok\":true}",
+      "candidate_text": "\n\n<think>\nThe user wants me to return a specific JSON object and nothing else.\n</think>\n\n{\"ok\":true}",
+      "id": 10,
+      "prompt": "Return the JSON {\"ok\":true} and no other text.",
+      "text_equal": false,
+      "token_ids_available": true,
+      "token_ids_equal": false
+    },
+    {
+      "base_text": "\n\n23",
+      "candidate_text": "\n\n23",
+      "id": 11,
+      "prompt": "Which number is larger, 17 or 23? Number only.",
+      "text_equal": true,
+      "token_ids_available": true,
+      "token_ids_equal": true
+    },
+    {
+      "base_text": "\n\n<think>\nThe user asks for the RGB primary colors in one short line. The RGB primary colors are Red, Green, and Blue. Simple and straightforward.\n</think>\n\nRed, Green, Blue.",
+      "candidate_text": "\n\n<think>\nThe user asks for the RGB primary colors in one short line. RGB stands for Red, Green, Blue - these are the additive primary colors used in light/digital displays.\n</think>\n\nRed, Green, Blue.",
+      "id": 12,
+      "prompt": "Name the RGB primary colors in one short line.",
+      "text_equal": false,
+      "token_ids_available": true,
+      "token_ids_equal": false
+    }
+  ],
+  "text_equal": 6,
+  "token_ids_available": 12,
+  "token_ids_equal": 6
+}
