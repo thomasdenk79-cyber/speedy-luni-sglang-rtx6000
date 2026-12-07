@@ -1,0 +1,9 @@
+{
+  "verdict": "PASS",
+  "reviewer": "mai-code-2",
+  "gate": "A3 to B3 switch",
+  "source_sha": "071fe46a3c547d8813c89f9b7c2ef2cc6a19560d",
+  "target_sha": "299b6b8d2f7359c7d3e460e84823e7115ff6417e",
+  "findings": [],
+  "rationale": "A3 completed C1/C2/C4/C6/C8 at 48/48 and remained healthy with OOMKilled=false and restart count zero. GSM8K 243/250 and MMLU 221/250 completed without errors. All A3 evidence is committed on origin/main as 32f94b7. The 3/12 exact-token match is retained as a known nondeterminism/control observation and does not create a runtime switch blocker; final ACCEPT remains deferred. Independent local Qwen and HP Qwen reviews both permit the switch. This authorization is conditional on a fresh quiet snapshot after engine shutdown."
+}

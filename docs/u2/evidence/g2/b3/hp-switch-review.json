@@ -1,0 +1,29 @@
+{
+  "review_type": "release_gate_review",
+  "subject": "A3 completion and A3->B3 GPU switch authorization",
+  "unit": "U2",
+  "gate": "G2",
+  "verdict": "PASS",
+  "verdict_qualifier": "conditional_switch_authorization_only",
+  "scope": {
+    "authorized": "A3->B3 GPU switch after quiet gate",
+    "not_authorized": "final G2 ACCEPT",
+    "final_accept_blocked_by": [
+      "exactness_determinism_unresolved",
+      "quiet_gate_not_yet_observed"
+    ]
+  },
+  "inputs": {
+    "a3_frozen_control_sha": "071fe46a3c547d8813c89f9b7c2ef2cc6a19560d",
+    "evidence_commit_origin_main": "32f94b7",
+    "b3_candidate_sha": "299b6b8d2f7359c7d3e460e84823e7115ff6417e",
+    "b3_profile": "fixed",
+    "required_levels": ["C1", "C2", "C4", "C6", "C8"],
+    "completed_levels": ["C1", "C2", "C4", "C6", "C8"],
+    "level_coverage_complete": true,
+    "level_rows": [
+      "| C1 | 48/48 | 244.9 | 297.6 | 138.3 |",
+      "| C2 | 48/48 | 365.3 | 208.7 | 148.7 |",
+      "| C4 | 48/48 | 510.0 | 153.2 | 164.3 |",
+      "| C6 | 48/48 | 584.2 | 118.9 | 172.5 |",
+      "| C8

@@ -1,0 +1,21 @@
+
+
+{
+  "review_type": "A3_completion_and_A3_to_B3_switch",
+  "a3_control_sha": "071fe46a3c547d8813c89f9b7c2ef2cc6a19560d",
+  "b3_target_sha": "299b6b8d2f7359c7d3e460e84823e7115ff6417e",
+  "evidence_commit": "origin/main 32f94b7",
+  "verdict": "SWITCH_PERMITTED",
+  "final_accept": false,
+  "severity_findings": {
+    "P0": [],
+    "P1": [
+      {
+        "id": "P1-EXACTNESS-LOW",
+        "detail": "Exactness 3/12 equal against A1 baseline. Nondeterminism in control repeat partially mitigates, but 25% match rate warrants a documented tolerance band before B3 sign-off.",
+        "action_required": "Confirm tolerance threshold (e.g., ≥3/12 acceptable under nondeterministic seed) is pre-approved in benchmark spec; if not, obtain sign-off before B3 final ACCEPT."
+      },
+      {
+        "id": "P1-MMLU-RATIO",
+        "detail": "MMLU 221/250 (88.4%) is below GSM 243/250 (97.2%). Verify 88.4% meets the minimum accuracy gate defined for this profile tier.",
+        "action_required": "Cross
