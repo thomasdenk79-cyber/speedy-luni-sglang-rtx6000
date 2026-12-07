@@ -1,0 +1,14 @@
+{
+  "url": "http://127.0.0.1:30000", "model": "qwen3.8-flash-next", "label": "2026-12-07-u2-g2-a3-c2",
+  "modes": ["bb"],
+  "repeat": 1, "levels": "2", "sessions": "4",
+  "duration": 900, "context": "21398:42796",
+  "stagger": 30, "think": "2:8",
+  "compact_every": 6, "refill": 60000,
+  "ramp_levels": "1,2,3,4", "ramp_duration": 180,
+  "prefill_lengths": "8000,16000,32000,64000", "prefill_repeat": 12,
+  "stress_lengths": "32768,65536,131072",
+  "detected": {"pid": "3052480", "hicache_gb": "0",
+               "hicache_on": 0, "max_running": "4",
+               "max_total_tokens": "190208.0"}
+}
