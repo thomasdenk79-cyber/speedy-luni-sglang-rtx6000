@@ -1,0 +1,9 @@
+llm-gpu-exporter Up 42 hours
+dozzle Up 42 hours
+llm-node-exporter Up 42 hours
+litellm-postgres Up 42 hours
+open-webui Up 42 hours
+llm-homepage Up 42 hours
+alloy Up 34 hours
+grafana Up 34 hours
+litellm Up Less than a second
