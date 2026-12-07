@@ -1,0 +1,27 @@
+{
+  "verdict": "PASS",
+  "gate": "B1->B2 boot permission (identical immutable candidate)",
+  "scope": "Decision to boot B2 only; not a final ACCEPT and not a determinism certification",
+  "candidate_sha": "299b6b8d2f7359c7d3e460e84823e7115ff6417e",
+  "sha_identity_b1_b2": true,
+  "boot_decision": "PROCEED",
+  "final_accept_decision": "NOT_EVALUATED_AT_THIS_GATE",
+  "checks": {
+    "immutable_sha_match": {
+      "result": "PASS",
+      "detail": "B1 and B2 resolve to the same SHA 299b6b8d2f7359c7d3e460e84823e7115ff6417e; no code or config drift is possible between the validated run and the boot target."
+    },
+    "g2_level_coverage": {
+      "result": "PASS",
+      "detail": "Required levels are exactly C1,C2,C4,C6,C8 at 48 requests each (240 total). All five reported 48/48. C3,C5,C7 are out of scope and were neither evaluated nor inferred."
+    },
+    "g2_completion_and_health": {
+      "result": "PASS",
+      "detail": "C1 48/48, C2 48/48, C4 48/48, C6 48/48, C8 48/48. Engine healthy, no OOM, no crash."
+    },
+    "g2_throughput": {
+      "result": "PASS",
+      "detail": "217.1 / 314.1 / 491.3 / 583.9 / 648.3 tok/s for C1/C2/C4/C6/C8; monotonic non-decreasing with concurrency, no regression signal."
+    },
+    "accuracy_degradation_budget": {
+     

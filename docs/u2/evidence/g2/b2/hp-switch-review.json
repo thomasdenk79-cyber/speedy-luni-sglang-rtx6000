@@ -1,0 +1,28 @@
+```json
+{
+  "verdict": "HOLD",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "blocker",
+      "area": "gate_arithmetic",
+      "summary": "Effective fraction 0.806066945607 is not reconcilable with any stated base or with the reported accuracy counts.",
+      "detail": "0.85 - 0.806066945607 = 0.043933054393, which is not a clean penalty term. GSM 244/250 = 0.976 and MMLU 217/250 = 0.868; neither averages, weights, nor combines to 0.806066945607. The derivation of 'effective' from 'base' is undocumented and unverifiable."
+    },
+    {
+      "id": "F2",
+      "severity": "blocker",
+      "area": "gate_arithmetic",
+      "summary": "The '-4 gate' threshold is undefined and cannot be evaluated.",
+      "detail": "No unit, baseline, or comparison target is specified for the '-4 gate'. A1 deltas (GSM -1, MMLU -2) are stated as 'within -4' but the gate's reference point, sign convention, and tolerance unit are absent. The claim is unfalsifiable as written."
+    },
+    {
+      "id": "F3",
+      "severity": "blocker",
+      "area": "evidence_completeness",
+      "summary": "C3, C5, and C7 are absent from the B1 results table.",
+      "detail": "Only C1, C2, C4, C6, C8 are reported. If the suite is 8 cells, three are missing with no explanation (skipped, N/A, or omitted). A release gate cannot be evaluated on a partial matrix without a documented exclusion rationale."
+    },
+    {
+      "id": "F4",
+

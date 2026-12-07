@@ -1,0 +1,8 @@
+{
+  "verdict": "PASS",
+  "reviewer": "mai-code-2",
+  "gate": "B1 to B2 identical immutable candidate boot",
+  "candidate_sha": "299b6b8d2f7359c7d3e460e84823e7115ff6417e",
+  "findings": [],
+  "rationale": "B1 completed exactly the required C1/C2/C4/C6/C8 matrix at 48/48 each, remained healthy without OOM/crash, and completed 250/250 accuracy in both suites. B accuracy deltas are GSM -1 and MMLU -2 against A1, within the four-answer rule. Exactness artifacts are retained for later final judgment; no runtime failure or unexplained boot defect blocks B2. The committed B2 quiet snapshot passed with port 30000 closed, speedy-prod removed, and the GPU lock held. B2 uses the same immutable candidate, fixed checkpoint, image, 4.2 GiB reserve, and effective fraction 0.806066945607."
+}
