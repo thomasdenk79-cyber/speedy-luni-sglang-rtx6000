@@ -1,0 +1,38 @@
+16:07:12 START url=http://127.0.0.1:30000 model=qwen3.8-flash-next modes=bb label=2026-12-07-u2-g2-b1-resume-c8
+16:07:12 DETECT pid=1768416 hicache_gb=0 hicache_metrics=0  hicache_on=0 max_running=4 max_total_tokens=317248.0
+16:07:12 CAP: HiCache off -> default sessions=4
+16:07:12 AUTO-CAP: sessions*ctx_max=800000 > 90% KV budget=285523 -> context_max 200000 -> 71380 (no KV-overload test)
+16:07:12 RAMP levels=1,2,3,4 duration=180s each
+16:07:12 MODE START bb -> bb-160712
+16:07:12 BB levels=8 config=/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/g2-b1-fix3/2026-12-07-u2-g2-b1-resume-c8/bb-160712/bb-levels.json (greedy via CLI overrides template)
+16:07:12 BB repeat 1/1
+## Concurrency sweep
+
+| level | ok/req | aggregate t/s | TTFT p50 | TTFT p99 | per-req decode t/s (med) |
+|--:|--:|--:|--:|--:|--:|
+| 8 | 48/48 | 648.3 | 167.0 | 428.5† | 97.1 |
+
+## Prompt processing (prefill) sweep
+
+BB run=1 c=8 ok=48/48 aggregate_tps=648.3 decode_tps_med=97.1 ttft_p50_ms=167.0
+BB run=1 PREFILL depth=2000 n=8 pp_tps min/med/max=10770/10875/11386
+BB run=1 PREFILL depth=8000 n=8 pp_tps min/med/max=14140/14231/14326
+BB run=1 PREFILL depth=16000 n=8 pp_tps min/med/max=14261/14376/14400
+BB run=1 PREFILL depth=32000 n=8 pp_tps min/med/max=14353/14541/14590
+BB run=1 PREFILL depth=64000 n=8 pp_tps min/med/max=14366/14420/14464
+BB-AGG runs=1 levels=[8]
+BB-AGG c=8 runs=1 aggregate_tps min/med/max=648.3/648.3/648.3
+BB-AGG PREFILL depth=2000 n=8 pp_tps min/med/max=10770/10875/11386
+BB-AGG PREFILL depth=8000 n=8 pp_tps min/med/max=14140/14231/14326
+BB-AGG PREFILL depth=16000 n=8 pp_tps min/med/max=14261/14376/14400
+BB-AGG PREFILL depth=32000 n=8 pp_tps min/med/max=14353/14541/14590
+BB-AGG PREFILL depth=64000 n=8 pp_tps min/med/max=14366/14420/14464
+16:14:33 MODE END bb rc=0 dir=/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/g2-b1-fix3/2026-12-07-u2-g2-b1-resume-c8/bb-160712
+{
+  "identity": "/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/g2-b1-fix3/2026-12-07-u2-g2-b1-resume-c8/benchmark-identity.json",
+  "status": "qualified",
+  "tool_sha": "04a0121c34322014eedce444e491b6df432d801b",
+  "engine_sha": "unknown",
+  "artifacts": 7
+}
+16:14:33 DONE fail=0 root=/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/g2-b1-fix3/2026-12-07-u2-g2-b1-resume-c8
