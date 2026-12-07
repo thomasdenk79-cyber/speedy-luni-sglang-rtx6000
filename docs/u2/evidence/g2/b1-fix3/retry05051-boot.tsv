@@ -1,0 +1,16 @@
+phase	elapsed_s	wall_time	pid	child_pid	source	raw_seconds	exit_code	oom_killed
+launch	0.000000	2026-12-07T00:50:51Z			launcher		0	false
+first_sglang_import	17.802576	2026-12-07T00:51:08.802576Z	1		front_phase	0.420664	0	false
+launcher-imports	25.817255	2026-12-07T00:51:16.817255Z	1		front_phase	8.435241	0	false
+server-args	36.779362	2026-12-07T00:51:27.779362Z	1		front_phase	19.397363	0	false
+spawn_scheduler	36.819530	2026-12-07T00:51:27.819530Z	1	149	front_phase	19.437559	0	false
+first_sglang_import	36.819983	2026-12-07T00:51:27.819983Z	149		front_phase	0.038112	0	false
+spawn_detokenizer	37.299578	2026-12-07T00:51:28.299578Z	1	183	front_phase	19.917574	0	false
+first_sglang_import	37.300151	2026-12-07T00:51:28.300151Z	183		front_phase	0.028130	0	false
+tokenizer_processor_done	39.176272	2026-12-07T00:51:30.176272Z	1		front_phase	21.794261	0	false
+template_done	39.478915	2026-12-07T00:51:30.478915Z	1		front_phase	22.096741	0	false
+child_imports_done	44.993432	2026-12-07T00:51:35.993432Z	149		front_phase	8.211351	0	false
+init_torch_distributed_begin	45.035078	2026-12-07T00:51:36.035078Z	149		front_phase	8.253187	0	false
+tokenizer_processor_done	45.879967	2026-12-07T00:51:36.879967Z	149		front_phase	9.097991	0	false
+target-load	46.707296	2026-12-07T00:51:37.707296Z			log-anchor		0	false
+draft-load	257.585601	2026-12-07T00:55:08.585601Z			log-anchor		0	false
