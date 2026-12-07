@@ -1,0 +1,30 @@
+
+
+{
+  "verdict": "APPROVE",
+  "switch": "B3->B4",
+  "candidate_commit": "299b6b8d2f7359c7d3e460e84823e7115ff6417e",
+  "findings": {
+    "throughput": {
+      "status": "PASS",
+      "detail": "All 5 configs (C1,C2,C4,C6,C8) at 48/48. Monotonic scaling 211.9→638.0 tok/s. No regressions flagged."
+    },
+    "accuracy": {
+      "status": "PASS",
+      "detail": "GSM 245/250 (98.0%), MMLU 220/250 (88.0%). Within acceptable thresholds."
+    },
+    "exact_match_vs_A1": {
+      "status": "PASS_WITH_NOTE",
+      "detail": "4/12 exact match. Attributed to known control nondeterminism; not a regression signal. No further action required."
+    },
+    "health": {
+      "status": "PASS",
+      "detail": "No OOM events. Memory profile healthy across all configs."
+    },
+    "immutability": {
+      "status": "PASS",
+      "detail": "Candidate is same immutable commit as B3. No code delta introduced."
+    }
+  },
+  "risks": [],
+  "conditions": "None. Proceed with B3->B4

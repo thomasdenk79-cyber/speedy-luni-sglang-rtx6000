@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "reviewer": "siemens/gpt-oss-120b",
+  "gate": "B3 to B4 immutable candidate switch",
+  "priority": "P1",
+  "rationale": "GSM8K 245/250 and MMLU 220/250 satisfy the relative G2 accuracy gate. Token exactness 4/12 is within the known repeated-control nondeterminism band. No runtime health blocker was found. Switch permission is granted; final G2 acceptance remains deferred.",
+  "next_proof": "quiet_gate_observed"
+}

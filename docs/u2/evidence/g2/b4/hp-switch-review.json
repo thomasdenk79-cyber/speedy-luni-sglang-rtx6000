@@ -1,0 +1,33 @@
+```json
+{
+  "review_type": "release_review",
+  "scope": "B3_completion_and_B3_to_B4_switch_permission_only",
+  "verdict": "PASS",
+  "switch_permitted": true,
+  "candidate_sha": "299b6b8d2f7359c7d3e460e84823e7115ff6417e",
+  "candidate_sha_identical_across_b3_b4": true,
+  "blocking_findings": [],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "P1",
+      "area": "measurement_capability",
+      "summary": "Exactness delta vs A1 (4/12) is not resolvable against control noise floor (3/12-6/12 nondeterminism).",
+      "detail": "Observed 4/12 equality falls inside the control's own 3/12-6/12 nondeterminism band, so the harness cannot currently distinguish candidate drift from run-to-run variance. This does not block the B3->B4 switch (exactness tolerance is a final-gate criterion, out of scope here), but it must be resolved before any final exactness acceptance.",
+      "required_action": "Increase repeat runs / pin determinism controls to bound the noise floor below the exactness tolerance before the final gate.",
+      "blocks_switch": false
+    },
+    {
+      "id": "F2",
+      "severity": "P2",
+      "area": "coverage",
+      "summary": "Config set reports C1,C2,C4,C6,C8; C3,C5,C7 absent.",
+      "detail": "Gap may be intentional per profile, but absence is not documented in the provided evidence.",
+      "required_action": "Confirm C3/C5/C7 are out-of-profile by design or add them to the B4 run matrix.",
+      "blocks_switch": false
+    },
+    {
+      "id": "F3",
+      "severity": "P2",
+      "area": "provenance",
+      "summary": "Evidence commits (179ce3b
