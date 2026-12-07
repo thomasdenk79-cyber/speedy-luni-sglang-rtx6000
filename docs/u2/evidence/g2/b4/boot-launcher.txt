@@ -1,0 +1,3 @@
+[assemble_flashinfer] flashinfer-vt: already identical
+[assemble_flashinfer] flashinfer-vtoea: already identical
+speedy-prod run=/srv/llm-cache/speedy/u2-logs/run-299b6b8d2f73-20261207T184100Z boot=ok
