@@ -1,0 +1,209 @@
+ docs/u2/evidence/rc6b/preboot-containers.txt |   14 +
+ docs/u2/evidence/rc6b/preboot-free.txt       |    3 +
+ docs/u2/evidence/rc6b/preboot-gpu-apps.csv   |    0
+ docs/u2/evidence/rc6b/preboot-processes.txt  |  670 ++++++++++++
+ docs/u2/evidence/rc6b/quiet.json             | 1459 ++++++++++++++++++++++++++
+ docs/u2/evidence/rc6b/review-gate.txt        |    4 +
+ 6 files changed, 2150 insertions(+)
+pushguard: erlaubt — refs/heads/main (Begruendung: Betreiber-Auftrag 2026-12-08 17:10: bench(u2): enter quiet RC6b B-final test window), Protokoll: /home/z000g9hu/srv/community-repos/speedy-notes-opus/log/push-gate.jsonl
+landed 0b9d04c on origin/main
+speedy-prod
+run-u2: validating pinned FlashInfer overlays
+[assemble_flashinfer] flashinfer-vt: assembled
+[assemble_flashinfer] flashinfer-vtoea: assembled
+speedy-prod run=/srv/llm-cache/speedy/u2-logs/run-9dbd74c22381-20261208T171053Z boot=ok
+{"requests": 20, "kinds": ["long_prefill", "ready", "repeated_decode", "slot_reuse", "verify"], "output": "/srv/community-repos/speedy-notes-opus/docs/u2/evidence/rc6b/smoke.json"}
+{
+  "container": "speedy-prod",
+  "image_tag": "localhost/speedy-nightly-base:47c790c8",
+  "image_digest": "sha256:1568069e7575a025a8ca3f3f96510feeb82364b386d6c077530cb1f210a65a9a",
+  "engine_sha": "9dbd74c2238141aae65389b50d528d5e7658f95d",
+  "checkpoint": "/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local",
+  "checkpoint_source": "nvidia/Qwen3.8-Flash-Next-FP4-Local@b9ce18a6887e18c089fdea8509a33e63429a3300",
+  "sglang_env_count": 120,
+  "cache_state_declared": "warm"
+}
+18:47:27 START url=http://127.0.0.1:30000 model=qwen3.8-flash-next modes=bb label=2026-12-08-u2-rc6b-c1
+18:47:27 DETECT pid=3777246 hicache_gb=0 hicache_metrics=0  hicache_on=0 max_running=4 max_total_tokens=317248.0
+18:47:27 CAP: HiCache off -> default sessions=4
+18:47:27 AUTO-CAP: sessions*ctx_max=800000 > 90% KV budget=285523 -> context_max 200000 -> 71380 (no KV-overload test)
+18:47:27 RAMP levels=1,2,3,4 duration=180s each
+18:47:27 MODE START bb -> bb-184727
+18:47:27 BB levels=1 config=/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c1/bb-184727/bb-levels.json (greedy via CLI overrides template)
+18:47:27 BB repeat 1/1
+18:55:00 MODE END bb rc=0 dir=/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c1/bb-184727
+{
+  "identity": "/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c1/benchmark-identity.json",
+  "status": "qualified",
+  "tool_sha": "04a0121c34322014eedce444e491b6df432d801b",
+  "engine_sha": "unknown",
+  "artifacts": 7
+}
+18:55:00 DONE fail=0 root=/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c1
+{
+  "run_root": "/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c1",
+  "identity": "/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c1/benchmark-identity.json",
+  "summary": "/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c1/summary.md",
+  "engine_sha": "9dbd74c2238141aae65389b50d528d5e7658f95d",
+  "image_tag": "localhost/speedy-nightly-base:47c790c8",
+  "checkpoint_path": "/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local",
+  "cache_state": "warm",
+  "sglang_env_count": 120
+}
+{
+  "container": "speedy-prod",
+  "image_tag": "localhost/speedy-nightly-base:47c790c8",
+  "image_digest": "sha256:1568069e7575a025a8ca3f3f96510feeb82364b386d6c077530cb1f210a65a9a",
+  "engine_sha": "9dbd74c2238141aae65389b50d528d5e7658f95d",
+  "checkpoint": "/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local",
+  "checkpoint_source": "nvidia/Qwen3.8-Flash-Next-FP4-Local@b9ce18a6887e18c089fdea8509a33e63429a3300",
+  "sglang_env_count": 120,
+  "cache_state_declared": "warm"
+}
+18:55:01 START url=http://127.0.0.1:30000 model=qwen3.8-flash-next modes=bb label=2026-12-08-u2-rc6b-c2
+18:55:01 DETECT pid=3777246 hicache_gb=0 hicache_metrics=0  hicache_on=0 max_running=4 max_total_tokens=317248.0
+18:55:01 CAP: HiCache off -> default sessions=4
+18:55:01 AUTO-CAP: sessions*ctx_max=800000 > 90% KV budget=285523 -> context_max 200000 -> 71380 (no KV-overload test)
+18:55:01 RAMP levels=1,2,3,4 duration=180s each
+18:55:01 MODE START bb -> bb-185501
+18:55:01 BB levels=2 config=/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c2/bb-185501/bb-levels.json (greedy via CLI overrides template)
+18:55:01 BB repeat 1/1
+19:02:02 MODE END bb rc=0 dir=/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c2/bb-185501
+{
+  "identity": "/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c2/benchmark-identity.json",
+  "status": "qualified",
+  "tool_sha": "04a0121c34322014eedce444e491b6df432d801b",
+  "engine_sha": "unknown",
+  "artifacts": 7
+}
+19:02:02 DONE fail=0 root=/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c2
+{
+  "run_root": "/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c2",
+  "identity": "/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c2/benchmark-identity.json",
+  "summary": "/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c2/summary.md",
+  "engine_sha": "9dbd74c2238141aae65389b50d528d5e7658f95d",
+  "image_tag": "localhost/speedy-nightly-base:47c790c8",
+  "checkpoint_path": "/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local",
+  "cache_state": "warm",
+  "sglang_env_count": 120
+}
+{
+  "container": "speedy-prod",
+  "image_tag": "localhost/speedy-nightly-base:47c790c8",
+  "image_digest": "sha256:1568069e7575a025a8ca3f3f96510feeb82364b386d6c077530cb1f210a65a9a",
+  "engine_sha": "9dbd74c2238141aae65389b50d528d5e7658f95d",
+  "checkpoint": "/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local",
+  "checkpoint_source": "nvidia/Qwen3.8-Flash-Next-FP4-Local@b9ce18a6887e18c089fdea8509a33e63429a3300",
+  "sglang_env_count": 120,
+  "cache_state_declared": "warm"
+}
+19:02:03 START url=http://127.0.0.1:30000 model=qwen3.8-flash-next modes=bb label=2026-12-08-u2-rc6b-c4
+19:02:03 DETECT pid=3777246 hicache_gb=0 hicache_metrics=0  hicache_on=0 max_running=4 max_total_tokens=317248.0
+19:02:03 CAP: HiCache off -> default sessions=4
+19:02:03 AUTO-CAP: sessions*ctx_max=800000 > 90% KV budget=285523 -> context_max 200000 -> 71380 (no KV-overload test)
+19:02:03 RAMP levels=1,2,3,4 duration=180s each
+19:02:03 MODE START bb -> bb-190203
+19:02:03 BB levels=4 config=/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c4/bb-190203/bb-levels.json (greedy via CLI overrides template)
+19:02:03 BB repeat 1/1
+19:08:53 MODE END bb rc=0 dir=/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c4/bb-190203
+{
+  "identity": "/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c4/benchmark-identity.json",
+  "status": "qualified",
+  "tool_sha": "04a0121c34322014eedce444e491b6df432d801b",
+  "engine_sha": "unknown",
+  "artifacts": 7
+}
+19:08:53 DONE fail=0 root=/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c4
+{
+  "run_root": "/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c4",
+  "identity": "/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c4/benchmark-identity.json",
+  "summary": "/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c4/summary.md",
+  "engine_sha": "9dbd74c2238141aae65389b50d528d5e7658f95d",
+  "image_tag": "localhost/speedy-nightly-base:47c790c8",
+  "checkpoint_path": "/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local",
+  "cache_state": "warm",
+  "sglang_env_count": 120
+}
+{
+  "container": "speedy-prod",
+  "image_tag": "localhost/speedy-nightly-base:47c790c8",
+  "image_digest": "sha256:1568069e7575a025a8ca3f3f96510feeb82364b386d6c077530cb1f210a65a9a",
+  "engine_sha": "9dbd74c2238141aae65389b50d528d5e7658f95d",
+  "checkpoint": "/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local",
+  "checkpoint_source": "nvidia/Qwen3.8-Flash-Next-FP4-Local@b9ce18a6887e18c089fdea8509a33e63429a3300",
+  "sglang_env_count": 120,
+  "cache_state_declared": "warm"
+}
+19:08:54 START url=http://127.0.0.1:30000 model=qwen3.8-flash-next modes=bb label=2026-12-08-u2-rc6b-c6
+19:08:54 DETECT pid=3777246 hicache_gb=0 hicache_metrics=0  hicache_on=0 max_running=4 max_total_tokens=317248.0
+19:08:54 CAP: HiCache off -> default sessions=4
+19:08:54 AUTO-CAP: sessions*ctx_max=800000 > 90% KV budget=285523 -> context_max 200000 -> 71380 (no KV-overload test)
+19:08:54 RAMP levels=1,2,3,4 duration=180s each
+19:08:54 MODE START bb -> bb-190854
+19:08:54 BB levels=6 config=/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c6/bb-190854/bb-levels.json (greedy via CLI overrides template)
+19:08:54 BB repeat 1/1
+19:15:49 MODE END bb rc=0 dir=/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c6/bb-190854
+{
+  "identity": "/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c6/benchmark-identity.json",
+  "status": "qualified",
+  "tool_sha": "04a0121c34322014eedce444e491b6df432d801b",
+  "engine_sha": "unknown",
+  "artifacts": 7
+}
+19:15:49 DONE fail=0 root=/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c6
+{
+  "run_root": "/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c6",
+  "identity": "/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c6/benchmark-identity.json",
+  "summary": "/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c6/summary.md",
+  "engine_sha": "9dbd74c2238141aae65389b50d528d5e7658f95d",
+  "image_tag": "localhost/speedy-nightly-base:47c790c8",
+  "checkpoint_path": "/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local",
+  "cache_state": "warm",
+  "sglang_env_count": 120
+}
+{
+  "container": "speedy-prod",
+  "image_tag": "localhost/speedy-nightly-base:47c790c8",
+  "image_digest": "sha256:1568069e7575a025a8ca3f3f96510feeb82364b386d6c077530cb1f210a65a9a",
+  "engine_sha": "9dbd74c2238141aae65389b50d528d5e7658f95d",
+  "checkpoint": "/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local",
+  "checkpoint_source": "nvidia/Qwen3.8-Flash-Next-FP4-Local@b9ce18a6887e18c089fdea8509a33e63429a3300",
+  "sglang_env_count": 120,
+  "cache_state_declared": "warm"
+}
+19:15:53 START url=http://127.0.0.1:30000 model=qwen3.8-flash-next modes=bb label=2026-12-08-u2-rc6b-c8
+19:15:54 DETECT pid=3777246 hicache_gb=0 hicache_metrics=0  hicache_on=0 max_running=4 max_total_tokens=317248.0
+19:15:54 CAP: HiCache off -> default sessions=4
+19:15:54 AUTO-CAP: sessions*ctx_max=800000 > 90% KV budget=285523 -> context_max 200000 -> 71380 (no KV-overload test)
+19:15:54 RAMP levels=1,2,3,4 duration=180s each
+19:15:54 MODE START bb -> bb-191554
+19:15:54 BB levels=8 config=/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c8/bb-191554/bb-levels.json (greedy via CLI overrides template)
+19:15:54 BB repeat 1/1
+19:22:41 MODE END bb rc=0 dir=/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c8/bb-191554
+{
+  "identity": "/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c8/benchmark-identity.json",
+  "status": "qualified",
+  "tool_sha": "04a0121c34322014eedce444e491b6df432d801b",
+  "engine_sha": "unknown",
+  "artifacts": 7
+}
+19:22:41 DONE fail=0 root=/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c8
+{
+  "run_root": "/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c8",
+  "identity": "/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c8/benchmark-identity.json",
+  "summary": "/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/u2-rc6b/2026-12-08-u2-rc6b-c8/summary.md",
+  "engine_sha": "9dbd74c2238141aae65389b50d528d5e7658f95d",
+  "image_tag": "localhost/speedy-nightly-base:47c790c8",
+  "checkpoint_path": "/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local",
+  "cache_state": "warm",
+  "sglang_env_count": 120
+}
+Running accuracy u2-rc6b-accuracy-nvfp4: GSM 250, MMLU 250, thinking off
+off gsm8k: 245/250 (98.00%)
+off mmlu: 220/250 (88.00%)
+{"off": {"gsm8k": {"acc_pct": 98.0, "ci95": {"high_pct": 99.143, "low_pct": 95.404, "method": "Wilson 95%"}, "correct": 245, "errors": 0, "n": 250}, "mmlu": {"acc_pct": 88.0, "ci95": {"high_pct": 91.464, "low_pct": 83.386, "method": "Wilson 95%"}, "correct": 220, "errors": 0, "n": 250}}}
+accuracy: /home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/2026-12-08-u2-rc6b-accuracy-nvfp4/acc.json
+per-item: /home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/2026-12-08-u2-rc6b-accuracy-nvfp4/acc.jsonl
+/home/z000g9hu/srv/community-repos/speedy-luni-sglang-rtx6000/bench/runs/2026-12-08-u2-rc6b-accuracy-nvfp4/acc.json
+{"positions": 447, "top1_agreement": 0.9507829977628636, "abs_dlogprob_mean": 0.06308942315496219, "abs_dlogprob_p99": 0.7573206424713135, "abs_dlogprob_max": 1.5509612560272217}
+RC6b-DONE 9dbd74c2238141aae65389b50d528d5e7658f95d
