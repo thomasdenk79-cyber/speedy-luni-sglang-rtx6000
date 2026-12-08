@@ -32,6 +32,8 @@ This is one screening boot, so ratios are point estimates and are not a G2 confi
 
 **HOLD-REWORK for G2.** RC6b fixes the RC5 graph-capture boot failure and proves C1, but the P14/Astra integration does not satisfy full throughput parity. Relative to RC4, C2 improves while C4–C8 regress; the largest gap is C4.
 
+The C1-profile kernel comparator is also HOLD: reference busy 940.2 ms versus candidate 915.6 ms, with `RESULT FAIL 5`. The report includes two renamed CUTLASS kernels as missing/new, one 54.2 ms slower CUTLASS family, a 36.5 ms missing MXFP8 GEMM family, and a 4.3 ms `kernel_mha` addition. These raw-trace findings are diagnostic, not a G2 PASS; P16 must normalize renamed symbols and kernel identity before acceptance.
+
 Next proof is a C4 trace comparison against A05 and RC4. Isolate P14 router/R6/R7 and the P21/P23 consumers by family/runtime flag before changing kernels. No family is dropped for slow behavior. Numerical exactness and the hardened kernel-parity gate are still required before a release-candidate G2 run.
 
 ## Evidence
@@ -41,3 +43,4 @@ Next proof is a C4 trace comparison against A05 and RC4. Isolate P14 router/R6/R
 - `../../../../bench/runs/u2-rc6b/`
 - `../../../../bench/runs/2026-12-08-u2-rc6b-accuracy-nvfp4/`
 - `tf-logprob.jsonl`, `tf-logprob-vs-a4.json`, `metrics-after.txt`
+- `kernel-parity-a05.txt` and `../p09/traces/rc6b/1796754377.2847493-TP-0.trace.json.gz`
