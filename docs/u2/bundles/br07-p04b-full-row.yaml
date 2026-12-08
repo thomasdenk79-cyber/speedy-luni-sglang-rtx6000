@@ -1,0 +1,114 @@
+id: br07-p04b-full-row
+kind: short-screen
+base: 9dbd74c2238
+head: 370febbba9bff9f76368eeba53f84c82fb848348
+branch: u2/p04b-ple-full-row-v2
+members:
+  - sha: 370febbba9bff9f76368eeba53f84c82fb848348
+    subject: "U2-P04b: port full-row PLE verify identities"
+    family: QFN-U2-PARITY
+    source: A05 qwen4_exp full-row verify
+    paths:
+      - python/sglang/srt/models/qwen4_exp.py
+      - test/registered/unit/models/test_qwen4_ple_verify.py
+hypothesis: >
+  Width-complete target-verify PLE rows can avoid indexed row scatter and gather
+  while retaining every EOS/state/output validity mask, restoring the A05
+  full-row consumer without changing graph-padding or partial-row outputs.
+cpu_evidence:
+  command: >-
+    pinned image python3 test/registered/unit/models/test_qwen4_ple_verify.py -v
+  result: 6/6 passed (manifest command); 6/6 existing P04 wiring passed separately
+  exactness: >-
+    B and B-off match for N-gram context, convolution output, short-conv
+    intermediate cache and N-gram intermediate cache; includes padding_slot=-1
+    and invalid out_cache_loc.
+  static: py_compile and git diff --check passed
+flags:
+  SGLANG_RND_PLE_SIDE: "1"
+  SGLANG_RND_PLE_SIDE_PARTS: ab
+  SGLANG_MOE_PRUNE_SINGLETON_TAU: "0"
+  SGLANG_MOE_PRUNE_IN_PROLOGUE: "0"
+  SGLANG_GDN_QKVZ_NVFP4: "0"
+  SGLANG_HC_MIX2_FP8: "0"
+  SGLANG_HC_MIX2: "0"
+  SGLANG_LMHEAD_NVFP4: "0"
+  DISPLAY_RESERVE_GB: "4.2"
+  WA_MEM_FRACTION: "0.85"
+  mem_fraction_source: container/run-u2.sh ENV_ARR; no CLI --mem-fraction-static override
+rollback: fix forward; no older-engine restore
+engine:
+  path: /srv/llm-cache/speedy/u2/parity-p04b-370febb
+  image: localhost/speedy-nightly-base:47c790c8
+  expect_sha: 370febbba9bff9f76368eeba53f84c82fb848348
+test_matrix:
+  levels: [1, 2, 4, 6, 8]
+  labels:
+    - u2-screen07-p04b-B-c1-r1
+    - u2-screen07-p04b-B-c2-r1
+    - u2-screen07-p04b-B-c4-r1
+    - u2-screen07-p04b-B-c6-r1
+    - u2-screen07-p04b-B-c8-r1
+  arm: B-only one boot at newest candidate
+  order: C1,C2,C4,C6,C8
+  cache_state: warm
+  runs_per_level: 1
+  command: >-
+    tools/bench-run.sh --url http://127.0.0.1:30000
+    --model qwen3.8-flash-next --container speedy-prod
+    --expect-sha 370febbba9bff9f76368eeba53f84c82fb848348
+    --levels 1,2,4,6,8 --cache-state warm --label LABEL
+  accuracy:
+    status: informational only; no G2 decision
+    command: >-
+      tools/acc-run.sh --label u2-screen07-p04b-accuracy
+      --url http://127.0.0.1:30000 --model qwen3.8-flash-next
+      --container speedy-prod --checkpoint
+      /srv/llm-models/Qwen3.8-Flash-Next-FP4-Local
+      --engine /srv/llm-cache/speedy/u2/parity-p04b-370febb
+      --gsm8k-n 250 --mmlu-n 250 --thinking off --kv-mode nvfp4
+      --cache-state warm --conc 8 --no-long-context
+    outputs: bench/runs/<date>-u2-screen07-p04b-accuracy-nvfp4/{acc.json,acc.jsonl,acc.log}
+  exactness:
+    repeat_command: >-
+      python3 tools/u2_tf_logprob.py run --url http://127.0.0.1:30000
+      --reference docs/u2/evidence/g2/a1/exact.jsonl
+      --output docs/u2/evidence/p04b/tf-logprob-r1.jsonl
+    compare_command: >-
+      python3 tools/u2_tf_logprob.py compare
+      --base docs/u2/evidence/g2/a4/tf-logprob.jsonl
+      --candidate docs/u2/evidence/p04b/tf-logprob-r1.jsonl
+      --output docs/u2/evidence/p04b/tf-logprob-vs-a4.json
+    requirement: all 12 IDs and 447 positions; repeat drift=0 expected
+  kernel: >-
+    C1 torch-profiler trace for diagnosis; strict P16 remains HOLD until the
+    candidate and A05 are recaptured with one comparable execution identity
+quiet_window:
+  - stop all local/HP agent traffic after reviews pass
+  - require live metrics: num_running_reqs=0 and num_queue_reqs=0
+  - require nvidia-smi utilization.gpu=0 and no non-owned engine GPU job
+  - acquire /srv/llm-cache/speedy/gpu.lock with flock -n
+  - stop and remove speedy-prod; never restore an older engine
+  - boot newest candidate 370febb through container/run-u2.sh on :30000
+  - capture container logs, inspect.json, boot.tsv, /health and first inference
+  - release lock only after the complete one-boot screen is committed
+  - leave the newest working candidate on :30000
+review:
+  orchestrator:
+    verdict: PASS
+    reviewer: mai-code-2
+    head: 370febbba9bff9f76368eeba53f84c82fb848348
+    findings: >-
+      one-member exact-tree screen; required Family/Source trailers present;
+      only qwen4_exp and its CPU test changed; diff check, compile and 6/6
+      exact B-vs-general cases passed; no new kernel requires T2. Short C1-C8
+      screen is not a G2 decision. Fix-forward only; current engine unchanged
+      until every independent release review is PASS.
+  local:
+    verdict: PASS
+    reviewer: local/qwen3.8
+    head: 370febbba9bff9f76368eeba53f84c82fb848348
+    findings: >-
+      H1 evidence identity fixed (manifest 6/6; separate wiring 6/6); H8 exact
+      env/fraction, H9 executable bench/accuracy/TF plan and H11 quiet procedure
+      all re-reviewed PASS. No member or code changes during re-entry.

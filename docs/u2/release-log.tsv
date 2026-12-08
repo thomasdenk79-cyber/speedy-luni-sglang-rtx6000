@@ -1,2 +1,3 @@
 bundle	state	date	engine_sha	image	content_hash	reviews	decision	next_proof
 BLN-0001	cleared	2026-12-06	64728c8b620	13a05020f335	76e3a4442fbd5435c97102ddc7407714cb40cb1abe270d3021cd1a61515ba08c	original MAI/local PASS; independent MAI boot-fix PASS	cleared	Newest VT length-storage fix; boot and 20/20 smoke.
+br07-p04b-full-row	cleared	2026-12-08	370febbba9bff9f76368eeba53f84c82fb848348	13a05020f335	e0e789cce952914f292f8a8fb1c63131e9d103182a4b7a3eb4bf60866abb43e1	MAI orchestrator PASS + local/qwen3.8 PASS + independent release recheck PASS	cleared-for-short-screen	Boot newest candidate; C1/C2/C4/C6/C8, accuracy, TF and trace in one boot.
