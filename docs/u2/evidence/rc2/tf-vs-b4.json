@@ -1,0 +1,7 @@
+{
+ "positions": 447,
+ "top1_agreement": 1.0,
+ "abs_dlogprob_mean": 5.756956300102976e-05,
+ "abs_dlogprob_p99": 0.0005957670509815216,
+ "abs_dlogprob_max": 0.010694272816181183
+}

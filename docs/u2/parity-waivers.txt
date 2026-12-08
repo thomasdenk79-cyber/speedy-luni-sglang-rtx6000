@@ -34,3 +34,5 @@ SGLANG_SWIZZLE_ON_DEVICE U2-P05 deferred, startup only
 SGLANG_WEIGHT_DIRECT_READ U2-P05 deferred, startup only
 SGLANG_WEIGHT_READAHEAD U2-P05 deferred, startup only
 SGLANG_WEIGHT_READAHEAD_TOUCH U2-P05 deferred, startup only
+qsa-index-key-ring marker text changed only: U2 qsa_kv_pool still allocates the per-request pending ring (no log line)
+cake-load-failure A05 also runs SGLANG_QSA_NVFP4_SCRATCH=bf16 and never loads cake; U2 just logs the skipped import

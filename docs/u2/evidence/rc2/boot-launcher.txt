@@ -1,0 +1,4 @@
+run-u2: validating pinned FlashInfer overlays
+[assemble_flashinfer] flashinfer-vt: assembled
+[assemble_flashinfer] flashinfer-vtoea: assembled
+speedy-prod run=/srv/llm-cache/speedy/u2-logs/run-b848f72ac89d-20261207T220427Z boot=ok
