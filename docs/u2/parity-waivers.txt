@@ -11,7 +11,7 @@ SGLANG_HICACHE_PREPIN_REGISTER_UNIT U2-5 HiCache
 SGLANG_OEA_CTL_FILE U2-4 lossy expert pruning, off in exact profile
 SGLANG_OEA_K0 U2-4 lossy expert pruning, off in exact profile
 SGLANG_MOE_PRUNE_IN_PROLOGUE U2-4 lossy pruning, pinned 0
-FLASHINFER_MOE_PACK_GROUPS read by the FlashInfer CUDA overlay, not Python
+FLASHINFER_MOE_PACK_GROUPS read by the FlashInfer CUDA overlay since U2-P12 16bf9c4 (cutlass_fused_moe_kernels.cuh moePackGroupsEnabled)
 FLASHINFER_NINJA_JOBS read by FlashInfer JIT build
 SGLANG_QSA_META_PAGE_PARALLEL subsumed: U2 graph_metadata is always page-parallel (U2-P02 c122573)
 SGLANG_GDN_AOT subsumed by FlashInfer 0.7.5 CuTe disk cache (U2-P03 abb51a3)
@@ -35,4 +35,3 @@ SGLANG_WEIGHT_DIRECT_READ U2-P05 deferred, startup only
 SGLANG_WEIGHT_READAHEAD U2-P05 deferred, startup only
 SGLANG_WEIGHT_READAHEAD_TOUCH U2-P05 deferred, startup only
 qsa-index-key-ring marker text changed only: U2 qsa_kv_pool still allocates the per-request pending ring (no log line)
-cake-load-failure A05 also runs SGLANG_QSA_NVFP4_SCRATCH=bf16 and never loads cake; U2 just logs the skipped import

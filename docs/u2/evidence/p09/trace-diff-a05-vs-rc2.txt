@@ -1,0 +1,38 @@
+a05 kernels 130469 busy ms 942.3 span ms 735.4 util 1.28 graphLaunch 240
+rc2 kernels 118899 busy ms 987.3 span ms 805.4 util 1.23 graphLaunch 240
+
+--- RC2 slower (ms over 60 steps, countA countB)
+  +66.7   5880   5880 _ZN7cutlass13device_kernelINS_4gemm6kernel13GemmUniversalINS1_17GroupProblemShapeIN4cute5t
+  +25.9      0   3158 _router_gemv_kernel
+  +17.8      0    938 kernel_mha(unsigned int, float, float const*, Vec<__nv_bfloat16, 256u>*, Vec<__nv_bfloat16
+  +17.0   1003    998 _fused_sigmoid_mul_kernel
+  +11.7   8640  11520 _ZN7cutlass13device_kernelIN10flashinfer4gemm53DeviceGemmMxfp8GemmSm120___nv_bfloat16_128_
+   +8.3      0    720 _compact_kv_nvfp4
+   +7.7      0   3158 void sglang::moe::route_warp::route_warp_kernel<512u, 10u, 1u, 1u, (sglang::moe::route_war
+   +6.4      0   3158 _fused_gate_sigmoid_mul_add_kernel
+   +6.4   3163   6316 void sglang::hc_combine_apply2_kernel<4l, 2560l, true, __nv_bfloat16, false, 8>(sglang::Hc
+   +5.5      0   3158 void sglang::act_and_mul_kernel<__nv_bfloat16, (sglang::ActivationKind)0, true, true, fals
+   +3.5      0    780 void sglang::qsa_index_q_prep_kernel<__nv_bfloat16, __nv_bfloat16, 128, true, true>(sglang
+   +3.4      0    120 _gemv_kernel
+   +3.3      0    780 void sglang::qsa_index_k_compress_kernel<__nv_bfloat16, __nv_bfloat16, 128, true, true>(sg
+   +1.5   2940   2940 void tensorrt_llm::kernels::cutlass_kernels::finalizeMoeRoutingKernel<__nv_bfloat16, __nv_
+   +1.0      0    720 _store_nvfp4_kv_kernel
+   +1.0   2940   2940 void tensorrt_llm::kernels::cutlass_kernels::fusedBuildExpertMapsSortFirstTokenAndStridesK
+   +0.9      0    720 _fa2_valid_counts
+   +0.8   6669   6654 _hc_mix_persistent_kernel
+   +0.7      0    218 _qsa_fused_kv_prepare
+   +0.5      0    436 void at::native::vectorized_elementwise_kernel<4, at::native::ConvertToFloat8E4M3fnOp<c10:
+   +0.4   2940   2940 void tensorrt_llm::kernels::cutlass_kernels::doActivationKernel<__nv_fp4_e2m1, __nv_bfloat
+   +0.4      0     60 void sglang::argmax_kernel<float, long, true>(sglang::ArgMaxParams)
+
+--- RC2 faster
+  -37.8   3600    720 _ZN7cutlass13device_kernelIN10flashinfer4gemm54DeviceGemmMxfp8GemmSm120___nv_bfloat16_128_
+  -13.4   7021   3828 _w8a16_gemv_kernel
+  -12.3   3163      0 void sglang::act_and_mul_kernel<__nv_bfloat16, (sglang::ActivationKind)0, true, false, fal
+   -9.9   3163      0 _shared_expert_gate_kernel
+   -8.5   3840   1140 void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native:
+   -8.5    720      0 kernel_cake_qsa_nvfp4_4f13e4710a51ac27ff6f
+   -7.4   3163      0 _router_softmax_fast32_kernel
+   -4.7   3163      0 void sglang::hc_combine_apply2_kernel<4l, 2560l, true, __nv_bfloat16, true, 8>(sglang::HcC
+   -4.0   1963   1058 void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native:
+   -3.9   2880      0 _mask_tail_kernel

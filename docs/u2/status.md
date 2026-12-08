@@ -25,6 +25,12 @@ Refs: `u2/wip` = executor backup (every commit), CPU-reviewed work and GPU candi
 | G1 | ACCEPT | orchestrator | 64728c8b620 | reports/U2-G1.md | health + first inference + 20/20 smoke, including 6400-token prefix reuse; no OOM |
 | G2 | HOLD-REWORK | orchestrator (Opus) | 299b6b8d2f7 | reports/U2-G2.md | C1 0.88 of A05: dropped A05 features (U2-P); A4 running |
 | P01–P08 | done (RC2 live on :30000) | Opus + subagents | u2/parity-rc1 b848f72 | evidence/rc2/summary.md | C1 0.94, C2–C8 ≥0.99; next U2-P09 step profile |
+| P09 | done | Opus | — | evidence/p09/ | MoE layer +29 µs; tactic theory refuted; root causes P12/P13/P14 |
+| P06 | ACCEPT (RC3) | Opus | 16bf9c4 | plan.md | waiver was false; Cake runs 720/60 steps |
+| P12 | GPU PASS | subagent + review PASS | 16bf9c4 | plan.md | G1 pack groups; RC3 C1 231 |
+| P13 | review PASS, RC4 measuring | Opus + review PASS | fce97e9 | plan.md | VT MoE tail mask |
+| P14 | running | subagent | u2/p14-router | | router path parity |
+| P15–P17 | todo | | | plan.md | cake provisioning, kernel gate, pack fallback |
 | B01, B03–B06 | todo | mai-code-2 | | | verify-then-port |
 | C02–C06 | todo | see tasks.md | | | |
 | G3 | todo | orchestrator | | | bulk |

@@ -1,0 +1,15 @@
+ref busy 940.2 ms, cand busy 969.1 ms
+SLOWER               +46.4 ms  n   2940->  2940  cutlass13device_kernelINS_4gemm6kernel13GemmUniversalINS1_17GroupProblemShapeIN4cute5tuple
+MISSING              -36.5 ms  n   2880->     0  cutlass13device_kernelIN10flashinfer4gemm54DeviceGemmMxfp8GemmSm120___nv_bfloat16_128_64_1
+NEW                  +25.8 ms  n      0->  3156  _router_gemv_kernel
+SLOWER               +24.1 ms  n   2940->  2940  cutlass13device_kernelINS_4gemm6kernel13GemmUniversalINS1_17GroupProblemShapeIN4cute5tuple
+SLOWER               -12.9 ms  n   7021->  3816  _w8a16_gemv_kernel
+MISSING               -9.9 ms  n   3163->     0  _shared_expert_gate_kernel
+NEW                   +7.7 ms  n      0->  3156  sglang::moe::route_warp::route_warp_kernel
+MISSING               -7.4 ms  n   3163->     0  _router_softmax_fast32_kernel
+NEW                   +6.4 ms  n      0->  3156  _fused_gate_sigmoid_mul_add_kernel
+NEW                   +4.2 ms  n      0->   216  kernel_mha
+SLOWER                +4.0 ms  n   1003->   996  _fused_sigmoid_mul_kernel
+MISSING               -3.9 ms  n   2880->     0  _mask_tail_kernel
+NEW                   +3.4 ms  n      0->   120  _gemv_kernel
+RESULT FAIL 8

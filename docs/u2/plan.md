@@ -81,12 +81,37 @@ left A05 features without call sites, so the launcher sets 36 `SGLANG_*/FLASHINF
 | U2-P03 | `u2/p03-gdn` abb51a3 | GDN AOT/DSL persist: subsumed by the FlashInfer 0.7.5 per-SHA CuTe disk cache (prefill kernels only, not decode); conv chain parallel already read. Wiring test only; waive the two dead flags | startup | CPU PASS; confirm cache fill on GPU |
 | U2-P04 | rc2 | PLE side stream (part a) + meta, expert map index | decode overlap | GPU PASS (RC2); part b (full-row verify) open |
 | U2-P05 | rc2 | MTP prefetch/lock, direct read, readahead, PLE early chunks, swizzle (subsumed) | startup only | GPU PASS (RC2); MoE bulk load + index plan open (needs GPU check mode) |
-| U2-P06 | — | Cake QSA NVFP4 decode | decode | WAIVED: A05 also runs scratch=bf16 without cake; not a parity item |
+| U2-P06 | rc3 | Cake QSA NVFP4 decode | decode | **waiver was false** (A05 trace: 720 `kernel_cake_qsa_nvfp4`); package built from FlashInfer v0.7.4 into `$CACHE/cake`, RC3 trace 720 calls — PASS. Launcher must provision it (U2-P15) |
 | U2-P07 | rc2 | Triton record/replay preload (launcher af43668) | TTFT, OOM risk | landed; replay effective from second boot of a SHA |
 | U2-P08 | rc2 | runtime version from `SGLANG_ENGINE_SHA` | identity | landed |
-Waived (not parity): HiCache `SGLANG_HICACHE_*` → U2-5; OEA `SGLANG_OEA_*` and singleton prune → U2-4 (lossy); `FLASHINFER_MOE_PACK_GROUPS` is read by the FlashInfer CUDA overlay; `SGLANG_QSA_META_PAGE_PARALLEL` is subsumed (U2 always page-parallel).
+Waived (not parity): HiCache `SGLANG_HICACHE_*` → U2-5; OEA `SGLANG_OEA_*` and singleton prune → U2-4 (lossy); ~~`FLASHINFER_MOE_PACK_GROUPS` is read by the FlashInfer CUDA overlay~~ (false until U2-P12); `SGLANG_QSA_META_PAGE_PARALLEL` is subsumed (U2 always page-parallel).
 **RC2 result (2026-12-08, `u2/parity-rc1` b848f72, `evidence/rc2/summary.md`):** C2–C8 at 0.99–1.02 of A05, C1 0.94 (was 0.88), accuracy and teacher-forced numerics equal to B. Acceptance is not the cause (3.82 vs 3.70 tokens/step); the remaining gap is ~7% spec-step time → **U2-P09: nsys one C1 decode step A05 vs RC2, attribute per kernel, port or fix the delta** (first card of U2-3). Also: U2-P10 content-keyed FlashInfer JIT cache (first boot per SHA costs ~40 min), U2-P11 RC1 lesson: CUTLASS OOM split returned tensor (fixed 2f8d721).
 **Gate (binding from now on):** before every candidate boot, `u2_flag_parity.py env` must have zero `UNREAD` without a waiver; after boot, `markers` must have zero `MISSING` versus the A05 log. Integration: merge P01–P05 into one candidate branch, one boot, short suite (below).
+
+**Architect review 2026-12-08 (Opus, U2-P09 result).** Three A05 features were dropped although every name-based gate passed:
+Cake QSA decode (package never provisioned, waiver false), G1 MoE group packing (env set, never read by the U2 overlay, waiver false),
+and the VT verify-tail MoE mask (VT env read for attention, MoE consumer sites missing). A fourth, the router path, is open.
+Root cause: `u2_flag_parity.py` proves a *name* is read somewhere, not that the A05 *consumer* exists. Rule from now on:
+- **Kernel-parity gate (binding):** every candidate gets one C1 torch-profiler trace (60 spec steps, `/start_profile`) and
+  `tools/u2_kernel_parity.py <a05-trace> <candidate-trace>` must report no unwaived `MISSING`/`SLOWER` kernel family (≥2 ms/60 steps).
+  Reference trace: `docs/u2/evidence/p09/` (A05 071fe46). A waiver needs code evidence (file:line), never a belief.
+- Waiver claims are re-verified by an independent consumer audit (A05 env → consumer sites vs U2), not by the author.
+
+| Card | Branch/SHA | Scope | Evidence | State |
+|---|---|---|---|---|
+| U2-P09 | — | C1 step profile A05 vs RC2 | span 735 vs 805 ms/60 steps; MoE layer 117 vs 146 µs; tactic theory **refuted** (sweep used fused finalize; engine runs it off; default tactics optimal) | done |
+| U2-P12 | u2/p12-packgroups 16bf9c4 | G1 pack groups wired into vt overlay + packed-slot fixes | review PASS; microbench M=1 44→40 µs; RC3 C1 231 (0.95) | GPU PASS, exact (tf-logprob = RC2) |
+| U2-P13 | u2/p13-vt-moe fce97e9 | VT verify-tail MoE mask (`verify_moe_context`, `mask_verify_tail_`) | trace: fc1/fc2 59.5/32.1 vs A05 43.8/23.9 µs on identical kernels = tail rows routed | review PASS; RC4 short suite running |
+| U2-P14 | u2/p14-router | router path: bias-free `bf16_gemv` logits, `softmax_fast32` topk order, R6 early shared gate | trace: ≈+23 ms/60 steps (`_router_gemv` + `route_warp` + `_fused_gate_sigmoid_mul_add`) | implementing |
+| U2-P15 | launcher | provision Cake package per SHA (build from FlashInfer v0.7.4, `scripts/cake_qsa/build_cake_qsa_sm120.py`) and fail boot if `SGLANG_QSA_NVFP4_DECODE=cake` cannot load | RC3 needed a manual build | todo |
+| U2-P16 | tools | land `tools/u2_kernel_parity.py` + A05 reference trace; make it a switch gate | this review | landed with this plan |
+| U2-P17 | overlay | G1 pack: restore `num_groups` if fused prologue declines (reviewer finding 6, latent, also in A05) | review | todo (P2) |
+**Stack integrity (review 2026-12-08):** linear `u2/next` 09ce273 → … → fce97e9 (138 commits), no reverts, no lost hunks (`git cherry` of side branches = 0).
+Non-bisectable commits (near-empty trees from a misconfigured private index, repaired later by 2100fd7/52c6066/491de76): **804167b, 1b0b05c, fb5bc7f, aad561c** — `git bisect skip` them.
+Open hygiene (U2-P18, P1, before G2 ACCEPT): register family `QFN-U2-PARITY` in `patches/families.yaml` (21 commits carry it; engine pre-push refuses unknown families),
+add a trailer for 6e83968 (A06 R4), and promote families to ACCEPT only with G-gate evidence (status.md "ACCEPT" for A-cards means CPU/review ACCEPT, not family ACCEPT).
+Lesson: A05/A06/A09 card ACCEPTs passed incomplete ports, so the kernel-parity gate above is mandatory for any port card.
+**Branch rule:** candidates stack linearly `u2/parity-rc1` → p12 → p13 → p14; after G2 ACCEPT the head fast-forwards `u2/next`. No parallel parity branches off older bases.
 
 ## Exactness gate (revised 2026-12-07)
 Free-running greedy text is not an exactness measure on this stack: identical sequential requests on one idle engine match only 4–6/12
