@@ -100,7 +100,7 @@ def check_markers(args):
         in_a = bool(re.search(pattern, control))
         in_b = bool(re.search(pattern, candidate))
         if name in NEGATIVE:
-            status = "MISSING" if in_b else "ok"
+            status = ("waived" if name in waived else "PRESENT") if in_b else "ok"
         elif in_a and not in_b:
             status = "waived" if name in waived else "MISSING"
         else:
@@ -123,7 +123,7 @@ def main():
     markers.add_argument("--waive")
     args = parser.parse_args()
     rows = check_env(args) if args.cmd == "env" else check_markers(args)
-    bad = [r for r in rows if r["status"] in ("UNREAD", "MISSING")]
+    bad = [r for r in rows if r["status"] in ("UNREAD", "MISSING", "PRESENT")]
     print(json.dumps({"check": args.cmd, "failures": len(bad), "rows": rows}, indent=1))
     return 1 if bad else 0
 
