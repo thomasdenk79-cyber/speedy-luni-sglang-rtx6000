@@ -82,6 +82,8 @@ ENV_ARR=(
 )
 PODMAN_ENV=()
 for item in "${ENV_ARR[@]}"; do PODMAN_ENV+=(-e "$item"); done
+# Optional profiling access: inherit the admin key by name so it never appears in argv.
+[ -n "${FLASH_NEXT_ADMIN_API_KEY:-}" ] && PODMAN_ENV+=(-e FLASH_NEXT_ADMIN_API_KEY)
 
 if [ "${1:-}" = --print ]; then
   [ "$#" -eq 1 ] || { echo "run-u2: --print accepts no extra arguments" >&2; exit 2; }
