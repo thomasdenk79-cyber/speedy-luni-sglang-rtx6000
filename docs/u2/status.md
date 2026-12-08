@@ -2,7 +2,7 @@
 
 Single source of truth for card state. Only the orchestrator edits this file (via `tools/u2-notes-commit.sh`).
 States: `todo` → `running` → `review` → `ACCEPT` | `REWORK` | `ESCALATED` | `HOLD-REWORK`.
-Refs: `u2/wip` = executor backup (every commit), CPU-reviewed work and GPU candidate; `u2/next` = measured integration/LKG only, fast-forwarded at G4.
+Refs: `u2/wip` = original A-card stack; parity work continues linearly on the latest RC. `u2/next` = measured integration only after G2 and family-hook proof; G4 = owner LKG tag. A-card ACCEPT below means CPU/card review, not family ACCEPT.
 
 | Card | State | Model | u2/wip SHA | Report | Note |
 |---|---|---|---|---|---|
@@ -23,14 +23,23 @@ Refs: `u2/wip` = executor backup (every commit), CPU-reviewed work and GPU candi
 | A11 | ACCEPT | mai-code-2 | c027ea6d6ab | reports/U2-A11.md | 20 REF markers + 5 extractor tests; MAI + local PASS |
 | C01 | ACCEPT | mai-code-2 | 1073e515ac6 | reports/U2-C01.md; reports/U2-C01.review.md | CuTe provider 3/3; runner 2/2 + 5/5; CPU print PASS; GPU pending |
 | G1 | ACCEPT | orchestrator | 64728c8b620 | reports/U2-G1.md | health + first inference + 20/20 smoke, including 6400-token prefix reuse; no OOM |
-| G2 | HOLD-REWORK | orchestrator (Opus) | 299b6b8d2f7 | reports/U2-G2.md | C1 0.88 of A05: dropped A05 features (U2-P); A4 running |
-| P01–P08 | done (RC2 live on :30000) | Opus + subagents | u2/parity-rc1 b848f72 | evidence/rc2/summary.md | C1 0.94, C2–C8 ≥0.99; next U2-P09 step profile |
+| G2 | HOLD-REWORK | orchestrator | af5b8ace698 reviewed | reports/U2-parity-architecture.md | A1–A4 complete; RC4 C1 point recovered, C2/C4 below point gate. No final-head CI, TF or kernel ACCEPT. |
+| P01–P08 | measured RC2, partial | Opus + subagents | u2/parity-rc1 b848f72 | evidence/rc2/summary.md | C1 ~0.94; P04b/P05 startup consumers outstanding; TF repeat exact, cross-arm different |
 | P09 | done | Opus | — | evidence/p09/ | MoE layer +29 µs; tactic theory refuted; root causes P12/P13/P14 |
 | P06 | ACCEPT (RC3) | Opus | 16bf9c4 | plan.md | waiver was false; Cake runs 720/60 steps |
 | P12 | GPU PASS | subagent + review PASS | 16bf9c4 | plan.md | G1 pack groups; RC3 C1 231 |
-| P13 | review PASS, RC4 measuring | Opus + review PASS | fce97e9 | plan.md | VT MoE tail mask |
-| P14 | running | subagent | u2/p14-router | | router path parity |
-| P15–P17 | todo | | | plan.md | cake provisioning, kernel gate, pack fallback |
+| P13 | RC4 screening matrix complete | Opus | fce97e9 | plan.md | VT Python mask; FI prologue lengths still missing on this SHA |
+| P14 | RC5 candidate | orchestrator | af5b8ace698 | reports/U2-parity-architecture.md | router, R7, R6 + SP guard; distinct from review branch |
+| P15 | todo, P1 | launcher owner | | tasks.md | reproducible Cake installation and mandatory load probe |
+| P16 | partial, P1 | gate owner | | plan.md | comparator + A05 trace landed; route counts, trace identity, TF fail-closed thresholds pending |
+| P17 | CPU PASS | Astra | 0f87073e59e | reports/U2-parity-architecture.md | fallback rebuilds stock layouts; regression test |
+| P18 | partial, P1 | integration owner | notes 14e4b17 | reports/U2-parity-architecture.md | family registered HOLD; repair-commit whitespace prevents direct landing |
+| P19 | CPU PASS | Astra | 2c3f3e4db84 | reports/U2-parity-architecture.md | R7 exact-off import order fixed, A05 provider supplied; NVFP4 guard already active |
+| P20 | partial | Astra / boundary owner | 4445614e98b | tasks.md | corrected PLE edge; pending-update ownership not ported |
+| P21 | CPU PASS | Astra | ce406ec22e1 | tasks.md | VT lengths reach single-node CUTLASS; verify prologue/decline on GPU |
+| P22 | partial, P1 | Astra / MoE owner | 196f57faffb | tasks.md | four-slot OOM return fixed; packed scale remapping requires its own oracle |
+| P23 | CPU PASS | Astra | 5b481cc5a7b | tasks.md | quantized direct logit buffer control and fallback eligibility |
+| P24 | todo, P2 | loader owner | | tasks.md | target/draft H2D stager scopes record zero copies; startup-only |
 | B01, B03–B06 | todo | mai-code-2 | | | verify-then-port |
 | C02–C06 | todo | see tasks.md | | | |
 | G3 | todo | orchestrator | | | bulk |

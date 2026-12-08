@@ -27,7 +27,7 @@ Test depth is a **per-case decision** by risk and novelty, not a fixed per-patch
 - **Startup first:** port startup optimizations early in F2 (see `reports/u2-startup.md`) so each live cycle is short; record boot time per live test; always keep the server log.
 
 ## Ground rules
-- **Only dev stream:** `u2/next` (worktree `speedy-wt/U2`) = U1 (`u1/sm120` 54268da) + upstream/main merges. Upstream merged regularly (merge commits, no rebase).
+- **Only dev stream:** clean U2 family stack on upstream `2b71d22`. `u2/next` is the measured integration ref; immutable RC branches extend the newest candidate. U1 is a donor, not the base.
 - **Frozen reference code (read/port only):** tags `freeze-20261205/*` — A05/T1, t1/f-*, speedy/v3, speedy/next, feat/v3-upstream-fixes, u1/*, T1-hc-exact, T1-mxfp8. Plus remotes donor, pennyroyal, lesilva, rc2 archive. No new commits there.
 - **Lab engine:** no production; every engine runs on port 30000, one at a time. Always the newest U2 candidate; no fallback restore (fix and reboot). One GPU owner, serialized bench queue.
 - **Family rule:** one task = one commit (or small series) on `u2/next`, env flag + stock fallback, test, `families.yaml` entry keyed `QFN-U2-*`. Exact first; lossy only as labelled opt-in.
@@ -84,9 +84,12 @@ left A05 features without call sites, so the launcher sets 36 `SGLANG_*/FLASHINF
 | U2-P06 | rc3 | Cake QSA NVFP4 decode | decode | **waiver was false** (A05 trace: 720 `kernel_cake_qsa_nvfp4`); package built from FlashInfer v0.7.4 into `$CACHE/cake`, RC3 trace 720 calls — PASS. Launcher must provision it (U2-P15) |
 | U2-P07 | rc2 | Triton record/replay preload (launcher af43668) | TTFT, OOM risk | landed; replay effective from second boot of a SHA |
 | U2-P08 | rc2 | runtime version from `SGLANG_ENGINE_SHA` | identity | landed |
-Waived (not parity): HiCache `SGLANG_HICACHE_*` → U2-5; OEA `SGLANG_OEA_*` and singleton prune → U2-4 (lossy); ~~`FLASHINFER_MOE_PACK_GROUPS` is read by the FlashInfer CUDA overlay~~ (false until U2-P12); `SGLANG_QSA_META_PAGE_PARALLEL` is subsumed (U2 always page-parallel).
-**RC2 result (2026-12-08, `u2/parity-rc1` b848f72, `evidence/rc2/summary.md`):** C2–C8 at 0.99–1.02 of A05, C1 0.94 (was 0.88), accuracy and teacher-forced numerics equal to B. Acceptance is not the cause (3.82 vs 3.70 tokens/step); the remaining gap is ~7% spec-step time → **U2-P09: nsys one C1 decode step A05 vs RC2, attribute per kernel, port or fix the delta** (first card of U2-3). Also: U2-P10 content-keyed FlashInfer JIT cache (first boot per SHA costs ~40 min), U2-P11 RC1 lesson: CUTLASS OOM split returned tensor (fixed 2f8d721).
-**Gate (binding from now on):** before every candidate boot, `u2_flag_parity.py env` must have zero `UNREAD` without a waiver; after boot, `markers` must have zero `MISSING` versus the A05 log. Integration: merge P01–P05 into one candidate branch, one boot, short suite (below).
+
+Waived (not parity): HiCache `SGLANG_HICACHE_*` → U2-5; OEA `SGLANG_OEA_*` and singleton prune → U2-4 (lossy). The VT overlay reads `FLASHINFER_MOE_PACK_GROUPS` since P12; `SGLANG_QSA_META_PAGE_PARALLEL=1` is subsumed (U2 always page-parallel).
+
+**RC2 screen (`u2/parity-rc1` b848f72, `evidence/rc2/summary.md`):** C1 0.94 (was 0.88); accepted tokens/step 3.82 vs 3.70. P09 attributed the remaining spec-step gap by kernel before U2-3. P10 content-keyed FlashInfer JIT cache is startup work; P11 accepted tensor-valued OOM chunk results (`2f8d721`); the separate four-slot and scale issues are P22.
+
+**Switch prerequisites:** before each candidate boot `u2_flag_parity.py env` must have zero unwaived `UNREAD`; after boot `markers` must have zero unwaived missing or negative markers. See the additional behavioral gates below.
 
 **Architect review 2026-12-08 (Opus, U2-P09 result).** Three A05 features were dropped although every name-based gate passed:
 Cake QSA decode (package never provisioned, waiver false), G1 MoE group packing (env set, never read by the U2 overlay, waiver false),
@@ -101,20 +104,20 @@ Root cause: `u2_flag_parity.py` proves a *name* is read somewhere, not that the 
 |---|---|---|---|---|
 | U2-P09 | — | C1 step profile A05 vs RC2 | span 735 vs 805 ms/60 steps; MoE layer 117 vs 146 µs; tactic theory **refuted** (sweep used fused finalize; engine runs it off; default tactics optimal) | done |
 | U2-P12 | u2/p12-packgroups 16bf9c4 | G1 pack groups wired into vt overlay + packed-slot fixes | review PASS; microbench M=1 44→40 µs; RC3 C1 231 (0.95) | GPU PASS, exact (tf-logprob = RC2) |
-| U2-P13 | u2/p13-vt-moe fce97e9 | VT verify-tail MoE mask (`verify_moe_context`, `mask_verify_tail_`) | trace: fc1/fc2 59.5/32.1 vs A05 43.8/23.9 µs on identical kernels = tail rows routed | review PASS; RC4 short suite running |
-| U2-P14 | u2/p14-router 425c7fc (A) + R7 + R6 | (A) root cause: `router_gemv` emits fp32 logits so `softmax_fast32` (bf16-only) never matched → `route_warp`; router logits `bf16_gemv` + `softmax_fast32` order; (B) A05 qwen4_exp pending-apply loop: R6 `SHARED_GATE_EARLY`, H2 `HC_LAYER_APPLY_FUSED`, R7 `HC_APPLY_MIX_FUSED` (flags exported =1 but no model caller in U2) | trace: ≈+23 ms/60 steps (`_router_gemv` + `route_warp` + `_fused_gate_sigmoid_mul_add`) | implementing |
+| U2-P13 | u2/p13-vt-moe fce97e9 | VT verify-tail MoE pre-mask | RC4 matrix 247.3/324.5/502.0/602.5/652.4 | C1 point recovered; P21 closes FI consumer |
+| U2-P14 | u2/p14-router af5b8ac | BF16 router (`425c7fc`), R7 (`e1704cf`), R6 (`82136df`), SP guard (`af5b8ac`); H2 separate | RC5 is a measurement of this tree only | P19 fixes R7 import order; measure routes |
 | U2-P15 | launcher | provision Cake package per SHA (build from FlashInfer v0.7.4, `scripts/cake_qsa/build_cake_qsa_sm120.py`) and fail boot if `SGLANG_QSA_NVFP4_DECODE=cake` cannot load | RC3 needed a manual build | todo |
-| U2-P16 | tools | land `tools/u2_kernel_parity.py` + A05 reference trace; make it a switch gate | this review | landed with this plan |
-| U2-P17 | overlay | G1 pack: restore `num_groups` if fused prologue declines (reviewer finding 6, latent, also in A05) | review | todo (P2) |
-**Stack integrity (review 2026-12-08):** linear `u2/next` 09ce273 → … → fce97e9 (138 commits), no reverts, no lost hunks (`git cherry` of side branches = 0).
-Non-bisectable commits (near-empty trees from a misconfigured private index, repaired later by 2100fd7/52c6066/491de76): **804167b, 1b0b05c, fb5bc7f, aad561c** — `git bisect skip` them.
-Open hygiene (U2-P18, P1, before G2 ACCEPT): register family `QFN-U2-PARITY` in `patches/families.yaml` (21 commits carry it; engine pre-push refuses unknown families),
-add a trailer for 6e83968 (A06 R4), and promote families to ACCEPT only with G-gate evidence (status.md "ACCEPT" for A-cards means CPU/review ACCEPT, not family ACCEPT).
-Lesson: A05/A06/A09 card ACCEPTs passed incomplete ports, so the kernel-parity gate above is mandatory for any port card.
-| U2-P20 | after RC5 | H2 `HC_LAYER_APPLY_FUSED`: new boundary residual-update kind (`outlives_layer=True`) carrying the pending apply into the next layer's `read_attn_input` → `combine_then_mix`; forced plain combine at PLE/last/PP edges (A05 qwen4_exp :2095–2392). Architect-approved design; sized after RC5 kernel-parity residual | todo (P1 if residual ≥ 1% C1) |
-| U2-P19 | misc | `layers/hc_mix2_triton.py` missing while `hyperconnection.py` imports it (`HC_MIX2=1` would crash; off in G2); A05 NVFP4-KV guard for `SGLANG_OPT_TRITON_DECODE_ATTN` (`server_args.py:6792`) missing | consumer audit | todo (P2; guard is P1 correctness) |
-**Waiver corrections (consumer audit):** `SGLANG_FI_PINNED_SLAB` is read nowhere in U2 (OEA overlay lacks it) → reason is "OEA dropped, U2-4"; `SGLANG_QSA_META_PAGE_PARALLEL` is still env-gated in U2 `qsa/graph_metadata.py:35-51`, not unconditional.
-**Branch rule:** candidates stack linearly `u2/parity-rc1` → p12 → p13 → p14; after G2 ACCEPT the head fast-forwards `u2/next`. No parallel parity branches off older bases.
+| U2-P16 | notes tools | harden matched-trace and TF gates below | empty and 100→1 trace fixtures falsely PASS | P1 before ACCEPT |
+| U2-P17 | `0f87073` | fallback already rebuilds both value-copy layouts | static decline test | CPU PASS |
+| U2-P18 | notes `14e4b17` | family registered HOLD; clean FF integration series | dry-run hook finds three per-commit whitespace failures | before final identity freeze |
+| U2-P19 | `2c3f3e4` | ship A05 MIX2 provider and guard import in exact-off R7 | CPU import-guard test; NVFP4 split-K guard already present | P0 before qualification |
+| U2-P20 | `4445614` (eligibility only) | H2 ownership and side-stream join; no pending token across PLE/PP/terminal/aux or row-redistribution boundaries | CPU boundary numbering test | trace active A05 route first; off-profile fusion deferrable |
+| U2-P21 | `ce406ec` | pass live VT lengths into FI prologue | single-node/A2A/EP/off dispatch test | P1 route + oracle |
+| U2-P22 | `196f57f` (result ABI) | split fallback accepts pinned four-slot result | recursive CPU split on the pinned ABI; P22b packed scale addressing still open | P1 before G2 |
+| U2-P23 | `5b481cc` | restore direct draft logits write eligibility and flag-off behavior | positive and negative quantized write tests | P1 before G2 |
+| U2-P24 | loader | H2D stager has no expert copy consumer | actual 0 copies vs A05 245760+4608 | startup-only, B/C follow-up |
+
+**Integrity:** See [the independent audit of all 145 exported switches and repairs](reports/U2-parity-architecture.md). Six non-bisectable snapshots: `804167b`, `1b0b05c`, `fb5bc7f`, `aad561c`, `e03f4cc`, `a34e41b`. `6e83968` has a family line accepted by the real hook. Three repair commits fail per-commit whitespace checks. Preserve measured history; prepare a new FF series from `u2/next` with repairs folded, compare full trees, qualify the exact final SHA. No rewriting RC refs, accepting unmeasured families or bypassing the hook. G2 establishes measured integration; G4 remains the owner tag gate.
 
 ## Exactness gate (revised 2026-12-07)
 Free-running greedy text is not an exactness measure on this stack: identical sequential requests on one idle engine match only 4–6/12
@@ -124,11 +127,17 @@ scoring (`tools/u2_tf_logprob.py`) of the pinned A1 sequences: a same-engine rep
 agreement plus mean/p99/max |Δlogprob|. Exact families must match A05 within the A-vs-A noise floor; free-running equality stays informational.
 
 ## Measurement cadence (revised 2026-12-07)
-Full ABBA ×8 only for a release candidate (G4). Parity/speed iterations use a short suite on one boot: health, flag/marker parity,
-C1 and C8 (48 req), teacher-forced logprobs, GSM8K 250. Compare against the G2 A-arm medians (A1–A4) instead of re-booting A05 each time.
-C6/C8 are offered load with `max_running_requests=8` and the bench session cap 4; label them cap-limited.
+Short iterations screen a head: health, flag/marker checks, kernel trace, C1/C8 (include C2/C4 while unresolved), teacher-forced repeat, GSM8K. An iteration cannot grant G2. RC4's one matrix divided by **all four** committed A medians gives **1.009 / 0.900 / 0.988 / 1.021 / 1.000**. Medians from `bench/runs/g2-a{1,2,3,4}/*/*/run-1/results.json` (`concurrency[0].aggregate_tps`) are 245.079 / 360.592 / 508.207 / 590.178 / 652.526. A1 C2=321.328 is a real observation; neither discard RC4's low C2 nor select A1 as its comparator.
+
+**G2 qualification protocol (freeze before collecting evidence):**
+
+1. Freeze checkpoint/image/engine/overlay/Cake hashes, benchmark driver revision/corpus/session cap, warmup/cache regime, matrices, trace recipe and analysis rule. Quiet window; 48/48 at C1/2/4/6/8 for every arm, healthy boots, no OOM. Identify cap-limited C6/C8 as offered load. Compare products across different images; no single-kernel attribution from whole-product throughput. A05 boots are control windows only.
+2. On the same immutable final B use balanced A/B boot pairs (AB and BA; `ABBA` blocks). Keep every eligible run; store per-boot aggregate throughput, acceptance, steps/s and cache/width mix. Keep the ≥0.99 point **and** lower 95% bound per level. Unit of replication is the paired boot, not the 48 overlapping requests. Predeclare method, pairing and sample size: e.g. four independent `ABBA` blocks, eight independent pairs if design/boot reset supports it; second-smallest B/A pair ratio is a conservative one-sided 95% lower bound for the median paired ratio (96.5% coverage under independence). Also require ratio of arm medians ≥0.99. With only four pairs even the minimum gives 93.75%, not 95%; if block correlations invalidate pair independence use independent blocks or enlarge the fixed design before running. Crossing = inconclusive, keep the head on HOLD. No optional stopping or C2-only waiver; a new confirmation batch has a frozen plan. Old B, RC3, RC4 and RC5 are never pooled.
+3. Require both pinned suites (250/250 each, zero errors, ≤4 fewer correct per suite versus the preselected control), and TF on **all 12 IDs / 447 reference positions**, no duplicate ID, missing top-1, missing/nonfinite logprob or truncated row. Require B repeat exact, top-1 and mean/p99/max drift within the independently established A/A floor. `u2_tf_logprob.py compare` success status alone enforces no such thresholds. A4 repeat is bit-exact; RC2 vs A4 = 425/447 top-1, mean .0631 / p99 .7573 / max 1.551 nats. Equal to old B is not A05 parity. Diagnose by prompt/position/path; validate cold cross-boot A/A and a decode/verify golden (TF is a **prefill**). Any different product tolerance needs an owner decision *before* qualification.
+4. P16: reject missing/empty/ambiguous traces; verify SHA, phase, exactly 60 comparable C1 spec steps, graph/eager state, shapes/verify widths and work before comparing. Record spans separately from overlapping kernel busy time. `u2_kernel_parity.py:10–39` can pass two empty inventories and ignores reduced nonzero call counts; truncating/demangling can collapse distinct tactics. Pin expected profile-active routes (including Cake, VT pre-mask/prologue, router and shared join), counts per eligible layer/step, variant/shape and fallback; test empty, partial, one-of-many, wrong phase, normalized-name collisions and exact self-comparison. Missing/reduced eligible route or an unexplained slowdown blocks; exact replacement/fusion needs a named scoped mapping, output oracle and latency evidence. A source-name waiver is never a kernel waiver.
 
 ## Phase U2-3 — Speed, by profile weight (re-profile U2 first: U2-30)
+Start **after G2**, on the accepted head with the same harness. Close independent startup debt (P05/C02/C03/P24/P10) as a separate boot-time bundle; do not credit it to decode throughput. Rank exact speed cards by C1 and C8 profile, gate each new kernel on shape/stride oracle + stock fallback, then G3 combined remeasure vs G2. G4 owner tag after soak. Keep U2-4 labelled and opt-in; U2-5 must demonstrate KV **and** Mamba restoration across device/host/storage with exact output and reduced recomputation, before increasing admission.
 | ID | Family | Profile block |
 |---|---|---|
 | U2-30 | Torch profile C1/C8 on U2 LKG | — |

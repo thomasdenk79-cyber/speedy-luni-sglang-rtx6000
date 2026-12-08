@@ -11,9 +11,9 @@ SGLANG_HICACHE_PREPIN_REGISTER_UNIT U2-5 HiCache
 SGLANG_OEA_CTL_FILE U2-4 lossy expert pruning, off in exact profile
 SGLANG_OEA_K0 U2-4 lossy expert pruning, off in exact profile
 SGLANG_MOE_PRUNE_IN_PROLOGUE U2-4 lossy pruning, pinned 0
-FLASHINFER_MOE_PACK_GROUPS read by the FlashInfer CUDA overlay since U2-P12 16bf9c4 (cutlass_fused_moe_kernels.cuh moePackGroupsEnabled)
+FLASHINFER_MOE_PACK_GROUPS scanner excludes .cuh; VT cutlass_fused_moe_kernels.cuh:5712 selects packed groups (P12). Require eligible host gate and kernel evidence independently
 FLASHINFER_NINJA_JOBS read by FlashInfer JIT build
-SGLANG_QSA_META_PAGE_PARALLEL still read by U2 qsa/graph_metadata.py:35-51 (env-gated, same behaviour)
+SGLANG_QSA_META_PAGE_PARALLEL pinned 1 only: A05 graph_metadata.py:318 selects the grid; U2 :270 always launches it. Helper at :35 has no caller. Serial flag-off behavior is absent
 SGLANG_GDN_AOT subsumed by FlashInfer 0.7.5 CuTe disk cache (U2-P03 abb51a3)
 SGLANG_GDN_DSL_PERSIST subsumed by FlashInfer 0.7.5 CuTe disk cache (U2-P03 abb51a3)
 gdn-aot marker absent by design: FlashInfer 0.7.5 cache does not log hits (U2-P03)
@@ -22,16 +22,9 @@ SGLANG_TACTIC_ROWS launcher pins 0 (A05 default off)
 FLASHINFER_GDN_WY_STRIDED_QKV read by the assembled FlashInfer overlay
 FLASHINFER_NO_DOWNLOAD read by FlashInfer
 SGLANG_FI_PINNED_SLAB not read in U2: OEA overlay/prologue dropped, re-port in U2-4 (audit 2026-12-08)
-# Deferred, startup-only (U2-P05 rework; first executor report was not backed by commits):
+# Deferred startup-only; remove waivers as the real consumer lands:
 SGLANG_BULK_HEADER_SCRATCH U2-P05 deferred, startup only
 SGLANG_MOE_BULK_LOAD U2-P05 deferred, startup only
 SGLANG_MTP_INDEX_PLAN U2-P05 deferred, startup only
-SGLANG_MTP_PREFETCH U2-P05 deferred, startup only
-SGLANG_MTP_PREFETCH_LOCK U2-P05 deferred, startup only
-SGLANG_PLE_EARLY_POPULATE_CHUNK_MB U2-P05 deferred, startup only
-SGLANG_PLE_EARLY_REGISTER_CHUNK_MB U2-P05 deferred, startup only
-SGLANG_SWIZZLE_ON_DEVICE U2-P05 deferred, startup only
-SGLANG_WEIGHT_DIRECT_READ U2-P05 deferred, startup only
-SGLANG_WEIGHT_READAHEAD U2-P05 deferred, startup only
-SGLANG_WEIGHT_READAHEAD_TOUCH U2-P05 deferred, startup only
+SGLANG_SWIZZLE_ON_DEVICE U2 quantization/utils.py swizzle_blockscale allocates on scale.device unconditionally; on-device outcome for CUDA scales, no A05 CPU toggle
 qsa-index-key-ring marker text changed only: U2 qsa_kv_pool still allocates the per-request pending ring (no log line)
