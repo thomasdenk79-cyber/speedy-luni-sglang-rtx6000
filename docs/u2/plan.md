@@ -76,15 +76,16 @@ left A05 features without call sites, so the launcher sets 36 `SGLANG_*/FLASHINF
 (`tools/u2_flag_parity.py markers`). Porting a module plus a "module imports" test is not a port; every card now needs a wiring test.
 | ID | Branch | Feature (A05 reader) | Path | State |
 |---|---|---|---|---|
-| U2-P01 | `u2/parity` 724ebe2 | draft MoE NVFP4 GEMV (`SGLANG_OPT_DRAFT_MOE_GEMV`) | draft decode, C1 | CPU PASS, GPU pending |
-| U2-P02 | `u2/p02-dense` fcc4f7b | FP8 W8A16 GEMV + shared gate_up/SiLU (`SGLANG_FP8_W8A16_GEMV`, `SGLANG_SHARED_GATEUP_FUSED`) | dense/shared expert/lm_head, C1 | CPU PASS; verify alt-stream scratch slot before enabling both |
+| U2-P01 | rc2 | draft MoE NVFP4 GEMV (`SGLANG_OPT_DRAFT_MOE_GEMV`) | draft decode, C1 | GPU PASS (RC2) |
+| U2-P02 | rc2 | FP8 W8A16 GEMV + shared gate_up/SiLU + scratch slot + prealloc | dense/shared expert/lm_head, C1 | GPU PASS (RC2) |
 | U2-P03 | `u2/p03-gdn` abb51a3 | GDN AOT/DSL persist: subsumed by the FlashInfer 0.7.5 per-SHA CuTe disk cache (prefill kernels only, not decode); conv chain parallel already read. Wiring test only; waive the two dead flags | startup | CPU PASS; confirm cache fill on GPU |
-| U2-P04 | `u2/p04-ple` | PLE side stream + meta, expert map index (`SGLANG_RND_PLE_*`, `SGLANG_EXPERT_MAP_INDEX`) | decode overlap | running |
-| U2-P05 | `u2/p05-loader` | MoE bulk load, direct read/readahead, MTP prefetch/index plan, on-device swizzle | startup only | running |
-| U2-P06 | — | Cake QSA NVFP4 decode: launcher requests it, package `cake_qsa_nvfp4` missing → silent fallback. Build it or make the launcher fail closed | decode | todo |
-| U2-P07 | — | 16 Triton kernels "device-loaded after serving started" (draft/verify/QSA helpers): preload at init | TTFT, OOM risk | todo |
-| U2-P08 | — | version string reports `64728c8b6205` instead of the candidate SHA | identity | todo |
+| U2-P04 | rc2 | PLE side stream (part a) + meta, expert map index | decode overlap | GPU PASS (RC2); part b (full-row verify) open |
+| U2-P05 | rc2 | MTP prefetch/lock, direct read, readahead, PLE early chunks, swizzle (subsumed) | startup only | GPU PASS (RC2); MoE bulk load + index plan open (needs GPU check mode) |
+| U2-P06 | — | Cake QSA NVFP4 decode | decode | WAIVED: A05 also runs scratch=bf16 without cake; not a parity item |
+| U2-P07 | rc2 | Triton record/replay preload (launcher af43668) | TTFT, OOM risk | landed; replay effective from second boot of a SHA |
+| U2-P08 | rc2 | runtime version from `SGLANG_ENGINE_SHA` | identity | landed |
 Waived (not parity): HiCache `SGLANG_HICACHE_*` → U2-5; OEA `SGLANG_OEA_*` and singleton prune → U2-4 (lossy); `FLASHINFER_MOE_PACK_GROUPS` is read by the FlashInfer CUDA overlay; `SGLANG_QSA_META_PAGE_PARALLEL` is subsumed (U2 always page-parallel).
+**RC2 result (2026-12-08, `u2/parity-rc1` b848f72, `evidence/rc2/summary.md`):** C2–C8 at 0.99–1.02 of A05, C1 0.94 (was 0.88), accuracy and teacher-forced numerics equal to B. Acceptance is not the cause (3.82 vs 3.70 tokens/step); the remaining gap is ~7% spec-step time → **U2-P09: nsys one C1 decode step A05 vs RC2, attribute per kernel, port or fix the delta** (first card of U2-3). Also: U2-P10 content-keyed FlashInfer JIT cache (first boot per SHA costs ~40 min), U2-P11 RC1 lesson: CUTLASS OOM split returned tensor (fixed 2f8d721).
 **Gate (binding from now on):** before every candidate boot, `u2_flag_parity.py env` must have zero `UNREAD` without a waiver; after boot, `markers` must have zero `MISSING` versus the A05 log. Integration: merge P01–P05 into one candidate branch, one boot, short suite (below).
 
 ## Exactness gate (revised 2026-12-07)
