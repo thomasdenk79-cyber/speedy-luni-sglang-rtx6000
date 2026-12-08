@@ -74,6 +74,12 @@ families:
   judge: claude-opus-5.5 2026-12-04
   evidence: docs/reviews-2026-12-04/dropped-ideas.md#D4
   note: Hot-path conversion; superseded by QFN-P0-2C-NATIVE-PREFILL.
+- id: QFN-U2-PARITY
+  title: Restore A05 serving, loader and kernel consumers on the U2 exact profile
+  status: HOLD-REWORK
+  refs: [u2/parity-rc1, u2/p12-packgroups, u2/p13-vt-moe, u2/p14-router, u2/astra-parity-review]
+  hypothesis: Missing model, overlay and launcher consumers explain part of the A05 gap; a passing C1 point estimate alone cannot establish parity.
+  next_proof: Qualify one immutable head with the G2 throughput, accuracy, teacher-forced and matched kernel-route gates in docs/u2/plan.md; attach the measured identity before ACCEPT.
 - id: QFN-U2-F1
   title: U2 base family stack from A00
   status: HOLD-REWORK
