@@ -1,0 +1,16 @@
+{
+  "execution": "qsa-draft-graph-metadata",
+  "phase": "C1",
+  "routes": {
+    "_mask_tail_kernel": 2880,
+    "_router_softmax_fast32_kernel": 3165,
+    "_shared_expert_gate_kernel": 3165,
+    "_w4a16_nvfp4_gemv_kernel": 285,
+    "kernel_cake_qsa_nvfp4": 720
+  },
+  "sha": "9dbd74c22381",
+  "shapes": "single-chat max_tokens=1200",
+  "steps": 60,
+  "trace_sha256": "75c27393413df9a6ec9db69ff6f6cf9b32ddd36323a73f623b4ed24c5e572802",
+  "work": "prof2 printing-press 60 GPU steps"
+}
