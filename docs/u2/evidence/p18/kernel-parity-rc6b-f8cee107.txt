@@ -1,0 +1,14 @@
+Reference: docs/u2/evidence/p09/traces/rc6b/1796754377.2847493-TP-0.trace.json.gz
+Candidate: docs/u2/evidence/p18/traces/f8cee107-c1-60-r2.trace.json.gz
+Mode: diagnostic only (--unverified); execution identities differ, so this does not qualify.
+Command: python3 tools/u2_kernel_parity.py <reference> <candidate> --unverified
+Exit: 3
+
+ref busy 915.6 ms, cand busy 928.4 ms
+ref span 762.6 ms, cand span 732.1 ms
+MISSING -4.3 ms, calls 225 -> 0: kernel_mha (the repaired P25 defect is gone)
+SLOWER +2.7 ms, calls 2880 -> 2880: MXFP8 quantize swizzled family
+RESULT UNVERIFIED 2 (diagnostic only)
+
+This comparison supports only the narrow RC6b-to-f8cee107 diagnosis above. It is
+not an A05 qualification and is not evidence for family ACCEPT.

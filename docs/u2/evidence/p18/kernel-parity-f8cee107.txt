@@ -1,0 +1,21 @@
+ref busy 940.2 ms, cand busy 929.8 ms
+ref span 737.7 ms, cand span 731.3 ms
+MISSING               -9.1 ms  n   2880->     0  at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_put_kernel_impl<at::native::OpaqueType<1> >(at::TensorIterator&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_put_kernel_impl<at::native::OpaqueType<1> >(at::TensorIterator&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1}>(long, at::native::gpu_index_kernel<at::native::index_put_kernel_impl<at::native::OpaqueType<1> >(at::TensorIterator&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_put_kernel_impl<at::native::OpaqueType<1> >(at::TensorIterator&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1})
+SLOWER                +5.5 ms  n   2880->  2880  kernel_cutlass_kernel_flashinferquantizationkernelsmxfp8_quantizeMXFP8QuantizeSwizzledKernel_object_at__tensorptrbf16gmemalign16o6406401_tensorptri8gmemalign16o6406401_tensorptri8gmemalig_0
+NEW                   +3.3 ms  n      0->   120  _gemv_kernel
+MISSING               -2.8 ms  n     60->     0  cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8::Params)
+NEW                   +1.0 ms  n      0->   720  _store_nvfp4_kv_kernel
+NEW                   +0.8 ms  n      0->   120  at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1}>(long, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1})
+NEW                   +0.4 ms  n      0->   240  _small_copy_kernel
+NEW                   +0.4 ms  n      0->    60  sglang::argmax_kernel<float, long, true>(sglang::ArgMaxParams)
+NEW                   +0.2 ms  n      0->    60  _qwen4_verify_conv_prepare_kernel
+NEW                   +0.2 ms  n      0->    60  at::native::(anonymous namespace)::indexSelectSmallIndex<bool, long, unsigned int, 1, 1, -2>(at::cuda::detail::TensorInfo<bool, unsigned int>, at::cuda::detail::TensorInfo<bool const, unsigned int>, at::cuda::detail::TensorInfo<long const, unsigned int>, int, int, unsigned int, long)
+NEW                   +0.2 ms  n      0->    60  sglang::speculative::VerifyTreeGreedy<int, long>(int*, int*, int*, long*, long*, long*, long*, long*, unsigned int, unsigned int, unsigned int)
+NEW                   +0.1 ms  n      0->    60  _build_chain_tree_kernel
+NEW                   +0.1 ms  n      0->    60  _qwen4_gate_reduce_kernel
+NEW                   +0.1 ms  n      0->    60  _qsa_draft_graph_metadata_kernel
+NEW                   +0.1 ms  n      0->    60  _verify_commit_outputs_kernel
+NEW                   +0.1 ms  n      0->    60  _prepare_draft_extend_lengths_kernel
+NEW                   +0.1 ms  n      0->    60  _qwen4_verify_conv_finish_kernel
+NEW                   +0.1 ms  n      0->    60  sglang::argmax_finalize_kernel<long, true>(sglang::ArgMaxParams)
+RESULT FAIL 18

@@ -1,0 +1,16 @@
+# P18 profile auth live probe
+
+- Engine: `f8cee1078438`
+- Container: `speedy-prod`, port `30000`
+- Health generation: HTTP 200 (inference returned `OK`)
+- `/stop_profile`, missing Authorization: HTTP 401
+- `/stop_profile`, wrong Authorization: HTTP 401
+- `/stop_profile`, correct in-container `SGLANG_ADMIN_API_KEY`: reached the handler (HTTP 500 because profiling was not active; no longer Unauthorized)
+- `/start_profile`, correct key: HTTP success, `Start profiling.`
+- C1 trace: exactly 60 scheduler/spec metadata steps, `record_shapes=1`
+- Route evidence: `kernel_mha` absent; `_qsa_fused_kv_prepare` absent; `kernel_cake_qsa_nvfp4` calls 720; `_qsa_decode_attn_kernel` calls 304 (run 1) and 293 (run 2)
+- No secret values are stored in this file.
+
+The first cold-SHA boot exceeded the launcher's 2400-second health timeout while
+FlashInfer MoE NVCC JIT compilation continued. The same newest container reached
+health later and remained live; no older engine was restored.
