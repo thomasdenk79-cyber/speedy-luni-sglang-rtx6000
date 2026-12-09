@@ -23,7 +23,7 @@ Both pinned FlashInfer 0.7.5.post1 overlay variants now scope `K == 640 and sf_b
 
 - Contract unit test: 6/6 PASS (`test_flashinfer_overlay_contract.py` via `unittest`).
 - Compile/static: `py_compile` and `ruff --select F821` PASS.
-- Exactness: candidate 8-warp output bit-identical to current for M=1,2,4,8,16,32,64,96,128,192,256 at K=640.
+- Exactness: BF16 128x4 candidate 8-warp output is bit-identical to current for M=1,2,4,8,16,32,64,96,128,192,256 at K=640. A second 24-case matrix is bit-identical across FP16/BF16/FP32, 128x4/8x4 layouts, and M=1/8/32/128.
 - Isolated timing M=64/128/256: current 4.096/4.064/4.064 us, 8-warp 4.032/4.032/4.064 us median; neutral serially.
 - Concurrent 4-stream timing: current 2.848 us median / 1.104 ms aggregate per 400 calls; 8-warp 1.920 us / 0.766 ms.
 
