@@ -84,13 +84,12 @@ ENV_ARR=(
 )
 PODMAN_ENV=()
 for item in "${ENV_ARR[@]}"; do PODMAN_ENV+=(-e "$item"); done
-# Optional profiling access: inherit the admin key by name so it never appears in argv.
-# SGLang reads SGLANG_ADMIN_API_KEY; keep the legacy launcher name as an input alias.
+# Optional profiling access: inherit the SGLang key by name so it never appears in argv.
 if [ -n "${SGLANG_ADMIN_API_KEY:-}" ]; then
   PODMAN_ENV+=(-e SGLANG_ADMIN_API_KEY)
 elif [ -n "${FLASH_NEXT_ADMIN_API_KEY:-}" ]; then
-  export SGLANG_ADMIN_API_KEY="$FLASH_NEXT_ADMIN_API_KEY"
-  PODMAN_ENV+=(-e SGLANG_ADMIN_API_KEY)
+  echo "run-u2: FLASH_NEXT_ADMIN_API_KEY is obsolete; export SGLANG_ADMIN_API_KEY instead" >&2
+  exit 2
 fi
 
 if [ "${1:-}" = --print ]; then
