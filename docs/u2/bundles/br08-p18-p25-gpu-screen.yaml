@@ -1,24 +1,25 @@
 id: br08-p18-p25-gpu-screen
 kind: short-screen
 base: fc8c8e476f8a4d7a9465c6f69bad6274a0a9c683
-head: 1504b762d88fc0f72128fea75e0c301d83e03a2e
-branch: u2/p18-ff-integration
+head: eb9965565357c43c81540c9237c3adb7995ffb13
+branch: u2/p18-ff-review2
 members:
-  - sha: f4c5a93a5cd9944d0d47df0e32e040ea6c8d6195
+  - sha: a6c4df739e9e5da714dd12afcdf06de7cb7541af
     subject: "U2-P25a: keep Triton QSA decode precedence over fused-KV and fail closed on unloadable Cake"
     family: QFN-U2-QSA-KV
     source: RC6b A05 trace defect #1
     paths:
       - python/sglang/srt/layers/attention/qwen_sparse_attn_backend.py
       - test/registered/unit/layers/attention/test_qsa_decode_precedence_and_cake_failclosed.py
-  - sha: e3bc1981628b59159ca64c316e678d2dd6f3d9e6
+  - sha: 39e67179f718647102b9b531b4e74d27ea2adeb3
     subject: "U2-P22b: fix CUTLASS MoE OOM-retry scale splitting for linear and 128x4 swizzled layouts"
     family: QFN-U2-MOE
     source: U2-P22 recursive CUTLASS OOM fallback
     paths:
       - python/sglang/srt/layers/moe/moe_runner/flashinfer_cutlass.py
       - test/registered/unit/layers/moe/test_flashinfer_cutlass_oom_retry_sf.py
-  - sha: 1504b762d88fc0f72128fea75e0c301d83e03a2e
+      - test/registered/unit/layers/moe/test_flashinfer_cutlass_swiglu_params.py
+  - sha: eb9965565357c43c81540c9237c3adb7995ffb13
     subject: "U2-P25b: drop pending PLE prefetch and side-stream state on forward abort (#54948)"
     family: QFN-U2-MODEL
     source: b9903537f84 upstream SGLang #54948
@@ -70,11 +71,32 @@ flags:
   SGLANG_DONOR_SM120_SWIGLU: "0"
   DISPLAY_RESERVE_GB: "4.2"
   WA_MEM_FRACTION: "0.85"
+  FLASH_NEXT_EDITION: normal
+  SGLANG_LMHEAD_NVFP4: "0"
+  SGLANG_QSA_NVFP4_DECODE: cake
+  SGLANG_QSA_NVFP4_SCRATCH: bf16
 rollback: fix forward; no older-engine restore
+family_eligibility:
+  status: HOLD-REWORK
+  gate: >-
+    This is a bounded diagnostic screen, not a u2/next landing and not a G2 ACCEPT.
+    Owner instruction 2026-12-09 authorized continuing with the GPU proof after CPU
+    completion; P22/P25 remain ineligible for family ACCEPT or u2/next until measured
+    evidence exists. No family register entry is changed by this screen.
+  owner_approved: true
+  owner_instruction: "ja los weiter"
+copy_check:
+  scope: three-member bundle path delta from fc8c8e476f8
+  result: pass
+  detail: >-
+    None of the seven changed paths is a COPY row. The only mapped production files
+    are PORT (qwen_sparse_attn_backend.py, qwen4_exp.py) or DEFER (flashinfer_cutlass.py);
+    the legacy 43 COPY discrepancies in the inherited P18 stack are outside this
+    three-member diagnostic delta.
 engine:
-  path: /srv/community-repos/speedy-wt/U2-p18-ff
+  path: /srv/community-repos/speedy-wt/U2-p18-r2
   image: localhost/speedy-nightly-base:47c790c8
-  expect_sha: 1504b762d88fc0f72128fea75e0c301d83e03a2e
+  expect_sha: eb9965565357c43c81540c9237c3adb7995ffb13
 test_matrix:
   levels: [1, 2, 4, 6, 8]
   labels:
@@ -84,7 +106,7 @@ test_matrix:
     - u2-screen08-p18-p25-B-c6-r1
     - u2-screen08-p18-p25-B-c8-r1
   arm: B-only one boot before streamlined G2
-  order: C1,C2,C4,C8
+  order: C1,C2,C4,C6,C8
   cache_state: warm after mandatory C1/C2/C4/C8 JIT warmup
   runs_per_level: 1
   accuracy: >-
@@ -100,18 +122,27 @@ test_matrix:
 quiet_window:
   - stop all local/HP agent traffic after both reviews pass
   - require num_running_reqs=0, num_queue_reqs=0, GPU idle, and free gpu.lock
+  - test -w /srv/llm-cache/speedy/u2-logs and record df -h /srv/llm-cache before switch
   - stop and remove speedy-prod; never restore an older engine
-  - boot 1504b762d88 through the audited container/run-u2.sh on :30000
+  - boot eb996556535 through the audited container/run-u2.sh on :30000
   - capture run dir, server.log, inspect state, boot.tsv, health and first inference
   - leave the newest working P18 candidate on :30000 after committing the evidence
 review:
   orchestrator:
-    verdict: PENDING
-    reviewer: mai-code-2-independent
-    head: 1504b762d88fc0f72128fea75e0c301d83e03a2e
-    findings: pending independent read-only review
+    verdict: PASS
+    reviewer: mai-code-2
+    head: eb9965565357c43c81540c9237c3adb7995ffb13
+    findings: >-
+      Immutable review2 head is clean and byte-equal to the prior measured-intent tree;
+      all three members have Family and Source trailers; seven changed paths are fully
+      listed; final-tree CPU suite 13/13, py_compile, ruff F821, and diff --check passed;
+      A12 protected files remain byte-identical; exact profile and C1/C2/C4/C6/C8 matrix
+      match run-u2.sh. This PASS permits only the owner-authorized diagnostic screen,
+      never u2/next landing or G2/family ACCEPT while the register remains HOLD.
   local:
     verdict: PENDING
-    reviewer: local/qwen3.8
-    head: 1504b762d88fc0f72128fea75e0c301d83e03a2e
-    findings: pending; local model endpoint is stopped and cannot review before boot
+    reviewer: hp/qwen4-35b
+    head: eb9965565357c43c81540c9237c3adb7995ffb13
+    findings: >-
+      local/qwen3.8 endpoint is down before first boot; hp/qwen4-35b is the available
+      zero-cost independent reviewer. Owner instruction authorized continuing.
