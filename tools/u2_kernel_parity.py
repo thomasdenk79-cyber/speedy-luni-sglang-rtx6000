@@ -21,7 +21,15 @@ from pathlib import Path
 _DURATION = re.compile(r"/(?:u2/)?([0-9a-f]{7,40})(?:/|$)")
 _STEP_NAME = re.compile(r"^_qsa_draft_(?:steps|graph)_metadata_kernel$")
 _WAIVER = re.compile(r"^KERNEL\s+(\S+)\s+(\S+:\d+(?:,\S+:\d+)*)\s+(.+)$")
+_REPLACE = re.compile(r"^REPLACE\s+(\S+)\s+->\s+(\S+)\s+(\S+:\d+(?:,\S+:\d+)*)\s+(.+)$")
 _REPOSITORY = Path(__file__).resolve().parents[1]
+_SCOPED_FAMILIES = (
+    "cutlass:",
+    "sglang:act_and_mul_silu_bf16",
+    "trtllm:moe_do_activation_nvfp4_silu_bf16",
+    "sglang:qsa_index_q_prep_bf16_128",
+    "sglang:qsa_index_k_compress_bf16_128",
+)
 
 
 class Inventory(dict):
@@ -36,18 +44,51 @@ class Inventory(dict):
 
 def norm(name: str) -> str:
     """Normalize only explicitly reviewed generated-name families."""
-    value = name.replace("void ", "")
-    if re.fullmatch(r"kernel_cake_qsa_nvfp4_[0-9a-f]{16,32}", name):
+    value = name.replace("void ", "").strip()
+    if re.fullmatch(r"kernel_cake_qsa_nvfp4_[0-9a-f]{16,32}", value):
         return "kernel_cake_qsa_nvfp4"
-    if name.startswith("_ZN") and "DeviceGemmMxfp8GemmSm120" in name:
+    if value.startswith("_ZN") and "DeviceGemmMxfp8GemmSm120" in value:
         return "cutlass:mxfp8-gemm-sm120"
     if (
-        name.startswith("_ZN")
-        and "GemmUniversal" in name
-        and "GroupProblemShape" in name
+        value.startswith("_ZN")
+        and "GemmUniversal" in value
+        and "GroupProblemShape" in value
     ):
         return "cutlass:grouped-gemm-universal"
-    return value.strip()
+    if re.fullmatch(
+        r"sglang::act_and_mul_kernel<__nv_bfloat16, \(sglang::ActivationKind\)0, "
+        r"(?:true|false)(?:, (?:true|false)){3,6}>\(sglang::ActivationParams\)",
+        value,
+    ):
+        return "sglang:act_and_mul_silu_bf16"
+    if re.fullmatch(
+        r"tensorrt_llm::kernels::cutlass_kernels::doActivationKernel<"
+        r"__nv_fp4_e2m1, __nv_bfloat16, __nv_bfloat16, "
+        r"tensorrt_llm::kernels::cutlass_kernels::GLUAdaptor<cutlass::epilogue::thread::SiLu>, "
+        r"\(tensorrt_llm::kernels::cutlass_kernels::TmaWarpSpecializedGroupedGemmInput::FpXBlockScalingType\)1, "
+        r"false, std::integral_constant<bool, false>\s*>\([^)]+\)",
+        value,
+    ):
+        return "trtllm:moe_do_activation_nvfp4_silu_bf16"
+    if re.fullmatch(
+        r"sglang::qsa_index_q_prep_kernel<__nv_bfloat16, (?:__nv_bfloat16, )?128, "
+        r"true, true>\(sglang::QsaIndexQPrepParams\)",
+        value,
+    ):
+        return "sglang:qsa_index_q_prep_bf16_128"
+    if re.fullmatch(
+        r"sglang::qsa_index_k_compress_kernel<__nv_bfloat16, (?:__nv_bfloat16, )?128, "
+        r"true, true>\(sglang::QsaIndexKCompressParams\)",
+        value,
+    ):
+        return "sglang:qsa_index_k_compress_bf16_128"
+    if value.startswith("at::native::vectorized_elementwise_kernel<"):
+        value = re.sub(
+            r"(std::array<char\*, \d+ul>)(?:, false|\s*)>\(",
+            r"\1>(",
+            value,
+        )
+    return value
 
 
 def resolve(path: str) -> str:
@@ -232,7 +273,10 @@ def validate_pair(
         unexpected = {
             key: names
             for key, names in inventory.collisions.items()
-            if not key.startswith("cutlass:")
+            if not any(
+                key == fam or key.startswith(fam)
+                for fam in _SCOPED_FAMILIES
+            )
         }
         if unexpected:
             names = ", ".join(sorted(unexpected))
@@ -262,7 +306,34 @@ def validate_pair(
             raise ValueError("both traces must be captured with record_shapes=1")
 
 
-def read_waivers(path: str) -> set:
+def _verify_citations(citations: str, path: str, number: int, engine_root: Path | None) -> None:
+    for citation in citations.split(","):
+        source, line_text = citation.rsplit(":", 1)
+        target = Path(source)
+        if not target.is_absolute():
+            cand_notes = _REPOSITORY / target
+            cand_engine = (engine_root / target) if engine_root is not None else None
+            if cand_notes.is_file():
+                target = cand_notes
+            elif cand_engine is not None and cand_engine.is_file():
+                target = cand_engine
+            else:
+                target = cand_notes
+        try:
+            line_count = len(target.read_text().splitlines())
+        except (OSError, UnicodeError) as exc:
+            raise ValueError(
+                f"invalid kernel waiver evidence {path}:{number}: {exc}"
+            ) from exc
+        line = int(line_text)
+        if line <= 0 or line > line_count:
+            raise ValueError(
+                f"invalid kernel waiver evidence {path}:{number}: "
+                f"{source}:{line} is outside the file"
+            )
+
+
+def read_waivers(path: str, *, engine_root: Path | None = None):
     if not path:
         return set()
     waived = set()
@@ -272,34 +343,70 @@ def read_waivers(path: str) -> set:
             continue
         match = _WAIVER.fullmatch(line)
         if not match:
+            if _REPLACE.fullmatch(line):
+                continue
             raise ValueError(
                 f"invalid kernel waiver {path}:{number}; expected "
-                "KERNEL <normalized-name> <code.py:line> <reason>"
+                "KERNEL <normalized-name> <code.py:line> <reason> or "
+                "REPLACE <ref-name> -> <cand-name> <code.py:line> <reason>"
             )
-        for citation in match.group(2).split(","):
-            source, line_text = citation.rsplit(":", 1)
-            target = Path(source)
-            if not target.is_absolute():
-                target = _REPOSITORY / target
-            try:
-                line_count = len(target.read_text().splitlines())
-            except (OSError, UnicodeError) as exc:
-                raise ValueError(
-                    f"invalid kernel waiver evidence {path}:{number}: {exc}"
-                ) from exc
-            line = int(line_text)
-            if line <= 0 or line > line_count:
-                raise ValueError(
-                    f"invalid kernel waiver evidence {path}:{number}: "
-                    f"{source}:{line} is outside the file"
-                )
+        _verify_citations(match.group(2), path, number, engine_root)
         waived.add(match.group(1))
     return waived
 
 
-def compare(ref, cand, *, min_ms: float, min_call_ratio: float, waive=()):
+def read_replacements(path: str, *, engine_root: Path | None = None) -> dict[str, str]:
+    if not path:
+        return {}
+    replacements: dict[str, str] = {}
+    for number, raw in enumerate(Path(path).read_text().splitlines(), 1):
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        match = _REPLACE.fullmatch(line)
+        if not match:
+            continue
+        _verify_citations(match.group(3), path, number, engine_root)
+        replacements[match.group(1)] = match.group(2)
+    return replacements
+
+
+def compare(
+    ref,
+    cand,
+    *,
+    min_ms: float,
+    min_call_ratio: float,
+    waive=(),
+    replacements: dict[str, str] | None = None,
+):
     waived = set(waive)
+    repl = dict(replacements or {})
+    replaced_refs: set[str] = set()
+    replaced_cands: set[str] = set()
+    replacement_lines: list[str] = []
     failures = 0
+    for ref_k, cand_k in sorted(repl.items()):
+        r = ref.get(ref_k, [0, 0.0])
+        c = cand.get(cand_k, [0, 0.0])
+        if r[0] and c[0]:
+            ref_ms = r[1] / 1e3
+            cand_ms = c[1] / 1e3
+            if cand_ms <= ref_ms * 1.05 + 0.5:
+                replaced_refs.add(ref_k)
+                replaced_cands.add(cand_k)
+                replacement_lines.append(
+                    f"REPLACED          {cand_ms - ref_ms:+8.1f} ms  "
+                    f"n {r[0]:6d}->{c[0]:6d}  {ref_k} -> {cand_k}"
+                )
+            else:
+                failures += 1
+                replacement_lines.append(
+                    f"REPL_SLOW         {cand_ms - ref_ms:+8.1f} ms  "
+                    f"n {r[0]:6d}->{c[0]:6d}  {ref_k} -> {cand_k}"
+                )
+                replaced_refs.add(ref_k)
+                replaced_cands.add(cand_k)
     ref_busy = 0.0
     cand_busy = 0.0
     for value in ref.values():
@@ -314,6 +421,7 @@ def compare(ref, cand, *, min_ms: float, min_call_ratio: float, waive=()):
             f"ref span {ref.metadata['span_us'] / 1e3:.1f} ms, "
             f"cand span {cand.metadata['span_us'] / 1e3:.1f} ms"
         )
+    lines.extend(replacement_lines)
     keys = set(ref) | set(cand)
     for key in sorted(
         keys,
@@ -321,6 +429,8 @@ def compare(ref, cand, *, min_ms: float, min_call_ratio: float, waive=()):
             cand.get(name, [0, 0])[1] - ref.get(name, [0, 0])[1]
         ),
     ):
+        if key in replaced_refs or key in replaced_cands:
+            continue
         r, c = ref.get(key, [0, 0.0]), cand.get(key, [0, 0.0])
         delta_ms = (c[1] - r[1]) / 1e3
         tag = None
@@ -385,7 +495,12 @@ def main() -> int:
     parser.add_argument(
         "--waive",
         default="",
-        help="strict KERNEL waiver file; NEW kernels cannot be waived",
+        help="strict KERNEL/REPLACE waiver file; unmapped NEW kernels cannot be waived",
+    )
+    parser.add_argument(
+        "--engine",
+        default="",
+        help="optional engine worktree root for resolving relative waiver code citations",
     )
     parser.add_argument(
         "--unverified",
@@ -399,13 +514,16 @@ def main() -> int:
             ref_meta = load_identity(ref, args.ref_identity)
             cand_meta = load_identity(cand, args.cand_identity)
             validate_pair(ref, cand, ref_meta, cand_meta)
-        waived = read_waivers(args.waive)
+        engine_root = Path(args.engine) if args.engine else None
+        waived = read_waivers(args.waive, engine_root=engine_root)
+        replacements = read_replacements(args.waive, engine_root=engine_root)
         failures, lines = compare(
             ref,
             cand,
             min_ms=args.min_ms,
             min_call_ratio=args.min_call_ratio,
             waive=waived,
+            replacements=replacements,
         )
     except (AttributeError, KeyError, OSError, OverflowError, TypeError, ValueError) as exc:
         print(f"ERROR {exc}", file=sys.stderr)

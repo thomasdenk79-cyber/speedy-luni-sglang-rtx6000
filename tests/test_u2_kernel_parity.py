@@ -307,6 +307,70 @@ class KernelParityTests(unittest.TestCase):
             self.assertIn("RESULT UNVERIFIED", result.stdout)
             self.assertNotIn("RESULT PASS", result.stdout)
 
+    def test_narrow_upstream_template_normalizations(self):
+        self.assertEqual(
+            PARITY.norm(
+                "void sglang::act_and_mul_kernel<__nv_bfloat16, (sglang::ActivationKind)0, "
+                "false, false, false, false>(sglang::ActivationParams)"
+            ),
+            "sglang:act_and_mul_silu_bf16",
+        )
+        self.assertEqual(
+            PARITY.norm(
+                "void sglang::act_and_mul_kernel<__nv_bfloat16, (sglang::ActivationKind)0, "
+                "false, false, false, false, false>(sglang::ActivationParams)"
+            ),
+            "sglang:act_and_mul_silu_bf16",
+        )
+        self.assertEqual(
+            PARITY.norm(
+                "void sglang::qsa_index_q_prep_kernel<__nv_bfloat16, 128, true, true>"
+                "(sglang::QsaIndexQPrepParams)"
+            ),
+            PARITY.norm(
+                "void sglang::qsa_index_q_prep_kernel<__nv_bfloat16, __nv_bfloat16, 128, "
+                "true, true>(sglang::QsaIndexQPrepParams)"
+            ),
+        )
+        self.assertEqual(
+            PARITY.norm(
+                "void at::native::vectorized_elementwise_kernel<4, Op, std::array<char*, 2ul>>()"
+            ),
+            PARITY.norm(
+                "void at::native::vectorized_elementwise_kernel<4, Op, std::array<char*, 2ul>, false>()"
+            ),
+        )
+
+    def test_replace_rule_accepts_faster_and_rejects_slower_with_engine_root(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            engine = root / "engine"
+            engine.mkdir()
+            src = engine / "kv.py"
+            src.write_text("line1\nline2\n")
+            waiver = root / "waivers.txt"
+            waiver.write_text(
+                "REPLACE old_k -> new_k kv.py:2 fused kv store replacement\n"
+            )
+            repls = PARITY.read_replacements(str(waiver), engine_root=engine)
+            self.assertEqual(repls, {"old_k": "new_k"})
+            self.assertEqual(PARITY.read_waivers(str(waiver), engine_root=engine), set())
+
+            ref = {"old_k": [100, 9_000.0]}
+            cand_fast = {"new_k": [50, 1_000.0]}
+            failures, lines = PARITY.compare(
+                ref, cand_fast, min_ms=2.0, min_call_ratio=0.95, replacements=repls
+            )
+            self.assertEqual(failures, 0)
+            self.assertTrue(any("REPLACED" in line for line in lines))
+
+            cand_slow = {"new_k": [50, 12_000.0]}
+            failures, lines = PARITY.compare(
+                ref, cand_slow, min_ms=2.0, min_call_ratio=0.95, replacements=repls
+            )
+            self.assertEqual(failures, 1)
+            self.assertTrue(any("REPL_SLOW" in line for line in lines))
+
 
 if __name__ == "__main__":
     unittest.main()
