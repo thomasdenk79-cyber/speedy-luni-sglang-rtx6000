@@ -140,9 +140,11 @@ review:
       match run-u2.sh. This PASS permits only the owner-authorized diagnostic screen,
       never u2/next landing or G2/family ACCEPT while the register remains HOLD.
   local:
-    verdict: PENDING
+    verdict: PASS
     reviewer: hp/qwen4-35b
     head: eb9965565357c43c81540c9237c3adb7995ffb13
     findings: >-
-      local/qwen3.8 endpoint is down before first boot; hp/qwen4-35b is the available
-      zero-cost independent reviewer. Owner instruction authorized continuing.
+      PASS/PASS independent review. All 11 release checklist items passed for this
+      bounded diagnostic screen; Owner "ja los weiter" authorizes the HOLD-family
+      proof exception, while u2/next landing and family/G2 ACCEPT remain prohibited.
+      Full review evidence: /srv/llm-cache/speedy/u2/br08-hp-review.txt.
