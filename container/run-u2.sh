@@ -257,7 +257,7 @@ while true; do
   if ! podman inspect "$NAME" --format '{{.State.Running}}' 2>/dev/null | grep -q '^true$'; then
     break
   fi
-  [ $(( $(date +%s) - t0 )) -le "${SPEEDY_BOOT_TIMEOUT:-2400}" ] || break
+  [ $(( $(date +%s) - t0 )) -le "${SPEEDY_BOOT_TIMEOUT:-3600}" ] || break
   sleep 1
 done
 

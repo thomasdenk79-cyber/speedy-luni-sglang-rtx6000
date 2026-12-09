@@ -145,6 +145,10 @@ class RunU2ContractTests(unittest.TestCase):
         self.assertIn("export SGLANG_ADMIN_API_KEY instead", result.stderr)
         self.assertNotIn("test-admin-key", result.stderr)
 
+    def test_boot_timeout_defaults_to_one_hour_and_remains_overrideable(self):
+        text = SCRIPT.read_text(encoding="utf-8")
+        self.assertIn('${SPEEDY_BOOT_TIMEOUT:-3600}', text)
+
     def _boot_without_matching_sha(self, expect):
         with tempfile.TemporaryDirectory() as tmp:
             calls = Path(tmp) / "calls"
