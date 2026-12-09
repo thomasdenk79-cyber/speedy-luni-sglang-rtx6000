@@ -1,0 +1,32 @@
+# P18 K=640 MXFP8 diagnosis
+
+## Scope
+
+- Live measured engine: `f8cee107843893b376c3d34fe6596ef124c95f53`
+- Candidate fix: `9f98e8ca0bd` on `u2/p18-ff-review2`
+- Image: `13a05020f335`; RTX PRO 6000 Blackwell SM120; one GPU.
+- The measured live engine remains unchanged; this file is implementation evidence, not a GPU boot qualification.
+
+## Root cause evidence
+
+The A05 and P18 profile kernels use the same K=640 input, grid shape `[11,1,1]`, block shape `[960,1,1]`, and exact BF16 quantized output. A05 compiled 36 registers/thread; the live P18 source used 30. In three matched 60-marker P18 traces the candidate aggregate was 12.488, 13.139, and 12.449 ms, versus 6.569 ms for A05. The median call duration was 4.256-4.512 us candidate versus 2.048 us reference.
+
+The source addition of float32 support was compile-time folded for BF16. Loading the A05 and candidate modules into the same live container produced bit-identical payload/scales. Removing `griddepcontrol_launch_dependents()` did not materially alter isolated or captured-graph K=640 latency. Fresh-cache profiler captures of A05, candidate-without-early-launch, and candidate all used 30 registers and measured 1.824/1.824/1.793 us median, so the source-only A05/P18 arithmetic delta does not reproduce the 2x profile observation.
+
+The P18 source selects 30 warps through `_compute_optimal_warps()` for 20 scale-factor blocks with the 4T/SF path. That creates only 11 CTAs of 960 threads for the small K=640 shape. A 4-stream concurrent profiler probe measured current 30-warp at 2.848 us median / 1.104 ms per 400 calls. Eight-warps measured 1.920 us median / 0.766 ms, and ten-warps 2.016 us / 0.798 ms, with exact payload and scale output. The 8-warp specialization creates 43 CTAs of 256 threads and improves small-grid overlap without changing the BF16 arithmetic path.
+
+## Fix
+
+Both pinned FlashInfer 0.7.5.post1 overlay variants now scope `K == 640 and sf_blocks_per_warp == 8` to 8 warps. Other shapes and the 2T/SF path retain existing dispatch. The manifest binds the full replacement files to the wheel source hash and assembled-tree hashes.
+
+## Gates
+
+- Contract unit test: 6/6 PASS (`test_flashinfer_overlay_contract.py` via `unittest`).
+- Compile/static: `py_compile` and `ruff --select F821` PASS.
+- Exactness: candidate 8-warp output bit-identical to current for M=1,2,4,8,16,32,64,96,128,192,256 at K=640.
+- Isolated timing M=64/128/256: current 4.096/4.064/4.064 us, 8-warp 4.032/4.032/4.064 us median; neutral serially.
+- Concurrent 4-stream timing: current 2.848 us median / 1.104 ms aggregate per 400 calls; 8-warp 1.920 us / 0.766 ms.
+
+## Decision
+
+`HOLD-REWORK` pending two independent reviews of immutable commit `9f98e8ca0bd`, a PASS/PASS switch review, a clean newest-candidate boot, and matched 60-step traces showing `RESULT PASS 0`. Do not infer G2 or family ACCEPT from the isolated proof.
