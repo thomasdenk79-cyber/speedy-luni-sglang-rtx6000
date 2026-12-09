@@ -1,0 +1,250 @@
+{
+  "utc": "2026-12-09T21:30:17.353922+00:00",
+  "scores": {
+    "off": {
+      "gsm8k": {
+        "correct": 1282,
+        "n": 1319,
+        "acc_pct": 97.195,
+        "ci95": {
+          "low_pct": 96.157,
+          "high_pct": 97.958,
+          "method": "Wilson 95%"
+        },
+        "errors": 0
+      },
+      "mmlu": {
+        "correct": 862,
+        "n": 1000,
+        "acc_pct": 86.2,
+        "ci95": {
+          "low_pct": 83.923,
+          "high_pct": 88.2,
+          "method": "Wilson 95%"
+        },
+        "errors": 0
+      }
+    }
+  },
+  "long_context": {
+    "off": {
+      "64k": {
+        "correct": 3,
+        "n": 3,
+        "acc_pct": 100.0,
+        "ci95": {
+          "low_pct": 43.849,
+          "high_pct": 100.0,
+          "method": "Wilson 95%"
+        },
+        "errors": 0
+      },
+      "128k": {
+        "correct": 3,
+        "n": 3,
+        "acc_pct": 100.0,
+        "ci95": {
+          "low_pct": 43.849,
+          "high_pct": 100.0,
+          "method": "Wilson 95%"
+        },
+        "errors": 0
+      },
+      "256k": {
+        "correct": 3,
+        "n": 3,
+        "acc_pct": 100.0,
+        "ci95": {
+          "low_pct": 43.849,
+          "high_pct": 100.0,
+          "method": "Wilson 95%"
+        },
+        "errors": 0
+      }
+    }
+  },
+  "runtime": {
+    "wall_seconds": 900.995,
+    "standard": {
+      "off": 789.486
+    },
+    "long_context": {
+      "off": 111.507
+    }
+  },
+  "identity": {
+    "utc": "2026-12-09T21:30:17.353943+00:00",
+    "url": "http://127.0.0.1:30000",
+    "model_served": "qwen3.8-flash-next",
+    "method": "gsm8k-full-1319/mmlu-subject-stratified/needle-ruler; greedy; chat_template_jinja",
+    "thinking_modes": [
+      "off"
+    ],
+    "long_thinking": "off",
+    "kv_mode": "nvfp4",
+    "gsm8k_n": 1319,
+    "mmlu_n": 1000,
+    "mmlu_seed": 20261118,
+    "concurrency": 8,
+    "cache_state": "warm",
+    "checkpoint": "/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local",
+    "chat_template_sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041",
+    "data_sha256": {
+      "gsm8k_test_jsonl": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+      "mmlu_csv": "bb57571e8007df128db890b3a197a05695c967b6c7852afb674e7ab0ff56729b"
+    },
+    "repo_sha": "c4ada464ac78bef7d33e332c34f1a5e4901fe467",
+    "engine_sha": "38f758db5c39a5b127227c6d03a8d7f749935ef5",
+    "container": "speedy-prod",
+    "image_id": "13a05020f335f5633be2da5b59b53bf73af6f111d4444e2909019ae0e6ebffc8",
+    "relevant_container_env": [
+      "DISPLAY_RESERVE_GB=4.2",
+      "GPU_MEMORY_GB=95.6",
+      "LAB_DRAFT_KV_DTYPE=fp8_e4m3",
+      "LAB_KV_DTYPE=nvfp4",
+      "SGLANG_ADMIN_API_KEY=**REDACTED**",
+      "SGLANG_BOOT_GC_TRACE=0",
+      "SGLANG_CACHE_DIR=/srv/llm-cache/speedy/u2/38f758db5c39/sglang",
+      "SGLANG_CUTE_DSL_PERSIST=1",
+      "SGLANG_DONOR_SM120_SWIGLU=0",
+      "SGLANG_ENGINE_SHA=38f758db5c39a5b127227c6d03a8d7f749935ef5",
+      "SGLANG_FLASHINFER_MOE_FUSED_FINALIZE=0",
+      "SGLANG_FRONT_TIMING=1",
+      "SGLANG_GDN_QKVZ_NVFP4=0",
+      "SGLANG_HC_MIX2=0",
+      "SGLANG_HC_MIX2_FP8=0",
+      "SGLANG_JIT_CACHE_DIR=/srv/llm-cache/speedy/u2/38f758db5c39/jit",
+      "SGLANG_LMHEAD_NVFP4=0",
+      "SGLANG_MOE_PRUNE_IN_PROLOGUE=0",
+      "SGLANG_MOE_PRUNE_SINGLETON_TAU=0",
+      "SGLANG_NVFP4_CACHE_DIR=/srv/llm-cache/speedy/u2/38f758db5c39/nvfp4",
+      "SGLANG_QSA_CAKE_PATH=/srv/llm-cache/speedy/u2/38f758db5c39/cake",
+      "SGLANG_QSA_NVFP4_DECODE=cake",
+      "SGLANG_QSA_NVFP4_SCRATCH=bf16",
+      "SGLANG_RND_PLE_META=1",
+      "SGLANG_TRITON_PRELOAD_MANIFEST=/srv/llm-cache/speedy/u2/38f758db5c39/triton-preload.jsonl",
+      "SGLANG_TRITON_PRELOAD_RECORD=1",
+      "SPEEDY_SKIP_EXT_CHECK=0"
+    ],
+    "server_info": {
+      "model_path": "/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local",
+      "served_model_name": "qwen3.8-flash-next",
+      "context_length": 262144,
+      "kv_cache_dtype": "nvfp4",
+      "page_size": 64,
+      "max_running_requests": 8,
+      "max_total_tokens": null,
+      "mem_fraction_static": 0.806066945607,
+      "mamba_ssm_dtype": "bfloat16",
+      "mamba_backend": "triton",
+      "attention_backend": "flashinfer",
+      "prefill_attention_backend": "flashinfer",
+      "decode_attention_backend": "trtllm_mha",
+      "enable_mixed_chunk": false,
+      "speculative_algorithm": "EAGLE",
+      "speculative_num_steps": 15,
+      "speculative_num_draft_tokens": 16,
+      "speculative_adaptive": true,
+      "cuda_graph_config": {
+        "decode": {
+          "backend": "full",
+          "max_bs": 8,
+          "bs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "tc_compiler": "eager",
+          "max_context_size": null,
+          "full_prefill_max_req": null,
+          "full_prefill_prefix_chunk_tokens": null,
+          "max_seq_len": null
+        },
+        "prefill": {
+          "backend": "disabled",
+          "max_bs": 8192,
+          "bs": [
+            4,
+            8,
+            12,
+            16,
+            20,
+            24,
+            28,
+            32,
+            48,
+            64,
+            80,
+            96,
+            112,
+            128,
+            144,
+            160,
+            176,
+            192,
+            208,
+            224,
+            240,
+            256,
+            288,
+            320,
+            352,
+            384,
+            416,
+            448,
+            480,
+            512,
+            576,
+            640,
+            704,
+            768,
+            832,
+            896,
+            960,
+            1024,
+            1280,
+            1536,
+            1792,
+            2048,
+            2304,
+            2560,
+            2816,
+            3072,
+            3328,
+            3584,
+            3840,
+            4096,
+            4608,
+            5120,
+            5632,
+            6144,
+            6656,
+            7168,
+            7680,
+            8192
+          ],
+          "tc_compiler": "eager",
+          "max_context_size": null,
+          "full_prefill_max_req": null,
+          "full_prefill_prefix_chunk_tokens": null,
+          "max_seq_len": null
+        }
+      }
+    },
+    "requested_depths": [
+      "64k",
+      "128k",
+      "256k"
+    ],
+    "requested_positions": [
+      10,
+      50,
+      90
+    ]
+  }
+}
