@@ -41,6 +41,8 @@ class RunU2ContractTests(unittest.TestCase):
         self.assertIn('77039051b0be921788dc2784ec41423b558878ec', source)
         self.assertIn('provision_and_probe_cake', source)
         self.assertIn('.cake-stage.XXXXXX', source)
+        self.assertIn('--src /opt/flashinfer --out /cake-stage', source)
+        self.assertNotIn('--flashinfer /opt/flashinfer --out /cake-stage', source)
         self.assertIn('cake-manifest.json', source)
         self.assertIn('tvm_ffi.load_module', source)
         self.assertIn('cake_decode.load_cake()', source)

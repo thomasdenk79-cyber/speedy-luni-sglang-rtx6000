@@ -188,7 +188,7 @@ print(f"cake-probe-ok: {len(sos)} modules loaded")
         -w /opt/sglang -e TMPDIR="$CACHE/tmp" -e MAX_JOBS="${SPEEDY_MAX_JOBS:-2}" \
         "$IMAGE" \
         /opt/speedy/venv/bin/python /opt/sglang/scripts/cake_qsa/build_cake_qsa_sm120.py \
-          --flashinfer /opt/flashinfer --out /cake-stage; then
+          --src /opt/flashinfer --out /cake-stage; then
       rm -rf "$stage"
       echo "run-u2: Cake build failed; $cake_dir left untouched" >&2
       return 2
