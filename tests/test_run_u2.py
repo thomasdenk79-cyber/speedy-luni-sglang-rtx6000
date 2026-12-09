@@ -38,6 +38,12 @@ class RunU2ContractTests(unittest.TestCase):
         self.assertNotIn('--mem-fraction-static', source)
         self.assertNotIn('--cuda-graph-bs-decode', source)
         self.assertIn('podman logs --timestamps -f "$NAME" 9>&-', source)
+        self.assertIn('77039051b0be921788dc2784ec41423b558878ec', source)
+        self.assertIn('provision_and_probe_cake', source)
+        self.assertIn('.cake-stage.XXXXXX', source)
+        self.assertIn('cake-manifest.json', source)
+        self.assertIn('tvm_ffi.load_module', source)
+        self.assertIn('cake_decode.load_cake()', source)
         mode = SCRIPT.stat().st_mode
         self.assertTrue(mode & stat.S_IXUSR)
 
