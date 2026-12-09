@@ -59,8 +59,10 @@ cpu_evidence:
     FP8 block, linear 1D/2D and 128x4 swizzled layouts; PLE abort clears both state
     stores. No new CUDA kernel was introduced, so per-kernel T2 is not applicable.
   static: >-
-    P18 09ce273be2d..1504b762d88 diff --check PASS; final tree equals
-    d5d115f1a868ac9b741181cb7eccae7c182cb3d5 byte-for-byte.
+    P18 09ce273be2d..eb9965565357 diff --check PASS; final tree equals
+    d5d115f1a868ac9b741181cb7eccae7c182cb3d5 byte-for-byte. Boot attempt 1 exposed
+    a launcher/builder CLI mismatch; notes 27504a810c changed Cake build invocation
+    from --flashinfer to --src and extended tests/test_run_u2.py. Rerun 4/4 PASS.
 flags:
   SGLANG_MOE_PRUNE_SINGLETON_TAU: "0"
   SGLANG_MOE_PRUNE_IN_PROLOGUE: "0"
@@ -144,7 +146,7 @@ review:
     reviewer: hp/qwen4-35b
     head: eb9965565357c43c81540c9237c3adb7995ffb13
     findings: >-
-      PASS/PASS independent review. All 11 release checklist items passed for this
-      bounded diagnostic screen; Owner "ja los weiter" authorizes the HOLD-family
-      proof exception, while u2/next landing and family/G2 ACCEPT remain prohibited.
-      Full review evidence: /srv/llm-cache/speedy/u2/br08-hp-review.txt.
+      PASS/PASS re-review after boot attempt 1. The 27504a810c --src launcher fix
+      closes the builder CLI failure without changing engine/runtime identity; 4/4
+      run-u2 tests passed. All 11 release checklist items remain bounded to this
+      diagnostic screen. Evidence: /srv/llm-cache/speedy/u2/br08-hp-review2.txt.
