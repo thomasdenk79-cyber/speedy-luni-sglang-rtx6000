@@ -33,7 +33,7 @@ Refs: `u2/wip` = original A-card stack; parity work continues linearly on the la
 | P15 | CPU PASS | architect audit | notes `b7bd074bbf` | reports/U2-architect-audit-2026-12-09.md | atomic Cake staging/manifest/probe + fail-closed boot in `run-u2.sh` (`tests/test_run_u2.py` 4/4) |
 | P16 | CPU PASS | architect audit | notes `1d1e7c2a2b`, `66b8559ca6`, `9aa45a2737` | reports/U2-architect-audit-2026-12-09.md | hardened TF gate (3/3), kernel-parity narrow norm + `REPLACE` (19/19), canonical v2 `acc-run.sh`/`acc_eval.py`/`acc_compare.py` |
 | P17 | CPU PASS | Astra | 0f87073e59e | reports/U2-parity-architecture.md | fallback rebuilds stock layouts; regression test |
-| P18 | partial, P1 | integration owner | notes 14e4b17 | reports/U2-parity-architecture.md | family registered HOLD; clean FF rebuild from `u2/next` before final identity freeze |
+| P18 | CPU PASS, GPU-review pending | integration owner | `1504b762d88` (`u2/p18-ff-integration`), manifest `br08-p18-p25-gpu-screen.yaml` | reports/U2-architect-audit-2026-12-09.md | clean FF replay from `u2/next` folds six sparse snapshots; final tree byte-equals `d5d115f1a86`; targeted 13/13 CPU tests and diff checks PASS; dual-review boot gate pending |
 | P19 | CPU PASS | Astra | 2c3f3e4db84 | reports/U2-parity-architecture.md | R7 exact-off import order fixed, A05 provider supplied; NVFP4 guard already active |
 | P20 | deferred (`U2-35`) | Astra / architect | 4445614e98b | reports/U2-architect-audit-2026-12-09.md | off-profile (`MIX2=0`); deferred to `U2-35` HC exact fusion |
 | P21 | CPU PASS | Astra | ce406ec22e1 | tasks.md | VT lengths reach single-node CUTLASS; verify prologue/decline on GPU |
