@@ -1,0 +1,111 @@
+{
+ "check": "markers",
+ "failures": 4,
+ "rows": [
+  {
+   "marker": "draft-moe-gemv",
+   "control": true,
+   "candidate": true,
+   "status": "ok",
+   "waiver": null
+  },
+  {
+   "marker": "gdn-aot",
+   "control": true,
+   "candidate": false,
+   "status": "MISSING",
+   "waiver": null
+  },
+  {
+   "marker": "ple-side-stream",
+   "control": true,
+   "candidate": true,
+   "status": "ok",
+   "waiver": null
+  },
+  {
+   "marker": "qsa-index-key-ring",
+   "control": true,
+   "candidate": false,
+   "status": "MISSING",
+   "waiver": null
+  },
+  {
+   "marker": "spec-sparse-rs",
+   "control": true,
+   "candidate": true,
+   "status": "ok",
+   "waiver": null
+  },
+  {
+   "marker": "draft-extend-lens",
+   "control": true,
+   "candidate": true,
+   "status": "ok",
+   "waiver": null
+  },
+  {
+   "marker": "draft-step-fused-conf",
+   "control": true,
+   "candidate": true,
+   "status": "ok",
+   "waiver": null
+  },
+  {
+   "marker": "draft-tail",
+   "control": true,
+   "candidate": true,
+   "status": "ok",
+   "waiver": null
+  },
+  {
+   "marker": "c1-confidence-channel",
+   "control": true,
+   "candidate": true,
+   "status": "ok",
+   "waiver": null
+  },
+  {
+   "marker": "qsa-mtp-index-sharing",
+   "control": true,
+   "candidate": true,
+   "status": "ok",
+   "waiver": null
+  },
+  {
+   "marker": "mtp-draft-prefetch",
+   "control": true,
+   "candidate": true,
+   "status": "ok",
+   "waiver": null
+  },
+  {
+   "marker": "shared-draft-embed",
+   "control": true,
+   "candidate": true,
+   "status": "ok",
+   "waiver": null
+  },
+  {
+   "marker": "nvfp4-draft-lm-head-cache",
+   "control": true,
+   "candidate": false,
+   "status": "MISSING",
+   "waiver": null
+  },
+  {
+   "marker": "two-d-tree",
+   "control": true,
+   "candidate": false,
+   "status": "MISSING",
+   "waiver": null
+  },
+  {
+   "marker": "cake-load-failure",
+   "control": false,
+   "candidate": false,
+   "status": "ok",
+   "waiver": null
+  }
+ ]
+}

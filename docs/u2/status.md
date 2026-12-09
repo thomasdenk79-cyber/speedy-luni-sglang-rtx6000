@@ -30,16 +30,18 @@ Refs: `u2/wip` = original A-card stack; parity work continues linearly on the la
 | P12 | GPU PASS | subagent + review PASS | 16bf9c4 | plan.md | G1 pack groups; RC3 C1 231 |
 | P13 | RC4 screening matrix complete | Opus | fce97e9 | plan.md | VT Python mask; FI prologue lengths still missing on this SHA |
 | P14 | RC5 candidate | orchestrator | af5b8ace698 | reports/U2-parity-architecture.md | router, R7, R6 + SP guard; distinct from review branch |
-| P15 | todo, P1 | launcher owner | | tasks.md | reproducible Cake installation and mandatory load probe |
-| P16 | partial, P1 | gate owner | | plan.md | comparator + A05 trace landed; route counts, trace identity, TF fail-closed thresholds pending |
+| P15 | CPU PASS | architect audit | notes `b7bd074bbf` | reports/U2-architect-audit-2026-12-09.md | atomic Cake staging/manifest/probe + fail-closed boot in `run-u2.sh` (`tests/test_run_u2.py` 4/4) |
+| P16 | CPU PASS | architect audit | notes `1d1e7c2a2b`, `66b8559ca6`, `9aa45a2737` | reports/U2-architect-audit-2026-12-09.md | hardened TF gate (3/3), kernel-parity narrow norm + `REPLACE` (19/19), canonical v2 `acc-run.sh`/`acc_eval.py`/`acc_compare.py` |
 | P17 | CPU PASS | Astra | 0f87073e59e | reports/U2-parity-architecture.md | fallback rebuilds stock layouts; regression test |
-| P18 | partial, P1 | integration owner | notes 14e4b17 | reports/U2-parity-architecture.md | family registered HOLD; repair-commit whitespace prevents direct landing |
+| P18 | GPU screen PASS, kernel trace blocked | integration owner | `eb996556535` (`u2/p18-ff-review2`), manifest `br08-p18-p25-gpu-screen.yaml` | reports/U2-architect-audit-2026-12-09.md; evidence/p18/summary.md | C1/C2/C4/C6/C8 qualified 48/48 per level; TF repeat exact 447/447; cross-arm v2 gate PASS; full `thinking=off` accuracy 97.119% GSM8K / 86.5% MMLU; current boot marker gate zero unwaived failures. Profiling endpoint still returns 401 with the exact container env key, so kernel trace and family/G2 ACCEPT remain blocked. |
 | P19 | CPU PASS | Astra | 2c3f3e4db84 | reports/U2-parity-architecture.md | R7 exact-off import order fixed, A05 provider supplied; NVFP4 guard already active |
-| P20 | partial | Astra / boundary owner | 4445614e98b | tasks.md | corrected PLE edge; pending-update ownership not ported |
+| P20 | deferred (`U2-35`) | Astra / architect | 4445614e98b | reports/U2-architect-audit-2026-12-09.md | off-profile (`MIX2=0`); deferred to `U2-35` HC exact fusion |
 | P21 | CPU PASS | Astra | ce406ec22e1 | tasks.md | VT lengths reach single-node CUTLASS; verify prologue/decline on GPU |
-| P22 | partial, P1 | Astra / MoE owner | 196f57faffb | tasks.md | four-slot OOM return fixed; packed scale remapping requires its own oracle |
+| P22 | CPU PASS | Astra + architect | 196f57faffb + `2d6d794b8d2` | reports/U2-architect-audit-2026-12-09.md | four-slot OOM return (`P22`) + `_split_cutlass_moe_input_sf` (`P22b`, 19/19 CPU tests) |
 | P23 | CPU PASS | Astra | 5b481cc5a7b | tasks.md | quantized direct logit buffer control and fallback eligibility |
-| P24 | todo, P2 | loader owner | | tasks.md | target/draft H2D stager scopes record zero copies; startup-only |
+| P24 | deferred (`U2-34`) | loader owner | | tasks.md | target/draft H2D stager scopes record zero copies; startup-only bundle |
+| P25a | CPU PASS | architect audit | `66a5d94e8d2` (`u2/p25-audit-fixes`) | reports/U2-architect-audit-2026-12-09.md | QSA `_triton_decode_attn` precedence over `_try_fused_kv_attention` + fail-closed `cake` (6/6 CPU tests) |
+| P25b | CPU PASS | architect audit | `d5d115f1a86` (`u2/p25-audit-fixes`) | reports/U2-architect-audit-2026-12-09.md | upstream `#54948` PLE abort `drop_prefetch()` backport (8/8 CPU tests) |
 | B01, B03–B06 | todo | mai-code-2 | | | verify-then-port |
 | C02–C06 | todo | see tasks.md | | | |
 | G3 | todo | orchestrator | | | bulk |

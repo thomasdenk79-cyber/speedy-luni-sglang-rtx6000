@@ -1,0 +1,18 @@
+{
+  "engine_sha": "eb9965565357c43c81540c9237c3adb7995ffb13",
+  "launcher_heads": [
+    "fd841651d6f44ef821eee790abe0e7c7b552b2af",
+    "c50f8768f6"
+  ],
+  "orchestrator": {
+    "verdict": "PASS",
+    "reviewer": "mai-code-2",
+    "findings": "Final launcher forwards SGLANG_ADMIN_API_KEY by bare Podman env name only; obsolete FLASH_NEXT_ADMIN_API_KEY fails closed; fake Podman records real argv and proves env value reaches container without argv exposure. 6/6 unit tests, bash -n, and git diff --check pass. Engine HEAD remains immutable."
+  },
+  "independent": {
+    "verdict": "PASS",
+    "reviewer": "hp/qwen4-35b",
+    "evidence": "/srv/llm-cache/speedy/u2/br08-hp-admin-bridge-review2.txt"
+  },
+  "scope": "Restart-only profiling prerequisite; no engine source or measured performance identity changed."
+}
