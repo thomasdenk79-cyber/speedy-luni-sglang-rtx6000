@@ -11,6 +11,8 @@ NAME=${SPEEDY_NAME:-speedy-prod}
 PORT=30000
 IMAGE=13a05020f335
 DEVICE=${SPEEDY_DEVICE:-nvidia.com/gpu=GPU-780d3589-9811-40ec-db66-93a9146697f3}
+CAKE_FI_REPO=${SPEEDY_CAKE_FLASHINFER_REPO:-/srv/community-repos/flashinfer}
+CAKE_FI_REV=${SPEEDY_CAKE_FLASHINFER_REV:-77039051b0be921788dc2784ec41423b558878ec}
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 
 [ "${SPEEDY_PORT:-30000}" = "$PORT" ] || {
@@ -83,7 +85,13 @@ ENV_ARR=(
 PODMAN_ENV=()
 for item in "${ENV_ARR[@]}"; do PODMAN_ENV+=(-e "$item"); done
 # Optional profiling access: inherit the admin key by name so it never appears in argv.
-[ -n "${FLASH_NEXT_ADMIN_API_KEY:-}" ] && PODMAN_ENV+=(-e FLASH_NEXT_ADMIN_API_KEY)
+# SGLang reads SGLANG_ADMIN_API_KEY; keep the legacy launcher name as an input alias.
+if [ -n "${SGLANG_ADMIN_API_KEY:-}" ]; then
+  PODMAN_ENV+=(-e SGLANG_ADMIN_API_KEY)
+elif [ -n "${FLASH_NEXT_ADMIN_API_KEY:-}" ]; then
+  export SGLANG_ADMIN_API_KEY="$FLASH_NEXT_ADMIN_API_KEY"
+  PODMAN_ENV+=(-e SGLANG_ADMIN_API_KEY)
+fi
 
 if [ "${1:-}" = --print ]; then
   [ "$#" -eq 1 ] || { echo "run-u2: --print accepts no extra arguments" >&2; exit 2; }
@@ -119,6 +127,110 @@ if [ ! -d "$ENGINE/flashinfer-vt/flashinfer" ] || [ ! -d "$ENGINE/flashinfer-vto
   echo "run-u2: FlashInfer overlay trees are unavailable" >&2
   exit 2
 fi
+
+provision_and_probe_cake() {
+  local cake_dir="$CACHE/cake"
+  local manifest="$cake_dir/cake-manifest.json"
+  local builder="$ENGINE/scripts/cake_qsa/build_cake_qsa_sm120.py"
+  [ -f "$builder" ] || {
+    echo "run-u2: missing Cake builder $builder" >&2
+    return 2
+  }
+  local builder_sha
+  builder_sha=$(sha256sum "$builder" | awk '{print $1}')
+  local expected_manifest
+  expected_manifest=$(python3 -c '
+import json, sys
+print(json.dumps({
+    "flashinfer_rev": sys.argv[1],
+    "builder_sha256": sys.argv[2],
+    "image_id": sys.argv[3],
+    "sm": "120a",
+}, sort_keys=True))
+' "$CAKE_FI_REV" "$builder_sha" "$IMAGE_ID")
+
+  local need_build=1
+  if [ -f "$manifest" ] && [ -f "$cake_dir/cake_qsa_nvfp4/cake_backend.py" ]; then
+    local current_manifest
+    current_manifest=$(python3 -c 'import json, sys; print(json.dumps(json.load(open(sys.argv[1])), sort_keys=True))' "$manifest" 2>/dev/null || true)
+    if [ "$current_manifest" = "$expected_manifest" ]; then
+      need_build=0
+    fi
+  fi
+
+  local probe_py='
+import glob, importlib, os, sys
+cake_path = os.environ["SGLANG_QSA_CAKE_PATH"]
+if cake_path not in sys.path:
+    sys.path.insert(0, cake_path)
+import cake_qsa_nvfp4
+import cake_qsa_nvfp4.cake_backend
+import tvm_ffi
+sos = sorted(glob.glob(os.path.join(cake_path, "cake_qsa_nvfp4", "**", "*.so"), recursive=True))
+if not sos:
+    raise RuntimeError(f"no compiled Cake .so artifacts found under {cake_path}")
+for so in sos:
+    tvm_ffi.load_module(so)
+from sglang.srt.layers.attention.qsa import cake_decode
+if cake_decode.load_cake() is None:
+    raise RuntimeError(f"cake_decode.load_cake() failed: {cake_decode.load_error()}")
+print(f"cake-probe-ok: {len(sos)} modules loaded")
+'
+
+  if [ "$need_build" -eq 1 ]; then
+    echo "run-u2: provisioning Cake QSA NVFP4 package into $cake_dir (staged)" >&2
+    local fi_head
+    fi_head=$(git -C "$CAKE_FI_REPO" rev-parse HEAD 2>/dev/null || true)
+    if [ "$fi_head" != "$CAKE_FI_REV" ]; then
+      echo "run-u2: FlashInfer repo $CAKE_FI_REPO HEAD ($fi_head) != pinned $CAKE_FI_REV" >&2
+      return 2
+    fi
+    local stage
+    stage=$(mktemp -d "$CACHE/.cake-stage.XXXXXX")
+    if ! podman run --rm --network none --security-opt label=disable \
+        --entrypoint "" \
+        -v "$ENGINE:/opt/sglang:ro" -v "$CAKE_FI_REPO:/opt/flashinfer:ro" \
+        -v "$stage:/cake-stage:rw" -v "$CACHE/tmp:$CACHE/tmp:rw" \
+        -w /opt/sglang -e TMPDIR="$CACHE/tmp" -e MAX_JOBS="${SPEEDY_MAX_JOBS:-2}" \
+        "$IMAGE" \
+        /opt/speedy/venv/bin/python /opt/sglang/scripts/cake_qsa/build_cake_qsa_sm120.py \
+          --src /opt/flashinfer --out /cake-stage; then
+      rm -rf "$stage"
+      echo "run-u2: Cake build failed; $cake_dir left untouched" >&2
+      return 2
+    fi
+    if ! podman run --rm --network none --security-opt label=disable \
+        --entrypoint "" \
+        -v "$ENGINE:/opt/sglang:ro" -v "$stage:/cake-stage:ro" \
+        -w /opt/sglang -e PYTHONPATH=/opt/sglang/python -e PYTHONDONTWRITEBYTECODE=1 \
+        -e SGLANG_QSA_CAKE_PATH=/cake-stage \
+        "$IMAGE" /opt/speedy/venv/bin/python -c "$probe_py"; then
+      rm -rf "$stage"
+      echo "run-u2: Cake staging probe failed; $cake_dir left untouched" >&2
+      return 2
+    fi
+    printf '%s\n' "$expected_manifest" > "$stage/cake-manifest.json"
+    rm -rf "$cake_dir.old"
+    if [ -e "$cake_dir" ]; then
+      mv "$cake_dir" "$cake_dir.old"
+    fi
+    mv "$stage" "$cake_dir"
+    rm -rf "$cake_dir.old"
+  fi
+
+  echo "run-u2: probing Cake QSA NVFP4 package in serving environment" >&2
+  podman run --rm --network none --security-opt label=disable \
+    --entrypoint "" \
+    -v "$ENGINE:/opt/sglang:ro" -v "$cake_dir:$cake_dir:ro" \
+    -w /opt/sglang -e PYTHONPATH=/opt/sglang/python -e PYTHONDONTWRITEBYTECODE=1 \
+    -e SGLANG_QSA_CAKE_PATH="$cake_dir" \
+    "$IMAGE" /opt/speedy/venv/bin/python -c "$probe_py" || {
+      echo "run-u2: mandatory Cake serving-env probe failed for $cake_dir" >&2
+      return 2
+    }
+}
+
+provision_and_probe_cake
 
 if podman container exists "$NAME" >/dev/null 2>&1; then
   echo "run-u2: $NAME already exists; the orchestrator must stop it before switching" >&2

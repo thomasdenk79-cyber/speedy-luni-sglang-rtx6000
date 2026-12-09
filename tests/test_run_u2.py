@@ -11,6 +11,7 @@ SCRIPT = ROOT / "container/run-u2.sh"
 
 FAKE_PODMAN = """#!/usr/bin/env python3
 import json
+import os
 import sys
 args = sys.argv[1:]
 if args[:2] == ["image", "inspect"]:
@@ -21,8 +22,8 @@ if not args or args[0] != "run":
 env = {}
 for index, value in enumerate(args):
     if value == "-e" and index + 1 < len(args):
-        name, _, item = args[index + 1].partition("=")
-        env[name] = item
+        name, separator, item = args[index + 1].partition("=")
+        env[name] = item if separator else os.environ.get(name, "")
 print(json.dumps({"argv": ["bash", "/opt/sglang/serve-fast.sh", "wa", "--print"], "env": env}))
 """
 
@@ -38,6 +39,14 @@ class RunU2ContractTests(unittest.TestCase):
         self.assertNotIn('--mem-fraction-static', source)
         self.assertNotIn('--cuda-graph-bs-decode', source)
         self.assertIn('podman logs --timestamps -f "$NAME" 9>&-', source)
+        self.assertIn('77039051b0be921788dc2784ec41423b558878ec', source)
+        self.assertIn('provision_and_probe_cake', source)
+        self.assertIn('.cake-stage.XXXXXX', source)
+        self.assertIn('--src /opt/flashinfer --out /cake-stage', source)
+        self.assertNotIn('--flashinfer /opt/flashinfer --out /cake-stage', source)
+        self.assertIn('cake-manifest.json', source)
+        self.assertIn('tvm_ffi.load_module', source)
+        self.assertIn('cake_decode.load_cake()', source)
         mode = SCRIPT.stat().st_mode
         self.assertTrue(mode & stat.S_IXUSR)
 
@@ -82,6 +91,33 @@ class RunU2ContractTests(unittest.TestCase):
         }
         for name, value in expected.items():
             self.assertEqual(env.get(name), value, name)
+
+    def test_print_mode_bridges_legacy_admin_key_without_cli_exposure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fake = Path(tmp) / "podman"
+            fake.write_text(FAKE_PODMAN, encoding="utf-8")
+            fake.chmod(0o700)
+            env = os.environ.copy()
+            env.pop("SGLANG_ADMIN_API_KEY", None)
+            env.update(
+                PATH=f"{tmp}:{os.environ['PATH']}",
+                SPEEDY_ENGINE="/srv/community-repos/speedy-wt/U2",
+                SPEEDY_MODEL="/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local",
+                FLASH_NEXT_ADMIN_API_KEY="test-admin-key",
+            )
+            result = subprocess.run(
+                [str(SCRIPT), "--print"],
+                cwd=ROOT,
+                env=env,
+                capture_output=True,
+                text=True,
+                timeout=15,
+                check=False,
+            )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        printed = json.loads(result.stdout)
+        self.assertEqual(printed["env"].get("SGLANG_ADMIN_API_KEY"), "test-admin-key")
+        self.assertNotIn("test-admin-key", " ".join(result.args))
 
     def _boot_without_matching_sha(self, expect):
         with tempfile.TemporaryDirectory() as tmp:
