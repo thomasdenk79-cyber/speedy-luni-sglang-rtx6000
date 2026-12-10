@@ -1,0 +1,246 @@
+run-u2: validating pinned FlashInfer overlays
+[assemble_flashinfer] flashinfer-vt: assembled
+[assemble_flashinfer] flashinfer-vtoea: assembled
+run-u2: provisioning Cake QSA NVFP4 package into /srv/llm-cache/speedy/u2/a2bb0b9d542f/cake (staged)
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_aa2349948b0a711974f9_kernel.cu(87): warning #177-D: variable "bid" was declared but never referenced
+      const int bid = blockIdx.x;
+                ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_aa2349948b0a711974f9_kernel.cu(88): warning #177-D: variable "num_bids" was declared but never referenced
+      const int num_bids = gridDim.x;
+                ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_aa2349948b0a711974f9_kernel.cu(90): warning #177-D: variable "cta_rank" was declared but never referenced
+      const int cta_rank = 0;
+                ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_4f13e4710a51ac27ff6f_kernel.cu(4534): warning #177-D: variable "lse" was declared but never referenced
+                      float lse[16];
+                            ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_4f13e4710a51ac27ff6f_kernel.cu(4911): warning #177-D: variable "tab_2" was declared but never referenced
+                  int tab_2[1];
+                      ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_4f13e4710a51ac27ff6f_kernel.cu(5727): warning #177-D: variable "tab_3" was declared but never referenced
+                      int tab_3[2];
+                          ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_4f13e4710a51ac27ff6f_kernel.cu(6626): warning #177-D: variable "tab_4" was declared but never referenced
+                      int tab_4[4];
+                          ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_4f13e4710a51ac27ff6f_kernel.cu(129): warning #177-D: variable "lane" was declared but never referenced
+      const uint32_t lane = static_cast<uint32_t>(tid) & 31u;
+                     ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_4f13e4710a51ac27ff6f_kernel.cu(135): warning #177-D: variable "bid" was declared but never referenced
+      const int bid = blockIdx.x;
+                ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_4f13e4710a51ac27ff6f_kernel.cu(136): warning #177-D: variable "num_bids" was declared but never referenced
+      const int num_bids = gridDim.x;
+                ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_4f13e4710a51ac27ff6f_kernel.cu(138): warning #177-D: variable "cta_rank" was declared but never referenced
+      const int cta_rank = 0;
+                ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_4f13e4710a51ac27ff6f_kernel.cu(143): warning #177-D: variable "q_frag" was declared but never referenced
+      unsigned int* q_frag = reinterpret_cast<unsigned int*>(smem_raw + 36864);
+                    ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_4f13e4710a51ac27ff6f_kernel.cu(145): warning #177-D: variable "p_frag" was declared but never referenced
+      unsigned int* p_frag = reinterpret_cast<unsigned int*>(smem_raw + 45056);
+                    ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_4f13e4710a51ac27ff6f_kernel.cu(148): warning #177-D: variable "row_max_s_addr" was declared but never referenced
+      const int row_max_s_addr = smem + 47104;
+                ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_4f13e4710a51ac27ff6f_kernel.cu(150): warning #177-D: variable "row_sum_s_addr" was declared but never referenced
+      const int row_sum_s_addr = smem + 47360;
+                ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_4f13e4710a51ac27ff6f_kernel.cu(152): warning #177-D: variable "valid_s_addr" was declared but never referenced
+      const int valid_s_addr = smem + 47616;
+                ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_4f13e4710a51ac27ff6f_kernel.cu(153): warning #177-D: variable "addr_ring" was declared but never referenced
+      unsigned int* addr_ring = reinterpret_cast<unsigned int*>(smem_raw + 47632);
+                    ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_4f13e4710a51ac27ff6f_kernel.cu(155): warning #177-D: variable "lut_s" was declared but never referenced
+      unsigned int* lut_s = reinterpret_cast<unsigned int*>(smem_raw + 49696);
+                    ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_4f13e4710a51ac27ff6f_kernel.cu(156): warning #177-D: variable "lut_s_addr" was declared but never referenced
+      const int lut_s_addr = smem + 49696;
+                ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_4f13e4710a51ac27ff6f_kernel.cu(158): warning #177-D: variable "slot_valid_addr" was declared but never referenced
+      const int slot_valid_addr = smem + 49680;
+                ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_4f13e4710a51ac27ff6f_kernel.cu(160): warning #177-D: variable "lse_tab_addr" was declared but never referenced
+      const int lse_tab_addr = smem + 0;
+                ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_4f13e4710a51ac27ff6f_kernel.cu(162): warning #177-D: variable "max_tab_addr" was declared but never referenced
+      const int max_tab_addr = smem + 36800;
+                ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_4f13e4710a51ac27ff6f_kernel.cu(166): warning #177-D: variable "lse_tab2_addr" was declared but never referenced
+      const int lse_tab2_addr = smem + 35840;
+                ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_ecb46ae2b040daa1c35d_kernel.cu(123): warning #177-D: variable "lane" was declared but never referenced
+      const uint32_t lane = static_cast<uint32_t>(tid) & 31u;
+                     ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_ecb46ae2b040daa1c35d_kernel.cu(129): warning #177-D: variable "bid" was declared but never referenced
+      const int bid = blockIdx.x;
+                ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_ecb46ae2b040daa1c35d_kernel.cu(130): warning #177-D: variable "num_bids" was declared but never referenced
+      const int num_bids = gridDim.x;
+                ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_ecb46ae2b040daa1c35d_kernel.cu(132): warning #177-D: variable "cta_rank" was declared but never referenced
+      const int cta_rank = 0;
+                ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_ecb46ae2b040daa1c35d_kernel.cu(137): warning #177-D: variable "q_frag" was declared but never referenced
+      unsigned int* q_frag = reinterpret_cast<unsigned int*>(smem_raw + 36864);
+                    ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_ecb46ae2b040daa1c35d_kernel.cu(139): warning #177-D: variable "p_frag" was declared but never referenced
+      unsigned int* p_frag = reinterpret_cast<unsigned int*>(smem_raw + 45056);
+                    ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_ecb46ae2b040daa1c35d_kernel.cu(142): warning #177-D: variable "row_max_s_addr" was declared but never referenced
+      const int row_max_s_addr = smem + 47104;
+                ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_ecb46ae2b040daa1c35d_kernel.cu(144): warning #177-D: variable "row_sum_s_addr" was declared but never referenced
+      const int row_sum_s_addr = smem + 47360;
+                ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_ecb46ae2b040daa1c35d_kernel.cu(146): warning #177-D: variable "valid_s_addr" was declared but never referenced
+      const int valid_s_addr = smem + 47616;
+                ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_ecb46ae2b040daa1c35d_kernel.cu(147): warning #177-D: variable "addr_ring" was declared but never referenced
+      unsigned int* addr_ring = reinterpret_cast<unsigned int*>(smem_raw + 47632);
+                    ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_ecb46ae2b040daa1c35d_kernel.cu(149): warning #177-D: variable "lut_s" was declared but never referenced
+      unsigned int* lut_s = reinterpret_cast<unsigned int*>(smem_raw + 49696);
+                    ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_ecb46ae2b040daa1c35d_kernel.cu(152): warning #177-D: variable "slot_valid_addr" was declared but never referenced
+      const int slot_valid_addr = smem + 49680;
+                ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_ecb46ae2b040daa1c35d_kernel.cu(153): warning #177-D: variable "lse_tab" was declared but never referenced
+      float* lse_tab = reinterpret_cast<float*>(smem_raw + 0);
+             ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_ecb46ae2b040daa1c35d_kernel.cu(154): warning #177-D: variable "lse_tab_addr" was declared but never referenced
+      const int lse_tab_addr = smem + 0;
+                ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_ecb46ae2b040daa1c35d_kernel.cu(155): warning #177-D: variable "max_tab" was declared but never referenced
+      float* max_tab = reinterpret_cast<float*>(smem_raw + 36800);
+             ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_ecb46ae2b040daa1c35d_kernel.cu(156): warning #177-D: variable "max_tab_addr" was declared but never referenced
+      const int max_tab_addr = smem + 36800;
+                ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_f0ae7070812a3e062d6f_kernel.cu(123): warning #177-D: variable "lane" was declared but never referenced
+      const uint32_t lane = static_cast<uint32_t>(tid) & 31u;
+                     ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_f0ae7070812a3e062d6f_kernel.cu(129): warning #177-D: variable "bid" was declared but never referenced
+      const int bid = blockIdx.x;
+                ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_f0ae7070812a3e062d6f_kernel.cu(130): warning #177-D: variable "num_bids" was declared but never referenced
+      const int num_bids = gridDim.x;
+                ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_f0ae7070812a3e062d6f_kernel.cu(132): warning #177-D: variable "cta_rank" was declared but never referenced
+      const int cta_rank = 0;
+                ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_f0ae7070812a3e062d6f_kernel.cu(137): warning #177-D: variable "q_frag" was declared but never referenced
+      unsigned int* q_frag = reinterpret_cast<unsigned int*>(smem_raw + 36864);
+                    ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_f0ae7070812a3e062d6f_kernel.cu(139): warning #177-D: variable "p_frag" was declared but never referenced
+      unsigned int* p_frag = reinterpret_cast<unsigned int*>(smem_raw + 45056);
+                    ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_f0ae7070812a3e062d6f_kernel.cu(142): warning #177-D: variable "row_max_s_addr" was declared but never referenced
+      const int row_max_s_addr = smem + 47104;
+                ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_f0ae7070812a3e062d6f_kernel.cu(144): warning #177-D: variable "row_sum_s_addr" was declared but never referenced
+      const int row_sum_s_addr = smem + 47360;
+                ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_f0ae7070812a3e062d6f_kernel.cu(146): warning #177-D: variable "valid_s_addr" was declared but never referenced
+      const int valid_s_addr = smem + 47616;
+                ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_f0ae7070812a3e062d6f_kernel.cu(147): warning #177-D: variable "addr_ring" was declared but never referenced
+      unsigned int* addr_ring = reinterpret_cast<unsigned int*>(smem_raw + 47632);
+                    ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_f0ae7070812a3e062d6f_kernel.cu(149): warning #177-D: variable "lut_s" was declared but never referenced
+      unsigned int* lut_s = reinterpret_cast<unsigned int*>(smem_raw + 49696);
+                    ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_f0ae7070812a3e062d6f_kernel.cu(150): warning #177-D: variable "lut_s_addr" was declared but never referenced
+      const int lut_s_addr = smem + 49696;
+                ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_f0ae7070812a3e062d6f_kernel.cu(152): warning #177-D: variable "slot_valid_addr" was declared but never referenced
+      const int slot_valid_addr = smem + 49680;
+                ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_f0ae7070812a3e062d6f_kernel.cu(153): warning #177-D: variable "lse_tab" was declared but never referenced
+      float* lse_tab = reinterpret_cast<float*>(smem_raw + 0);
+             ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_f0ae7070812a3e062d6f_kernel.cu(154): warning #177-D: variable "lse_tab_addr" was declared but never referenced
+      const int lse_tab_addr = smem + 0;
+                ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_f0ae7070812a3e062d6f_kernel.cu(155): warning #177-D: variable "max_tab" was declared but never referenced
+      float* max_tab = reinterpret_cast<float*>(smem_raw + 36800);
+             ^
+
+/cake-stage/cake_qsa_nvfp4/csrc/cake_qsa_nvfp4_f0ae7070812a3e062d6f_kernel.cu(156): warning #177-D: variable "max_tab_addr" was declared but never referenced
+      const int max_tab_addr = smem + 36800;
+                ^
+
+sha256 ok: 8/8 sources of 4 sm_120a libraries
+built cake_qsa_nvfp4_4f13e4710a51ac27ff6f_sm_120a
+built cake_qsa_nvfp4_aa2349948b0a711974f9_sm_120a
+built cake_qsa_nvfp4_ecb46ae2b040daa1c35d_sm_120a
+built cake_qsa_nvfp4_f0ae7070812a3e062d6f_sm_120a
+package ready: /cake-stage/cake_qsa_nvfp4
+cake-probe-ok: 4 modules loaded
+run-u2: probing Cake QSA NVFP4 package in serving environment
+cake-probe-ok: 4 modules loaded
+speedy-prod run=/srv/llm-cache/speedy/u2-logs/run-a2bb0b9d542f-20261210T020214Z boot=ok
