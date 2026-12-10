@@ -92,7 +92,7 @@ class RunU2ContractTests(unittest.TestCase):
             "SGLANG_CUTE_DSL_PERSIST": "1",
             "FLASH_NEXT_HICACHE_GB": "0",
             "WA_MEM_FRACTION": "0.85",
-            "DISPLAY_RESERVE_GB": "4.2",
+            "DISPLAY_RESERVE_GB": "0",
             "GPU_MEMORY_GB": "95.6",
         }
         for name, value in expected.items():
