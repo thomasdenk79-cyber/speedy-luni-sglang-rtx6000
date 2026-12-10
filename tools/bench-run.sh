@@ -326,6 +326,9 @@ if pid:
                     sglang_env[key_text] = value.decode("utf-8", "replace")
     except (OSError, UnicodeDecodeError):
         pass
+import re as _re
+_SECRET = _re.compile(r"(KEY|TOKEN|SECRET|PASSWORD|PASSWD|CREDENTIAL)", _re.I)
+sglang_env = {k: ("<redacted>" if _SECRET.search(k) else v) for k, v in sglang_env.items()}
 provenance = {
     "schema": "speedy.bench.podman-provenance.v1",
     "container": container,
@@ -506,6 +509,9 @@ if pid:
                     sglang_env[key_text] = value.decode("utf-8", "replace")
     except Exception:
         pass
+import re as _re
+_SECRET = _re.compile(r"(KEY|TOKEN|SECRET|PASSWORD|PASSWD|CREDENTIAL)", _re.I)
+sglang_env = {k: ("<redacted>" if _SECRET.search(k) else v) for k, v in sglang_env.items()}
 
 mount_source = ""
 for mount in inspect.get("Mounts", []) or []:

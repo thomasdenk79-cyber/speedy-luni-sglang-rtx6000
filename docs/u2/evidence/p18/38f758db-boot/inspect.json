@@ -212,7 +212,7 @@
                     "NV_LIBNCCL_PACKAGE_NAME=libnccl2",
                     "LD_LIBRARY_PATH=/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64",
                     "HF_HUB_CACHE=/srv/llm-cache/speedy/u2/38f758db5c39/hf/hub",
-                    "SGLANG_ADMIN_API_KEY=516f8876ca24322e97c75526d23b9829f1410725fcd083cf5917e3cc88a65fab",
+                    "SGLANG_ADMIN_API_KEY=<redacted>",
                     "container=podman",
                     "NV_LIBCUBLAS_PACKAGE_NAME=libcublas-13-0",
                     "NO_PROXY=127.0.0.1,localhost,::1",
