@@ -1,0 +1,6 @@
+{
+  "text_chars": 64019,
+  "repetitions": 32000,
+  "max_tokens": 16,
+  "chunk": 4096
+}
