@@ -1,0 +1,78 @@
+{
+  "capability": [
+    12,
+    0
+  ],
+  "defaults": {
+    "l2_eviction": "overwrite 2x L2 before each timed call; warm keeps one resident set",
+    "lowm_enabled": false,
+    "ms": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      52,
+      64
+    ],
+    "prune_tau": 0.0,
+    "route": "uniform-512"
+  },
+  "device": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "quant_diagnostics": [],
+  "rows": [
+    {
+      "checksums": {
+        "a1": "51aef92366470cd3d5f4054bd3fdf5938efbdb5f9e830d5a7fd36753356be33d",
+        "a2": "700f4325797d6b5d683f353803f5a2e59f08ce53ec2e6334a84b6be9ba23ba06",
+        "g1": "1a4c90eaf2004160b28b484c76c5064624b7569ca9289ca969fe06a1057c147a",
+        "g2": "6746c9665f0cc9f4cebeb9913e07e89d457ae028fa6052d826b3e74c1184c4ab",
+        "ids": "a5f858917b36414b46df5b7cb0ae941684abe88cf13e0c26239a4fc8b9796cd2",
+        "sf13": "f30f20ef693fecfb069b304862893f7d7623665246a2d34a9ff480fb582e34dd",
+        "sf2": "37d77a0137c3ad5c026aa2b068534f21dc0dd9f847a0a1b16cbfc1efbfe1812a",
+        "w13": "86e608d070ad207d4f4fafdc6d4f95c79943d01150f4060a541fe8df24c96fca",
+        "w2": "cf0aebb988fa52344a1b322f359e118a536694593df11b1b0eaad47e8d8d3dd4",
+        "weights": "bc81b996844e9a2db4349c65e450f998a8ad58414381b4f8348f45dd342e89d2",
+        "x": "a35460c8e139e27b666e084e44ee155ab987ba0a85d5dbacc907f0279e455108"
+      },
+      "comparison_class": "different-arithmetic",
+      "config": {
+        "custom_cv": 0.0,
+        "custom_samples_us": [
+          120.736
+        ],
+        "iterations": 1,
+        "l2_bytes": 134217728,
+        "l2_flush_bytes": 268435456,
+        "lowm_enabled": false,
+        "mode": "custom",
+        "persistent_ctas": 376,
+        "prune_tau": 0.0,
+        "rounds": 1,
+        "route": "uniform-512",
+        "stock_cv": null,
+        "stock_quantize": "flashinfer.fp4_quantize",
+        "stock_runner": "_run_flashinfer_cutlass/cutlass_fused_moe",
+        "stock_samples_us": null,
+        "v3_variant": 3,
+        "warmup": 1
+      },
+      "cosine": null,
+      "custom_arithmetic": "w4a16",
+      "custom_ms": 0.1207360029220581,
+      "execution": "eager",
+      "l2_policy": "warm",
+      "m": 2,
+      "max_abs": null,
+      "max_rel": null,
+      "norm_rel": null,
+      "pdl": false,
+      "ratio": null,
+      "stock_arithmetic": "fp4xfp4",
+      "stock_ms": null,
+      "variant": "persistent"
+    }
+  ],
+  "schema": "sm120-lowm-moe-stock-oracle-v1"
+}
