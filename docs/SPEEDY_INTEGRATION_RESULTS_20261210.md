@@ -8,7 +8,7 @@
 
 - Engine under qualification: `b54ab2ad8b6d` (`/srv/community-repos/speedy-wt/U2-u31c`).
 - Model: `nvidia/Qwen3.8-Flash-Next-FP4-Local@b9ce18a6887e18c089fdea8509a33e63429a3300`.
-- Runtime profile: NVFP4 target KV, FP8 draft KV, page 64, `max_total_tokens=1400000`, TP1, port 30000, container `speedy-prod`, 3600-second boot budget.
+- Runtime profile: NVFP4 target KV, FP8 draft KV, page 64, TP1, port 30000, container `speedy-prod`, 3600-second boot budget. The 1.4M/1.3M startup caps failed; 1.2M booted but runtime-prefill OOMed, so the current bounded retry is 1.19M.
 - Owner qualification override: `SPEEDY_WA_MEM_FRACTION=0.92`, `SPEEDY_DISPLAY_RESERVE_GB=0`.
 - Custom paths: `SGLANG_SM120_LOWM_MOE=0`, persistent MoE `0`, v3 MoE `0`, donor SM120 SwiGLU `0`, HC MIX2 `0`.
 - Admin API key remains environment-only. No secret values are recorded here.
@@ -38,18 +38,20 @@ See `docs/u2/reports/U2-P1a-kernel-audit-2026-12-10.md`.
 | Arm | Definition | Status | Result |
 |---|---|---|---|
 | A | Published/reproduced Hyperboost normal | Documentation recovered; local immutable reproduction not established | Reference 369.9 C1 / 710.2 C4 |
-| B | B54 Speedy stock, all existing functions | Boot in progress through first-build FlashInfer SM120 compilation | Pending health, smoke and warm 32K C1/C4 ×3 |
-| C | B + only missing Wide Verify | Not ported | Pending B profile and exact rows |
+| B | B54 Speedy stock, all existing functions | Boot and first inference passed at 1.2M; first qualification run invalid | Runtime OOM before C1/C4; 1.19M retry pending |
+| C | B + only missing Wide Verify | Not ported | Pending valid B profile and exact rows |
 | D | C + only Grouped-QSA dispatch missing on page 64 / SM120 | Not ported | Pending C and graph/dispatch proof |
 | E | D + Penny 3.2.1 scale packing | Not ported | Pending compatibility and exactness gates |
 
-## Current blocker and exact next step
+## Arm B runtime-memory finding
 
-The B54 stock container is inside its exclusive GPU quiet window and has allocated 1.4M-token NVFP4 target and FP8 draft KV pools. The first-boot FlashInfer MoE module is still compiling, so `/health` is unavailable. Preserve the boot. As soon as `/health` returns, run one inference probe, record runtime identity, then execute Arm B C1/C4 warm 32K with no parallel GPU work. Do not switch code or launch another engine before that baseline is captured.
+The 1.2M-token B54 engine became healthy and answered an inference smoke. The first BetterBench C1/C4 ×3 attempt is **invalid**: the scheduler crashed during the ~8K prefill phase, before the concurrency sweep. `torch.empty_like(x)` in the GDN causal convolution required 118 MiB while only 105.69 MiB remained. C1 and C4 each recorded `0/48`; repeats 2 and 3 found no server. BetterBench exited zero on request failures, and the wrapper incorrectly marked the run qualified. Raw evidence is retained in `bench/runs/2026-12-10-u2-arm-b-b54-stock-c1-c4-32k-r3/` and `/srv/llm-cache/speedy/u2-logs/run-b54ab2ad8b6d-20261210T214748Z/`.
+
+A fail-closed harness change now rejects missing levels, incomplete request counts, and zero aggregate throughput. The next exclusive boot reduces only the explicit KV cap from 1.2M to 1.19M, retaining 0.92 memory fraction, reserve 0, NVFP4 target KV, FP8 draft KV, stock FlashInfer MoE, and `SGLANG_MTP_EMBED_TABLE=0`. Do not claim an Arm B speed result until C1/C4 complete 48/48 in all three repeats.
 
 ## Rollback
 
 - Keep the stock B54 engine and stock FlashInfer MoE path.
 - Keep custom low-M, persistent and v3 MoE disabled.
-- Revert any future one-factor port by removing its launcher flag/commit while retaining NVFP4 KV and the 1.4M cap.
+- Revert any future one-factor port by removing its launcher flag/commit while retaining NVFP4 KV and the largest explicit cap proven through boot and workload.
 - Do not restore a display reserve or lower the fraction without an owner-authorized, measured qualification result.

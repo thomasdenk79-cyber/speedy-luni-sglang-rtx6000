@@ -596,6 +596,38 @@ if result_paths:
     except Exception:
         result = None
 
+qualification_failures = []
+expected_levels = [int(x) for x in levels_text.split(",") if x]
+for path in result_paths:
+    try:
+        candidate = json.loads(path.read_text())
+    except Exception as exc:
+        qualification_failures.append(f"{path.name}: invalid JSON: {exc}")
+        continue
+    by_level = {
+        int(item.get("level")): item
+        for item in (candidate.get("concurrency") or [])
+        if item.get("level") is not None
+    }
+    for level in expected_levels:
+        row = by_level.get(level)
+        if row is None:
+            qualification_failures.append(f"{path.name}: C{level} missing")
+        elif row.get("ok") != requests or row.get("requests") != requests:
+            qualification_failures.append(
+                f"{path.name}: C{level} completed {row.get('ok')}/{row.get('requests')}"
+            )
+        elif not isinstance(row.get("aggregate_tps"), (int, float)) or row.get("aggregate_tps", 0) <= 0:
+            qualification_failures.append(f"{path.name}: C{level} has no aggregate throughput")
+if not result_paths:
+    qualification_failures.append("no BetterBench results.json files")
+
+if container != "mock" and qualification_failures:
+    identity["qualification"] = {
+        "status": "failed",
+        "reason": "; ".join(qualification_failures),
+    }
+
 lines = [
     "# Benchmark Summary",
     "",
@@ -683,7 +715,11 @@ print(json.dumps({
     "checkpoint_path": checkpoint_path or None,
     "cache_state": cache_state,
     "sglang_env_count": len(sglang_env),
+    "qualification_status": identity.get("qualification", {}).get("status"),
 }, indent=2))
+
+if container != "mock" and qualification_failures:
+    raise SystemExit(1)
 PY
 
 exit "$BENCH_RC"
