@@ -91,12 +91,37 @@ class RunU2ContractTests(unittest.TestCase):
             "SGLANG_SM120_MOE_V3_MIN_M": "16",
             "SGLANG_CUTE_DSL_PERSIST": "1",
             "FLASH_NEXT_HICACHE_GB": "0",
-            "WA_MEM_FRACTION": "0.85",
-            "DISPLAY_RESERVE_GB": "4.2",
+            "MAX_TOTAL_TOKENS": "",
+            "WA_MEM_FRACTION": "0.92",
+            "DISPLAY_RESERVE_GB": "0",
             "GPU_MEMORY_GB": "95.6",
         }
         for name, value in expected.items():
             self.assertEqual(env.get(name), value, name)
+
+    def test_print_mode_forwards_owner_high_fraction_kv_cap(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fake = Path(tmp) / "podman"
+            fake.write_text(FAKE_PODMAN, encoding="utf-8")
+            fake.chmod(0o700)
+            env = os.environ.copy()
+            env.update(
+                PATH=f"{tmp}:{os.environ['PATH']}",
+                SPEEDY_ENGINE="/srv/community-repos/speedy-wt/U2",
+                SPEEDY_MODEL="/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local",
+                SPEEDY_WA_MEM_FRACTION="0.92",
+                SPEEDY_DISPLAY_RESERVE_GB="0",
+                SPEEDY_MAX_TOTAL_TOKENS="1400000",
+            )
+            result = subprocess.run(
+                [str(SCRIPT), "--print"], cwd=ROOT, env=env,
+                capture_output=True, text=True, timeout=15, check=False,
+            )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        forwarded = json.loads(result.stdout)["env"]
+        self.assertEqual(forwarded["WA_MEM_FRACTION"], "0.92")
+        self.assertEqual(forwarded["DISPLAY_RESERVE_GB"], "0")
+        self.assertEqual(forwarded["MAX_TOTAL_TOKENS"], "1400000")
 
     def test_print_mode_forwards_v5_opt_in_controls(self):
         with tempfile.TemporaryDirectory() as tmp:

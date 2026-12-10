@@ -68,10 +68,11 @@ ENV_ARR=(
   SGLANG_ENGINE_SHA="$FULL_SHA"
   SGLANG_TRITON_PRELOAD_RECORD=1 SGLANG_TRITON_PRELOAD_MANIFEST="$CACHE/triton-preload.jsonl"
   TARGET_MODEL="$MODEL" PORT="$PORT" CONC="${SPEEDY_CONC:-8}" PYTHON=/opt/speedy/venv/bin/python
-  # Not a display reserve (GPU is headless): runtime headroom for prefill activations,
-  # MoE workspace and late kernel loads. 0 OOMed on an 8192-row prefill (2026-12-10); size via U2-36.
-  DISPLAY_RESERVE_GB="${SPEEDY_DISPLAY_RESERVE_GB:-4.2}" GPU_MEMORY_GB=95.6
-  WA_MEM_FRACTION="${SPEEDY_WA_MEM_FRACTION:-0.85}" FLASH_NEXT_HICACHE_GB=0
+  MAX_TOTAL_TOKENS="${SPEEDY_MAX_TOTAL_TOKENS:-}"
+  # Owner qualification profile: headless GPU, no reserved display/runtime buffer.
+  # The KV cap is explicit below; any further headroom change requires a measured release.
+  DISPLAY_RESERVE_GB="${SPEEDY_DISPLAY_RESERVE_GB:-0}" GPU_MEMORY_GB=95.6
+  WA_MEM_FRACTION="${SPEEDY_WA_MEM_FRACTION:-0.92}" FLASH_NEXT_HICACHE_GB=0
   FLASH_NEXT_EDITION=normal OEA=0
   SGLANG_MOE_PRUNE_SINGLETON_TAU=0 SGLANG_MOE_PRUNE_IN_PROLOGUE=0
   SGLANG_GDN_QKVZ_NVFP4=0 SGLANG_HC_MIX2_FP8=0 SGLANG_HC_MIX2=0
