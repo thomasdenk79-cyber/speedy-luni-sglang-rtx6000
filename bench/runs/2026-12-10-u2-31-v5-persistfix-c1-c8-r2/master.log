@@ -1,0 +1,40 @@
+05:45:11 START url=http://127.0.0.1:30000 model=qwen3.8-flash-next modes=bb label=2026-12-10-u2-31-v5-persistfix-c1-c8-r2
+05:45:11 DETECT pid=3501414 hicache_gb=0 hicache_metrics=0  hicache_on=0 max_running=4 max_total_tokens=317248.0
+05:45:11 CAP: HiCache off -> default sessions=4
+05:45:11 AUTO-CAP: sessions*ctx_max=800000 > 90% KV budget=285523 -> context_max 200000 -> 71380 (no KV-overload test)
+05:45:11 RAMP levels=1,2,3,4 duration=180s each
+05:45:11 MODE START bb -> bb-054511
+05:45:11 BB levels=1,8 config=/srv/community-repos/speedy-wt/notes-audit-20261209/bench/runs/2026-12-10-u2-31-v5-persistfix-c1-c8-r2/bb-054511/bb-levels.json (greedy via CLI overrides template)
+05:45:11 BB repeat 1/1
+## Concurrency sweep
+
+| level | ok/req | aggregate t/s | TTFT p50 | TTFT p99 | per-req decode t/s (med) |
+|--:|--:|--:|--:|--:|--:|
+| 1 | 48/48 | 175.8 | 190.4 | 297.0† | 185.9 |
+| 8 | 48/48 | 426.8 | 225.9 | 9521.8† | 87.0 |
+
+## Prompt processing (prefill) sweep
+BB run=1 c=1 ok=48/48 aggregate_tps=175.8 decode_tps_med=185.9 ttft_p50_ms=190.4
+BB run=1 c=8 ok=48/48 aggregate_tps=426.8 decode_tps_med=87.0 ttft_p50_ms=225.9
+BB run=1 PREFILL depth=2000 n=8 pp_tps min/med/max=4701/4765/7533
+BB run=1 PREFILL depth=8000 n=8 pp_tps min/med/max=10197/11182/14172
+BB run=1 PREFILL depth=16000 n=8 pp_tps min/med/max=11983/12199/13979
+BB run=1 PREFILL depth=32000 n=8 pp_tps min/med/max=13041/13178/13332
+BB run=1 PREFILL depth=64000 n=8 pp_tps min/med/max=5074/13614/13656
+BB-AGG runs=1 levels=[1, 8]
+BB-AGG c=1 runs=1 aggregate_tps min/med/max=175.8/175.8/175.8
+BB-AGG c=8 runs=1 aggregate_tps min/med/max=426.8/426.8/426.8
+BB-AGG PREFILL depth=2000 n=8 pp_tps min/med/max=4701/4765/7533
+BB-AGG PREFILL depth=8000 n=8 pp_tps min/med/max=10197/11182/14172
+BB-AGG PREFILL depth=16000 n=8 pp_tps min/med/max=11983/12199/13979
+BB-AGG PREFILL depth=32000 n=8 pp_tps min/med/max=13041/13178/13332
+BB-AGG PREFILL depth=64000 n=8 pp_tps min/med/max=5074/13614/13656
+05:57:11 MODE END bb rc=0 dir=/srv/community-repos/speedy-wt/notes-audit-20261209/bench/runs/2026-12-10-u2-31-v5-persistfix-c1-c8-r2/bb-054511
+{
+  "identity": "/srv/community-repos/speedy-wt/notes-audit-20261209/bench/runs/2026-12-10-u2-31-v5-persistfix-c1-c8-r2/benchmark-identity.json",
+  "status": "qualified",
+  "tool_sha": "04a0121c34322014eedce444e491b6df432d801b",
+  "engine_sha": "unknown",
+  "artifacts": 7
+}
+05:57:11 DONE fail=0 root=/srv/community-repos/speedy-wt/notes-audit-20261209/bench/runs/2026-12-10-u2-31-v5-persistfix-c1-c8-r2
