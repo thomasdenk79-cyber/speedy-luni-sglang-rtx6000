@@ -1,0 +1,40 @@
+01:42:06 START url=http://127.0.0.1:30000 model=qwen3.8-flash-next modes=bb label=2026-12-10-u2-31-c1-c8-r1
+01:42:06 DETECT pid=560481 hicache_gb=0 hicache_metrics=0  hicache_on=0 max_running=4 max_total_tokens=317248.0
+01:42:06 CAP: HiCache off -> default sessions=4
+01:42:06 AUTO-CAP: sessions*ctx_max=800000 > 90% KV budget=285523 -> context_max 200000 -> 71380 (no KV-overload test)
+01:42:06 RAMP levels=1,2,3,4 duration=180s each
+01:42:06 MODE START bb -> bb-014206
+01:42:06 BB levels=1,8 config=/srv/llm-cache/speedy/u2-31-bench/2026-12-10-u2-31-c1-c8-r1/bb-014206/bb-levels.json (greedy via CLI overrides template)
+01:42:06 BB repeat 1/1
+## Concurrency sweep
+
+| level | ok/req | aggregate t/s | TTFT p50 | TTFT p99 | per-req decode t/s (med) |
+|--:|--:|--:|--:|--:|--:|
+| 1 | 48/48 | 40.8 | 247.2 | 623.7† | 44.4 |
+| 8 | 48/48 | 61.7 | 854.8 | 5845.7† | 9.0 |
+
+## Prompt processing (prefill) sweep
+BB run=1 c=1 ok=48/48 aggregate_tps=40.8 decode_tps_med=44.4 ttft_p50_ms=247.2
+BB run=1 c=8 ok=48/48 aggregate_tps=61.7 decode_tps_med=9.0 ttft_p50_ms=854.8
+BB run=1 PREFILL depth=2000 n=8 pp_tps min/med/max=3784/3906/5567
+BB run=1 PREFILL depth=8000 n=8 pp_tps min/med/max=9021/9559/12666
+BB run=1 PREFILL depth=16000 n=8 pp_tps min/med/max=11479/12045/13725
+BB run=1 PREFILL depth=32000 n=8 pp_tps min/med/max=12687/13107/13239
+BB run=1 PREFILL depth=64000 n=8 pp_tps min/med/max=4809/13567/13639
+BB-AGG runs=1 levels=[1, 8]
+BB-AGG c=1 runs=1 aggregate_tps min/med/max=40.8/40.8/40.8
+BB-AGG c=8 runs=1 aggregate_tps min/med/max=61.7/61.7/61.7
+BB-AGG PREFILL depth=2000 n=8 pp_tps min/med/max=3784/3906/5567
+BB-AGG PREFILL depth=8000 n=8 pp_tps min/med/max=9021/9559/12666
+BB-AGG PREFILL depth=16000 n=8 pp_tps min/med/max=11479/12045/13725
+BB-AGG PREFILL depth=32000 n=8 pp_tps min/med/max=12687/13107/13239
+BB-AGG PREFILL depth=64000 n=8 pp_tps min/med/max=4809/13567/13639
+02:27:31 MODE END bb rc=0 dir=/srv/llm-cache/speedy/u2-31-bench/2026-12-10-u2-31-c1-c8-r1/bb-014206
+{
+  "identity": "/srv/llm-cache/speedy/u2-31-bench/2026-12-10-u2-31-c1-c8-r1/benchmark-identity.json",
+  "status": "qualified",
+  "tool_sha": "04a0121c34322014eedce444e491b6df432d801b",
+  "engine_sha": "unknown",
+  "artifacts": 7
+}
+02:27:31 DONE fail=0 root=/srv/llm-cache/speedy/u2-31-bench/2026-12-10-u2-31-c1-c8-r1
