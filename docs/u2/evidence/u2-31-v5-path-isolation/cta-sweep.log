@@ -1,0 +1,216 @@
+[hb-sm120-lowm-moe] loaded /srv/llm-cache/speedy/u2-hb31-v5-dev/sm120_lowm_moe.so | max_m=64 variant=0 out_mode=2 det=1 pdl=1 persistent=1(max_m=8) v3=0(min_m=16,var=0)
+{"ctas": 47, "m": 1, "pdl": false, "persistent_ms": 1.0269132995605468}
+{"ctas": 47, "m": 1, "pdl": true, "persistent_ms": 1.0256966400146483}
+{"ctas": 94, "m": 1, "pdl": false, "persistent_ms": 0.5334931182861328}
+{"ctas": 94, "m": 1, "pdl": true, "persistent_ms": 0.5326464080810547}
+{"ctas": 188, "m": 1, "pdl": false, "persistent_ms": 0.43822784423828126}
+{"ctas": 188, "m": 1, "pdl": true, "persistent_ms": 0.43741119384765625}
+{"ctas": 282, "m": 1, "pdl": false, "persistent_ms": 0.46445823669433595}
+{"ctas": 282, "m": 1, "pdl": true, "persistent_ms": 0.4643257522583008}
+{"ctas": 376, "m": 1, "pdl": false, "persistent_ms": 0.4574470520019531}
+{"ctas": 376, "m": 1, "pdl": true, "persistent_ms": 0.4576678466796875}
+{"ctas": 47, "m": 4, "pdl": false, "persistent_ms": 0.6479014587402344}
+{"ctas": 47, "m": 4, "pdl": true, "persistent_ms": 0.6476825714111328}
+{"ctas": 94, "m": 4, "pdl": false, "persistent_ms": 0.3590534210205078}
+{"ctas": 94, "m": 4, "pdl": true, "persistent_ms": 0.3590233612060547}
+{"ctas": 188, "m": 4, "pdl": false, "persistent_ms": 0.19681983947753906}
+{"ctas": 188, "m": 4, "pdl": true, "persistent_ms": 0.1969068717956543}
+{"ctas": 282, "m": 4, "pdl": false, "persistent_ms": 0.16761791229248046}
+{"ctas": 282, "m": 4, "pdl": true, "persistent_ms": 0.16767488479614256}
+{"ctas": 376, "m": 4, "pdl": false, "persistent_ms": 0.12786304473876953}
+{"ctas": 376, "m": 4, "pdl": true, "persistent_ms": 0.12801407814025878}
+{"ctas": 47, "m": 8, "pdl": false, "persistent_ms": 1.2571705627441405}
+{"ctas": 47, "m": 8, "pdl": true, "persistent_ms": 1.2582822418212891}
+{"ctas": 94, "m": 8, "pdl": false, "persistent_ms": 0.6434982299804688}
+{"ctas": 94, "m": 8, "pdl": true, "persistent_ms": 0.6431935882568359}
+{"ctas": 188, "m": 8, "pdl": false, "persistent_ms": 0.35174079895019533}
+{"ctas": 188, "m": 8, "pdl": true, "persistent_ms": 0.3506355285644531}
+{"ctas": 282, "m": 8, "pdl": false, "persistent_ms": 0.29396223068237304}
+{"ctas": 282, "m": 8, "pdl": true, "persistent_ms": 0.2939372825622559}
+{"ctas": 376, "m": 8, "pdl": false, "persistent_ms": 0.2396518325805664}
+{"ctas": 376, "m": 8, "pdl": true, "persistent_ms": 0.2386617660522461}
+{
+  "device": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "rows": [
+    {
+      "m": 1,
+      "ctas": 47,
+      "pdl": false,
+      "persistent_ms": 1.0269132995605468
+    },
+    {
+      "m": 1,
+      "ctas": 47,
+      "pdl": true,
+      "persistent_ms": 1.0256966400146483
+    },
+    {
+      "m": 1,
+      "ctas": 94,
+      "pdl": false,
+      "persistent_ms": 0.5334931182861328
+    },
+    {
+      "m": 1,
+      "ctas": 94,
+      "pdl": true,
+      "persistent_ms": 0.5326464080810547
+    },
+    {
+      "m": 1,
+      "ctas": 188,
+      "pdl": false,
+      "persistent_ms": 0.43822784423828126
+    },
+    {
+      "m": 1,
+      "ctas": 188,
+      "pdl": true,
+      "persistent_ms": 0.43741119384765625
+    },
+    {
+      "m": 1,
+      "ctas": 282,
+      "pdl": false,
+      "persistent_ms": 0.46445823669433595
+    },
+    {
+      "m": 1,
+      "ctas": 282,
+      "pdl": true,
+      "persistent_ms": 0.4643257522583008
+    },
+    {
+      "m": 1,
+      "ctas": 376,
+      "pdl": false,
+      "persistent_ms": 0.4574470520019531
+    },
+    {
+      "m": 1,
+      "ctas": 376,
+      "pdl": true,
+      "persistent_ms": 0.4576678466796875
+    },
+    {
+      "m": 4,
+      "ctas": 47,
+      "pdl": false,
+      "persistent_ms": 0.6479014587402344
+    },
+    {
+      "m": 4,
+      "ctas": 47,
+      "pdl": true,
+      "persistent_ms": 0.6476825714111328
+    },
+    {
+      "m": 4,
+      "ctas": 94,
+      "pdl": false,
+      "persistent_ms": 0.3590534210205078
+    },
+    {
+      "m": 4,
+      "ctas": 94,
+      "pdl": true,
+      "persistent_ms": 0.3590233612060547
+    },
+    {
+      "m": 4,
+      "ctas": 188,
+      "pdl": false,
+      "persistent_ms": 0.19681983947753906
+    },
+    {
+      "m": 4,
+      "ctas": 188,
+      "pdl": true,
+      "persistent_ms": 0.1969068717956543
+    },
+    {
+      "m": 4,
+      "ctas": 282,
+      "pdl": false,
+      "persistent_ms": 0.16761791229248046
+    },
+    {
+      "m": 4,
+      "ctas": 282,
+      "pdl": true,
+      "persistent_ms": 0.16767488479614256
+    },
+    {
+      "m": 4,
+      "ctas": 376,
+      "pdl": false,
+      "persistent_ms": 0.12786304473876953
+    },
+    {
+      "m": 4,
+      "ctas": 376,
+      "pdl": true,
+      "persistent_ms": 0.12801407814025878
+    },
+    {
+      "m": 8,
+      "ctas": 47,
+      "pdl": false,
+      "persistent_ms": 1.2571705627441405
+    },
+    {
+      "m": 8,
+      "ctas": 47,
+      "pdl": true,
+      "persistent_ms": 1.2582822418212891
+    },
+    {
+      "m": 8,
+      "ctas": 94,
+      "pdl": false,
+      "persistent_ms": 0.6434982299804688
+    },
+    {
+      "m": 8,
+      "ctas": 94,
+      "pdl": true,
+      "persistent_ms": 0.6431935882568359
+    },
+    {
+      "m": 8,
+      "ctas": 188,
+      "pdl": false,
+      "persistent_ms": 0.35174079895019533
+    },
+    {
+      "m": 8,
+      "ctas": 188,
+      "pdl": true,
+      "persistent_ms": 0.3506355285644531
+    },
+    {
+      "m": 8,
+      "ctas": 282,
+      "pdl": false,
+      "persistent_ms": 0.29396223068237304
+    },
+    {
+      "m": 8,
+      "ctas": 282,
+      "pdl": true,
+      "persistent_ms": 0.2939372825622559
+    },
+    {
+      "m": 8,
+      "ctas": 376,
+      "pdl": false,
+      "persistent_ms": 0.2396518325805664
+    },
+    {
+      "m": 8,
+      "ctas": 376,
+      "pdl": true,
+      "persistent_ms": 0.2386617660522461
+    }
+  ]
+}
