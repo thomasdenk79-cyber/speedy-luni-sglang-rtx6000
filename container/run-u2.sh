@@ -75,6 +75,12 @@ ENV_ARR=(
   SGLANG_GDN_QKVZ_NVFP4=0 SGLANG_HC_MIX2_FP8=0 SGLANG_HC_MIX2=0
   SGLANG_LMHEAD_NVFP4=0 SGLANG_FRONT_TIMING=1
   SGLANG_CUTE_DSL_PERSIST=1 SGLANG_DONOR_SM120_SWIGLU=0
+  SGLANG_SM120_LOWM_MOE="${SPEEDY_SM120_LOWM_MOE:-0}"
+  SGLANG_SM120_LOWM_MOE_SO="${SPEEDY_SM120_LOWM_MOE_SO:-}"
+  SGLANG_SM120_MOE_PERSISTENT="${SPEEDY_SM120_MOE_PERSISTENT:-0}"
+  SGLANG_SM120_MOE_PERSISTENT_MAX_M="${SPEEDY_SM120_MOE_PERSISTENT_MAX_M:-8}"
+  SGLANG_SM120_MOE_V3="${SPEEDY_SM120_MOE_V3:-0}"
+  SGLANG_SM120_MOE_V3_MIN_M="${SPEEDY_SM120_MOE_V3_MIN_M:-16}"
   SGLANG_BOOT_GC_TRACE="${SPEEDY_BOOT_GC_TRACE:-0}"
   LAB_KV_DTYPE=nvfp4 LAB_DRAFT_KV_DTYPE=fp8_e4m3
   SGLANG_QSA_NVFP4_DECODE=cake SGLANG_QSA_NVFP4_SCRATCH=bf16
@@ -84,6 +90,14 @@ ENV_ARR=(
 )
 PODMAN_ENV=()
 for item in "${ENV_ARR[@]}"; do PODMAN_ENV+=(-e "$item"); done
+LOWM_MOUNTS=()
+if [ -n "${SPEEDY_SM120_LOWM_MOE_SO:-}" ]; then
+  [ -f "$SPEEDY_SM120_LOWM_MOE_SO" ] || {
+    echo "run-u2: low-M MoE extension is missing: $SPEEDY_SM120_LOWM_MOE_SO" >&2
+    exit 2
+  }
+  LOWM_MOUNTS=(-v "$SPEEDY_SM120_LOWM_MOE_SO:$SPEEDY_SM120_LOWM_MOE_SO:ro")
+fi
 # Optional profiling access: inherit the SGLang key by name so it never appears in argv.
 if [ -n "${SGLANG_ADMIN_API_KEY:-}" ]; then
   PODMAN_ENV+=(-e SGLANG_ADMIN_API_KEY)
@@ -95,7 +109,7 @@ fi
 if [ "${1:-}" = --print ]; then
   [ "$#" -eq 1 ] || { echo "run-u2: --print accepts no extra arguments" >&2; exit 2; }
   podman run --rm --network none --security-opt label=disable \
-    -v "$ENGINE:/opt/sglang:ro" -w /opt/sglang \
+    -v "$ENGINE:/opt/sglang:ro" "${LOWM_MOUNTS[@]}" -w /opt/sglang \
     "${PODMAN_ENV[@]}" "$IMAGE" \
     bash /opt/sglang/serve-fast.sh wa --print --language-model-only --enable-metrics \
       --served-model-name "${SPEEDY_SERVED_NAME:-qwen3.8-flash-next}" \
@@ -238,7 +252,7 @@ fi
 
 podman run --name "$NAME" -d 9>&- -w /opt/sglang --network host --security-opt label=disable \
   --device "$DEVICE" -v "$ENGINE:/opt/sglang:ro" -v "$MODEL:$MODEL:ro" \
-  -v "$CACHE:$CACHE:rw" "${PODMAN_ENV[@]}" "$IMAGE" \
+  -v "$CACHE:$CACHE:rw" "${LOWM_MOUNTS[@]}" "${PODMAN_ENV[@]}" "$IMAGE" \
   bash /opt/sglang/serve-fast.sh wa --language-model-only --enable-metrics \
     --served-model-name "${SPEEDY_SERVED_NAME:-qwen3.8-flash-next}" \
     --qwen4-exp-dense-fp8 "${SPEEDY_DENSE_FP8:-shared_expert,attn,linear_attn,lm_head,mtp_dense}" \

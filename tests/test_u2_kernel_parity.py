@@ -35,7 +35,7 @@ def write_trace(path: Path, kernels, *, steps=0, trace_events=None):
                 "cat": "kernel",
                 "name": name,
                 "dur": duration,
-                "ts": len(events) + i,
+                "ts": 2 if steps else len(events) + i,
             }
             for i in range(calls)
         )
@@ -306,6 +306,170 @@ class KernelParityTests(unittest.TestCase):
             self.assertEqual(result.returncode, 3, result.stderr)
             self.assertIn("RESULT UNVERIFIED", result.stdout)
             self.assertNotIn("RESULT PASS", result.stdout)
+
+    def test_narrow_upstream_template_normalizations(self):
+        self.assertEqual(
+            PARITY.norm(
+                "void sglang::act_and_mul_kernel<__nv_bfloat16, (sglang::ActivationKind)0, "
+                "false, false, false, false>(sglang::ActivationParams)"
+            ),
+            "sglang:act_and_mul_silu_bf16",
+        )
+        self.assertEqual(
+            PARITY.norm(
+                "void sglang::act_and_mul_kernel<__nv_bfloat16, (sglang::ActivationKind)0, "
+                "false, false, false, false, false>(sglang::ActivationParams)"
+            ),
+            "sglang:act_and_mul_silu_bf16",
+        )
+        self.assertEqual(
+            PARITY.norm(
+                "void sglang::qsa_index_q_prep_kernel<__nv_bfloat16, 128, true, true>"
+                "(sglang::QsaIndexQPrepParams)"
+            ),
+            PARITY.norm(
+                "void sglang::qsa_index_q_prep_kernel<__nv_bfloat16, __nv_bfloat16, 128, "
+                "true, true>(sglang::QsaIndexQPrepParams)"
+            ),
+        )
+        self.assertEqual(
+            PARITY.norm(
+                "void at::native::vectorized_elementwise_kernel<4, Op, std::array<char*, 2ul>>()"
+            ),
+            PARITY.norm(
+                "void at::native::vectorized_elementwise_kernel<4, Op, std::array<char*, 2ul>, false>()"
+            ),
+        )
+
+    def test_trace_inventory_excludes_kernel_tail_after_last_step_marker(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "tail.json.gz"
+            events = []
+            events.append(
+                {
+                    "ph": "X",
+                    "cat": "kernel",
+                    "name": "before-first-step",
+                    "dur": 1,
+                    "ts": 0,
+                }
+            )
+            marker_starts = []
+            for index in range(60):
+                start = index * 10 + 2 + (100 if index >= 30 else 0)
+                marker_starts.append(start)
+                events.append(
+                    {
+                        "ph": "X",
+                        "cat": "kernel",
+                        "name": "_qsa_draft_graph_metadata_kernel",
+                        "dur": 1,
+                        "ts": start,
+                    }
+                )
+                events.append(
+                    {
+                        "ph": "X",
+                        "cat": "kernel",
+                        "name": "route",
+                        "dur": 2,
+                        "ts": start,
+                    }
+                )
+            events.append(
+                {
+                    "ph": "X",
+                    "cat": "kernel",
+                    "name": "profile-tail",
+                    "dur": 10,
+                    "ts": marker_starts[-1] + 20,
+                }
+            )
+            write_trace(path, [], trace_events=events)
+            inventory = PARITY.load(str(path))
+            self.assertEqual(inventory.metadata["steps"], 60)
+            self.assertEqual(inventory["route"][0], 60)
+            self.assertNotIn("before-first-step", inventory)
+            self.assertNotIn("profile-tail", inventory)
+
+    def test_replace_rule_accepts_faster_and_rejects_slower_with_engine_root(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            engine = root / "engine"
+            engine.mkdir()
+            src = engine / "kv.py"
+            src.write_text("line1\nline2\n")
+            waiver = root / "waivers.txt"
+            waiver.write_text(
+                "REPLACE old_k -> new_k kv.py:2 fused kv store replacement\n"
+            )
+            repls = PARITY.read_replacements(str(waiver), engine_root=engine)
+            self.assertEqual(repls, {"old_k": "new_k"})
+            self.assertEqual(PARITY.read_waivers(str(waiver), engine_root=engine), set())
+
+            ref = {"old_k": [100, 9_000.0]}
+            cand_fast = {"new_k": [50, 1_000.0]}
+            failures, lines = PARITY.compare(
+                ref, cand_fast, min_ms=2.0, min_call_ratio=0.95, replacements=repls
+            )
+            self.assertEqual(failures, 0)
+            self.assertTrue(any("REPLACED" in line for line in lines))
+
+            cand_slow = {"new_k": [50, 12_000.0]}
+            failures, lines = PARITY.compare(
+                ref, cand_slow, min_ms=2.0, min_call_ratio=0.95, replacements=repls
+            )
+            self.assertEqual(failures, 1)
+            self.assertTrue(any("REPL_SLOW" in line for line in lines))
+
+    def test_replace_rule_supports_many_to_many_and_rejects_partial_groups(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            engine = root / "engine"
+            engine.mkdir()
+            (engine / "fuse.py").write_text("line1\nline2\n")
+            waiver = root / "groups.txt"
+            waiver.write_text(
+                "REPLACE old_a@@old_b -> new_a@@new_b fuse.py:2 fused group\n"
+            )
+            repls = PARITY.read_replacements(str(waiver), engine_root=engine)
+            ref = {"old_a": [60, 2_000.0], "old_b": [60, 3_000.0]}
+            cand = {"new_a": [60, 2_500.0], "new_b": [60, 2_500.0]}
+            failures, lines = PARITY.compare(
+                ref, cand, min_ms=2.0, min_call_ratio=0.95, replacements=repls
+            )
+            self.assertEqual(failures, 0)
+            self.assertTrue(any("REPLACED" in line for line in lines))
+
+            cand.pop("new_b")
+            failures, lines = PARITY.compare(
+                ref, cand, min_ms=2.0, min_call_ratio=0.95, replacements=repls
+            )
+            self.assertEqual(failures, 3)
+            self.assertTrue(any("MISSING" in line for line in lines))
+            self.assertTrue(any("NEW" in line for line in lines))
+
+            overlap = root / "overlap.txt"
+            overlap.write_text(
+                "REPLACE old_a -> new_a fuse.py:2 one\n"
+                "REPLACE old_b -> new_a fuse.py:2 two\n"
+            )
+            with self.assertRaisesRegex(ValueError, "reuses kernel"):
+                PARITY.read_replacements(str(overlap), engine_root=engine)
+
+            overlap.write_text("REPLACE shared -> shared fuse.py:2 self-overlap\n")
+            with self.assertRaisesRegex(ValueError, "reuses kernel"):
+                PARITY.read_replacements(str(overlap), engine_root=engine)
+
+            spaced = root / "spaced.txt"
+            spaced.write_text(
+                "REPLACE at::native::old<T, 1> -> at::native::new<T, 1> "
+                "fuse.py:2 generated C++ name\n"
+            )
+            self.assertEqual(
+                PARITY.read_replacements(str(spaced), engine_root=engine),
+                {"at::native::old<T, 1>": "at::native::new<T, 1>"},
+            )
 
 
 if __name__ == "__main__":

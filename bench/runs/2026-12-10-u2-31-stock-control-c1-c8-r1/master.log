@@ -1,0 +1,40 @@
+02:33:04 START url=http://127.0.0.1:30000 model=qwen3.8-flash-next modes=bb label=2026-12-10-u2-31-stock-control-c1-c8-r1
+02:33:04 DETECT pid=1673879 hicache_gb=0 hicache_metrics=0  hicache_on=0 max_running=4 max_total_tokens=317248.0
+02:33:04 CAP: HiCache off -> default sessions=4
+02:33:04 AUTO-CAP: sessions*ctx_max=800000 > 90% KV budget=285523 -> context_max 200000 -> 71380 (no KV-overload test)
+02:33:04 RAMP levels=1,2,3,4 duration=180s each
+02:33:04 MODE START bb -> bb-023304
+02:33:04 BB levels=1,8 config=/srv/llm-cache/speedy/u2-31-stock-bench/2026-12-10-u2-31-stock-control-c1-c8-r1/bb-023304/bb-levels.json (greedy via CLI overrides template)
+02:33:04 BB repeat 1/1
+## Concurrency sweep
+
+| level | ok/req | aggregate t/s | TTFT p50 | TTFT p99 | per-req decode t/s (med) |
+|--:|--:|--:|--:|--:|--:|
+| 1 | 48/48 | 241.3 | 199.1 | 260.0† | 300.6 |
+| 8 | 48/48 | 595.2 | 264.5 | 567.9† | 90.2 |
+
+## Prompt processing (prefill) sweep
+BB run=1 c=1 ok=48/48 aggregate_tps=241.3 decode_tps_med=300.6 ttft_p50_ms=199.1
+BB run=1 c=8 ok=48/48 aggregate_tps=595.2 decode_tps_med=90.2 ttft_p50_ms=264.5
+BB run=1 PREFILL depth=2000 n=8 pp_tps min/med/max=7863/8748/9006
+BB run=1 PREFILL depth=8000 n=8 pp_tps min/med/max=13658/13875/13979
+BB run=1 PREFILL depth=16000 n=8 pp_tps min/med/max=13253/13969/14112
+BB run=1 PREFILL depth=32000 n=8 pp_tps min/med/max=13882/14145/14197
+BB run=1 PREFILL depth=64000 n=8 pp_tps min/med/max=12422/14094/14141
+BB-AGG runs=1 levels=[1, 8]
+BB-AGG c=1 runs=1 aggregate_tps min/med/max=241.3/241.3/241.3
+BB-AGG c=8 runs=1 aggregate_tps min/med/max=595.2/595.2/595.2
+BB-AGG PREFILL depth=2000 n=8 pp_tps min/med/max=7863/8748/9006
+BB-AGG PREFILL depth=8000 n=8 pp_tps min/med/max=13658/13875/13979
+BB-AGG PREFILL depth=16000 n=8 pp_tps min/med/max=13253/13969/14112
+BB-AGG PREFILL depth=32000 n=8 pp_tps min/med/max=13882/14145/14197
+BB-AGG PREFILL depth=64000 n=8 pp_tps min/med/max=12422/14094/14141
+02:41:14 MODE END bb rc=0 dir=/srv/llm-cache/speedy/u2-31-stock-bench/2026-12-10-u2-31-stock-control-c1-c8-r1/bb-023304
+{
+  "identity": "/srv/llm-cache/speedy/u2-31-stock-bench/2026-12-10-u2-31-stock-control-c1-c8-r1/benchmark-identity.json",
+  "status": "qualified",
+  "tool_sha": "04a0121c34322014eedce444e491b6df432d801b",
+  "engine_sha": "unknown",
+  "artifacts": 7
+}
+02:41:14 DONE fail=0 root=/srv/llm-cache/speedy/u2-31-stock-bench/2026-12-10-u2-31-stock-control-c1-c8-r1

@@ -1,0 +1,152 @@
+id: br08-p18-p25-gpu-screen
+kind: short-screen
+base: fc8c8e476f8a4d7a9465c6f69bad6274a0a9c683
+head: eb9965565357c43c81540c9237c3adb7995ffb13
+branch: u2/p18-ff-review2
+members:
+  - sha: a6c4df739e9e5da714dd12afcdf06de7cb7541af
+    subject: "U2-P25a: keep Triton QSA decode precedence over fused-KV and fail closed on unloadable Cake"
+    family: QFN-U2-QSA-KV
+    source: RC6b A05 trace defect #1
+    paths:
+      - python/sglang/srt/layers/attention/qwen_sparse_attn_backend.py
+      - test/registered/unit/layers/attention/test_qsa_decode_precedence_and_cake_failclosed.py
+  - sha: 39e67179f718647102b9b531b4e74d27ea2adeb3
+    subject: "U2-P22b: fix CUTLASS MoE OOM-retry scale splitting for linear and 128x4 swizzled layouts"
+    family: QFN-U2-MOE
+    source: U2-P22 recursive CUTLASS OOM fallback
+    paths:
+      - python/sglang/srt/layers/moe/moe_runner/flashinfer_cutlass.py
+      - test/registered/unit/layers/moe/test_flashinfer_cutlass_oom_retry_sf.py
+      - test/registered/unit/layers/moe/test_flashinfer_cutlass_swiglu_params.py
+  - sha: eb9965565357c43c81540c9237c3adb7995ffb13
+    subject: "U2-P25b: drop pending PLE prefetch and side-stream state on forward abort (#54948)"
+    family: QFN-U2-MODEL
+    source: b9903537f84 upstream SGLang #54948
+    paths:
+      - python/sglang/srt/models/qwen4_exp.py
+      - test/registered/unit/models/test_qwen4_exp_ple_drop_prefetch.py
+hypothesis: >
+  The clean P18 fast-forward replay reproduces the measured d5d115f1a86 tree
+  while folding the six sparse-index snapshots and their repairs. The three
+  audit fixes restore QSA decode precedence, exact scale splitting under OOM
+  retry, and abort-safe PLE state cleanup without changing exact-profile output.
+p18:
+  source_head: d5d115f1a868ac9b741181cb7eccae7c182cb3d5
+  source_base: 370febbba9bff9f76368eeba53f84c82fb848348
+  replayed_base: fc8c8e476f8a4d7a9465c6f69bad6274a0a9c683
+  folded_sources:
+    - 804167bfd30860afa469aa9ba372a3baf38f4872
+    - 1b0b05c3d02419a8d5c541c25057d8bb9e86f961
+    - fb5bc7f5855683d70521f3942f0f113e44e07f49
+    - aad561cb66a964c49094c7104add20d3758003ed
+    - e03f4ccecd8b6766bb5933eed7ba81034aeaec3d
+    - a34e41b0155ff40057d60fd16f5916e9b1f9db8c
+  tree_equal_to_source: true
+  replayed_commit_diff_check: pass
+cpu_evidence:
+  commands:
+    - >-
+      podman run --rm --network none --entrypoint "" -e PYTHONDONTWRITEBYTECODE=1
+      -v /srv/community-repos/speedy-wt/U2-p18-ff:/opt/sglang:ro -w /opt/sglang
+      13a05020f335 python -m unittest -v
+      test.registered.unit.layers.attention.test_qsa_decode_precedence_and_cake_failclosed
+      test.registered.unit.layers.moe.test_flashinfer_cutlass_oom_retry_sf
+      test.registered.unit.models.test_qwen4_exp_ple_drop_prefetch
+  result: 13/13 targeted tests passed on the replayed final tree
+  exactness: >-
+    QSA route and Cake-load failure are fail-closed; scale splits cover unscaled,
+    FP8 block, linear 1D/2D and 128x4 swizzled layouts; PLE abort clears both state
+    stores. No new CUDA kernel was introduced, so per-kernel T2 is not applicable.
+  static: >-
+    P18 09ce273be2d..eb9965565357 diff --check PASS; final tree equals
+    d5d115f1a868ac9b741181cb7eccae7c182cb3d5 byte-for-byte. Boot attempt 1 exposed
+    a launcher/builder CLI mismatch; notes 27504a810c changed Cake build invocation
+    from --flashinfer to --src and extended tests/test_run_u2.py. Rerun 4/4 PASS.
+flags:
+  SGLANG_MOE_PRUNE_SINGLETON_TAU: "0"
+  SGLANG_MOE_PRUNE_IN_PROLOGUE: "0"
+  SGLANG_GDN_QKVZ_NVFP4: "0"
+  SGLANG_HC_MIX2: "0"
+  SGLANG_HC_MIX2_FP8: "0"
+  OEA: "0"
+  SGLANG_DONOR_SM120_SWIGLU: "0"
+  DISPLAY_RESERVE_GB: "4.2"
+  WA_MEM_FRACTION: "0.85"
+  FLASH_NEXT_EDITION: normal
+  SGLANG_LMHEAD_NVFP4: "0"
+  SGLANG_QSA_NVFP4_DECODE: cake
+  SGLANG_QSA_NVFP4_SCRATCH: bf16
+rollback: fix forward; no older-engine restore
+family_eligibility:
+  status: HOLD-REWORK
+  gate: >-
+    This is a bounded diagnostic screen, not a u2/next landing and not a G2 ACCEPT.
+    Owner instruction 2026-12-09 authorized continuing with the GPU proof after CPU
+    completion; P22/P25 remain ineligible for family ACCEPT or u2/next until measured
+    evidence exists. No family register entry is changed by this screen.
+  owner_approved: true
+  owner_instruction: "ja los weiter"
+copy_check:
+  scope: three-member bundle path delta from fc8c8e476f8
+  result: pass
+  detail: >-
+    None of the seven changed paths is a COPY row. The only mapped production files
+    are PORT (qwen_sparse_attn_backend.py, qwen4_exp.py) or DEFER (flashinfer_cutlass.py);
+    the legacy 43 COPY discrepancies in the inherited P18 stack are outside this
+    three-member diagnostic delta.
+engine:
+  path: /srv/community-repos/speedy-wt/U2-p18-r2
+  image: localhost/speedy-nightly-base:47c790c8
+  expect_sha: eb9965565357c43c81540c9237c3adb7995ffb13
+test_matrix:
+  levels: [1, 2, 4, 6, 8]
+  labels:
+    - u2-screen08-p18-p25-B-c1-r1
+    - u2-screen08-p18-p25-B-c2-r1
+    - u2-screen08-p18-p25-B-c4-r1
+    - u2-screen08-p18-p25-B-c6-r1
+    - u2-screen08-p18-p25-B-c8-r1
+  arm: B-only one boot before streamlined G2
+  order: C1,C2,C4,C6,C8
+  cache_state: warm after mandatory C1/C2/C4/C8 JIT warmup
+  runs_per_level: 1
+  accuracy: >-
+    tools/acc-run.sh --thinking off on the canonical v2 GSM8K/MMLU profile;
+    informational for this screen, blocking for G2.
+  exactness: >-
+    Run teacher-forced repeat and compare with tools/u2_tf_logprob.py; all 12 IDs
+    and 447 positions, exact same-engine repeat, no duplicate/missing/nonfinite row.
+  kernel: >-
+    C1 torch-profiler trace, 60 comparable spec steps, record_shapes=1; verify
+    _qsa_decode_attn_kernel and Cake route, and absence of kernel_mha plus
+    _qsa_fused_kv_prepare, with tools/u2_kernel_parity.py.
+quiet_window:
+  - stop all local/HP agent traffic after both reviews pass
+  - require num_running_reqs=0, num_queue_reqs=0, GPU idle, and free gpu.lock
+  - test -w /srv/llm-cache/speedy/u2-logs and record df -h /srv/llm-cache before switch
+  - stop and remove speedy-prod; never restore an older engine
+  - boot eb996556535 through the audited container/run-u2.sh on :30000
+  - capture run dir, server.log, inspect state, boot.tsv, health and first inference
+  - leave the newest working P18 candidate on :30000 after committing the evidence
+review:
+  orchestrator:
+    verdict: PASS
+    reviewer: mai-code-2
+    head: eb9965565357c43c81540c9237c3adb7995ffb13
+    findings: >-
+      Immutable review2 head is clean and byte-equal to the prior measured-intent tree;
+      all three members have Family and Source trailers; seven changed paths are fully
+      listed; final-tree CPU suite 13/13, py_compile, ruff F821, and diff --check passed;
+      A12 protected files remain byte-identical; exact profile and C1/C2/C4/C6/C8 matrix
+      match run-u2.sh. This PASS permits only the owner-authorized diagnostic screen,
+      never u2/next landing or G2/family ACCEPT while the register remains HOLD.
+  local:
+    verdict: PASS
+    reviewer: hp/qwen4-35b
+    head: eb9965565357c43c81540c9237c3adb7995ffb13
+    findings: >-
+      PASS/PASS re-review after boot attempt 1. The 27504a810c --src launcher fix
+      closes the builder CLI failure without changing engine/runtime identity; 4/4
+      run-u2 tests passed. All 11 release checklist items remain bounded to this
+      diagnostic screen. Evidence: /srv/llm-cache/speedy/u2/br08-hp-review2.txt.
