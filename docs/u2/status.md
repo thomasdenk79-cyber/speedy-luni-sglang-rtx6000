@@ -23,7 +23,7 @@ Refs: `u2/wip` = original A-card stack; parity work continues linearly on the la
 | A11 | ACCEPT | mai-code-2 | c027ea6d6ab | reports/U2-A11.md | 20 REF markers + 5 extractor tests; MAI + local PASS |
 | C01 | ACCEPT | mai-code-2 | 1073e515ac6 | reports/U2-C01.md; reports/U2-C01.review.md | CuTe provider 3/3; runner 2/2 + 5/5; CPU print PASS; GPU pending |
 | G1 | ACCEPT | orchestrator | 64728c8b620 | reports/U2-G1.md | health + first inference + 20/20 smoke, including 6400-token prefix reuse; no OOM |
-| G2 | ACCEPT | orchestrator | `38f758db5c39` | reports/U2-G2-38f758db.md | One complete streamlined `A1,B1,B2,A2`: 48/48 at every C1/C2/C4/C6/C8, all paired and median B/A ratios >0.99, TF 447/447 exact, 250-item quality within 1, full quality and long-context PASS. |
+| G2 | ACCEPT (streamlined throughput); cross-product exactness unresolved | orchestrator / Astra audit | `38f758db5c39` | reports/U2-G2-38f758db.md; reports/U2-astra-review-2026-12-10.md | Historical A1,B1,B2,A2: 48/48 per level, ratios >0.99, no lower bound. TF 447/447 within product, 425/447 across products; recorded threshold replay fails. Matched quality within 1, full quality/needles retained. Remote `u2/next` points here. |
 | P01–P08 | measured RC2, partial | Opus + subagents | u2/parity-rc1 b848f72 | evidence/rc2/summary.md | C1 ~0.94; P04b/P05 startup consumers outstanding; TF repeat exact, cross-arm different |
 | P09 | done | Opus | — | evidence/p09/ | MoE layer +29 µs; tactic theory refuted; root causes P12/P13/P14 |
 | P06 | ACCEPT (RC3) | Opus | 16bf9c4 | plan.md | waiver was false; Cake runs 720/60 steps |
@@ -33,7 +33,7 @@ Refs: `u2/wip` = original A-card stack; parity work continues linearly on the la
 | P15 | CPU PASS | architect audit | notes `b7bd074bbf` | reports/U2-architect-audit-2026-12-09.md | atomic Cake staging/manifest/probe + fail-closed boot in `run-u2.sh` (`tests/test_run_u2.py` 4/4) |
 | P16 | CPU PASS | architect audit | notes `1d1e7c2a2b`, `66b8559ca6`, `9aa45a2737` | reports/U2-architect-audit-2026-12-09.md | hardened TF gate (3/3), kernel-parity narrow norm + `REPLACE` (19/19), canonical v2 `acc-run.sh`/`acc_eval.py`/`acc_compare.py` |
 | P17 | CPU PASS | Astra | 0f87073e59e | reports/U2-parity-architecture.md | fallback rebuilds stock layouts; regression test |
-| P18 | ACCEPT | integration owner | `38f758db5c39` (`u2/p18-ff-review2`) | reports/U2-G2-38f758db.md; evidence/p18/38f758db-summary.md | Integer RecoverSSM mask fused with stock fallback; two strict 60-marker traces pass; complete ABBA, TF, 250-item and full v2 accuracy/needle gates pass. |
+| P18 | ACCEPT (measured integration) | integration owner | `38f758db5c39` (`u2/p18-ff-review2`) | reports/U2-G2-38f758db.md; evidence/p18/38f758db-summary.md | RecoverSSM mask + stock fallback; two passing 60-marker traces, r2 retained as diagnostic. Complete ABBA, within-product TF repeat, matched/full accuracy and needles; see G2 for cross-product TF limitation. |
 | P19 | CPU PASS | Astra | 2c3f3e4db84 | reports/U2-parity-architecture.md | R7 exact-off import order fixed, A05 provider supplied; NVFP4 guard already active |
 | P20 | deferred (`U2-35`) | Astra / architect | 4445614e98b | reports/U2-architect-audit-2026-12-09.md | off-profile (`MIX2=0`); deferred to `U2-35` HC exact fusion |
 | P21 | CPU PASS | Astra | ce406ec22e1 | tasks.md | VT lengths reach single-node CUTLASS; verify prologue/decline on GPU |
@@ -42,10 +42,18 @@ Refs: `u2/wip` = original A-card stack; parity work continues linearly on the la
 | P24 | deferred (`U2-34`) | loader owner | | tasks.md | target/draft H2D stager scopes record zero copies; startup-only bundle |
 | P25a | CPU PASS | architect audit | `66a5d94e8d2` (`u2/p25-audit-fixes`) | reports/U2-architect-audit-2026-12-09.md | QSA `_triton_decode_attn` precedence over `_try_fused_kv_attention` + fail-closed `cake` (6/6 CPU tests) |
 | P25b | CPU PASS | architect audit | `d5d115f1a86` (`u2/p25-audit-fixes`) | reports/U2-architect-audit-2026-12-09.md | upstream `#54948` PLE abort `drop_prefetch()` backport (8/8 CPU tests) |
-| U2-31 | HOLD-REWORK | Opus judge | `c08b7c1af70` (`u2/u31-v5-hb`) | reports/U2-31-opus-review-2026-12-10.md | path isolation verified; persistent e2e 0.73x/0.72x stock; P0: barrier deadlock risk, v3 dyn-gs lossy, OEA/policy kwargs dropped; P1: microbench baseline was v2 not stock. Cards U2-31a/b/c |
-| U2-30 | todo (P1, next) | orchestrator | `c08b7c1af70` LOWM=0 | | C1/C8 stock torch profile; ranks all speed cards |
-| U2-33 | todo (P1) | local/qwen3.8 → hp review | | | H4 MTP head, exact verify |
-| B01, B03–B06 | todo | mai-code-2 | | | verify-then-port |
-| C02–C06 | todo | see tasks.md | | | |
-| G3 | todo | orchestrator | | | bulk |
+| U2-PROV | todo (P0) | notes/tooling owner | `ee12c550cf` notes base | reports/U2-astra-review-2026-12-10.md | Block publication of raw evidence; rotate exposed credential if still valid. Sanitize before hashing, verify loaded `.so`, reconcile in-window traffic and persist exact comparator argv/exit. |
+| U2-COR | todo (P0, next bundle) | local/qwen3.8 → hp/qwen4-35b | descendant of `c08b7c1af70` | tasks.md | B01/B03/B04 + C02 + argv redaction + donor notices. CPU gates, reviewed immutable release; integrated regressions in corrected stock arm. |
+| U2-30-stock | todo (P0) | orchestrator | corrected head, LOWM=0 | tasks.md | PROV + COR first. Reserve=0, effective fraction verified; warm + repeated stock matrix, target/quality checks. Old 4.2 GB screens superseded as controls. |
+| U2-30 | todo (P1) | orchestrator | same head/image as 30-stock | tasks.md | C1/C8 stock traces after warmup, ranked ms/output token; image upgrade separate. |
+| U2-31 | HOLD-REWORK | Opus / Astra | `c08b7c1af70` | reports/U2-31-opus-review-2026-12-10.md; reports/U2-astra-review-2026-12-10.md | LOWM=0. Mixed r1; isolated r2 was `6d9696f0fd5`, aggregate 0.73×/0.72× vs older stock, C8 decode median 0.96×. G2 family ACCEPT covers disabled path only. |
+| U2-31a | todo (P0 before persistent launch) | local/qwen3.8 → HP review | | tasks.md | Guaranteed grid progress + stream-safe workspace, policy/capture/shape decline and stress. |
+| U2-31b | todo (P0 before exact claim) | local/qwen3.8 → HP review | | tasks.md | Stock FC scales and outputs, including v3 static sparse-expert branch; W4A16/dyn-gs excluded from exact. |
+| U2-31c | todo (blocked on safe, parity-tested route + 30) | local/qwen3.8 → HP review; orchestrator GPU | | tasks.md | Representative graph microbench ≤0.90× stock time in enabled band before paired e2e. |
+| U2-31d/e, U2-33 | todo (profile-ranked) | local/qwen3.8 → HP review | | tasks.md | Draft-fast/PLD, v5 dense, H4 draft: independent of low-M MoE; same-target verification. |
+| U2-36 | todo (P1, ledger at stock boot) | local/qwen3.8 → HP review | `QFN-U2-MEMACCT` | tasks.md | 317248 KV / 40 Mamba / cap 8 historical; identify binding resource under continuation load. |
+| B01, B03, B04, C02 | todo (COR) | see U2-COR | | tasks.md | Existing min_p consumers need coverage; QSA partial page, linear scales, activation/rollback and shard selection due before next qualification. Other B01 perf hunks remain verify-first. |
+| B06 | ACCEPT (port already present) | A09 / independent source audit | `38f758db5c39` | reports/U2-A09.md | `DonorLRUVocab` consumer + REF-identical helper/test. Close duplicate port; opt-in CUDA replay/quality still required for enablement. |
+| B05, C03–C06, U2-32/34/35 | todo | see tasks.md | | | Ranked after profile; retain startup and off-profile owners. |
+| G3 | todo | orchestrator | | plan.md | Same-config stock; per-family and combined exactness/perf with independent boot replication. |
 | G4 | todo | owner | | | tag measured U2 LKG; newest candidate remains :30000 regardless |

@@ -12,6 +12,7 @@ Porting source priority: **U1 (already adapted to upstream, 250 commits; merged 
 ## Memory/OOM rule (owner 2026-12-05, binding)
 - OOM never blocks or drops a family: find the root cause and fix it (e.g. chunk work into small pieces when a large allocation is not available, stream/convert per layer, free transients early, atomic install).
 - Until U2-4: run with a **reduced, fixed `--mem-fraction-static`** (headroom) so benches measure speed, not memory pressure. Same value for all A/B arms; record it in the bench identity. Memory accounting/KV capacity is tuned back up as its own task (QFN-R01-MEMACCT) after U2-4.
+- **2026-12-10 amendment:** the headless launcher (`ee12c550cf`) sets `DISPLAY_RESERVE_GB=0`; WA=0.85 used to resolve to 0.806066945607 at 4.2 GB reserve. Freeze and verify the new effective value in both arms. U2-36 moves capacity diagnosis forward under `QFN-U2-MEMACCT`; size changes get their own controls, separate from kernel speed. No inference of a larger pool or sustainable concurrency from the reserve change alone.
 
 ## Test cadence (owner 2026-12-05, binding)
 Test depth is a **per-case decision** by risk and novelty, not a fixed per-patch ritual:
@@ -25,6 +26,7 @@ Test depth is a **per-case decision** by risk and novelty, not a fixed per-patch
 - **GPU restart is the expensive unit:** per engine boot, run as many tests as possible (smoke, C1–C8 bench, exactness, accuracy, profile, runtime-toggleable flag A/Bs). Prefer runtime toggles over restart-only flags when designing new families.
 - No restart per ported commit. On a bulk regression: bisect via family env flags (no rebuild), not per commit.
 - **Startup first:** port startup optimizations early in F2 (see `reports/u2-startup.md`) so each live cycle is short; record boot time per live test; always keep the server log.
+- After **each** complete quiet test/bench batch: commit sanitized evidence, dispatch the next implementation to `local/qwen3.8` and the immutable result to `hp/qwen4-35b` for review (Basalt gate first). Record any blocker. MAI + independent local review still clear the next bundle; drain agent traffic before the next measurement. Separate agent soak from benchmark traffic.
 
 ## Ground rules
 - **Only dev stream:** clean U2 family stack on upstream `2b71d22`. `u2/next` is the measured integration ref; immutable RC branches extend the newest candidate. U1 is a donor, not the base.
@@ -140,20 +142,27 @@ Short iterations screen a head: health, flag/marker checks, kernel trace, C1/C8 
 
 **G2 streamlining (architect audit 2026-12-09):** A05 (~245 tok/s C1) is a parity control, not the speed target (HyperBurst v4/v5 is at 350–400+ tok/s). Do not spend 16 reboots (4× ABBA) proving 0.99× parity on a 245 tok/s intermediate head. On the clean P18 FF head, qualify G2 with: (a) mandatory multi-concurrency JIT warmup (`C1/C2/C4/C8`) before timed runs so Triton/JIT autotune never skews C2; (b) **1–2× balanced ABBA** at C1/2/4/6/8 (48/48, ratio ≥0.99); (c) matched C1 trace (`record_shapes=1`, 60 steps) via `u2_kernel_parity.py`; (d) canonical v2 `thinking=off` accuracy + fail-closed `u2_tf_logprob.py` repeat/compare. Reserve the heavy 4× ABBA statistical qualification for **G3/G4** on the fast `U2-3` stack. Note: rootless podman `RLIMIT_MEMLOCK` clamp is expected host behavior — do not add `--ulimit memlock=-1`.
 
+**G2 interpretation (2026-12-10):** retain the `38f758db5c39` throughput/quality observations. One ABBA has two pairs and no qualified 95% lower bound. A1/A2 and B repeats were bit-identical; 425/447 is **A05 vs U2**, not an A/A allowance. The saved cross-product PASS does not reproduce with the B1 command's rounded thresholds (see [audit](reports/U2-astra-review-2026-12-10.md)). Preserve that discrepancy. For new exact features require same-product stock controls and target decode/verify as well as prefill TF. Freeze full-precision limits, comparator revision and inputs **before** measurement; never derive a tolerance from the candidate result.
+
 ## Phase U2-3 — Speed, modernized after 2026-12-09 ecosystem audit
-Start **immediately after streamlined G2**, on the accepted P18 head with the same harness. Close independent startup/VRAM debt (`U2-34`) as a separately timed bundle; do not credit it to decode throughput. Gate every new kernel on shape/stride exactness oracle + stock fallback, then G3 combined remeasure vs G2. G4 owner tag after soak. See `reports/U2-architect-audit-2026-12-09.md` for full source SHAs and benchmark evidence.
+The 12-09 [donor inventory](reports/U2-architect-audit-2026-12-09.md) remains the source list. Its MoE-first order and comparison to old G2 numbers are **superseded**. Correctness + provenance first; qualify stock on the corrected descendant of `c08b7c1af70` and profile that same head before choosing speed work. Measure startup separately. G3/G4 use same-config stock and balanced independent boot evidence; G4 requires owner approval after soak.
+
+**Target:** 350–400+ **C1 aggregate output tok/s** on the pinned BetterBench workload, exact target and no C2–C8 regression. At the old 241.3 reference this would require 1.45–1.66×, or 31–40% less wall time/output token at fixed work and acceptance. Recompute from headless stock. Report decode median separately; a donor number without the same workload, profile, cache and token definition is not a baseline. Rank each lever by critical-path time saved and accepted output/step; credit overlaps only once.
 
 | ID | Family / Source | Target lever |
 |---|---|---|
-| U2-30 | Torch profile C1/C8 (prefill/verify/draft split) + **FlashInfer `0.7.6.post1`** image upgrade + upstream SGLang `2b71d22..aedbce50` exactness/perf picks (`#56455`, `#42688`, `#51065`, `#56491`, `#53285`, `#56457`) | Baseline + SM120 runtime/CUTLASS foundation |
-| U2-31 | **HyperBurst v4+v5 exact SM120 MoE & Draft Fast** (`donor/flash-next-fast` `29c4bb9f90d`: `sm120_lowm_moe.cu` v2.6 deterministic, `sm120_draft_fast.cu` + CUDA 13 `WHILE` loop, `hybrid_pld.py` W=32, v5 1-launch MoE/dense kernels) | **Primary C1–C8 speed lever** (245 → 350–400+ tok/s) |
+| U2-PROV / U2-COR | Redacted runtime/binary + traffic provenance; B01/B03/B04/C02 correctness, argv redaction and donor notices. CPU gates + independent review before next release; run regression cases in its stock arm. | Trustworthy control and target verification |
+| U2-30-stock / U2-30 | Same SHA stock CUTLASS (LOWM=0), headless reserve, fixed exact config, warmup + repeated full matrix. Profile C1/C8 prefill/draft/verify separately on the existing FI `0.7.5.post1`. The earlier combined FI `0.7.6.post1` upgrade and upstream `2b71d22..aedbce50` picks get a later separate A/B. | Measured time budget and ranked levers |
+| U2-31a/b/c | `29c4bb9f90d` low-M MoE only. Safety → stock numerics → realistic stock kernel timing. Default off; enabled paths HOLD-REWORK until all three pass. | Win in a measured M band, then prove e2e gain |
+| U2-31d/e | Independent draft-fast/WHILE + W=32 hybrid PLD, and v5 dense decode. Inventory consumer, fallback and target semantics per hunk. | Draft cost/acceptance or dense ms/step, as traced |
 | U2-32 | **Lesilva/Quasar `v0.19.9` exact SM120 kernels** (`Lesilva/quasar` `314b87b`: bit-exact fused `qf_moe_tc.cu`, `0009` in-place NVFP4 QSA decode, `0011` GDN verify `BV=8`, `0013` HC boundary fusion, `0014` SM120 sparse prefill+router, `0023` B12x prefill MoE, `0029` FP4 tile-union QSA prefill) | Prefill, QSA decode, GDN verify, exact MoE |
 | U2-33 | **Local H4 MTP head qualification** (`/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local-H4` + `MTP-H4`, exact target verification) | Higher accepted tokens/step |
-| U2-34 | **Startup & VRAM bundle** (HyperBurst `14.5–18.8s` fast startup + Quasar `0015` +1.56 GiB VRAM reclaim + `P24`/`C02`/`P10`; separately timed) | Boot latency & KV headroom |
-| U2-35 | **HC exact fusion (`P20` H2 deferred)** + Router/in_proj_ba/PLE small BF16 GEMV + MXFP8 act-quant fusion + wide-verify (`B01..B06`) | Residual decode overhead |
+| U2-34 | **Startup & VRAM bundle** (HyperBurst fast startup + Quasar `0015` + `P24`/`P10`; C02 selector correctness moved to U2-COR, timing stays here) | Boot latency & KV headroom |
+| U2-35 | **HC exact fusion (`P20` H2 and the two HC Triton deferrals)** + router/in_proj_ba/PLE small BF16 GEMV + MXFP8 act-quant fusion + wide-verify; earlier `B01..B06` grouping superseded by U2-COR/B06 disposition | Residual decode overhead |
+| U2-36 | KV/Mamba capacity ledger + long-prefix continuation tests. Old G2: 317248 KV tokens, 40 Mamba slots, max-running 8. Test which resource binds; keep pool/graph/admission changes out of decode A/B. | Reusable prefix depth, recompute, TTFT and completed work at sustainable concurrency |
 
 ## Phase U2-4 — Lossy opt-in profiles (labelled, separate benches)
-Pruning, GDN-NVFP4, HC-FP8, HyperBurst `SGLANG_PLE_Q4` & `SGLANG_THINK_GUARD`, Quasar `0031` dynamic FR-Spec — never in exact profile.
+Pruning, GDN-NVFP4, HC-FP8, HyperBurst `SGLANG_PLE_Q4` & `SGLANG_THINK_GUARD`, low-M v3 dynamic global scale, Quasar `0031` dynamic FR-Spec — never in exact profile.
 
 ## Phase U2-5 — HiCache/NIXL
 Port `t1/hicache-nvfp4` + Quasar `0017/0021/0026/0032` (NVFP4 HiCache + Mamba prompt-end checkpointing) + `rc2` + Penny `#193–207` after `U2-3` LKG. Must demonstrate KV **and** Mamba restoration across device/host/storage with exact output and reduced recomputation before increasing admission.
