@@ -1,0 +1,332 @@
+W1210 01:40:23.716000 1 torch/utils/cpp_extension.py:183] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+[build_sm120_lowm_moe] compiling /opt/sglang/python/sglang/srt/layers/moe/csrc/sm120_lowm_moe.cu -> /srv/llm-cache/speedy/u2-hb31-v5-dev/sm120_lowm_moe.so (sm_120a)
+[build_sm120_lowm_moe] OK: /srv/llm-cache/speedy/u2-hb31-v5-dev/sm120_lowm_moe.so (6065872 bytes)
+/opt/speedy/venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/nn/modules/container/any_module_holder.h(93): warning #3189-D: "module" is parsed as an identifier rather than a keyword because the tokens that follow it do not match those of a preprocessor directive
+            module->_forward_populate_default_args(std::move(arguments)));
+            ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/speedy/venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/python.h(93): warning #3189-D: "module" is parsed as an identifier rather than a keyword because the tokens that follow it do not match those of a preprocessor directive
+    module.attr(name) = wrapper_class;
+    ^
+
+/opt/speedy/venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/python.h(155): warning #3189-D: "module" is parsed as an identifier rather than a keyword because the tokens that follow it do not match those of a preprocessor directive
+                module.to(
+                ^
+
+/opt/speedy/venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/python.h(159): warning #3189-D: "module" is parsed as an identifier rather than a keyword because the tokens that follow it do not match those of a preprocessor directive
+                module.to(detail::py_object_to_dtype(object), non_blocking);
+                ^
+
+/opt/speedy/venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/python.h(170): warning #3189-D: "module" is parsed as an identifier rather than a keyword because the tokens that follow it do not match those of a preprocessor directive
+                  module.to(detail::py_object_to_dtype(dtype), non_blocking);
+                  ^
+
+/opt/speedy/venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/python.h(172): warning #3189-D: "module" is parsed as an identifier rather than a keyword because the tokens that follow it do not match those of a preprocessor directive
+                  module.to(detail::py_object_to_device(device), non_blocking);
+                  ^
+
+/opt/speedy/venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/python.h(174): warning #3189-D: "module" is parsed as an identifier rather than a keyword because the tokens that follow it do not match those of a preprocessor directive
+                  module.to(
+                  ^
+
+/opt/speedy/venv/lib/python3.12/site-packages/torch/include/torch/headeronly/util/BFloat16.h(110): warning #20013-D: calling a constexpr __host__ function("bit_cast") from a __host__ __device__ function("round_to_nearest_even") is not allowed. The experimental flag '--expt-relaxed-constexpr' can be used to allow this.
+      const uint32_t U32 = c10::bit_cast<uint32_t>(src);
+                           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/speedy/venv/lib/python3.12/site-packages/torch/include/torch/headeronly/util/BFloat16.h(110): warning #20015-D: calling a constexpr __host__ function from a __host__ __device__ function is not allowed. The experimental flag '--expt-relaxed-constexpr' can be used to allow this.
+      const uint32_t U32 = c10::bit_cast<uint32_t>(src);
+                                                  ^
+
+/opt/speedy/venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/nn/modules/container/any_module_holder.h(93): warning #3189-D: "module" is parsed as an identifier rather than a keyword because the tokens that follow it do not match those of a preprocessor directive
+            module->_forward_populate_default_args(std::move(arguments)));
+            ^
+
+/opt/speedy/venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/python.h(93): warning #3189-D: "module" is parsed as an identifier rather than a keyword because the tokens that follow it do not match those of a preprocessor directive
+    module.attr(name) = wrapper_class;
+    ^
+
+/opt/speedy/venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/python.h(155): warning #3189-D: "module" is parsed as an identifier rather than a keyword because the tokens that follow it do not match those of a preprocessor directive
+                module.to(
+                ^
+
+/opt/speedy/venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/python.h(159): warning #3189-D: "module" is parsed as an identifier rather than a keyword because the tokens that follow it do not match those of a preprocessor directive
+                module.to(detail::py_object_to_dtype(object), non_blocking);
+                ^
+
+/opt/speedy/venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/python.h(170): warning #3189-D: "module" is parsed as an identifier rather than a keyword because the tokens that follow it do not match those of a preprocessor directive
+                  module.to(detail::py_object_to_dtype(dtype), non_blocking);
+                  ^
+
+/opt/speedy/venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/python.h(172): warning #3189-D: "module" is parsed as an identifier rather than a keyword because the tokens that follow it do not match those of a preprocessor directive
+                  module.to(detail::py_object_to_device(device), non_blocking);
+                  ^
+
+/opt/speedy/venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/python.h(174): warning #3189-D: "module" is parsed as an identifier rather than a keyword because the tokens that follow it do not match those of a preprocessor directive
+                  module.to(
+                  ^
+
+ptxas info    : 28 bytes gmem
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe21fc2_unified_2d_kernelILi2560ELi640ELi2ELi0ELb0ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PiS7_PvPfi' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe21fc2_unified_2d_kernelILi2560ELi640ELi2ELi0ELb0ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PiS7_PvPfi
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 108 registers, used 1 barriers, 64 bytes cumulative stack size, 24192 bytes smem
+ptxas info    : Compile time = 178.244 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe24fc1_unified_wk_2d_kernelILi2560ELi640ELi4ELi2ELi0ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PKiPS1_Pvi' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe24fc1_unified_wk_2d_kernelILi2560ELi640ELi4ELi2ELi0ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PKiPS1_Pvi
+    128 bytes stack frame, 56 bytes spill stores, 116 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 128 bytes cumulative stack size, 8704 bytes smem
+ptxas info    : Compile time = 86.651 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe24fc1_unified_wk_2d_kernelILi2560ELi640ELi8ELi2ELi0ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PKiPS1_Pvi' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe24fc1_unified_wk_2d_kernelILi2560ELi640ELi8ELi2ELi0ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PKiPS1_Pvi
+    128 bytes stack frame, 52 bytes spill stores, 80 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 128 bytes cumulative stack size, 16896 bytes smem
+ptxas info    : Compile time = 85.656 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe21fc2_unified_2d_kernelILi2560ELi640ELi2ELi2ELb0ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PiS7_PvPfi' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe21fc2_unified_2d_kernelILi2560ELi640ELi2ELi2ELb0ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PiS7_PvPfi
+    80 bytes stack frame, 4 bytes spill stores, 8 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 80 bytes cumulative stack size, 24192 bytes smem
+ptxas info    : Compile time = 383.839 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe23fc2_gemv_bf16_2d_kernelILi2560ELi640ELi2ELb0ELb0ELb0EEEvPK13__nv_bfloat16PKiPKfPKhS9_S7_S7_PiS7_PvPfii' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe23fc2_gemv_bf16_2d_kernelILi2560ELi640ELi2ELb0ELb0ELb0EEEvPK13__nv_bfloat16PKiPKfPKhS9_S7_S7_PiS7_PvPfii
+    96 bytes stack frame, 24 bytes spill stores, 28 bytes spill loads
+ptxas info    : Used 80 registers, used 0 barriers, 96 bytes cumulative stack size
+ptxas info    : Compile time = 106.676 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe24fc1_unified_wk_2d_kernelILi2560ELi640ELi4ELi2ELi2ELb1EEEvPK13__nv_bfloat16PKhS5_PKfS7_PKiPS1_Pvi' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe24fc1_unified_wk_2d_kernelILi2560ELi640ELi4ELi2ELi2ELb1EEEvPK13__nv_bfloat16PKhS5_PKfS7_PKiPS1_Pvi
+    144 bytes stack frame, 72 bytes spill stores, 156 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 144 bytes cumulative stack size, 8704 bytes smem
+ptxas info    : Compile time = 234.208 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe21fc2_unified_2d_kernelILi2560ELi640ELi2ELi2ELb1ELb1EEEvPK13__nv_bfloat16PKhS5_PKfS7_PiS7_PvPfi' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe21fc2_unified_2d_kernelILi2560ELi640ELi2ELi2ELb1ELb1EEEvPK13__nv_bfloat16PKhS5_PKfS7_PiS7_PvPfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 127 registers, used 1 barriers, 24196 bytes smem
+ptxas info    : Compile time = 715.501 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe24fc1_unified_wk_2d_kernelILi2560ELi640ELi8ELi2ELi2ELb1EEEvPK13__nv_bfloat16PKhS5_PKfS7_PKiPS1_Pvi' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe24fc1_unified_wk_2d_kernelILi2560ELi640ELi8ELi2ELi2ELb1EEEvPK13__nv_bfloat16PKhS5_PKfS7_PKiPS1_Pvi
+    144 bytes stack frame, 72 bytes spill stores, 148 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 144 bytes cumulative stack size, 16896 bytes smem
+ptxas info    : Compile time = 255.779 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe23fc2_gemv_bf16_2d_kernelILi2560ELi640ELi2ELb0ELb1ELb1EEEvPK13__nv_bfloat16PKiPKfPKhS9_S7_S7_PiS7_PvPfii' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe23fc2_gemv_bf16_2d_kernelILi2560ELi640ELi2ELb0ELb1ELb1EEEvPK13__nv_bfloat16PKiPKfPKhS9_S7_S7_PiS7_PvPfii
+    96 bytes stack frame, 28 bytes spill stores, 28 bytes spill loads
+ptxas info    : Used 96 registers, used 1 barriers, 96 bytes cumulative stack size, 4 bytes smem
+ptxas info    : Compile time = 127.126 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe23fc1_gemv_bf16_2d_kernelILi2560ELi640ELi2ELb0ELb1EEEvPK13__nv_bfloat16PKiPKhS7_PKfS9_S5_PS1_Pvii' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe23fc1_gemv_bf16_2d_kernelILi2560ELi640ELi2ELb0ELb1EEEvPK13__nv_bfloat16PKiPKhS7_PKfS9_S5_PS1_Pvii
+    160 bytes stack frame, 140 bytes spill stores, 222 bytes spill loads
+ptxas info    : Used 80 registers, used 0 barriers, 160 bytes cumulative stack size
+ptxas info    : Compile time = 240.229 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe24fc1_unified_wk_2d_kernelILi2560ELi640ELi4ELi2ELi2ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PKiPS1_Pvi' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe24fc1_unified_wk_2d_kernelILi2560ELi640ELi4ELi2ELi2ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PKiPS1_Pvi
+    128 bytes stack frame, 72 bytes spill stores, 124 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 128 bytes cumulative stack size, 8704 bytes smem
+ptxas info    : Compile time = 222.139 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe21fc2_unified_2d_kernelILi2560ELi640ELi2ELi2ELb1ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PiS7_PvPfi' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe21fc2_unified_2d_kernelILi2560ELi640ELi2ELi2ELb1ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PiS7_PvPfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 124 registers, used 1 barriers, 24196 bytes smem
+ptxas info    : Compile time = 717.955 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe24fc1_unified_wk_2d_kernelILi2560ELi640ELi8ELi2ELi2ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PKiPS1_Pvi' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe24fc1_unified_wk_2d_kernelILi2560ELi640ELi8ELi2ELi2ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PKiPS1_Pvi
+    128 bytes stack frame, 68 bytes spill stores, 104 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 128 bytes cumulative stack size, 16896 bytes smem
+ptxas info    : Compile time = 214.218 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe23fc2_gemv_bf16_2d_kernelILi2560ELi640ELi2ELb0ELb1ELb0EEEvPK13__nv_bfloat16PKiPKfPKhS9_S7_S7_PiS7_PvPfii' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe23fc2_gemv_bf16_2d_kernelILi2560ELi640ELi2ELb0ELb1ELb0EEEvPK13__nv_bfloat16PKiPKfPKhS9_S7_S7_PiS7_PvPfii
+    80 bytes stack frame, 4 bytes spill stores, 8 bytes spill loads
+ptxas info    : Used 80 registers, used 1 barriers, 80 bytes cumulative stack size, 4 bytes smem
+ptxas info    : Compile time = 124.985 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe23fc1_gemv_bf16_2d_kernelILi2560ELi640ELi2ELb0ELb0EEEvPK13__nv_bfloat16PKiPKhS7_PKfS9_S5_PS1_Pvii' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe23fc1_gemv_bf16_2d_kernelILi2560ELi640ELi2ELb0ELb0EEEvPK13__nv_bfloat16PKiPKhS7_PKfS9_S5_PS1_Pvii
+    128 bytes stack frame, 100 bytes spill stores, 112 bytes spill loads
+ptxas info    : Used 80 registers, used 0 barriers, 128 bytes cumulative stack size
+ptxas info    : Compile time = 231.055 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe23fc2_gemv_bf16_2d_kernelILi2560ELi640ELi2ELb1ELb0ELb0EEEvPK13__nv_bfloat16PKiPKfPKhS9_S7_S7_PiS7_PvPfii' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe23fc2_gemv_bf16_2d_kernelILi2560ELi640ELi2ELb1ELb0ELb0EEEvPK13__nv_bfloat16PKiPKfPKhS9_S7_S7_PiS7_PvPfii
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 80 registers, used 0 barriers, 64 bytes cumulative stack size
+ptxas info    : Compile time = 24.767 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe23fc1_gemv_bf16_2d_kernelILi2560ELi640ELi2ELb1ELb0EEEvPK13__nv_bfloat16PKiPKhS7_PKfS9_S5_PS1_Pvii' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe23fc1_gemv_bf16_2d_kernelILi2560ELi640ELi2ELb1ELb0EEEvPK13__nv_bfloat16PKiPKhS7_PKfS9_S5_PS1_Pvii
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 80 registers, used 0 barriers, 64 bytes cumulative stack size
+ptxas info    : Compile time = 51.706 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe21fc2_unified_2d_kernelILi2560ELi640ELi1ELi0ELb0ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PiS7_PvPfi' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe21fc2_unified_2d_kernelILi2560ELi640ELi1ELi0ELb0ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PiS7_PvPfi
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 108 registers, used 1 barriers, 64 bytes cumulative stack size, 24320 bytes smem
+ptxas info    : Compile time = 173.117 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe24fc1_unified_wk_2d_kernelILi2560ELi640ELi4ELi1ELi0ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PKiPS1_Pvi' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe24fc1_unified_wk_2d_kernelILi2560ELi640ELi4ELi1ELi0ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PKiPS1_Pvi
+    128 bytes stack frame, 56 bytes spill stores, 116 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 128 bytes cumulative stack size, 8704 bytes smem
+ptxas info    : Compile time = 87.117 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe24fc1_unified_wk_2d_kernelILi2560ELi640ELi8ELi1ELi0ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PKiPS1_Pvi' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe24fc1_unified_wk_2d_kernelILi2560ELi640ELi8ELi1ELi0ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PKiPS1_Pvi
+    128 bytes stack frame, 52 bytes spill stores, 80 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 128 bytes cumulative stack size, 16896 bytes smem
+ptxas info    : Compile time = 87.317 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe24fc1_unified_wk_2d_kernelILi2560ELi640ELi4ELi1ELi2ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PKiPS1_Pvi' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe24fc1_unified_wk_2d_kernelILi2560ELi640ELi4ELi1ELi2ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PKiPS1_Pvi
+    128 bytes stack frame, 72 bytes spill stores, 124 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 128 bytes cumulative stack size, 8704 bytes smem
+ptxas info    : Compile time = 227.374 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe21fc2_unified_2d_kernelILi2560ELi640ELi1ELi2ELb0ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PiS7_PvPfi' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe21fc2_unified_2d_kernelILi2560ELi640ELi1ELi2ELb0ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PiS7_PvPfi
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 64 bytes cumulative stack size, 24320 bytes smem
+ptxas info    : Compile time = 342.518 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe24fc1_unified_wk_2d_kernelILi2560ELi640ELi8ELi1ELi2ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PKiPS1_Pvi' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe24fc1_unified_wk_2d_kernelILi2560ELi640ELi8ELi1ELi2ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PKiPS1_Pvi
+    128 bytes stack frame, 68 bytes spill stores, 104 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 128 bytes cumulative stack size, 16896 bytes smem
+ptxas info    : Compile time = 224.475 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe23fc2_gemv_bf16_2d_kernelILi2560ELi640ELi1ELb0ELb0ELb0EEEvPK13__nv_bfloat16PKiPKfPKhS9_S7_S7_PiS7_PvPfii' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe23fc2_gemv_bf16_2d_kernelILi2560ELi640ELi1ELb0ELb0ELb0EEEvPK13__nv_bfloat16PKiPKfPKhS9_S7_S7_PiS7_PvPfii
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 64 bytes cumulative stack size
+ptxas info    : Compile time = 111.732 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe23fc1_gemv_bf16_2d_kernelILi2560ELi640ELi1ELb0ELb0EEEvPK13__nv_bfloat16PKiPKhS7_PKfS9_S5_PS1_Pvii' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe23fc1_gemv_bf16_2d_kernelILi2560ELi640ELi1ELb0ELb0EEEvPK13__nv_bfloat16PKiPKhS7_PKfS9_S5_PS1_Pvii
+    144 bytes stack frame, 104 bytes spill stores, 136 bytes spill loads
+ptxas info    : Used 96 registers, used 0 barriers, 144 bytes cumulative stack size
+ptxas info    : Compile time = 232.697 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe23fc2_gemv_bf16_2d_kernelILi2560ELi640ELi1ELb1ELb0ELb0EEEvPK13__nv_bfloat16PKiPKfPKhS9_S7_S7_PiS7_PvPfii' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe23fc2_gemv_bf16_2d_kernelILi2560ELi640ELi1ELb1ELb0ELb0EEEvPK13__nv_bfloat16PKiPKfPKhS9_S7_S7_PiS7_PvPfii
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 87 registers, used 0 barriers, 64 bytes cumulative stack size
+ptxas info    : Compile time = 22.935 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe23fc1_gemv_bf16_2d_kernelILi2560ELi640ELi1ELb1ELb0EEEvPK13__nv_bfloat16PKiPKhS7_PKfS9_S5_PS1_Pvii' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe23fc1_gemv_bf16_2d_kernelILi2560ELi640ELi1ELb1ELb0EEEvPK13__nv_bfloat16PKiPKhS7_PKfS9_S5_PS1_Pvii
+    80 bytes stack frame, 16 bytes spill stores, 16 bytes spill loads
+ptxas info    : Used 96 registers, used 0 barriers, 80 bytes cumulative stack size
+ptxas info    : Compile time = 54.885 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe21fc2_unified_2d_kernelILi2560ELi640ELi0ELi0ELb0ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PiS7_PvPfi' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe21fc2_unified_2d_kernelILi2560ELi640ELi0ELi0ELb0ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PiS7_PvPfi
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 108 registers, used 1 barriers, 64 bytes cumulative stack size, 24320 bytes smem
+ptxas info    : Compile time = 181.841 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe24fc1_unified_wk_2d_kernelILi2560ELi640ELi4ELi0ELi0ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PKiPS1_Pvi' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe24fc1_unified_wk_2d_kernelILi2560ELi640ELi4ELi0ELi0ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PKiPS1_Pvi
+    128 bytes stack frame, 56 bytes spill stores, 116 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 128 bytes cumulative stack size, 8704 bytes smem
+ptxas info    : Compile time = 87.690 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe24fc1_unified_wk_2d_kernelILi2560ELi640ELi8ELi0ELi0ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PKiPS1_Pvi' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe24fc1_unified_wk_2d_kernelILi2560ELi640ELi8ELi0ELi0ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PKiPS1_Pvi
+    128 bytes stack frame, 52 bytes spill stores, 80 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 128 bytes cumulative stack size, 16896 bytes smem
+ptxas info    : Compile time = 87.120 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe24fc1_unified_wk_2d_kernelILi2560ELi640ELi4ELi0ELi2ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PKiPS1_Pvi' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe24fc1_unified_wk_2d_kernelILi2560ELi640ELi4ELi0ELi2ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PKiPS1_Pvi
+    128 bytes stack frame, 72 bytes spill stores, 124 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 128 bytes cumulative stack size, 8704 bytes smem
+ptxas info    : Compile time = 226.496 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe21fc2_unified_2d_kernelILi2560ELi640ELi0ELi2ELb0ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PiS7_PvPfi' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe21fc2_unified_2d_kernelILi2560ELi640ELi0ELi2ELb0ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PiS7_PvPfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 124 registers, used 1 barriers, 24320 bytes smem
+ptxas info    : Compile time = 743.611 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe24fc1_unified_wk_2d_kernelILi2560ELi640ELi8ELi0ELi2ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PKiPS1_Pvi' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe24fc1_unified_wk_2d_kernelILi2560ELi640ELi8ELi0ELi2ELb0EEEvPK13__nv_bfloat16PKhS5_PKfS7_PKiPS1_Pvi
+    128 bytes stack frame, 68 bytes spill stores, 104 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 128 bytes cumulative stack size, 16896 bytes smem
+ptxas info    : Compile time = 223.612 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe23fc2_gemv_bf16_2d_kernelILi2560ELi640ELi0ELb0ELb0ELb0EEEvPK13__nv_bfloat16PKiPKfPKhS9_S7_S7_PiS7_PvPfii' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe23fc2_gemv_bf16_2d_kernelILi2560ELi640ELi0ELb0ELb0ELb0EEEvPK13__nv_bfloat16PKiPKfPKhS9_S7_S7_PiS7_PvPfii
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 64 bytes cumulative stack size
+ptxas info    : Compile time = 117.092 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe23fc1_gemv_bf16_2d_kernelILi2560ELi640ELi0ELb0ELb0EEEvPK13__nv_bfloat16PKiPKhS7_PKfS9_S5_PS1_Pvii' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe23fc1_gemv_bf16_2d_kernelILi2560ELi640ELi0ELb0ELb0EEEvPK13__nv_bfloat16PKiPKhS7_PKfS9_S5_PS1_Pvii
+    144 bytes stack frame, 104 bytes spill stores, 136 bytes spill loads
+ptxas info    : Used 96 registers, used 0 barriers, 144 bytes cumulative stack size
+ptxas info    : Compile time = 238.556 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe20route_compact_kernelILb0ELb0EEEvPiPfiiPKiiS4_fiiiS1_S2_' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe20route_compact_kernelILb0ELb0EEEvPiPfiiPKiiS4_fiiiS1_S2_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 37 registers, used 1 barriers, 16512 bytes smem
+ptxas info    : Compile time = 54.678 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe23fc2_gemv_bf16_2d_kernelILi2560ELi640ELi0ELb1ELb0ELb0EEEvPK13__nv_bfloat16PKiPKfPKhS9_S7_S7_PiS7_PvPfii' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe23fc2_gemv_bf16_2d_kernelILi2560ELi640ELi0ELb1ELb0ELb0EEEvPK13__nv_bfloat16PKiPKfPKhS9_S7_S7_PiS7_PvPfii
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 88 registers, used 0 barriers, 64 bytes cumulative stack size
+ptxas info    : Compile time = 23.158 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe23fc1_gemv_bf16_2d_kernelILi2560ELi640ELi0ELb1ELb0EEEvPK13__nv_bfloat16PKiPKhS7_PKfS9_S5_PS1_Pvii' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe23fc1_gemv_bf16_2d_kernelILi2560ELi640ELi0ELb1ELb0EEEvPK13__nv_bfloat16PKiPKhS7_PKfS9_S5_PS1_Pvii
+    80 bytes stack frame, 16 bytes spill stores, 16 bytes spill loads
+ptxas info    : Used 96 registers, used 0 barriers, 80 bytes cumulative stack size
+ptxas info    : Compile time = 55.063 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe28finalize_det_f32_fast_kernelILb1EEEvPKfPKiS4_P13__nv_bfloat16i' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe28finalize_det_f32_fast_kernelILb1EEEvPKfPKiS4_P13__nv_bfloat16i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 0 barriers
+ptxas info    : Compile time = 4.594 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe28finalize_det_f32_fast_kernelILb0EEEvPKfPKiS4_P13__nv_bfloat16i' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe28finalize_det_f32_fast_kernelILb0EEEvPKfPKiS4_P13__nv_bfloat16i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers
+ptxas info    : Compile time = 4.148 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe22fc2_fp4tc_v3_2d_kernelILi2560ELi640ELi2ELb0EEEvPK13__nv_bfloat16PKjS5_PKhS7_PKfS9_PiS9_PfPS1_i' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe22fc2_fp4tc_v3_2d_kernelILi2560ELi640ELi2ELb0EEEvPK13__nv_bfloat16PKjS5_PKhS7_PKfS9_PiS9_PfPS1_i
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 64 bytes cumulative stack size, 24576 bytes smem
+ptxas info    : Compile time = 152.264 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe22fc2_fp4tc_v3_2d_kernelILi2560ELi640ELi2ELb1EEEvPK13__nv_bfloat16PKjS5_PKhS7_PKfS9_PiS9_PfPS1_i' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe22fc2_fp4tc_v3_2d_kernelILi2560ELi640ELi2ELb1EEEvPK13__nv_bfloat16PKjS5_PKhS7_PKfS9_PiS9_PfPS1_i
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 64 bytes cumulative stack size, 24580 bytes smem
+ptxas info    : Compile time = 145.767 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe22fc1_fp4tc_v3_2d_kernelILi2560ELi640ELi2EEEvPK13__nv_bfloat16PKjS5_PKfPKhS9_S7_S7_S7_PKiPS1_PjPh' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe22fc1_fp4tc_v3_2d_kernelILi2560ELi640ELi2EEEvPK13__nv_bfloat16PKjS5_PKfPKhS9_S7_S7_S7_PKiPS1_PjPh
+    80 bytes stack frame, 16 bytes spill stores, 16 bytes spill loads
+ptxas info    : Used 126 registers, used 1 barriers, 80 bytes cumulative stack size, 16896 bytes smem
+ptxas info    : Compile time = 204.801 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe22fc2_fp4tc_v3_2d_kernelILi2560ELi640ELi0ELb0EEEvPK13__nv_bfloat16PKjS5_PKhS7_PKfS9_PiS9_PfPS1_i' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe22fc2_fp4tc_v3_2d_kernelILi2560ELi640ELi0ELb0EEEvPK13__nv_bfloat16PKjS5_PKhS7_PKfS9_PiS9_PfPS1_i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 78 registers, used 1 barriers, 24576 bytes smem
+ptxas info    : Compile time = 24.367 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe22fc1_fp4tc_v3_2d_kernelILi2560ELi640ELi0EEEvPK13__nv_bfloat16PKjS5_PKfPKhS9_S7_S7_S7_PKiPS1_PjPh' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe22fc1_fp4tc_v3_2d_kernelILi2560ELi640ELi0EEEvPK13__nv_bfloat16PKjS5_PKfPKhS9_S7_S7_S7_PKiPS1_PjPh
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 124 registers, used 1 barriers, 16896 bytes smem
+ptxas info    : Compile time = 51.825 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe23quant_x_nvfp4_v3_kernelILi2560ELb1EEEvPK13__nv_bfloat16PKfPKiPjPhPf' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe23quant_x_nvfp4_v3_kernelILi2560ELb1EEEvPK13__nv_bfloat16PKfPKiPjPhPf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 1 barriers, 20 bytes smem
+ptxas info    : Compile time = 14.150 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe23quant_x_nvfp4_v3_kernelILi2560ELb0EEEvPK13__nv_bfloat16PKfPKiPjPhPf' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe23quant_x_nvfp4_v3_kernelILi2560ELb0EEEvPK13__nv_bfloat16PKfPKiPjPhPf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 29 registers, used 0 barriers
+ptxas info    : Compile time = 12.759 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe24moe_persistent_m8_kernelILi2560ELi640EEEvPK13__nv_bfloat16PKiPKfiS5_iS5_fiiiPKhS9_S7_S7_S9_S9_S7_S7_PiPfPS1_SB_SA_SC_' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe24moe_persistent_m8_kernelILi2560ELi640EEEvPK13__nv_bfloat16PKiPKfiS5_iS5_fiiiPKhS9_S7_S7_S9_S9_S7_S7_PiPfPS1_SB_SA_SC_
+    8 bytes stack frame, 8 bytes spill stores, 8 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 8 bytes cumulative stack size, 6816 bytes smem
+ptxas info    : Compile time = 1473.446 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe31moe_persistent_m1_direct_kernelILi2560ELi640EEEvPK13__nv_bfloat16PKiPKfPKhS9_S7_S7_S9_S9_S7_S7_PS1_PfPiSA_' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe31moe_persistent_m1_direct_kernelILi2560ELi640EEEvPK13__nv_bfloat16PKiPKfPKhS9_S7_S7_S9_S9_S7_S7_PS1_PfPiSA_
+    80 bytes stack frame, 16 bytes spill stores, 16 bytes spill loads
+ptxas info    : Used 80 registers, used 1 barriers, 80 bytes cumulative stack size, 120 bytes smem
+ptxas info    : Compile time = 90.653 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe20route_compact_kernelILb1ELb0EEEvPiPfiiPKiiS4_fiiiS1_S2_' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe20route_compact_kernelILb1ELb0EEEvPiPfiiPKiiS4_fiiiS1_S2_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 37 registers, used 1 barriers, 16512 bytes smem
+ptxas info    : Compile time = 55.544 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe20route_compact_kernelILb1ELb1EEEvPiPfiiPKiiS4_fiiiS1_S2_' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe20route_compact_kernelILb1ELb1EEEvPiPfiiPKiiS4_fiiiS1_S2_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 16512 bytes smem
+ptxas info    : Compile time = 58.558 ms
+ptxas info    : Compiling entry function '_ZN9hb_fp4moe23cast_f32_to_bf16_kernelEPKfP13__nv_bfloat16i' for 'sm_120a'
+ptxas info    : Function properties for _ZN9hb_fp4moe23cast_f32_to_bf16_kernelEPKfP13__nv_bfloat16i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 10 registers, used 0 barriers
+ptxas info    : Compile time = 1.569 ms

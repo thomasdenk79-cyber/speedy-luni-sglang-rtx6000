@@ -1,0 +1,8 @@
+[hb-sm120-lowm-moe] loaded /artifacts/sm120_lowm_moe.so | max_m=64 variant=0 out_mode=2 det=1 pdl=1 persistent=0(max_m=8) v3=0(min_m=16,var=0)
+{"m": 1, "persistent_ms": 0.45712703704833985, "persistent_ratio": 1.0115406166531915, "v2_ms": 0.4519116973876953}
+{"m": 4, "persistent_ms": 0.12750656127929688, "persistent_ratio": 0.168899827811017, "v2_ms": 0.7549241638183594}
+{"m": 8, "persistent_ms": 0.23877504348754883, "persistent_ratio": 0.1976170725944358, "v2_ms": 1.2082713317871094}
+{"m": 16, "v2_ms": 1.0415122985839844, "v3_ms": 0.05394176006317139, "v3_ratio": 0.05179176485626654}
+{"m": 32, "v2_ms": 1.170089569091797, "v3_ms": 0.06631807804107666, "v3_ratio": 0.05667777902896066}
+{"m": 52, "v2_ms": 1.7443257141113282, "v3_ms": 0.08504768371582032, "v3_ratio": 0.04875676774572407}
+wrote /artifacts/microbench.json
