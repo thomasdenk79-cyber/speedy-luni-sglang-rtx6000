@@ -42,6 +42,9 @@ Refs: `u2/wip` = original A-card stack; parity work continues linearly on the la
 | P24 | deferred (`U2-34`) | loader owner | | tasks.md | target/draft H2D stager scopes record zero copies; startup-only bundle |
 | P25a | CPU PASS | architect audit | `66a5d94e8d2` (`u2/p25-audit-fixes`) | reports/U2-architect-audit-2026-12-09.md | QSA `_triton_decode_attn` precedence over `_try_fused_kv_attention` + fail-closed `cake` (6/6 CPU tests) |
 | P25b | CPU PASS | architect audit | `d5d115f1a86` (`u2/p25-audit-fixes`) | reports/U2-architect-audit-2026-12-09.md | upstream `#54948` PLE abort `drop_prefetch()` backport (8/8 CPU tests) |
+| U2-31 | HOLD-REWORK | Opus judge | `c08b7c1af70` (`u2/u31-v5-hb`) | reports/U2-31-opus-review-2026-12-10.md | path isolation verified; persistent e2e 0.73x/0.72x stock; P0: barrier deadlock risk, v3 dyn-gs lossy, OEA/policy kwargs dropped; P1: microbench baseline was v2 not stock. Cards U2-31a/b/c |
+| U2-30 | todo (P1, next) | orchestrator | `c08b7c1af70` LOWM=0 | | C1/C8 stock torch profile; ranks all speed cards |
+| U2-33 | todo (P1) | local/qwen3.8 → hp review | | | H4 MTP head, exact verify |
 | B01, B03–B06 | todo | mai-code-2 | | | verify-then-port |
 | C02–C06 | todo | see tasks.md | | | |
 | G3 | todo | orchestrator | | | bulk |
