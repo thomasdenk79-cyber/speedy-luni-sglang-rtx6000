@@ -1,0 +1,14 @@
+{
+  "url": "http://127.0.0.1:30000", "model": "qwen3.8-flash-next", "label": "2026-12-10-u2-arm-b-b54-stock-118m-c1-c4-32k-r3",
+  "modes": ["bb"],
+  "repeat": 3, "levels": "1,4", "sessions": "4",
+  "duration": 900, "context": "150000:200000",
+  "stagger": 30, "think": "2:8",
+  "compact_every": 6, "refill": 60000,
+  "ramp_levels": "1,2,3,4", "ramp_duration": 180,
+  "prefill_lengths": "8000,16000,32000,64000", "prefill_repeat": 12,
+  "stress_lengths": "32768,65536,131072",
+  "detected": {"pid": "328675", "hicache_gb": "0",
+               "hicache_on": 0, "max_running": "4",
+               "max_total_tokens": "1.179968e+06"}
+}

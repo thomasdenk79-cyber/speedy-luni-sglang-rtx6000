@@ -1,0 +1,269 @@
+BetterBench 0.6.0 · corpus v1.0 · 29 prompts in 8 categories
+phases: decode, prefill, concurrency
+3 warmup + 20 measured passes per category
+model max context: unknown — will skip any depth the server rejects (pass --max-model-len to skip up front)
+output: /home/z000g9hu/srv/community-repos/speedy-wt/notes-merge-20261210/bench/runs/2026-12-10-u2-arm-b-b54-stock-118m-c1-c4-32k-r3/bb-231425/run-3/results.json
+[single] chat: warmup 3 + 20 runs
+  ! chat/chat-followup: ConnectionRefusedError: [Errno 111] Connection refused
+  ! chat/chat-clarify: ConnectionRefusedError: [Errno 111] Connection refused
+  ! chat/chat-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! chat/chat-followup: ConnectionRefusedError: [Errno 111] Connection refused
+  ! chat/chat-clarify: ConnectionRefusedError: [Errno 111] Connection refused
+  ! chat/chat-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! chat/chat-followup: ConnectionRefusedError: [Errno 111] Connection refused
+  ! chat/chat-clarify: ConnectionRefusedError: [Errno 111] Connection refused
+  ! chat/chat-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! chat/chat-followup: ConnectionRefusedError: [Errno 111] Connection refused
+  ! chat/chat-clarify: ConnectionRefusedError: [Errno 111] Connection refused
+  ! chat/chat-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! chat/chat-followup: ConnectionRefusedError: [Errno 111] Connection refused
+  ! chat/chat-clarify: ConnectionRefusedError: [Errno 111] Connection refused
+  ! chat/chat-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! chat/chat-followup: ConnectionRefusedError: [Errno 111] Connection refused
+  ! chat/chat-clarify: ConnectionRefusedError: [Errno 111] Connection refused
+  ! chat/chat-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! chat/chat-followup: ConnectionRefusedError: [Errno 111] Connection refused
+  ! chat/chat-clarify: ConnectionRefusedError: [Errno 111] Connection refused
+[single] code: warmup 3 + 20 runs
+  ! code/code-gen-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! code/code-debug-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! code/code-sql-short: ConnectionRefusedError: [Errno 111] Connection refused
+  ! code/code-rust-long: ConnectionRefusedError: [Errno 111] Connection refused
+  ! code/code-gen-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! code/code-debug-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! code/code-sql-short: ConnectionRefusedError: [Errno 111] Connection refused
+  ! code/code-rust-long: ConnectionRefusedError: [Errno 111] Connection refused
+  ! code/code-gen-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! code/code-debug-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! code/code-sql-short: ConnectionRefusedError: [Errno 111] Connection refused
+  ! code/code-rust-long: ConnectionRefusedError: [Errno 111] Connection refused
+  ! code/code-gen-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! code/code-debug-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! code/code-sql-short: ConnectionRefusedError: [Errno 111] Connection refused
+  ! code/code-rust-long: ConnectionRefusedError: [Errno 111] Connection refused
+  ! code/code-gen-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! code/code-debug-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! code/code-sql-short: ConnectionRefusedError: [Errno 111] Connection refused
+  ! code/code-rust-long: ConnectionRefusedError: [Errno 111] Connection refused
+[single] file_edit: warmup 3 + 20 runs
+  ! file_edit/edit-refactor-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! file_edit/edit-searchreplace-short: ConnectionRefusedError: [Errno 111] Connection refused
+  ! file_edit/edit-bigfile-long: ConnectionRefusedError: [Errno 111] Connection refused
+  ! file_edit/edit-refactor-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! file_edit/edit-searchreplace-short: ConnectionRefusedError: [Errno 111] Connection refused
+  ! file_edit/edit-bigfile-long: ConnectionRefusedError: [Errno 111] Connection refused
+  ! file_edit/edit-refactor-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! file_edit/edit-searchreplace-short: ConnectionRefusedError: [Errno 111] Connection refused
+  ! file_edit/edit-bigfile-long: ConnectionRefusedError: [Errno 111] Connection refused
+  ! file_edit/edit-refactor-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! file_edit/edit-searchreplace-short: ConnectionRefusedError: [Errno 111] Connection refused
+  ! file_edit/edit-bigfile-long: ConnectionRefusedError: [Errno 111] Connection refused
+  ! file_edit/edit-refactor-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! file_edit/edit-searchreplace-short: ConnectionRefusedError: [Errno 111] Connection refused
+  ! file_edit/edit-bigfile-long: ConnectionRefusedError: [Errno 111] Connection refused
+  ! file_edit/edit-refactor-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! file_edit/edit-searchreplace-short: ConnectionRefusedError: [Errno 111] Connection refused
+  ! file_edit/edit-bigfile-long: ConnectionRefusedError: [Errno 111] Connection refused
+  ! file_edit/edit-refactor-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! file_edit/edit-searchreplace-short: ConnectionRefusedError: [Errno 111] Connection refused
+[single] json: warmup 3 + 20 runs
+  ! json/json-extract-short: ConnectionRefusedError: [Errno 111] Connection refused
+  ! json/json-schema-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! json/json-transform-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! json/json-toolcall-short: ConnectionRefusedError: [Errno 111] Connection refused
+  ! json/json-extract-short: ConnectionRefusedError: [Errno 111] Connection refused
+  ! json/json-schema-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! json/json-transform-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! json/json-toolcall-short: ConnectionRefusedError: [Errno 111] Connection refused
+  ! json/json-extract-short: ConnectionRefusedError: [Errno 111] Connection refused
+  ! json/json-schema-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! json/json-transform-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! json/json-toolcall-short: ConnectionRefusedError: [Errno 111] Connection refused
+  ! json/json-extract-short: ConnectionRefusedError: [Errno 111] Connection refused
+  ! json/json-schema-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! json/json-transform-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! json/json-toolcall-short: ConnectionRefusedError: [Errno 111] Connection refused
+  ! json/json-extract-short: ConnectionRefusedError: [Errno 111] Connection refused
+  ! json/json-schema-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! json/json-transform-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! json/json-toolcall-short: ConnectionRefusedError: [Errno 111] Connection refused
+[single] math: warmup 3 + 20 runs
+  ! math/math-word-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! math/math-proof-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! math/math-arith-short: ConnectionRefusedError: [Errno 111] Connection refused
+  ! math/math-multistep-long: ConnectionRefusedError: [Errno 111] Connection refused
+  ! math/math-word-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! math/math-proof-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! math/math-arith-short: ConnectionRefusedError: [Errno 111] Connection refused
+  ! math/math-multistep-long: ConnectionRefusedError: [Errno 111] Connection refused
+  ! math/math-word-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! math/math-proof-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! math/math-arith-short: ConnectionRefusedError: [Errno 111] Connection refused
+  ! math/math-multistep-long: ConnectionRefusedError: [Errno 111] Connection refused
+  ! math/math-word-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! math/math-proof-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! math/math-arith-short: ConnectionRefusedError: [Errno 111] Connection refused
+  ! math/math-multistep-long: ConnectionRefusedError: [Errno 111] Connection refused
+  ! math/math-word-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! math/math-proof-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! math/math-arith-short: ConnectionRefusedError: [Errno 111] Connection refused
+  ! math/math-multistep-long: ConnectionRefusedError: [Errno 111] Connection refused
+[single] prose: warmup 3 + 20 runs
+  ! prose/prose-story-long: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prose/prose-continue-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prose/prose-style-edit: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prose/prose-poem-short: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prose/prose-story-long: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prose/prose-continue-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prose/prose-style-edit: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prose/prose-poem-short: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prose/prose-story-long: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prose/prose-continue-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prose/prose-style-edit: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prose/prose-poem-short: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prose/prose-story-long: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prose/prose-continue-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prose/prose-style-edit: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prose/prose-poem-short: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prose/prose-story-long: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prose/prose-continue-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prose/prose-style-edit: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prose/prose-poem-short: ConnectionRefusedError: [Errno 111] Connection refused
+[single] reasoning: warmup 3 + 20 runs
+  ! reasoning/reason-plan-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! reasoning/reason-causal-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! reasoning/reason-longform: ConnectionRefusedError: [Errno 111] Connection refused
+  ! reasoning/reason-quick: ConnectionRefusedError: [Errno 111] Connection refused
+  ! reasoning/reason-plan-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! reasoning/reason-causal-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! reasoning/reason-longform: ConnectionRefusedError: [Errno 111] Connection refused
+  ! reasoning/reason-quick: ConnectionRefusedError: [Errno 111] Connection refused
+  ! reasoning/reason-plan-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! reasoning/reason-causal-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! reasoning/reason-longform: ConnectionRefusedError: [Errno 111] Connection refused
+  ! reasoning/reason-quick: ConnectionRefusedError: [Errno 111] Connection refused
+  ! reasoning/reason-plan-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! reasoning/reason-causal-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! reasoning/reason-longform: ConnectionRefusedError: [Errno 111] Connection refused
+  ! reasoning/reason-quick: ConnectionRefusedError: [Errno 111] Connection refused
+  ! reasoning/reason-plan-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! reasoning/reason-causal-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! reasoning/reason-longform: ConnectionRefusedError: [Errno 111] Connection refused
+  ! reasoning/reason-quick: ConnectionRefusedError: [Errno 111] Connection refused
+[single] summarization: warmup 3 + 20 runs
+  ! summarization/summ-short-out: ConnectionRefusedError: [Errno 111] Connection refused
+  ! summarization/summ-tldr: ConnectionRefusedError: [Errno 111] Connection refused
+  ! summarization/summ-keypoints-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! summarization/summ-short-out: ConnectionRefusedError: [Errno 111] Connection refused
+  ! summarization/summ-tldr: ConnectionRefusedError: [Errno 111] Connection refused
+  ! summarization/summ-keypoints-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! summarization/summ-short-out: ConnectionRefusedError: [Errno 111] Connection refused
+  ! summarization/summ-tldr: ConnectionRefusedError: [Errno 111] Connection refused
+  ! summarization/summ-keypoints-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! summarization/summ-short-out: ConnectionRefusedError: [Errno 111] Connection refused
+  ! summarization/summ-tldr: ConnectionRefusedError: [Errno 111] Connection refused
+  ! summarization/summ-keypoints-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! summarization/summ-short-out: ConnectionRefusedError: [Errno 111] Connection refused
+  ! summarization/summ-tldr: ConnectionRefusedError: [Errno 111] Connection refused
+  ! summarization/summ-keypoints-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! summarization/summ-short-out: ConnectionRefusedError: [Errno 111] Connection refused
+  ! summarization/summ-tldr: ConnectionRefusedError: [Errno 111] Connection refused
+  ! summarization/summ-keypoints-medium: ConnectionRefusedError: [Errno 111] Connection refused
+  ! summarization/summ-short-out: ConnectionRefusedError: [Errno 111] Connection refused
+  ! summarization/summ-tldr: ConnectionRefusedError: [Errno 111] Connection refused
+[prefill] depth ~2000 tok: warmup 2 + 8
+  ! prefill depth 2000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 2000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 2000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 2000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 2000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 2000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 2000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 2000: ConnectionRefusedError: [Errno 111] Connection refused
+[prefill] depth ~8000 tok: warmup 2 + 8
+  ! prefill depth 8000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 8000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 8000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 8000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 8000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 8000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 8000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 8000: ConnectionRefusedError: [Errno 111] Connection refused
+[prefill] depth ~16000 tok: warmup 2 + 8
+  ! prefill depth 16000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 16000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 16000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 16000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 16000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 16000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 16000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 16000: ConnectionRefusedError: [Errno 111] Connection refused
+[prefill] depth ~32000 tok: warmup 2 + 8
+  ! prefill depth 32000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 32000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 32000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 32000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 32000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 32000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 32000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 32000: ConnectionRefusedError: [Errno 111] Connection refused
+[prefill] depth ~64000 tok: warmup 2 + 8
+  ! prefill depth 64000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 64000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 64000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 64000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 64000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 64000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 64000: ConnectionRefusedError: [Errno 111] Connection refused
+  ! prefill depth 64000: ConnectionRefusedError: [Errno 111] Connection refused
+[concurrency] level 1: 48 requests
+[concurrency] level 4: 48 requests
+
+wrote /home/z000g9hu/srv/community-repos/speedy-wt/notes-merge-20261210/bench/runs/2026-12-10-u2-arm-b-b54-stock-118m-c1-c4-32k-r3/bb-231425/run-3/results.json
+# BetterBench report
+
+- **endpoint**: `http://127.0.0.1:30000/v1`  ·  **model**: `qwen3.8-flash-next`  ·  **host**: P16
+- **corpus**: v1.0  ·  **sampling**: greedy  ·  **passes/cat**: 20  ·  prefix-cache: cold (nonce)
+- **notes**: `method=upstream-hb-20261027`  ·  `repeat=3`
+- **gpu**: nvidia ['NVIDIA RTX 3500 Ada Generation Laptop GPU, 595.112.07, 645 MHz, 66, 25.76 W', 'NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 595.112.07, 2092 MHz, 57, 71.63 W']
+
+## Single-stream (batch = 1)
+
+ITL columns are tokens/sec: **1% low** = slowest tokens (stutter), **median**, **99% high** = fastest. This server streams one token per update, so the update gap *is* the inter-token latency. TTFT in ms; decode = per-run tok/s.
+
+| category | passes | TTFT p50 | TTFT p99 | ITL 1% low | ITL median | ITL 99% high | decode t/s (med) | ±IQR | CV |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| chat | 0 | 0.0 | 0.0† | — | — | — | 0.0 | — | 0.0% |
+| code | 0 | 0.0 | 0.0† | — | — | — | 0.0 | — | 0.0% |
+| file_edit | 0 | 0.0 | 0.0† | — | — | — | 0.0 | — | 0.0% |
+| json | 0 | 0.0 | 0.0† | — | — | — | 0.0 | — | 0.0% |
+| math | 0 | 0.0 | 0.0† | — | — | — | 0.0 | — | 0.0% |
+| prose | 0 | 0.0 | 0.0† | — | — | — | 0.0 | — | 0.0% |
+| reasoning | 0 | 0.0 | 0.0† | — | — | — | 0.0 | — | 0.0% |
+| summarization | 0 | 0.0 | 0.0† | — | — | — | 0.0 | — | 0.0% |
+
+**Combined (weighted code:0.3, reasoning:0.2, prose:0.15, json:0.15, file_edit:0.1, summarization:0.1)** — decode t/s median ≈ **0.0**, ITL 1%-low ≈ **— t/s**, TTFT p50 ≈ **0 ms**
+
+## Concurrency sweep
+
+| level | ok/req | aggregate t/s | TTFT p50 | TTFT p99 | per-req decode t/s (med) |
+|--:|--:|--:|--:|--:|--:|
+| 1 | 0/48 | 0.0 | 0.0 | 0.0† | 0.0 |
+| 4 | 0/48 | 0.0 | 0.0 | 0.0† | 0.0 |
+
+## Prompt processing (prefill) sweep
+
+Prefill throughput = prompt tokens ÷ TTFT, at increasing input depth (tiny decode, cold prefix cache). PP t/s columns: 1% low / median / 99% high.
+
+| target depth | prompt tokens (med) | TTFT p50 (ms) | PP t/s 1% low | PP t/s median | PP t/s 99% high |
+|--:|--:|--:|--:|--:|--:|
+| 2000 | 0 | 0.0 | — | 0.0 | 0.0† |
+| 8000 | 0 | 0.0 | — | 0.0 | 0.0† |
+| 16000 | 0 | 0.0 | — | 0.0 | 0.0† |
+| 32000 | 0 | 0.0 | — | 0.0 | 0.0† |
+| 64000 | 0 | 0.0 | — | 0.0 | 0.0† |
+
+---
+*† this percentile rests on fewer samples than `n · tail ≥ 5` requires — a p99 needs 500 observations, and 20 passes give 20. Read it as "roughly the worst observed", not as a percentile. The full list is under `sample_gate` in `results.json`.*
+
+*Generated by BetterBench. See METHODOLOGY.md §sample-size.*

@@ -8,7 +8,7 @@
 
 - Engine under qualification: `b54ab2ad8b6d` (`/srv/community-repos/speedy-wt/U2-u31c`).
 - Model: `nvidia/Qwen3.8-Flash-Next-FP4-Local@b9ce18a6887e18c089fdea8509a33e63429a3300`.
-- Runtime profile: NVFP4 target KV, FP8 draft KV, page 64, TP1, port 30000, container `speedy-prod`, 3600-second boot budget. The 1.4M/1.3M startup caps failed; 1.2M and 1.19M booted but runtime-prefill OOMed, so the current bounded retry is 1.18M.
+- Runtime profile: NVFP4 target KV, FP8 draft KV, page 64, TP1, port 30000, container `speedy-prod`, 3600-second boot budget. The 1.4M/1.3M startup caps failed; 1.2M, 1.19M and 1.18M booted but runtime-prefill OOMed, so the next bounded retry is 1.14M.
 - Owner qualification override: `SPEEDY_WA_MEM_FRACTION=0.92`, `SPEEDY_DISPLAY_RESERVE_GB=0`.
 - Custom paths: `SGLANG_SM120_LOWM_MOE=0`, persistent MoE `0`, v3 MoE `0`, donor SM120 SwiGLU `0`, HC MIX2 `0`.
 - Admin API key remains environment-only. No secret values are recorded here.
@@ -47,7 +47,7 @@ See `docs/u2/reports/U2-P1a-kernel-audit-2026-12-10.md`.
 
 The 1.2M-token B54 engine became healthy and answered an inference smoke. The first BetterBench C1/C4 ×3 attempt is **invalid**: the scheduler crashed during the ~8K prefill phase, before the concurrency sweep. `torch.empty_like(x)` in the GDN causal convolution required 118 MiB while only 105.69 MiB remained. C1 and C4 each recorded `0/48`; repeats 2 and 3 found no server. BetterBench exited zero on request failures, and the wrapper incorrectly marked the run qualified. Raw evidence is retained in `bench/runs/2026-12-10-u2-arm-b-b54-stock-c1-c4-32k-r3/` and `/srv/llm-cache/speedy/u2-logs/run-b54ab2ad8b6d-20261210T214748Z/`.
 
-A fail-closed harness change rejects missing levels, incomplete request counts, and zero aggregate throughput. The 1.19M retry also failed before concurrency: after single-stream and part of the 2K/8K prefill work, FlashInfer GDN `gdn_prefill_qkv_prepare_fwd` requested a 72 MiB `v_out` with only 25.69 MiB free. That run is retained in `bench/runs/2026-12-10-u2-arm-b-b54-stock-119m-c1-c4-32k-r3/`; C1/C4 remained `0/48`. The next exclusive boot reduces only the explicit KV cap to 1.18M, retaining 0.92 memory fraction, reserve 0, NVFP4 target KV, FP8 draft KV, stock FlashInfer MoE, and `SGLANG_MTP_EMBED_TABLE=0`. Do not claim an Arm B speed result until C1/C4 complete 48/48 in all three repeats.
+A fail-closed harness change rejects missing levels, incomplete request counts, and zero aggregate throughput. The 1.19M retry also failed before concurrency: after single-stream and part of the 2K/8K prefill work, FlashInfer GDN `gdn_prefill_qkv_prepare_fwd` requested a 72 MiB `v_out` with only 25.69 MiB free. That run is retained in `bench/runs/2026-12-10-u2-arm-b-b54-stock-119m-c1-c4-32k-r3/`; C1/C4 remained `0/48`. At 1.18M, JIT-compiled kernels consumed the initial headroom and the FlashInfer GDN extension path requested 280 MiB for `initial_state_fi.new_empty` with only 27.69 MiB free. Evidence is retained in `bench/runs/2026-12-10-u2-arm-b-b54-stock-118m-c1-c4-32k-r3/`. The next exclusive boot reduces only the explicit KV cap to 1.14M, retaining 0.92 memory fraction, reserve 0, NVFP4 target KV, FP8 draft KV, stock FlashInfer MoE, and `SGLANG_MTP_EMBED_TABLE=0`. This frees roughly 320 MiB versus 1.18M, exceeding the observed 280 MiB allocation. Do not claim an Arm B speed result until C1/C4 complete 48/48 in all three repeats.
 
 ## Rollback
 
