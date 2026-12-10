@@ -35,7 +35,7 @@ def write_trace(path: Path, kernels, *, steps=0, trace_events=None):
                 "cat": "kernel",
                 "name": name,
                 "dur": duration,
-                "ts": 2 if steps else len(events) + i,
+                "ts": len(events) + i,
             }
             for i in range(calls)
         )
@@ -341,57 +341,6 @@ class KernelParityTests(unittest.TestCase):
             ),
         )
 
-    def test_trace_inventory_excludes_kernel_tail_after_last_step_marker(self):
-        with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "tail.json.gz"
-            events = []
-            events.append(
-                {
-                    "ph": "X",
-                    "cat": "kernel",
-                    "name": "before-first-step",
-                    "dur": 1,
-                    "ts": 0,
-                }
-            )
-            marker_starts = []
-            for index in range(60):
-                start = index * 10 + 2 + (100 if index >= 30 else 0)
-                marker_starts.append(start)
-                events.append(
-                    {
-                        "ph": "X",
-                        "cat": "kernel",
-                        "name": "_qsa_draft_graph_metadata_kernel",
-                        "dur": 1,
-                        "ts": start,
-                    }
-                )
-                events.append(
-                    {
-                        "ph": "X",
-                        "cat": "kernel",
-                        "name": "route",
-                        "dur": 2,
-                        "ts": start,
-                    }
-                )
-            events.append(
-                {
-                    "ph": "X",
-                    "cat": "kernel",
-                    "name": "profile-tail",
-                    "dur": 10,
-                    "ts": marker_starts[-1] + 20,
-                }
-            )
-            write_trace(path, [], trace_events=events)
-            inventory = PARITY.load(str(path))
-            self.assertEqual(inventory.metadata["steps"], 60)
-            self.assertEqual(inventory["route"][0], 60)
-            self.assertNotIn("before-first-step", inventory)
-            self.assertNotIn("profile-tail", inventory)
-
     def test_replace_rule_accepts_faster_and_rejects_slower_with_engine_root(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -421,55 +370,6 @@ class KernelParityTests(unittest.TestCase):
             )
             self.assertEqual(failures, 1)
             self.assertTrue(any("REPL_SLOW" in line for line in lines))
-
-    def test_replace_rule_supports_many_to_many_and_rejects_partial_groups(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            engine = root / "engine"
-            engine.mkdir()
-            (engine / "fuse.py").write_text("line1\nline2\n")
-            waiver = root / "groups.txt"
-            waiver.write_text(
-                "REPLACE old_a@@old_b -> new_a@@new_b fuse.py:2 fused group\n"
-            )
-            repls = PARITY.read_replacements(str(waiver), engine_root=engine)
-            ref = {"old_a": [60, 2_000.0], "old_b": [60, 3_000.0]}
-            cand = {"new_a": [60, 2_500.0], "new_b": [60, 2_500.0]}
-            failures, lines = PARITY.compare(
-                ref, cand, min_ms=2.0, min_call_ratio=0.95, replacements=repls
-            )
-            self.assertEqual(failures, 0)
-            self.assertTrue(any("REPLACED" in line for line in lines))
-
-            cand.pop("new_b")
-            failures, lines = PARITY.compare(
-                ref, cand, min_ms=2.0, min_call_ratio=0.95, replacements=repls
-            )
-            self.assertEqual(failures, 3)
-            self.assertTrue(any("MISSING" in line for line in lines))
-            self.assertTrue(any("NEW" in line for line in lines))
-
-            overlap = root / "overlap.txt"
-            overlap.write_text(
-                "REPLACE old_a -> new_a fuse.py:2 one\n"
-                "REPLACE old_b -> new_a fuse.py:2 two\n"
-            )
-            with self.assertRaisesRegex(ValueError, "reuses kernel"):
-                PARITY.read_replacements(str(overlap), engine_root=engine)
-
-            overlap.write_text("REPLACE shared -> shared fuse.py:2 self-overlap\n")
-            with self.assertRaisesRegex(ValueError, "reuses kernel"):
-                PARITY.read_replacements(str(overlap), engine_root=engine)
-
-            spaced = root / "spaced.txt"
-            spaced.write_text(
-                "REPLACE at::native::old<T, 1> -> at::native::new<T, 1> "
-                "fuse.py:2 generated C++ name\n"
-            )
-            self.assertEqual(
-                PARITY.read_replacements(str(spaced), engine_root=engine),
-                {"at::native::old<T, 1>": "at::native::new<T, 1>"},
-            )
 
 
 if __name__ == "__main__":

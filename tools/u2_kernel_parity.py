@@ -21,11 +21,7 @@ from pathlib import Path
 _DURATION = re.compile(r"/(?:u2/)?([0-9a-f]{7,40})(?:/|$)")
 _STEP_NAME = re.compile(r"^_qsa_draft_(?:steps|graph)_metadata_kernel$")
 _WAIVER = re.compile(r"^KERNEL\s+(\S+)\s+(\S+:\d+(?:,\S+:\d+)*)\s+(.+)$")
-_REPLACE = re.compile(
-    r"^REPLACE\s+(.+?)\s+->\s+(.+?)\s+"
-    r"(\S+:\d+(?:,\S+:\d+)*)\s+(.+)$"
-)
-_GROUP_SEP = "@@"
+_REPLACE = re.compile(r"^REPLACE\s+(\S+)\s+->\s+(\S+)\s+(\S+:\d+(?:,\S+:\d+)*)\s+(.+)$")
 _REPOSITORY = Path(__file__).resolve().parents[1]
 _SCOPED_FAMILIES = (
     "cutlass:",
@@ -135,9 +131,13 @@ def load(path: str) -> Inventory:
     if not isinstance(events, list):
         raise ValueError(f"trace {trace_path} has no traceEvents list")
 
-    timed = []
+    aggregate = defaultdict(lambda: [0, 0.0])
+    raw_names = defaultdict(set)
+    total_busy = 0.0
     completed = 0
-    marker_spans = []
+    kernel_steps = 0
+    first_ts = None
+    last_ts = None
     for index, event in enumerate(events):
         if not isinstance(event, dict):
             raise ValueError(f"trace {trace_path} event {index} is not an object")
@@ -151,46 +151,13 @@ def load(path: str) -> Inventory:
         event_end = float(ts) + float(duration)
         if not math.isfinite(event_end):
             raise ValueError(f"trace {trace_path} event {index} timing overflows")
-        row = (float(ts), event_end, event)
-        timed.append(row)
-        if (
-            event.get("cat") == "kernel"
-            and isinstance(event.get("name"), str)
-            and _STEP_NAME.fullmatch(event["name"])
-        ):
-            marker_spans.append(row[:2])
-
-    if marker_spans:
-        marker_starts = sorted(start for start, _end in marker_spans)
-        window_start = marker_starts[0]
-        if len(marker_starts) > 1:
-            # Include normal scheduler variation in the final interval, but do
-            # not let one profiler pause pull teardown work into the window.
-            cadences = sorted(
-                right - left for left, right in zip(marker_starts, marker_starts[1:])
-            )
-            cadence = cadences[math.ceil(0.9 * len(cadences)) - 1]
-            window_end = marker_starts[-1] + cadence
-        else:
-            window_end = marker_spans[-1][1]
-        measured = [
-            row
-            for row in timed
-            if row[0] < window_end and row[1] > window_start
-        ]
-    else:
-        window_start = min((row[0] for row in timed), default=0.0)
-        window_end = max((row[1] for row in timed), default=0.0)
-        measured = timed
-
-    aggregate = defaultdict(lambda: [0, 0.0])
-    raw_names = defaultdict(set)
-    total_busy = 0.0
-    kernel_steps = len(marker_spans)
-    for ts, event_end, event in measured:
+        first_ts = ts if first_ts is None else min(first_ts, ts)
+        last_ts = event_end if last_ts is None else max(last_ts, event_end)
         name = event.get("name")
         if event.get("cat") != "kernel":
             continue
+        if _STEP_NAME.fullmatch(name or ""):
+            kernel_steps += 1
         if not isinstance(name, str) or not name:
             raise ValueError(f"trace {trace_path} has a malformed kernel event")
         key = norm(name)
@@ -198,11 +165,10 @@ def load(path: str) -> Inventory:
             raise ValueError(f"trace {trace_path} kernel normalizes to an empty name")
         raw_names[key].add(name)
         row = aggregate[key]
-        duration = event_end - ts
-        total = row[1] + duration
+        total = row[1] + float(duration)
         if not math.isfinite(total):
             raise ValueError(f"trace {trace_path} kernel busy time overflows")
-        global_total = total_busy + duration
+        global_total = total_busy + float(duration)
         if not math.isfinite(global_total):
             raise ValueError(f"trace {trace_path} global kernel busy time overflows")
         total_busy = global_total
@@ -221,7 +187,7 @@ def load(path: str) -> Inventory:
     inventory.metadata = {
         "trace_sha256": _sha256(trace_path),
         "steps": kernel_steps,
-        "span_us": 0.0 if not timed else window_end - window_start,
+        "span_us": 0.0 if first_ts is None else last_ts - first_ts,
         "device": payload.get("deviceProperties"),
         "record_shapes": payload.get("record_shapes"),
         "trace_name": payload.get("traceName"),
@@ -382,26 +348,17 @@ def read_waivers(path: str, *, engine_root: Path | None = None):
             raise ValueError(
                 f"invalid kernel waiver {path}:{number}; expected "
                 "KERNEL <normalized-name> <code.py:line> <reason> or "
-                f"REPLACE <ref-group{_GROUP_SEP}...> -> "
-                f"<cand-group{_GROUP_SEP}...> <code.py:line> <reason>"
+                "REPLACE <ref-name> -> <cand-name> <code.py:line> <reason>"
             )
         _verify_citations(match.group(2), path, number, engine_root)
         waived.add(match.group(1))
     return waived
 
 
-def _split_replacement_group(value: str) -> tuple[str, ...]:
-    names = tuple(value.split(_GROUP_SEP))
-    if not names or any(not name or name in names[:index] for index, name in enumerate(names)):
-        raise ValueError(f"replacement group {value!r} contains an empty or duplicate name")
-    return names
-
-
 def read_replacements(path: str, *, engine_root: Path | None = None) -> dict[str, str]:
     if not path:
         return {}
     replacements: dict[str, str] = {}
-    used: set[str] = set()
     for number, raw in enumerate(Path(path).read_text().splitlines(), 1):
         line = raw.strip()
         if not line or line.startswith("#"):
@@ -409,19 +366,8 @@ def read_replacements(path: str, *, engine_root: Path | None = None) -> dict[str
         match = _REPLACE.fullmatch(line)
         if not match:
             continue
-        refs = _split_replacement_group(match.group(1))
-        cands = _split_replacement_group(match.group(2))
-        current = set(refs) | set(cands)
-        overlap = (used & current) | (set(refs) & set(cands))
-        if overlap:
-            raise ValueError(
-                f"replacement group {path}:{number} reuses kernel(s): "
-                f"{', '.join(sorted(overlap))}"
-            )
         _verify_citations(match.group(3), path, number, engine_root)
         replacements[match.group(1)] = match.group(2)
-        used.update(refs)
-        used.update(cands)
     return replacements
 
 
@@ -440,31 +386,27 @@ def compare(
     replaced_cands: set[str] = set()
     replacement_lines: list[str] = []
     failures = 0
-    for ref_group, cand_group in sorted(repl.items()):
-        refs = _split_replacement_group(ref_group)
-        cands = _split_replacement_group(cand_group)
-        ref_rows = [ref.get(name, [0, 0.0]) for name in refs]
-        cand_rows = [cand.get(name, [0, 0.0]) for name in cands]
-        if all(row[0] for row in ref_rows) and all(row[0] for row in cand_rows):
-            ref_calls = sum(row[0] for row in ref_rows)
-            cand_calls = sum(row[0] for row in cand_rows)
-            ref_ms = sum(row[1] for row in ref_rows) / 1e3
-            cand_ms = sum(row[1] for row in cand_rows) / 1e3
-            replaced_refs.update(refs)
-            replaced_cands.update(cands)
+    for ref_k, cand_k in sorted(repl.items()):
+        r = ref.get(ref_k, [0, 0.0])
+        c = cand.get(cand_k, [0, 0.0])
+        if r[0] and c[0]:
+            ref_ms = r[1] / 1e3
+            cand_ms = c[1] / 1e3
             if cand_ms <= ref_ms * 1.05 + 0.5:
+                replaced_refs.add(ref_k)
+                replaced_cands.add(cand_k)
                 replacement_lines.append(
                     f"REPLACED          {cand_ms - ref_ms:+8.1f} ms  "
-                    f"n {ref_calls:6d}->{cand_calls:6d}  "
-                    f"{ref_group} -> {cand_group}"
+                    f"n {r[0]:6d}->{c[0]:6d}  {ref_k} -> {cand_k}"
                 )
             else:
                 failures += 1
                 replacement_lines.append(
                     f"REPL_SLOW         {cand_ms - ref_ms:+8.1f} ms  "
-                    f"n {ref_calls:6d}->{cand_calls:6d}  "
-                    f"{ref_group} -> {cand_group}"
+                    f"n {r[0]:6d}->{c[0]:6d}  {ref_k} -> {cand_k}"
                 )
+                replaced_refs.add(ref_k)
+                replaced_cands.add(cand_k)
     ref_busy = 0.0
     cand_busy = 0.0
     for value in ref.values():

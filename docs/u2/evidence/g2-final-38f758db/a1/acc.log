@@ -1,5 +1,0 @@
-off gsm8k: 245/250 (98.00%)
-off mmlu: 222/250 (88.80%)
-{"off": {"gsm8k": {"acc_pct": 98.0, "ci95": {"high_pct": 99.143, "low_pct": 95.404, "method": "Wilson 95%"}, "correct": 245, "errors": 0, "n": 250}, "mmlu": {"acc_pct": 88.8, "ci95": {"high_pct": 92.137, "low_pct": 84.289, "method": "Wilson 95%"}, "correct": 222, "errors": 0, "n": 250}}}
-accuracy: /srv/community-repos/speedy-wt/notes-audit-20261209/docs/u2/evidence/g2-final-38f758db/a1/acc.json
-per-item: /srv/community-repos/speedy-wt/notes-audit-20261209/docs/u2/evidence/g2-final-38f758db/a1/acc.jsonl

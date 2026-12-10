@@ -47,11 +47,13 @@ families:
   next_proof: Guard alpha/beta/limit; numeric oracle M=16/512/513/8192; arena-backed chunks vs CUTLASS by shape; ABBA at actual SHA.
 - id: QFN-R01-MEMACCT
   title: Reconcile KV/workspace/draft/Mamba/graph memory accounting
-  status: ACCEPT
-  head: 38f758db5c39
-  evidence: bench/runs/2026-12-09-u2-g2-final-38f758db-b1
+  status: HOLD-REWORK
   refs: []
-  note: Qualified as one immutable exact-profile integration by G2 evidence at 38f758db5c39; lossy and HiCache paths remain unclaimed.
+  hypothesis: >-
+    Root cause of repeated OOM and mem-fraction tuning (verdicts.md R01, 2026-11-26).
+    pool_configurator sizes FP4 cells with the generic recipe while allocation uses the QSA
+    recipe; no explicit prefill workspace reserve. Not a verbatim donor port (Astra review).
+  next_proof: Byte ledger after load/pools/capture/autotune/first 8K prefill/C12 at 0.91; no OOM with KV floor 1.2 M.
 - id: QFN-P0-2C-NATIVE-PREFILL
   title: Native packed NVFP4 large-M dense prefill (MIN-M threshold)
   status: HOLD-REWORK
@@ -74,11 +76,10 @@ families:
   note: Hot-path conversion; superseded by QFN-P0-2C-NATIVE-PREFILL.
 - id: QFN-U2-PARITY
   title: Restore A05 serving, loader and kernel consumers on the U2 exact profile
-  status: ACCEPT
-  head: 38f758db5c39
-  evidence: bench/runs/2026-12-09-u2-g2-final-38f758db-b1
-  refs: [u2/parity-rc1, u2/p12-packgroups, u2/p13-vt-moe, u2/p14-router, u2/p18-ff-review2]
-  note: Qualified as one immutable exact-profile integration by G2 evidence at 38f758db5c39; lossy and HiCache paths remain unclaimed.
+  status: HOLD-REWORK
+  refs: [u2/parity-rc1, u2/p12-packgroups, u2/p13-vt-moe, u2/p14-router, u2/astra-parity-review]
+  hypothesis: Missing model, overlay and launcher consumers explain part of the A05 gap; a passing C1 point estimate alone cannot establish parity.
+  next_proof: Qualify one immutable head with the G2 throughput, accuracy, teacher-forced and matched kernel-route gates in docs/u2/plan.md; attach the measured identity before ACCEPT.
 - id: QFN-U2-F1
   title: U2 base family stack from A00
   status: HOLD-REWORK
@@ -88,67 +89,58 @@ families:
   evidence_plan: Capture exact constituent SHAs, CPU test results, startup/smoke identity, and G1/G2 benchmark-identity evidence for the measured u2/next head.
 - id: QFN-U2-LOADER
   title: U2 FP4-Local, ModelOpt mixed and PLE loader
-  status: ACCEPT
-  head: 38f758db5c39
-  evidence: bench/runs/2026-12-09-u2-g2-final-38f758db-b1
-  refs: [u2/p18-ff-review2]
-  note: Qualified as one immutable exact-profile integration by G2 evidence at 38f758db5c39; lossy and HiCache paths remain unclaimed.
+  status: HOLD-REWORK
+  refs: [u2/next]
+  hypothesis: The mapped loader, quantization, packing and shard-selection changes preserve FP4-Local behavior while avoiding duplicate steady-state weights; the assembled U2 path is not yet measured.
+  next_proof: Port A03 CPU rollback/TP/shape tests, then boot and verify route counters plus packed-model smoke and paired quality.
 - id: QFN-U2-QSA-KV
   title: U2 NVFP4 QSA/Cake KV, metadata and memory budget
-  status: ACCEPT
-  head: 38f758db5c39
-  evidence: bench/runs/2026-12-09-u2-g2-final-38f758db-b1
-  refs: [u2/p18-ff-review2]
-  note: Qualified as one immutable exact-profile integration by G2 evidence at 38f758db5c39; lossy and HiCache paths remain unclaimed.
+  status: HOLD-REWORK
+  refs: [u2/next]
+  hypothesis: The A04 mapped QSA NVFP4-Cake recipe closes packed-KV metadata and #55385 gaps, but lifetime, capacity and graph replay interactions remain unqualified.
+  next_proof: Pass eager/captured/D16 metadata, packed-pool read and state-sharing unit tests; then prove no OOM and required KV capacity at the fixed U2 profile.
 - id: QFN-U2-MODEL
   title: U2 Qwen4 experimental PLE, hyper-connection and GDN model paths
-  status: ACCEPT
-  head: 38f758db5c39
-  evidence: bench/runs/2026-12-09-u2-g2-final-38f758db-b1
-  refs: [u2/p18-ff-review2]
-  note: Qualified as one immutable exact-profile integration by G2 evidence at 38f758db5c39; lossy and HiCache paths remain unclaimed.
+  status: HOLD-REWORK
+  refs: [u2/next]
+  hypothesis: The A05 model paths can be composed on upstream Qwen4 code with stock fallbacks and separate flags, but cross-path numerics and model-scope compatibility are unmeasured.
+  next_proof: Pass qwen4_exp, PLE gather and HC/GDN route tests; verify exact outputs per fallback mode before live qualification.
 - id: QFN-U2-RUNTIME
   title: U2 runtime arguments, environments, scopes, runners and scheduler hooks
-  status: ACCEPT
-  head: 38f758db5c39
-  evidence: bench/runs/2026-12-09-u2-g2-final-38f758db-b1
-  refs: [u2/p18-ff-review2]
-  note: Qualified as one immutable exact-profile integration by G2 evidence at 38f758db5c39; lossy and HiCache paths remain unclaimed.
+  status: HOLD-REWORK
+  refs: [u2/next]
+  hypothesis: Assigning each shared runtime hunk to its first consumer avoids orphan flags, but adaptive, graph-capture and MTP scope interactions are still unproven on U2.
+  next_proof: Pass A06 scope/import/config tests and the protected-fix check; verify CUDA-graph, MTP and adaptive-state routes during G1/G2.
 - id: QFN-U2-MOE
   title: U2 SM120 MoE dispatch and kernels, disabled by default
-  status: ACCEPT
-  head: 38f758db5c39
-  evidence: bench/runs/2026-12-09-u2-g2-final-38f758db-b1
-  refs: [u2/p18-ff-review2]
-  note: Qualified as one immutable exact-profile integration by G2 evidence at 38f758db5c39; lossy and HiCache paths remain unclaimed.
+  status: HOLD-REWORK
+  refs: [u2/next]
+  hypothesis: The SM120 MoE route can coexist with stock fallback if eligibility and shape routing are strict; prior OOM and numeric behavior require repair and proof.
+  next_proof: Pass route/fallback and numeric oracles at M=1/16/512/513/8192, then qualify the enabled route with bounded workspace and actual-SHA ABBA.
 - id: QFN-U2-FI-OVERLAY
   title: U2 FlashInfer 0.7.5 overlay and nightly ABI contract
-  status: ACCEPT
-  head: 38f758db5c39
-  evidence: bench/runs/2026-12-09-u2-g2-final-38f758db-b1
-  refs: [u2/p18-ff-review2]
-  note: Qualified as one immutable exact-profile integration by G2 evidence at 38f758db5c39; lossy and HiCache paths remain unclaimed.
+  status: HOLD-REWORK
+  refs: [u2/next]
+  hypothesis: A reconciled overlay/assembler can preserve the pinned FlashInfer nightly contract, but source and ABI equivalence to stock FlashInfer 0.7.5.post1 is not established.
+  next_proof: Complete A08 source reconciliation, assembler/import tests and stock-vs-overlay ABI comparison before enabling the affected kernels.
 - id: QFN-U2-SPEC
   title: U2 adaptive NEXTN and speculative runtime
-  status: ACCEPT
-  head: 38f758db5c39
-  evidence: bench/runs/2026-12-09-u2-g2-final-38f758db-b1
-  refs: [u2/p18-ff-review2]
-  note: Qualified as one immutable exact-profile integration by G2 evidence at 38f758db5c39; lossy and HiCache paths remain unclaimed.
+  status: HOLD-REWORK
+  refs: [u2/next]
+  hypothesis: Adaptive speculative state and draft configuration can be ported without changing default behavior, but graph state sizing and runtime transitions remain unqualified.
+  next_proof: Pass A09 adaptive-state, spec-parameter and graph-runner tests; then verify fixed-profile acceptance parity and state switches live.
 - id: QFN-U2-STARTUP
   title: U2 startup cache, bulk load and front timing
-  status: ACCEPT
-  head: 38f758db5c39
-  evidence: bench/runs/2026-12-09-u2-g2-final-38f758db-b1
-  refs: [u2/p18-ff-review2]
-  note: Qualified as one immutable exact-profile integration by G2 evidence at 38f758db5c39; lossy and HiCache paths remain unclaimed.
+  status: HOLD-REWORK
+  refs: [u2/next]
+  hypothesis: Startup caching and bulk-load timing can reduce cold start without altering inference output, but cache identity and fallback behavior are not measured on U2.
+  next_proof: Pass C-card startup/import behavior tests, validate cold/warm cache ownership, and measure identical-model boot and smoke results.
 - id: QFN-U2-LAUNCHER
   title: U2 launcher chain and exact-profile selection
-  status: ACCEPT
-  head: 38f758db5c39
-  evidence: bench/runs/2026-12-09-u2-g2-final-38f758db-b1
-  refs: [u2/p18-ff-review2]
-  note: Qualified as one immutable exact-profile integration by G2 evidence at 38f758db5c39; lossy and HiCache paths remain unclaimed.
+  status: HOLD-REWORK
+  refs: [u2/next]
+  hypothesis: The mapped launcher chain preserves exact defaults and secrets while selecting the intended U2 runtime, but its end-to-end argument and dependency contract is unqualified.
+  next_proof: Pass A10 launcher dry-run, argv-redaction and dependency tests; boot the exact profile and verify recorded flags, model and cache identity.
 - id: QFN-U2-MEMACCT
   title: U2 KV, workspace, draft, Mamba and graph memory accounting
   status: HOLD-REWORK

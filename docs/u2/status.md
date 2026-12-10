@@ -23,7 +23,7 @@ Refs: `u2/wip` = original A-card stack; parity work continues linearly on the la
 | A11 | ACCEPT | mai-code-2 | c027ea6d6ab | reports/U2-A11.md | 20 REF markers + 5 extractor tests; MAI + local PASS |
 | C01 | ACCEPT | mai-code-2 | 1073e515ac6 | reports/U2-C01.md; reports/U2-C01.review.md | CuTe provider 3/3; runner 2/2 + 5/5; CPU print PASS; GPU pending |
 | G1 | ACCEPT | orchestrator | 64728c8b620 | reports/U2-G1.md | health + first inference + 20/20 smoke, including 6400-token prefix reuse; no OOM |
-| G2 | ACCEPT | orchestrator | `38f758db5c39` | reports/U2-G2-38f758db.md | One complete streamlined `A1,B1,B2,A2`: 48/48 at every C1/C2/C4/C6/C8, all paired and median B/A ratios >0.99, TF 447/447 exact, 250-item quality within 1, full quality and long-context PASS. |
+| G2 | HOLD-REWORK | orchestrator | af5b8ace698 reviewed | reports/U2-parity-architecture.md | A1–A4 complete; RC4 C1 point recovered, C2/C4 below point gate. No final-head CI, TF or kernel ACCEPT. |
 | P01–P08 | measured RC2, partial | Opus + subagents | u2/parity-rc1 b848f72 | evidence/rc2/summary.md | C1 ~0.94; P04b/P05 startup consumers outstanding; TF repeat exact, cross-arm different |
 | P09 | done | Opus | — | evidence/p09/ | MoE layer +29 µs; tactic theory refuted; root causes P12/P13/P14 |
 | P06 | ACCEPT (RC3) | Opus | 16bf9c4 | plan.md | waiver was false; Cake runs 720/60 steps |
@@ -33,7 +33,7 @@ Refs: `u2/wip` = original A-card stack; parity work continues linearly on the la
 | P15 | CPU PASS | architect audit | notes `b7bd074bbf` | reports/U2-architect-audit-2026-12-09.md | atomic Cake staging/manifest/probe + fail-closed boot in `run-u2.sh` (`tests/test_run_u2.py` 4/4) |
 | P16 | CPU PASS | architect audit | notes `1d1e7c2a2b`, `66b8559ca6`, `9aa45a2737` | reports/U2-architect-audit-2026-12-09.md | hardened TF gate (3/3), kernel-parity narrow norm + `REPLACE` (19/19), canonical v2 `acc-run.sh`/`acc_eval.py`/`acc_compare.py` |
 | P17 | CPU PASS | Astra | 0f87073e59e | reports/U2-parity-architecture.md | fallback rebuilds stock layouts; regression test |
-| P18 | ACCEPT | integration owner | `38f758db5c39` (`u2/p18-ff-review2`) | reports/U2-G2-38f758db.md; evidence/p18/38f758db-summary.md | Integer RecoverSSM mask fused with stock fallback; two strict 60-marker traces pass; complete ABBA, TF, 250-item and full v2 accuracy/needle gates pass. |
+| P18 | CPU PASS, GPU-review pending | integration owner | `1504b762d88` (`u2/p18-ff-integration`), manifest `br08-p18-p25-gpu-screen.yaml` | reports/U2-architect-audit-2026-12-09.md | clean FF replay from `u2/next` folds six sparse snapshots; final tree byte-equals `d5d115f1a86`; targeted 13/13 CPU tests and diff checks PASS; dual-review boot gate pending |
 | P19 | CPU PASS | Astra | 2c3f3e4db84 | reports/U2-parity-architecture.md | R7 exact-off import order fixed, A05 provider supplied; NVFP4 guard already active |
 | P20 | deferred (`U2-35`) | Astra / architect | 4445614e98b | reports/U2-architect-audit-2026-12-09.md | off-profile (`MIX2=0`); deferred to `U2-35` HC exact fusion |
 | P21 | CPU PASS | Astra | ce406ec22e1 | tasks.md | VT lengths reach single-node CUTLASS; verify prologue/decline on GPU |

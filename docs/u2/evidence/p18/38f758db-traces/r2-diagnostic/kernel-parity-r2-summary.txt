@@ -1,9 +1,0 @@
-candidate=38f758db5c39a5b127227c6d03a8d7f749935ef5
-trace=/srv/llm-cache/speedy/u2/38f758db5c39/profile-r2-stack/1796848557.1552613-TP-0.trace.json.gz
-trace_sha256=fb1486f59c2e5837d116db72e9fd181eaff3fab38407a652552d8e2a2f65d61b
-markers=60
-mul_functor_int=0
-strict_result=FAIL 4
-failures=RARER _w4a16_nvfp4_gemv_kernel 263/283, _qsa_decode_attn_kernel 263/283, draft MoE down 203/223, draft MoE up-gate 203/223
-interpretation=request-dependent accepted-token/layer route-count reduction, not integer multiply regression
-next=reproduce with another 60-marker sample; only two PASS samples qualify

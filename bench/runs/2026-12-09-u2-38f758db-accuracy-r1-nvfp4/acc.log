@@ -1,8 +1,0 @@
-off gsm8k: 1282/1319 (97.19%)
-off mmlu: 862/1000 (86.20%)
-off long_context 64k: 3/3 (100.00%)
-off long_context 128k: 3/3 (100.00%)
-off long_context 256k: 3/3 (100.00%)
-{"off": {"gsm8k": {"acc_pct": 97.195, "ci95": {"high_pct": 97.958, "low_pct": 96.157, "method": "Wilson 95%"}, "correct": 1282, "errors": 0, "n": 1319}, "mmlu": {"acc_pct": 86.2, "ci95": {"high_pct": 88.2, "low_pct": 83.923, "method": "Wilson 95%"}, "correct": 862, "errors": 0, "n": 1000}}}
-accuracy: bench/runs/2026-12-09-u2-38f758db-accuracy-r1-nvfp4/acc.json
-per-item: bench/runs/2026-12-09-u2-38f758db-accuracy-r1-nvfp4/acc.jsonl
