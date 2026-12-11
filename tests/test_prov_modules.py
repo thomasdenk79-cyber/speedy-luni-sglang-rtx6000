@@ -1,4 +1,6 @@
+import hashlib
 import importlib.util
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -28,6 +30,15 @@ class TestProvModules(unittest.TestCase):
             MODULE.process_root_path(123, "/opt/sglang/build/kernel.so"),
             Path("/proc/123/root/opt/sglang/build/kernel.so"),
         )
+
+    def test_file_snapshot_hashes_and_identifies_one_open_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "kernel.so"
+            path.write_bytes(b"kernel bytes")
+            result = MODULE.file_snapshot(path)
+            stat = path.stat()
+            self.assertEqual(result["sha256"], hashlib.sha256(b"kernel bytes").hexdigest())
+            self.assertEqual((result["device"], result["inode"], result["size"]), (stat.st_dev, stat.st_ino, stat.st_size))
 
     def test_unconfigured_stock_route_is_explicitly_absent(self):
         original_descendants = MODULE.descendants

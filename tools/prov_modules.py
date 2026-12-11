@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -65,12 +66,26 @@ def descendants(root_pid: int) -> list[int]:
     return found
 
 
-def sha256_file(path: Path) -> str:
+def file_snapshot(path: Path) -> dict:
+    """Hash and identify one open file, rejecting replacement during the read."""
     digest = hashlib.sha256()
     with path.open("rb") as source:
+        before = os.fstat(source.fileno())
         for chunk in iter(lambda: source.read(1 << 20), b""):
             digest.update(chunk)
-    return digest.hexdigest()
+        after = os.fstat(source.fileno())
+        path_stat = path.lstat()
+        identity_before = (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns)
+        identity_after = (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns)
+        identity_path = (path_stat.st_dev, path_stat.st_ino, path_stat.st_size, path_stat.st_mtime_ns)
+        if identity_before != identity_after or identity_after != identity_path:
+            raise OSError(f"file changed while hashing: {path}")
+    return {
+        "sha256": digest.hexdigest(),
+        "size": before.st_size,
+        "device": before.st_dev,
+        "inode": before.st_ino,
+    }
 
 
 def process_root_path(pid: int, mapped_path: str) -> Path:
@@ -102,13 +117,10 @@ def snapshot(root_pid: int, configured_lowm_so: str = "") -> dict:
                 continue
             resolved = process_root_path(pid, mapped_path)
             try:
-                stat = resolved.stat()
+                file_state = file_snapshot(resolved)
                 modules[mapped_path] = {
                     "path": mapped_path,
-                    "sha256": sha256_file(resolved),
-                    "size": stat.st_size,
-                    "device": stat.st_dev,
-                    "inode": stat.st_ino,
+                    **file_state,
                     "pid": pid,
                 }
             except OSError as exc:
