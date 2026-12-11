@@ -4,7 +4,8 @@
 # Starts N distinct long-generation requests, waits until all are decoding,
 # captures N_STEPS scheduler steps with torch-profiler (CPU+GPU) via
 # /start_profile, then attributes the trace with tools/trace-attrib.py.
-# Admin key (if the engine requires it) is read from SGLANG_ADMIN_API_KEY and
+# /start_profile is admin-only (HTTP 401 without key, verified 2026-12-11); the
+# key is read from SGLANG_ADMIN_API_KEY (engine must be booted with it) and
 # never written to argv or evidence.
 set -euo pipefail
 CONC=1; LABEL=""; STEPS=40; EXPECT_SHA=""; URL="http://127.0.0.1:30000"
