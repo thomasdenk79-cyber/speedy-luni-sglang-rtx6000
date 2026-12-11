@@ -188,6 +188,24 @@ Owner of measurement and switches: orchestrator. One candidate writer; tester in
 
 Rank U2-32/35 by U2-30; U2-35 owns both deferred HC Triton kernels and P20. U2-34 retains P10/P24/startup savings separately; C02 correctness has moved forward. Before G3, reconcile remaining COPY rows (equivalent test or explicit deferral + owner; changed COPY → PORT) and register enabled experimental families separately from G2's disabled-route ACCEPT. For promotion, preserve the backup refs; prepare a FF series with valid `Source:`/`Family:` per commit and qualify its actual head. U2-4 lossy stays separately labelled; U2-5 tiered KV **and** Mamba reuse still gates host/storage parallelism claims.
 
+### Owner review 2026-12-11 (`review.md`, binding; supersedes capacity-first ordering)
+
+Goal: stable ≥1M usable KV, **C4 ≥710.2 agg**, C1 ≥369.9 (300 floor). Current qualified point: 1.16M, C1 242.5 / C4 499.5 (`c883073484e8`). C4 needs +42.2 %.
+
+| Order | Card | Rule |
+|---|---|---|
+| 0 | HOLD | No cap-ladder steps beyond the running U2-37d proof boot; no new experimental kernels; no repeated identical OOM signatures. U2-36b ladder 1.20→1.30M **cancelled** until C4 path is proven. ≥1.4M capacity recovery is a separate later profile. |
+| 1 | U2-37g profiler (P0) | One GPU window on the ≥1M head: torch-profiler/nsys attribution at C1 and C4 (MoE, dense FP8, QSA, GDN, graphs, lm head, draft, CPU scheduling, transfers), actual runtime dispatch per op, verify-row histogram, accepted tokens per verify. Output: ranked gap table → decides 2–5. |
+| 2 | U2-31q low-M / MoE dispatch (P1) | Only via verified donor/upstream path; custom path measured 0.73× and blocked by 31a/31b — blockers stay. Compare immutable stock vs donor at C1/C4 with the stock oracle. |
+| 3 | Arm C (37a) | Only if the row histogram hits 17–128. |
+| 4 | Arm D (37b) | Port `0e0db602754f` + companion test; independent A/B, not assumed additive. |
+| 5 | Arm E (37c) | Penny 3.2.1 lossless scale packing; verify bytes and exact scale restore; no speed sacrifice for memory. |
+| 6 | U2-37h | Adaptive MTP width per concurrency after fast dispatch; log accepted tokens/time. |
+| P1 evidence | U2-PROV-b/e | Sampler must have nonzero in-window samples to qualify (warning insufficient); record loaded `.so` hashes, cache-hit counters, actual output lengths; historical flash-next-fast identities (U2-HIST) or label as public reference. |
+| P3 memory | U2-36c/37e/37f | Peak-lifetime accounting (NVML vs allocator, phases), reusable workspaces; ledger arithmetic corrected (GiB; draft ~1,019 B/token from live tensors). |
+| P3 PLE | U2-PLE-PIN | mlock of the 23.84 GiB PLE host buffer fails on every U2 boot since ≥2026-12-06 (RLIMIT_MEMLOCK 13.7 GiB host hard limit, rootless podman, CAP_IPC_LOCK=False); buffer is CUDA-pinned but not locked. Not a new U2 regression. Fix needs host limit change (workstation-setup, owner approval); measure H2D timing before/after. |
+| Stop rule | — | One compact report (identities, matched C1/C4 ≥1M, dispatch, regression causes, quality, ledger, one next experiment). Freeze on no gain/quality fail; prefer adopting the best public engine if integration cannot reach C4 goal. |
+
 ### U2-37 Arm C/D/E port sequence (2026-12-11, after valid Arm B baseline)
 
 Precondition met: Arm B valid fail-closed C1/C4 ×3 (2026-12-11, 1.04M cap, `c883073484e8`, chunk 4096, warm; C1 240.5 med agg, C4 455.7 med agg). U2-36 cap ladder complete (1.16M qualified C1 242.5 / C4 499.5; 1.18M hard ceiling on `c883073484e8`) — all Arm C/D/E boots keep the same engine SHA until U2-37d lands, because each new SHA pays a cold per-SHA FlashInfer JIT (~40 min nvcc). One factor per boot; stock oracle and NVFP4 target KV preserved throughout; the P1a audit order is binding (`docs/u2/reports/U2-P1a-kernel-audit-2026-12-10.md`, items 4–6).
@@ -203,7 +221,7 @@ Precondition met: Arm B valid fail-closed C1/C4 ×3 (2026-12-11, 1.04M cap, `c88
 | U2-37g (profile, P1, before Arm C) | deep review 2026-12-11 | Decode attribution at C1/C4 on the newest cap head (torch-profiler/nsys): MoE, verify GEMM, attention, PLE/HC, sampler, TTFT share vs Hyperboost config; record verify-row histogram (decides Arm C skip rule) | ranked gap table committed; sets C/D/E/31q order |
 | U2-31q (P1, after cap proof) | U2-31 HyperBurst v5 low-M MoE (landed opt-in) | qualify `SGLANG_SM120_LOWM_MOE=1` as single factor on the qualified cap profile; exactness vs U2-31c stock-oracle schema | fail-closed C1/C4 ×3 + accuracy; likely largest C1 lever |
 | U2-37h (P2) | deep review 2026-12-11 | MTP draft depth/acceptance sweep at fixed cap | acceptance + decode tok/s table |
-| U2-36b (P1) | deep review | Family label: engine commits `c883073484e`/`cef507d17cb` carry `QFN-R01-MEMACCT` (ACCEPT, head `38f758db5c39`) while status/ledger use `QFN-U2-MEMACCT` (HOLD-REWORK). Decide one family; advance head only after GPU proof; then ladder 1.20→1.30M | family_gate OK with matching identity |
+| U2-36b (P1; ladder part CANCELLED by owner review) | deep review | Family label (resolved 2026-12-11: R01 is label of record, head unchanged until GPU evidence): engine commits `c883073484e`/`cef507d17cb` carry `QFN-R01-MEMACCT` (ACCEPT, head `38f758db5c39`) while status/ledger use `QFN-U2-MEMACCT` (HOLD-REWORK). Decide one family; advance head only after GPU proof; then ladder 1.20→1.30M | family_gate OK with matching identity |
 | U2-36c (P2) | ledger rows GDN/causal_conv1d/DeltaRule | boot-sized workspace pool instead of on-demand `new_empty` (280/118 MiB) so fragmentation slack stops setting the cap | ledger shows reduced transient peak |
 | U2-PROV-b (P1) | tools review | bench-run sampler: shared EXIT trap (done 2026-12-11), zero-sample warning (done); TODO: `engine-metrics.jsonl` hash in manifest, counter-reset detection | mock + live run |
 | U2-PROV-c (P1) | tools review | **commit gate done 2026-12-11** (bearer/basic, sk-/hf_/ghp_/glpat-/xox prefixes, URL creds; 6 fixtures, 0 repo false positives); TODO acc-run.sh redaction: add `bearer|authorization|auth`, token prefixes (`sk-`,`hf_`,`ghp_`,`glpat-`), URL credentials, <16-char values; fixture tests | fixture suite passes |

@@ -20,8 +20,8 @@ display/runtime reserve 0, NVFP4 target KV, FP8 draft KV, stock FlashInfer MoE
 | CUDA graph private pools | 128.30 MiB | OOM messages "allocated in private pools" |
 
 KV byte price (from config, matches sizes): 12 layers × 2 (K,V) × 2 heads ×
-(256/2 + 256/16) B = **6,912 B/token** target; 1.18M tokens → 7.60 GB ≈ 3.80+3.80.
-Draft FP8: 1.18M × (128+16)/16 × 2 ≈ 1.12 GB ≈ 0.56+0.56. Consistent.
+(256/2 + 256/16) B = **6,912 B/token** target; 1.18M tokens → 8.156e9 B = **7.596 GiB** ≈ 3.80+3.80 (SGLang prints GiB labelled "GB"; all "GB" in this ledger are GiB). Correction per owner review 2026-12-11.
+~~Draft FP8: 1.18M × (128+16)/16 × 2 ≈ 1.12 GB~~ (formula wrong: gives 21 MB). Derived from live tensors: 0.56 GiB per K/V over 1,179,968 tokens = **~509 B/token per K or V, ~1,019 B/token draft total**. Use live tensor sizes, not this formula, to size pools.
 
 ## 2. Runtime activation demand (32K, chunked)
 
