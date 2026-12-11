@@ -6,8 +6,14 @@ set -euo pipefail
 msg=$1; shift
 cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 for p in "$@"; do [ -e "$p" ] || { echo "missing: $p" >&2; exit 2; }; done
-if grep -rIlE '(api[_-]?key|secret|password|token)[[:space:]]*[:=][[:space:]]*[A-Za-z0-9_\-]{16,}' -- "$@" >/dev/null 2>&1; then
-  echo "possible secret in staged paths - refusing" >&2; exit 3
+# 2026-12-11 hardening: the old pattern missed JSON shape ("KEY": "value") and
+# uppercase env names — the exact shape of the 2026-12-09 SGLANG_ADMIN_API_KEY
+# exposure (see docs/u2/reports/U2-PROV-credential-exposure-2026-12-11.md).
+# Fail-closed: a possible match blocks the commit; a human inspects and either
+# sanitizes the content or documents the false positive in the commit message.
+secret_re='(api[_-]?key|secret|password|token|credential)["'"'"']?[[:space:]]*[:=][[:space:]]*["'"'"']?[A-Za-z0-9_+/.=-]{16,}'
+if grep -rIilE "$secret_re" -- "$@" >/dev/null 2>&1; then
+  echo "possible secret in staged paths - refusing (inspect: grep -niIE '$secret_re' <paths>)" >&2; exit 3
 fi
 for try in 1 2 3; do
   env -u GIT_INDEX_FILE git fetch -q origin main
