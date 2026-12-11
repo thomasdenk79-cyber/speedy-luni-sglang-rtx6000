@@ -33,7 +33,32 @@ def git_sha(path):
         return None
 
 
-def podman_info(container):
+def git_runtime_sha(path):
+    """Return a mount SHA only when the mounted engine checkout is clean."""
+    if not path:
+        return None
+    try:
+        status = subprocess.run(
+            [
+                "env", "-u", "GIT_INDEX_FILE", "git", "-C", path,
+                "status", "--porcelain", "--untracked-files=all",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        if status.returncode != 0:
+            return None
+        if status.stdout.strip():
+            raise RuntimeError(f"live engine mount is dirty: {path}")
+        return git_sha(path)
+    except RuntimeError:
+        raise
+    except Exception:
+        return None
+
+
+def _podman_inspect(container):
     try:
         raw = subprocess.run(
             ["podman", "inspect", container],
@@ -42,11 +67,61 @@ def podman_info(container):
             timeout=30,
         )
         if raw.returncode != 0:
-            return None, None
-        c = json.loads(raw.stdout)[0]
-        return c.get("Image"), c.get("Config", {}).get("Env", [])
+            return None
+        return json.loads(raw.stdout)[0]
     except Exception:
+        return None
+
+
+def podman_info(container):
+    inspected = _podman_inspect(container)
+    if inspected is None:
         return None, None
+    return inspected.get("Image"), inspected.get("Config", {}).get("Env", [])
+
+
+def container_engine_identity(inspected, sha_resolver=git_runtime_sha):
+    """Resolve a clean engine identity from the live container."""
+    if inspected is None:
+        return None
+    mount_source = next(
+        (
+            mount.get("Source")
+            for mount in inspected.get("Mounts", [])
+            if mount.get("Destination") == "/opt/sglang"
+        ),
+        None,
+    )
+    if not mount_source:
+        raise RuntimeError("live container is missing /opt/sglang mount")
+    env = dict(
+        entry.split("=", 1)
+        for entry in inspected.get("Config", {}).get("Env", [])
+        if "=" in entry
+    )
+    env_sha = env.get("SGLANG_ENGINE_SHA") or None
+    mount_sha = sha_resolver(mount_source) if mount_source else None
+    if env_sha and mount_sha and env_sha != mount_sha:
+        raise RuntimeError(
+            "container engine identity mismatch: "
+            f"SGLANG_ENGINE_SHA={env_sha} mount={mount_source} sha={mount_sha}"
+        )
+    if not mount_sha:
+        raise RuntimeError(f"cannot resolve engine SHA from live container mount {mount_source}")
+    return {
+        "engine_source": mount_source,
+        "engine_sha": env_sha or mount_sha,
+        "engine_sha_source": "SGLANG_ENGINE_SHA" if env_sha else "mount" if mount_sha else None,
+    }
+
+
+def resolve_live_engine_identity(container, inspected, sha_resolver=git_runtime_sha):
+    """Fail closed when a declared live container cannot prove its mounted engine."""
+    if not container:
+        return None
+    if inspected is None:
+        raise RuntimeError(f"cannot inspect declared live container {container!r}")
+    return container_engine_identity(inspected, sha_resolver=sha_resolver)
 
 
 def http_json(url, path, body=None, timeout=3600):
@@ -533,7 +608,11 @@ def main():
     parser.add_argument("--cache-state", choices=("cold", "warm", "unknown"), default="unknown")
     parser.add_argument("--checkpoint", default="/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local")
     parser.add_argument("--engine", default="/srv/community-repos/speedy-wt/A05")
-    parser.add_argument("--container", default="speedy-prod")
+    parser.add_argument(
+        "--container",
+        default="speedy-prod",
+        help="live Podman container; pass an empty value only for explicit remote runs",
+    )
     parser.add_argument("--repo", default="/srv/community-repos/speedy-luni-sglang-rtx6000")
     parser.add_argument("--seed", type=int, default=SEED)
 
@@ -633,7 +712,10 @@ def main():
     except Exception:
         server_info = None
 
-    image_id, env_entries = podman_info(args.container)
+    inspected = _podman_inspect(args.container) if args.container else None
+    live_engine = resolve_live_engine_identity(args.container, inspected)
+    image_id = inspected.get("Image") if inspected else None
+    env_entries = inspected.get("Config", {}).get("Env", []) if inspected else []
     relevant_env = []
     for entry in env_entries or []:
         key = entry.split("=", 1)[0]
@@ -671,7 +753,15 @@ def main():
                 "mmlu_csv": sha256(mmlu_path) if os.path.isfile(mmlu_path) else None,
             },
             "repo_sha": git_sha(args.repo),
-            "engine_sha": git_sha(args.engine),
+            "engine_sha": (
+                live_engine["engine_sha"] if live_engine and live_engine["engine_sha"]
+                else git_sha(args.engine)
+            ),
+            "engine_source": live_engine["engine_source"] if live_engine else args.engine,
+            "engine_sha_source": (
+                live_engine["engine_sha_source"] if live_engine and live_engine["engine_sha"]
+                else "cli-engine"
+            ),
             "container": args.container,
             "image_id": image_id,
             "relevant_container_env": sorted(relevant_env),
