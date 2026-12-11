@@ -384,6 +384,41 @@ CONTAINER=$CONTAINER
 MOCK=$([[ "$CONTAINER" == "mock" ]] && echo 1 || echo 0)
 EOF
 
+# U2-PROV: in-window traffic reconciliation — sample the engine's /metrics
+# counters while the canonical driver runs (live mode only). The canonical
+# driver in luni-base is protected core and is not modified; this sampler is
+# wrapper-side evidence for request/queue/token reconciliation.
+METRICS_SAMPLER_PID=""
+if [[ "$CONTAINER" != "mock" ]]; then
+  METRICS_LOG="$RUN_ROOT/engine-metrics.jsonl"
+  (
+    trap 'exit 0' TERM INT
+    while true; do
+      ts="$(date -u +%Y-%m-%dT%H:%M:%S.%3NZ)"
+      snap="$(curl -fsS -m5 "$URL/metrics" 2>/dev/null | grep -E '^sglang:(num_running_reqs|num_queue_reqs|prompt_tokens_total|generation_tokens_total|cached_tokens_total|kv_used_tokens|cache_hit_rate|gen_throughput)' || true)"
+      if [ -n "$snap" ]; then
+        printf '%s\n' "$snap" | python3 -c '
+import json, sys
+ts = sys.argv[1]
+rec = {"utc": ts, "counters": {}}
+for line in sys.stdin:
+    line = line.strip()
+    if not line or line.startswith("#"):
+        continue
+    name, _, val = line.rpartition(" ")
+    try:
+        rec["counters"][name] = float(val)
+    except ValueError:
+        pass
+print(json.dumps(rec))' "$ts" >> "$METRICS_LOG"
+      fi
+      sleep 10
+    done
+  ) &
+  METRICS_SAMPLER_PID=$!
+  echo "metrics sampler pid=$METRICS_SAMPLER_PID log=$METRICS_LOG"
+fi
+
 set +e
 BETTERBENCH_NO_UPDATE_CHECK=1 "$CANONICAL_BENCH" \
   --url "$URL" \
@@ -395,6 +430,12 @@ BETTERBENCH_NO_UPDATE_CHECK=1 "$CANONICAL_BENCH" \
   bb
 BENCH_RC=$?
 set -e
+
+if [ -n "$METRICS_SAMPLER_PID" ]; then
+  kill "$METRICS_SAMPLER_PID" 2>/dev/null || true
+  wait "$METRICS_SAMPLER_PID" 2>/dev/null || true
+  METRICS_SAMPLER_PID=""
+fi
 
 python3 - "$RUN_ROOT" "$URL" "$MODEL" "$LEVELS" "$REQUESTS" "$CACHE_STATE" "$CONTAINER" "$PINNED_BB_COMMIT" <<'PY'
 import hashlib
