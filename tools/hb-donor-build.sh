@@ -18,20 +18,20 @@ podman run --rm --security-opt label=disable \
   "$IMAGE" bash -lc "
 set -euo pipefail
 export CUDA_HOME=/usr/local/cuda CUDACXX=/usr/local/cuda/bin/nvcc TORCH_CUDA_ARCH_LIST=12.0 MAX_JOBS=16
-export RUSTUP_HOME='$ROOT/rustup' CARGO_HOME='$ROOT/cargo'; export PATH="\$CARGO_HOME/bin:\$PATH"
+export RUSTUP_HOME='$ROOT/rustup' CARGO_HOME=/root/.cargo; export PATH=/root/.cargo/bin:\$PATH
 command -v rustup >/dev/null || { echo 'rustup missing in image' >&2; exit 3; }
 rustup toolchain install 1.97.1 --profile minimal >/dev/null && rustup default 1.97.1
-/root/.local/bin/uv venv --python 3.12 '$ROOT/venv'
+/root/.local/bin/uv venv --allow-existing --python 3.12 '$ROOT/venv'
 source '$ROOT/venv/bin/activate'
-/root/.local/bin/uv pip install --prerelease=allow --index-strategy unsafe-best-match \
+/root/.local/bin/uv pip install --python '$ROOT/venv/bin/python' --prerelease=allow --index-strategy unsafe-best-match \
   --extra-index-url https://download.pytorch.org/whl/cu130 \
   --extra-index-url https://docs.sglang.ai/whl/cu130/ \
-  'torch==2.13.0+cu130' 'flashinfer-python==0.6.17' 'sglang-kernel==0.4.6.post1' ninja setuptools wheel
-/root/.local/bin/uv pip install --prerelease=allow --index-strategy unsafe-best-match \
+  'torch==2.13.0+cu130' 'flashinfer-python==0.6.17' 'sglang-kernel==0.4.6.post1' ninja setuptools wheel wheel_stub
+/root/.local/bin/uv pip install --python '$ROOT/venv/bin/python' --prerelease=allow --index-strategy unsafe-best-match \
   --extra-index-url https://download.pytorch.org/whl/cu130 \
   --extra-index-url https://docs.sglang.ai/whl/cu130/ \
   --no-build-isolation -e python
-python3 tools/assemble_flashinfer.py
+'$ROOT/venv/bin/python' tools/assemble_flashinfer.py
 {
   echo donor_tree=$TREE; echo donor_sha=$SHA; echo image=$IMAGE
   nvcc --version | tail -1; gcc --version | head -1

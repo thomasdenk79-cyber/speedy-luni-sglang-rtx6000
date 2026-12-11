@@ -1,0 +1,8 @@
+donor_tree=/srv/community-repos/speedy-wt/HB-31d982ca
+donor_sha=31d982ca5e5252ea49348dabae8688f663aa30fb
+image=13a05020f335
+Build cuda_13.5.r13.5/compiler.39514324_0
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+python 3.12.3 torch 2.13.0+cu130 flashinfer 0.6.17
+cargo 1.97.1 (c980f4866 2026-06-30)
+deviations: CUDA 13.0 and GCC 13 instead of BUILD.md CUDA 13.3 / GCC 15
