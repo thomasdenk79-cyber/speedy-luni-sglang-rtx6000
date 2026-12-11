@@ -15,24 +15,48 @@ _RELEVANT_PARTS = (
 _RELEVANT_NAMES = ("sglang", "flashinfer", "sm120", "lowm", "cake", "triton")
 
 
-def parse_mapped_files(text: str) -> list[str]:
-    """Return unique absolute shared-object paths from /proc/<pid>/maps."""
-    paths: set[str] = set()
+def parse_mapped_entries(text: str) -> list[dict]:
+    """Return unique relevant shared-object mappings and deletion state."""
+    entries: dict[str, dict] = {}
     for line in text.splitlines():
         fields = line.split(None, 5)
         if len(fields) != 6 or not fields[5].startswith("/"):
             continue
-        path = fields[5].rstrip()
-        if path.endswith(" (deleted)"):
-            path = path[: -len(" (deleted)")]
+        raw_path = fields[5].rstrip()
+        deleted = raw_path.endswith(" (deleted)")
+        path = raw_path[: -len(" (deleted)")] if deleted else raw_path
         name = path.lower()
         is_shared_object = ".so" in Path(name).name
         is_relevant = any(part in name for part in _RELEVANT_PARTS) or any(
             token in name for token in _RELEVANT_NAMES
         )
         if is_shared_object and is_relevant:
-            paths.add(path)
-    return sorted(paths)
+            entries.setdefault(
+                path,
+                {
+                    "address": fields[0],
+                    "deleted": deleted,
+                    "device": fields[3],
+                    "inode": int(fields[4]),
+                    "path": path,
+                },
+            )
+    return [entries[path] for path in sorted(entries)]
+
+
+def parse_mapped_files(text: str) -> list[str]:
+    """Return unique absolute shared-object paths from /proc/<pid>/maps."""
+    return [entry["path"] for entry in parse_mapped_entries(text)]
+
+
+def is_ephemeral_deleted_export(path: str) -> bool:
+    """Identify the expected Torch temporary shared export lifetime."""
+    lowered = path.lower()
+    return (
+        "/srv/llm-cache/speedy/" in lowered
+        and "/tmp/" in lowered
+        and lowered.endswith("/exported.so")
+    )
 
 
 def descendants(root_pid: int) -> list[int]:
@@ -109,11 +133,26 @@ def snapshot(root_pid: int, configured_lowm_so: str = "") -> dict:
         except OSError as exc:
             errors.append(f"pid {pid}: {exc}")
             continue
-        paths = parse_mapped_files(maps)
-        process["module_count"] = len(paths)
+        mappings = parse_mapped_entries(maps)
+        process["module_count"] = len(mappings)
         processes.append(process)
-        for mapped_path in paths:
+        for mapping in mappings:
+            mapped_path = mapping["path"]
             if mapped_path in modules:
+                continue
+            if mapping["deleted"]:
+                modules[mapped_path] = {
+                    "path": mapped_path,
+                    "sha256": None,
+                    "size": None,
+                    "maps_device": mapping["device"],
+                    "maps_inode": mapping["inode"],
+                    "address": mapping["address"],
+                    "pid": pid,
+                    "deleted": True,
+                }
+                if not is_ephemeral_deleted_export(mapped_path):
+                    errors.append(f"non-ephemeral deleted module is not hashable: {mapped_path}")
                 continue
             resolved = process_root_path(pid, mapped_path)
             try:
@@ -122,6 +161,7 @@ def snapshot(root_pid: int, configured_lowm_so: str = "") -> dict:
                     "path": mapped_path,
                     **file_state,
                     "pid": pid,
+                    "deleted": False,
                 }
             except OSError as exc:
                 errors.append(f"{mapped_path}: {exc}")

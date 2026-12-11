@@ -24,6 +24,10 @@ class TestProvModules(unittest.TestCase):
             MODULE.parse_mapped_files(maps),
             ["/opt/sglang/build/sm120_lowm_moe.so", "/srv/cache/triton/kernel.so"],
         )
+        deleted = MODULE.parse_mapped_entries(maps)[0]
+        self.assertTrue(deleted["deleted"])
+        self.assertTrue(MODULE.is_ephemeral_deleted_export("/srv/llm-cache/speedy/u2/x/tmp/a/exported.so"))
+        self.assertFalse(MODULE.is_ephemeral_deleted_export("/opt/sglang/build/kernel.so"))
 
     def test_container_absolute_path_is_resolved_through_process_root(self):
         self.assertEqual(
