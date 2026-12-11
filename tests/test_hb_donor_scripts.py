@@ -149,6 +149,67 @@ cleanup_donor_background
             self.assertEqual(success_log.read_text(), "")
             self.assertEqual(success_podman.read_text(), "")
 
+    def test_busy_gpu_check_is_scoped_to_target_device_and_stays_fail_closed(self):
+        source = RUN.read_text(encoding="utf-8")
+        match = re.search(
+            r"TARGET_GPU_UUID=\$\{DEVICE#nvidia\.com/gpu=\}\n.*?\n\}\n",
+            source,
+            re.DOTALL,
+        )
+        self.assertIsNotNone(match)
+        snippet = match.group(0)
+        harness = f"""
+set -u
+PATH="$1:$PATH"
+DEVICE="$2"
+{snippet}
+gpu_compute_apps
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            fake_bin = Path(directory) / "bin"
+            fake_bin.mkdir()
+            smi = fake_bin / "nvidia-smi"
+            smi.write_text(
+                "#!/bin/sh\n"
+                'if [ -n "${FAKE_SMI_FAIL:-}" ]; then echo smi-error >&2; exit 1; fi\n'
+                "printf 'GPU-other, 111, strata-server, 11206\\n"
+                "GPU-target, 222, stale-donor, 100\\n'\n",
+                encoding="utf-8",
+            )
+            smi.chmod(0o700)
+
+            def run(device, fail=False):
+                env = dict(os.environ)
+                if fail:
+                    env["FAKE_SMI_FAIL"] = "1"
+                return subprocess.run(
+                    ["bash", "-c", harness, "test", str(fake_bin), device],
+                    check=False,
+                    capture_output=True,
+                    text=True,
+                    env=env,
+                )
+
+            scoped = run("nvidia.com/gpu=GPU-target")
+            self.assertEqual(scoped.returncode, 0, scoped.stderr)
+            self.assertEqual(
+                scoped.stdout.splitlines(), ["GPU-target, 222, stale-donor, 100"]
+            )
+
+            unparsable = run("nvidia.com/gpu=0")
+            self.assertEqual(unparsable.returncode, 0, unparsable.stderr)
+            self.assertEqual(
+                unparsable.stdout.splitlines(),
+                [
+                    "GPU-other, 111, strata-server, 11206",
+                    "GPU-target, 222, stale-donor, 100",
+                ],
+            )
+
+            failed = run("nvidia.com/gpu=GPU-target", fail=True)
+            self.assertNotEqual(failed.returncode, 0)
+            self.assertEqual(failed.stdout, "")
+
     def test_launcher_requires_warm_decode_at_c1_and_c4(self):
         source = RUN.read_text(encoding="utf-8")
         self.assertIn("resolved profile mismatch", source)

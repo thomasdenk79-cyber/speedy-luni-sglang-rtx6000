@@ -66,8 +66,23 @@ DEVICE=${SPEEDY_DEVICE:-nvidia.com/gpu=GPU-780d3589-9811-40ec-db66-93a9146697f3}
 # when another engine or tool already owns a compute context, so a controlled
 # donor boot cannot silently share the single RTX PRO 6000. Check once before
 # expensive checkpoint work and again after acquiring the lock: a non-locking
-# local engine can start during the first window.
+# local engine can start during the first window. Scope the busy check to the
+# target GPU: a compute context on another GPU (for example the review server)
+# must not block the donor. An unparsable device spec keeps the strict global
+# check, and any nvidia-smi failure stays fail-closed.
+TARGET_GPU_UUID=${DEVICE#nvidia.com/gpu=}
+case $TARGET_GPU_UUID in
+  GPU-*) ;;
+  *) TARGET_GPU_UUID="" ;;
+esac
 gpu_compute_apps() {
+  if [ -n "$TARGET_GPU_UUID" ]; then
+    local query
+    query=$(nvidia-smi --query-compute-apps=gpu_uuid,pid,process_name,used_memory \
+      --format=csv,noheader,nounits 2>/dev/null) || return $?
+    printf '%s\n' "$query" | awk -F', *' -v target="$TARGET_GPU_UUID" '$1 == target'
+    return
+  fi
   nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv,noheader,nounits 2>/dev/null
 }
 require_idle_gpu() {
