@@ -210,7 +210,7 @@ if [[ -n "$MOCK_PORT" ]]; then
 fi
 
 if [[ -z "$MOCK_PORT" ]]; then
-  BENCH_EXPECT_SHA="$BENCH_EXPECT_SHA" python3 - "$CONTAINER" "$RUN_ROOT" "$CACHE_STATE" <<'PY'
+  BENCH_EXPECT_SHA="$BENCH_EXPECT_SHA" python3 - "$CONTAINER" "$RUN_ROOT" "$CACHE_STATE" "$REPO_ROOT" <<'PY'
 import json
 import os
 import subprocess
@@ -220,6 +220,7 @@ from pathlib import Path
 container = sys.argv[1]
 root = Path(sys.argv[2])
 cache_state = sys.argv[3]
+repo_root = Path(sys.argv[4])
 
 try:
     raw = subprocess.check_output(["podman", "inspect", container], text=True, stderr=subprocess.DEVNULL)
@@ -326,16 +327,37 @@ if not podman_argv:
 
 sglang_env = {k: v for k, v in container_env.items() if k.startswith("SGLANG_")}
 pid = c.get("State", {}).get("Pid")
-if pid:
-    try:
-        for item in Path("/proc", str(pid), "environ").read_bytes().split(b"\0"):
-            if b"=" in item:
-                key, value = item.split(b"=", 1)
-                key_text = key.decode("utf-8", "replace")
-                if key_text.startswith("SGLANG_"):
-                    sglang_env[key_text] = value.decode("utf-8", "replace")
-    except (OSError, UnicodeDecodeError):
-        pass
+if not pid:
+    raise SystemExit("live provenance gate: container PID missing")
+try:
+    for item in Path("/proc", str(pid), "environ").read_bytes().split(b"\0"):
+        if b"=" in item:
+            key, value = item.split(b"=", 1)
+            key_text = key.decode("utf-8", "replace")
+            if key_text.startswith("SGLANG_"):
+                sglang_env[key_text] = value.decode("utf-8", "replace")
+except (OSError, UnicodeDecodeError):
+    pass
+native_modules_path = root / "loaded-modules.json"
+configured_lowm = sglang_env.get("SGLANG_SM120_LOWM_MOE", "0")
+configured_lowm_so = sglang_env.get("SGLANG_SM120_LOWM_MOE_SO", "")
+if configured_lowm not in ("", "0", "false", "False") and not configured_lowm_so:
+    raise SystemExit("live provenance gate: LOWM enabled without SGLANG_SM120_LOWM_MOE_SO")
+module_probe = subprocess.run(
+    [
+        sys.executable,
+        str(repo_root / "tools" / "prov_modules.py"),
+        str(pid),
+        configured_lowm_so,
+        str(native_modules_path),
+    ],
+    text=True,
+    stdout=subprocess.PIPE,
+    stderr=subprocess.PIPE,
+)
+if module_probe.returncode:
+    raise SystemExit(module_probe.stderr.strip() or "live provenance gate: loaded-module probe failed")
+loaded_modules = json.loads(native_modules_path.read_text(encoding="utf-8"))
 import re as _re
 _SECRET = _re.compile(r"(KEY|TOKEN|SECRET|PASSWORD|PASSWD|CREDENTIAL)", _re.I)
 sglang_env = {k: ("<redacted>" if _SECRET.search(k) else v) for k, v in sglang_env.items()}
@@ -357,6 +379,7 @@ provenance = {
         "path": checkpoint_path,
         "source": checkpoint_source,
     },
+    "loaded_modules": loaded_modules,
     "podman_argv": podman_argv,
     "podman_args": c.get("Args") or [],
     "sglang_env": dict(sorted(sglang_env.items())),
@@ -453,7 +476,7 @@ if [ -n "$METRICS_SAMPLER_PID" ]; then
   fi
 fi
 
-python3 - "$RUN_ROOT" "$URL" "$MODEL" "$LEVELS" "$REQUESTS" "$CACHE_STATE" "$CONTAINER" "$PINNED_BB_COMMIT" <<'PY'
+python3 - "$RUN_ROOT" "$URL" "$MODEL" "$LEVELS" "$REQUESTS" "$CACHE_STATE" "$CONTAINER" "$PINNED_BB_COMMIT" "$REPO_ROOT" <<'PY'
 import hashlib
 import json
 import math
@@ -470,6 +493,7 @@ requests = int(sys.argv[5])
 cache_state = sys.argv[6]
 container = sys.argv[7]
 pinned_bb = sys.argv[8]
+repo_root = Path(sys.argv[9])
 
 
 def sh(*args):
@@ -504,6 +528,7 @@ live_image_digest = None
 live_engine_source = None
 live_checkpoint_path = None
 live_checkpoint_source = None
+live_loaded_modules = None
 provenance_path = root / "podman-provenance.json"
 
 if container != "mock":
@@ -520,6 +545,7 @@ if container != "mock":
     live_engine_source = engine
     live_checkpoint_path = checkpoint.get("path")
     live_checkpoint_source = checkpoint.get("source")
+    live_loaded_modules = provenance.get("loaded_modules")
     podman_argv = provenance.get("podman_argv") or []
     sglang_env = dict(provenance.get("sglang_env") or {})
     inspect = {
@@ -622,6 +648,28 @@ identity["engine"]["podman_args"] = inspect.get("Args") if inspect else []
 identity["engine"]["sglang_env"] = dict(sorted(sglang_env.items()))
 identity["engine"]["source_repo"] = engine_source or identity.get("engine", {}).get("source_repo", {"path": "unknown"})
 identity["checkpoint"] = {"path": checkpoint_path or None, "source": checkpoint_source or None}
+identity["loaded_modules_initial"] = live_loaded_modules
+loaded_modules_final = None
+if container != "mock" and isinstance(live_loaded_modules, dict):
+    root_pid = live_loaded_modules.get("root_pid")
+    configured_lowm_so = sglang_env.get("SGLANG_SM120_LOWM_MOE_SO", "")
+    final_modules_path = root / "loaded-modules-final.json"
+    module_probe = subprocess.run(
+        [
+            sys.executable,
+            str(repo_root / "tools" / "prov_modules.py"),
+            str(root_pid),
+            configured_lowm_so,
+            str(final_modules_path),
+        ],
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    if module_probe.returncode:
+        raise SystemExit(module_probe.stderr.strip() or "loaded-module post-run probe failed")
+    loaded_modules_final = json.loads(final_modules_path.read_text(encoding="utf-8"))
+identity["loaded_modules"] = loaded_modules_final or live_loaded_modules
 identity["cache_state"] = cache_state
 identity["container"] = container
 identity["podman_argv"] = podman_argv
