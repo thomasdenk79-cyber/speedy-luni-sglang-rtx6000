@@ -7,31 +7,91 @@
 #   HB_HICACHE_GB=32 container/run-hb-donor.sh
 set -euo pipefail
 TREE=${HB_TREE:-/srv/community-repos/speedy-wt/HB-31d982ca}
+DONOR_SHA=31d982ca5e5252ea49348dabae8688f663aa30fb
+IMAGE_ID=13a05020f335f5633be2da5b59b53bf73af6f111d4444e2909019ae0e6ebffc8
+IMAGE_DIGEST=sha256:1568069e7575a025a8ca3f3f96510feeb82364b386d6c077530cb1f210a65a9a
+LOCK_SHA=383b913503e90574242dfa347b66c226a75fec6e1186a6e46aed29a7ee107f96
 SHA=$(git -C "$TREE" rev-parse HEAD)
-[ "${HB_EXPECT_SHA:-}" = "$SHA" ] || { echo "HB_EXPECT_SHA must equal $SHA" >&2; exit 2; }
+[ "$SHA" = "$DONOR_SHA" ] || { echo "donor SHA must equal $DONOR_SHA, got $SHA" >&2; exit 2; }
+if [ -n "${HB_EXPECT_SHA:-}" ] && [ "$HB_EXPECT_SHA" != "$SHA" ]; then
+  echo "HB_EXPECT_SHA must equal $SHA" >&2; exit 2
+fi
 [ -z "$(git -C "$TREE" status --porcelain --untracked-files=no)" ] || { echo "donor tree modified" >&2; exit 2; }
-ROOT=/srv/llm-cache/speedy/hb-donor/${SHA:0:12}
+[ -z "${HB_EXTRA_ARGS:-}" ] || { echo "HB_EXTRA_ARGS is not allowed for the controlled donor profile" >&2; exit 2; }
+ROOT=/srv/llm-cache/speedy/hb-donor/${SHA:0:12}-clean
 VENV=$ROOT/venv
-MODEL=${HB_MODEL:-/srv/llm-models/Qwen3.8-Flash-Next-NVFP4}
+SOURCE=$ROOT/source
+[ "$(cat "$ROOT/source.donor-sha" 2>/dev/null)" = "$SHA" ] || {
+  echo "clean donor build missing or source SHA mismatch: run tools/hb-donor-build.sh" >&2; exit 2;
+}
+MODEL=${HB_MODEL:-/srv/llm-models/Qwen3.8-Flash-Next-NVFP4-7b719225}
+MODEL_REV=7b719225242aacd3dbd3f9407468c2ee9a9d2594
+[ -z "${HB_MODEL_REV:-}" ] || [ "$HB_MODEL_REV" = "$MODEL_REV" ] || {
+  echo "HB_MODEL_REV must equal $MODEL_REV" >&2; exit 2;
+}
+[ -d "$MODEL" ] || { echo "donor model missing: $MODEL" >&2; exit 2; }
+[ -z "$(find "$MODEL/.cache/huggingface/download" -type f -name '*.incomplete' -print -quit 2>/dev/null)" ] || {
+  echo "donor model download is incomplete: $MODEL" >&2; exit 2;
+}
+[ -z "$(find "$MODEL" -xtype l -print -quit)" ] || {
+  echo "donor model has broken symlinks: $MODEL" >&2; exit 2;
+}
+mapfile -t MODEL_REVS < <(find "$MODEL/.cache/huggingface/download" -type f -name '*.metadata' -exec head -qn1 {} + 2>/dev/null | sort -u)
+[ "${#MODEL_REVS[@]}" -eq 1 ] && [ "${MODEL_REVS[0]}" = "$MODEL_REV" ] || {
+  echo "donor model revision mismatch: expected $MODEL_REV found ${MODEL_REVS[*]:-none}" >&2
+  exit 2
+}
 NAME=speedy-prod; PORT=30000; IMAGE=13a05020f335
+[ "$(podman image inspect "$IMAGE" --format '{{.Id}}')" = "$IMAGE_ID" ] || {
+  echo "image ID mismatch for $IMAGE" >&2; exit 2;
+}
+[ "$(podman image inspect "$IMAGE" --format '{{index .RepoDigests 0}}' 2>/dev/null)" = "localhost/speedy-nightly-base@${IMAGE_DIGEST}" ] || {
+  echo "image digest mismatch for $IMAGE" >&2; exit 2;
+}
+[ -x "$VENV/bin/python" ] || { echo "donor venv missing: $VENV" >&2; exit 2; }
+[ "$(sha256sum "$ROOT/hb-donor-requirements.lock" 2>/dev/null | cut -d' ' -f1)" = "$LOCK_SHA" ] || {
+  echo "donor requirements lock mismatch" >&2; exit 2;
+}
+[ "$(cut -d' ' -f1 "$ROOT/requirements-lock.sha256" 2>/dev/null)" = "$LOCK_SHA" ] || {
+  echo "donor build did not record the approved requirements lock" >&2; exit 2;
+}
+[ -s "$ROOT/requirements.lock" ] || { echo "donor resolved package manifest missing" >&2; exit 2; }
 DEVICE=${SPEEDY_DEVICE:-nvidia.com/gpu=GPU-780d3589-9811-40ec-db66-93a9146697f3}
 CACHE=$ROOT/cache
 RUNDIR=/srv/llm-cache/speedy/u2-logs/run-hb-${SHA:0:12}-$(date -u +%Y%m%dT%H%M%SZ)
 mkdir -p "$RUNDIR" "$CACHE"/{home,tmp,jit,fi,triton,inductor,cuda,xdg}
+exec 8>/srv/llm-cache/speedy/gpu.lock
+flock -n 8 || { echo "GPU lock is busy" >&2; exit 2; }
 podman container exists "$NAME" && { echo "$NAME exists" >&2; exit 2; }
-printf 'launch_time=%s\ndonor_sha=%s\nmodel=%s\nedition=normal\nconc=4\nhicache_gb=%s\nimage=%s\n' \
-  "$(date -u +%FT%TZ)" "$SHA" "$MODEL" "${HB_HICACHE_GB:-32}" "$IMAGE" > "$RUNDIR/launch.env"
+if ss -ltnH "sport = :$PORT" | grep -q .; then
+  echo "port $PORT is already listening" >&2; exit 2
+fi
+printf 'launch_time=%s\ndonor_sha=%s\nmodel=%s\nmodel_revision=%s\nedition=normal\nconc=4\nhicache_gb=%s\nmax_total_tokens=1000000\nimage=%s\nimage_id=%s\nimage_digest=%s\n' \
+  "$(date -u +%FT%TZ)" "$SHA" "$MODEL" "$MODEL_REV" "${HB_HICACHE_GB:-32}" \
+  "$IMAGE" "$IMAGE_ID" "$IMAGE_DIGEST" > "$RUNDIR/launch.env"
 cp "$ROOT/build-identity.txt" "$RUNDIR/" 2>/dev/null || true
-podman run --name "$NAME" -d 9>&- -w "$TREE" --network host --security-opt label=disable \
-  --device "$DEVICE" -v "$TREE:$TREE:ro" -v "$VENV:$VENV:ro" -v "$MODEL:$MODEL:ro" -v "$CACHE:$CACHE:rw" \
+
+podman run --rm --network none --security-opt label=disable \
+  -v "$SOURCE:$SOURCE:ro" -v "$VENV:$VENV:ro" -v "$MODEL:$MODEL:ro" -v "$CACHE:$CACHE:rw" \
+  -e PATH="$VENV/bin:/usr/local/cuda/bin:/usr/bin:/bin" -e VIRTUAL_ENV="$VENV" \
+  -e HOME="$CACHE/home" -e TMPDIR="$CACHE/tmp" -e XDG_CACHE_HOME="$CACHE/xdg" \
+  -e TARGET_MODEL="$MODEL" -e PORT="$PORT" -e CONC=4 -e FLASH_NEXT_EDITION=normal \
+  -e DISPLAY_RESERVE_GB=0 -e FLASH_NEXT_HICACHE_GB="${HB_HICACHE_GB:-32}" \
+  -e MAX_TOTAL_TOKENS=1000000 "$IMAGE" \
+  bash "$SOURCE/serve-fast.sh" wa --print > "$RUNDIR/resolved-print.json"
+podman run --name "$NAME" -d 8>&- -w "$SOURCE" --network host --security-opt label=disable \
+  --device "$DEVICE" -v "$SOURCE:$SOURCE:ro" -v "$VENV:$VENV:ro" -v "$MODEL:$MODEL:ro" -v "$CACHE:$CACHE:rw" \
   -e PATH="$VENV/bin:/usr/local/cuda/bin:/usr/bin:/bin" -e VIRTUAL_ENV="$VENV" -e UV_PYTHON="$VENV/bin/python" \
   -e HOME="$CACHE/home" -e TMPDIR="$CACHE/tmp" -e XDG_CACHE_HOME="$CACHE/xdg" \
   -e SGLANG_JIT_CACHE_DIR="$CACHE/jit" -e FLASHINFER_WORKSPACE_BASE="$CACHE/fi" \
   -e TRITON_CACHE_DIR="$CACHE/triton" -e TORCHINDUCTOR_CACHE_DIR="$CACHE/inductor" -e CUDA_CACHE_PATH="$CACHE/cuda" \
   -e TARGET_MODEL="$MODEL" -e PORT="$PORT" -e CONC=4 -e FLASH_NEXT_EDITION=normal \
-  -e DISPLAY_RESERVE_GB=0 -e FLASH_NEXT_HICACHE_GB="${HB_HICACHE_GB:-32}" -e MAX_JOBS=8 \
-  "$IMAGE" bash "$TREE/serve-fast.sh" wa > "$RUNDIR/container.id"
-nohup podman logs --timestamps -f "$NAME" 9>&- >> "$RUNDIR/server.log" 2>&1 &
+  -e DISPLAY_RESERVE_GB=0 -e FLASH_NEXT_HICACHE_GB="${HB_HICACHE_GB:-32}" \
+  -e MAX_TOTAL_TOKENS=1000000 -e MAX_JOBS=8 \
+  "$IMAGE" bash "$SOURCE/serve-fast.sh" wa > "$RUNDIR/container.id"
+nohup podman logs --timestamps -f "$NAME" 8>&- >> "$RUNDIR/server.log" 2>&1 &
+# Keep the GPU lock for the lifetime of the container after the launcher exits.
+nohup bash -c 'while podman inspect "$1" --format "{{.State.Running}}" 2>/dev/null | grep -qx true; do sleep 10; done' _ "$NAME" 8>&8 >/dev/null 2>&1 &
 ok=0; t0=$(date +%s)
 while :; do
   curl -sf "http://127.0.0.1:$PORT/health" >/dev/null 2>&1 && { ok=1; break; }
@@ -41,5 +101,12 @@ while :; do
 done
 podman inspect "$NAME" > "$RUNDIR/inspect.json" 2>/dev/null || true
 grep -m2 'KV Cache is allocated\|max_total_num_tokens' "$RUNDIR/server.log" || true
+if [ "$ok" = 1 ]; then
+  min_kv=$(sed -n 's/.*KV Cache is allocated.*#tokens: \([0-9][0-9]*\).*/\1/p' "$RUNDIR/server.log" | sort -n | head -1)
+  [ -n "$min_kv" ] && [ "$min_kv" -ge 1000000 ] || {
+    echo "donor KV below 1000000 tokens: ${min_kv:-missing}" >&2
+    ok=0
+  }
+fi
 echo "$NAME run=$RUNDIR boot=$([ $ok = 1 ] && echo ok || echo FAILED)"
 [ $ok = 1 ]
