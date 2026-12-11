@@ -180,7 +180,14 @@ cleanup_mock() {
     wait "$MOCK_PID" 2>/dev/null || true
   fi
 }
-trap cleanup_mock EXIT INT TERM
+cleanup_all() {
+  if [[ -n "${METRICS_SAMPLER_PID:-}" ]] && kill -0 "$METRICS_SAMPLER_PID" 2>/dev/null; then
+    kill "$METRICS_SAMPLER_PID" 2>/dev/null || true
+    wait "$METRICS_SAMPLER_PID" 2>/dev/null || true
+  fi
+  cleanup_mock
+}
+trap cleanup_all EXIT INT TERM
 
 if [[ -n "$MOCK_PORT" ]]; then
   CONTAINER="mock"
@@ -412,7 +419,7 @@ for line in sys.stdin:
         pass
 print(json.dumps(rec))' "$ts" >> "$METRICS_LOG"
       fi
-      sleep 10
+      sleep 10 & wait $!
     done
   ) &
   METRICS_SAMPLER_PID=$!
@@ -435,6 +442,12 @@ if [ -n "$METRICS_SAMPLER_PID" ]; then
   kill "$METRICS_SAMPLER_PID" 2>/dev/null || true
   wait "$METRICS_SAMPLER_PID" 2>/dev/null || true
   METRICS_SAMPLER_PID=""
+  n_samples=$(wc -l < "$METRICS_LOG" 2>/dev/null || echo 0)
+  echo "metrics sampler samples=$n_samples"
+  if [ "$n_samples" -eq 0 ]; then
+    echo "WARN: live run without /metrics samples; traffic reconciliation unavailable" >&2
+    echo "metrics_samples=0" >> "$RUN_ROOT/WARNINGS"
+  fi
 fi
 
 python3 - "$RUN_ROOT" "$URL" "$MODEL" "$LEVELS" "$REQUESTS" "$CACHE_STATE" "$CONTAINER" "$PINNED_BB_COMMIT" <<'PY'
