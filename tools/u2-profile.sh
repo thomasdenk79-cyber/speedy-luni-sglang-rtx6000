@@ -23,7 +23,14 @@ REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$REPO_ROOT/bench/runs/$(date -u +%Y-%m-%d)-${LABEL#????-??-??-}"
 mkdir -p "$OUT"
 SHA12="$(podman inspect speedy-prod --format '{{range .Config.Env}}{{println .}}{{end}}' 2>/dev/null | sed -n 's/^SPEEDY_ENGINE_SHA=//p' | cut -c1-12 || true)"
-if [ -z "$SHA12" ]; then SHA12="$(git -C /srv/community-repos/speedy-wt/U2-u31c rev-parse --short=12 HEAD)"; fi
+if [ -z "$SHA12" ]; then
+  ENGINE_TREE="$(podman inspect speedy-prod --format '{{range .Mounts}}{{if eq .Destination "/opt/sglang"}}{{println .Source}}{{end}}{{end}}' 2>/dev/null | head -1)"
+  [ -n "$ENGINE_TREE" ] || { echo "cannot resolve /opt/sglang engine mount" >&2; exit 3; }
+  env -u GIT_INDEX_FILE git -C "$ENGINE_TREE" diff --quiet --ignore-submodules -- || {
+    echo "engine mount is dirty: $ENGINE_TREE" >&2; exit 3;
+  }
+  SHA12="$(env -u GIT_INDEX_FILE git -C "$ENGINE_TREE" rev-parse --short=12 HEAD)"
+fi
 if [ -n "$EXPECT_SHA" ] && [ "${EXPECT_SHA:0:12}" != "$SHA12" ]; then
   echo "engine sha $SHA12 != expected ${EXPECT_SHA:0:12}" >&2; exit 3
 fi

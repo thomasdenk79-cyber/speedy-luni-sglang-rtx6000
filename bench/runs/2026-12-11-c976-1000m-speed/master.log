@@ -1,0 +1,71 @@
+07:13:08 START url=http://127.0.0.1:30000 model=flash-next modes=bb label=2026-12-11-c976-1000m-speed
+07:13:08 DETECT pid=931864 hicache_gb=0 hicache_metrics=0  hicache_on=0 max_running=4 max_total_tokens=1e+06
+07:13:08 CAP: HiCache off -> default sessions=4
+07:13:08 RAMP levels=1,2,3,4 duration=180s each
+07:13:08 MODE START bb -> bb-071308
+07:13:08 BB levels=1,4 config=/home/z000g9hu/srv/community-repos/speedy-wt/notes-merge-20261210/bench/runs/2026-12-11-c976-1000m-speed/bb-071308/bb-levels.json (greedy via CLI overrides template)
+07:13:08 BB repeat 1/3
+## Concurrency sweep
+
+| level | ok/req | aggregate t/s | TTFT p50 | TTFT p99 | per-req decode t/s (med) |
+|--:|--:|--:|--:|--:|--:|
+| 1 | 48/48 | 230.7 | 185.7 | 263.7† | 283.1 |
+| 4 | 48/48 | 373.4 | 207.9 | 8812.9† | 138.1 |
+
+## Prompt processing (prefill) sweep
+BB run=1 c=1 ok=48/48 aggregate_tps=230.7 decode_tps_med=283.1 ttft_p50_ms=185.7
+BB run=1 c=4 ok=48/48 aggregate_tps=373.4 decode_tps_med=138.1 ttft_p50_ms=207.9
+BB run=1 PREFILL depth=2000 n=8 pp_tps min/med/max=4865/5093/8154
+BB run=1 PREFILL depth=8000 n=8 pp_tps min/med/max=9999/10186/12456
+BB run=1 PREFILL depth=16000 n=8 pp_tps min/med/max=11900/12167/13787
+BB run=1 PREFILL depth=32000 n=8 pp_tps min/med/max=12743/12972/13047
+BB run=1 PREFILL depth=64000 n=8 pp_tps min/med/max=13180/13228/13297
+07:22:10 BB repeat 2/3
+## Concurrency sweep
+
+| level | ok/req | aggregate t/s | TTFT p50 | TTFT p99 | per-req decode t/s (med) |
+|--:|--:|--:|--:|--:|--:|
+| 1 | 48/48 | 229.9 | 185.1 | 254.7† | 282.4 |
+| 4 | 48/48 | 478.4 | 198.3 | 1499.3† | 143.6 |
+
+## Prompt processing (prefill) sweep
+BB run=2 c=1 ok=48/48 aggregate_tps=229.9 decode_tps_med=282.4 ttft_p50_ms=185.1
+BB run=2 c=4 ok=48/48 aggregate_tps=478.4 decode_tps_med=143.6 ttft_p50_ms=198.3
+BB run=2 PREFILL depth=2000 n=8 pp_tps min/med/max=7788/7903/8211
+BB run=2 PREFILL depth=8000 n=8 pp_tps min/med/max=12454/12572/12737
+BB run=2 PREFILL depth=16000 n=8 pp_tps min/med/max=13686/13809/13878
+BB run=2 PREFILL depth=32000 n=8 pp_tps min/med/max=13811/13865/13892
+BB run=2 PREFILL depth=64000 n=8 pp_tps min/med/max=13665/13702/13742
+07:30:47 BB repeat 3/3
+## Concurrency sweep
+
+| level | ok/req | aggregate t/s | TTFT p50 | TTFT p99 | per-req decode t/s (med) |
+|--:|--:|--:|--:|--:|--:|
+| 1 | 48/48 | 231.7 | 178.0 | 222.5† | 284.5 |
+| 4 | 48/48 | 477.9 | 198.9 | 762.1† | 143.7 |
+
+## Prompt processing (prefill) sweep
+BB run=3 c=1 ok=48/48 aggregate_tps=231.7 decode_tps_med=284.5 ttft_p50_ms=178.0
+BB run=3 c=4 ok=48/48 aggregate_tps=477.9 decode_tps_med=143.7 ttft_p50_ms=198.9
+BB run=3 PREFILL depth=2000 n=8 pp_tps min/med/max=7302/7615/8012
+BB run=3 PREFILL depth=8000 n=8 pp_tps min/med/max=11564/12105/12525
+BB run=3 PREFILL depth=16000 n=8 pp_tps min/med/max=13356/13740/13839
+BB run=3 PREFILL depth=32000 n=8 pp_tps min/med/max=13492/13666/13784
+BB run=3 PREFILL depth=64000 n=8 pp_tps min/med/max=13452/13633/13757
+BB-AGG runs=3 levels=[1, 4]
+BB-AGG c=1 runs=3 aggregate_tps min/med/max=229.9/230.7/231.7
+BB-AGG c=4 runs=3 aggregate_tps min/med/max=373.4/477.9/478.4
+BB-AGG PREFILL depth=2000 n=24 pp_tps min/med/max=4865/7747/8211
+BB-AGG PREFILL depth=8000 n=24 pp_tps min/med/max=9999/12328/12737
+BB-AGG PREFILL depth=16000 n=24 pp_tps min/med/max=11900/13733/13878
+BB-AGG PREFILL depth=32000 n=24 pp_tps min/med/max=12743/13666/13892
+BB-AGG PREFILL depth=64000 n=24 pp_tps min/med/max=13180/13633/13757
+07:39:46 MODE END bb rc=0 dir=/home/z000g9hu/srv/community-repos/speedy-wt/notes-merge-20261210/bench/runs/2026-12-11-c976-1000m-speed/bb-071308
+{
+  "identity": "/home/z000g9hu/srv/community-repos/speedy-wt/notes-merge-20261210/bench/runs/2026-12-11-c976-1000m-speed/benchmark-identity.json",
+  "status": "qualified",
+  "tool_sha": "04a0121c34322014eedce444e491b6df432d801b",
+  "engine_sha": "unknown",
+  "artifacts": 12
+}
+07:39:46 DONE fail=0 root=/home/z000g9hu/srv/community-repos/speedy-wt/notes-merge-20261210/bench/runs/2026-12-11-c976-1000m-speed
