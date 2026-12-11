@@ -88,6 +88,18 @@ SP path (:2178):
 5. Independent review (local/qwen3.8 implementer → HP review per card model)
    before the GPU switch, per the shared-tree rules.
 
+## Review record (2026-12-11, before the GPU switch)
+
+- **Orchestrator (mai-code-2): PASS** — lifetime/safety analysis verified
+  against source (:2062–2192), CPU gates and negative control reproduced.
+- **local/qwen3.8 (:30000, idle engine): PASS** — independent review of the
+  immutable diff `c883073484e8..cef507d17cb`: "safe, semantically equivalent
+  in-place optimization… gated_value is dead after the addition and
+  conv_output does not alias it". Verdict recorded in-session.
+- **hp/qwen4-35b: not dispatched** — `tools/hp-basalt-gate.py` reported
+  HOLD (one active request, single slot) at dispatch time; the required
+  orchestrator + local PASS/PASS was already satisfied.
+
 ## Expected payoff
 
 - Removes the last known contiguous-headroom failure in the PLE chain.
