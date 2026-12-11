@@ -71,6 +71,6 @@ A second independent analysis confirmed the STOP verdict with source-level evide
 
 P3 remains **STOP**; no files touched, no GPU work.
 
-## Current blocker
+## Current blocker (updated 2026-12-11)
 
-The exclusive GPU quiet window must remain active until the stock B54 boot completes. No code patch should be switched into the mounted engine, and no benchmark should start against `/health` until the first full readiness line appears.
+Resolved for the smoke gate: the Arm B engine now runs `c883073484e8` (in-place PLE SiLU) at 1.04M/chunk-4096 and passed the isolated 32K smoke (HTTP 200, 4.5 s). The fail-closed warm C1/C4 ×3 qualification is the current exclusive GPU window; no agent traffic and no engine switches may run during it. After it completes, the cap re-raises in 40K steps (1.08M → 1.18M), each gated by the same isolated 32K smoke, to find the largest qualifying NVFP4 KV cache before Arm C/D/E ports resume.
