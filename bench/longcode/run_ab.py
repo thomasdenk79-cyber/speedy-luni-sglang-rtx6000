@@ -26,18 +26,71 @@ def render_messages(task, repo):
 
 def extract_diff(text):
     blocks = re.findall(r"```(?:diff|patch)?[^\n]*\n(.*?)```", text or "", re.S)
-    blocks = [b for b in blocks if re.search(r"^(---|\+\+\+|@@)", b, re.M)]
+    blocks = [b for b in blocks if re.search(r"^(---|\+\+\+|@@|a/\S)", b, re.M)]
     if blocks:
         return blocks[-1]
     return text if text and re.search(r"^@@", text, re.M) else ""
+
+
+def normalize_diff(diff):
+    """Restore missing ---/+++ markers on bare 'a/path' / 'b/path' header lines."""
+    out = []
+    for ln in diff.splitlines():
+        if re.match(r"^a/\S+$", ln):
+            ln = "--- " + ln
+        elif re.match(r"^b/\S+$", ln):
+            ln = "+++ " + ln
+        out.append(ln)
+    return "\n".join(out) + "\n"
+
+
+def content_apply(diff, repo):
+    """Fallback for malformed hunk headers/line numbers: replace each hunk's old block
+    (context + '-' lines) by its new block (context + '+' lines), matched by content.
+    Identical for every arm; returns error text or '' on success."""
+    path, hunks, cur = None, [], None
+    for ln in diff.splitlines():
+        m = re.match(r"^(?:\+\+\+|---)\s+(?:[ab]/)?(\S+)", ln)
+        if m and m.group(1) != "/dev/null":
+            path = m.group(1)
+            continue
+        if ln.startswith("@@"):
+            cur = [path, [], []]
+            hunks.append(cur)
+            continue
+        if cur is None:
+            continue
+        tag, body = (ln[:1], ln[1:]) if ln else (" ", "")
+        if tag in " -":
+            cur[1].append(body)
+        if tag in " +":
+            cur[2].append(body)
+    if not hunks:
+        return "no hunks"
+    for fpath, old, new in hunks:
+        if not fpath:
+            return "hunk without file header"
+        f = repo / fpath
+        if not f.is_file():
+            return f"file not found: {fpath}"
+        lines = f.read_text().split("\n")
+        while old and not old[-1].strip() and new and not new[-1].strip():
+            old.pop(); new.pop()
+        key = [x.rstrip() for x in old]
+        hit = next((i for i in range(len(lines) - len(old) + 1)
+                    if [x.rstrip() for x in lines[i:i + len(old)]] == key), None) if old else None
+        if hit is None:
+            return f"old block not found in {fpath}"
+        lines[hit:hit + len(old)] = new
+        f.write_text("\n".join(lines))
+    return ""
 
 
 def apply_and_check(diff, repo, check):
     """Apply diff in-place on repo (a temp copy); return (applied, passed, error_text)."""
     if not diff.strip():
         return False, False, "no unified diff found in the answer"
-    if not diff.endswith("\n"):
-        diff += "\n"
+    diff = normalize_diff(diff)
     err = ""
     for p in ("-p1", "-p0"):
         dry = subprocess.run(["patch", p, "--batch", "--forward", "--dry-run", "-d", str(repo)],
@@ -48,7 +101,9 @@ def apply_and_check(diff, repo, check):
             break
         err = (dry.stdout + dry.stderr)[-1500:]
     else:
-        return False, False, "patch failed to apply:\n" + err
+        cerr = content_apply(diff, repo)
+        if cerr:
+            return False, False, "patch failed to apply:\n" + err + "\ncontent fallback: " + cerr
     try:
         r = subprocess.run([sys.executable, "-B", str(check), str(repo)], capture_output=True,
                            text=True, timeout=120, cwd=tempfile.gettempdir())
@@ -68,7 +123,7 @@ class Client:
         hdr = {"Content-Type": "application/json"}
         if self.key:
             hdr["Authorization"] = "Bearer " + self.key
-        rec = {"t_start": time.time(), "t_first_token": None, "t_end": None, "http_status": None,
+        rec = {"t_start": time.time(), "t_first_out": None, "t_end": None, "http_status": None,
                "error": None, "prompt_tokens": None, "cached_tokens": None, "completion_tokens": None,
                "finish_reason": None}
         content = []
@@ -87,8 +142,8 @@ class Client:
                     for ch in ev.get("choices") or []:
                         d = ch.get("delta") or {}
                         piece = d.get("content") or ""
-                        if (piece or d.get("reasoning_content")) and rec["t_first_token"] is None:
-                            rec["t_first_token"] = time.time()
+                        if (piece or d.get("reasoning_content")) and rec["t_first_out"] is None:
+                            rec["t_first_out"] = time.time()
                         content.append(piece)
                         rec["finish_reason"] = ch.get("finish_reason") or rec["finish_reason"]
                     u = ev.get("usage")
@@ -101,8 +156,8 @@ class Client:
         except Exception as e:  # network / protocol errors
             rec["error"] = f"{type(e).__name__}: {e}"[:300]
         rec["t_end"] = time.time()
-        if rec["t_first_token"]:
-            rec["ttft_s"] = rec["t_first_token"] - rec["t_start"]
+        if rec["t_first_out"]:
+            rec["ttft_s"] = rec["t_first_out"] - rec["t_start"]
         rec["latency_s"] = rec["t_end"] - rec["t_start"]
         return "".join(content), rec
 

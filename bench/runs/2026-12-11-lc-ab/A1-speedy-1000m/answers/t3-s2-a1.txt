@@ -1,0 +1,16 @@
+```diff
+a/tmplengine/filters.py
+b/tmplengine/filters.py
+@@ -475,10 +475,10 @@
+     return str(d).join(map(str, value))
+ 
+ 
+-def do_center(value: str, width: int = 80) -> str:
++def do_center(value: str, width: int = 80, fillchar: str = " ") -> str:
+     """Centers the value in a field of a given width."""
+-    return soft_str(value).center(width)
++    return soft_str(value).center(width, fillchar)
+ 
+ 
+ @pass_environment
+ def sync_do_first(

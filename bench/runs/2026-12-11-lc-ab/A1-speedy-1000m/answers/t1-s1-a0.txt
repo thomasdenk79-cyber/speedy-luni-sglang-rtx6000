@@ -1,0 +1,15 @@
+```diff
+a/cmdtool/types.py
+b/cmdtool/types.py
+@@ -478,7 +478,7 @@
+         if self.clamp:
+             if lt_min:
+                 return self._clamp(self.min, 1, self.min_open)  # type: ignore
+-
++    
+             if gt_max:
+-                return self._clamp(self.min, -1, self.max_open)  # type: ignore
++                return self._clamp(self.max, -1, self.max_open)  # type: ignore
+ 
+         if lt_min or gt_max:
+```

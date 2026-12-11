@@ -1,0 +1,1 @@
+status=SHAKEDOWN (harness v1, strict patch applier). Engine cef507d17cb @1.0M: no OOM with 4x150-170K at C4; follow-up TTFT ~1 s (prefix cache hits; Speedy usage has no cached_tokens). Stage-1 first answers re-scored offline with harness v2 tolerant applier: 4/4 pass. Not a decision arm.

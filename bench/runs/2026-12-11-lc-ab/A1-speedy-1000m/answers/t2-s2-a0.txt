@@ -1,0 +1,24 @@
+```diff
+diff --git a/grammarlib/util.py b/grammarlib/util.py
+index 1234567..89abcdef 100644
+--- a/grammarlib/util.py
++++ b/grammarlib/util.py
+@@ -72,13 +72,16 @@ def lineno(loc: int, strg: str) -> int:
+     return strg.count("\n", 0, loc) + 1
+ 
+ 
+ @lru_cache(maxsize=128)
+-def line(loc: int, strg: str) -> str:
++def line(loc: int, strg: str, keepends: bool = False) -> str:
+     """
+     Returns the line of text containing loc within a string, counting newlines as line separators.
++
++    If ``keepends`` is True, the returned line includes its trailing newline character if present.
+     """
+     last_cr = strg.rfind("\n", 0, loc)
+     next_cr = strg.find("\n", loc)
+-    return strg[last_cr + 1 : next_cr] if next_cr >= 0 else strg[last_cr + 1 :]
++    if next_cr >= 0:
++        return strg[last_cr + 1 : next_cr + (1 if keepends else 0)]
++    return strg[last_cr + 1 :]
+```
