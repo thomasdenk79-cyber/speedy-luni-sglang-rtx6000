@@ -64,15 +64,26 @@ NAME=speedy-prod; PORT=30000; IMAGE=13a05020f335
 DEVICE=${SPEEDY_DEVICE:-nvidia.com/gpu=GPU-780d3589-9811-40ec-db66-93a9146697f3}
 # The advisory GPU lock only coordinates launchers that honour it. Fail closed
 # when another engine or tool already owns a compute context, so a controlled
-# donor boot cannot silently share the single RTX PRO 6000.
-if ! gpu_apps=$(nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv,noheader,nounits 2>/dev/null); then
-  echo "cannot query GPU compute processes" >&2; exit 2
-fi
-[ -z "$gpu_apps" ] || {
-  echo "GPU has active compute processes; refusing donor launch:" >&2
-  printf '%s\n' "$gpu_apps" >&2
-  exit 2
+# donor boot cannot silently share the single RTX PRO 6000. Check once before
+# expensive checkpoint work and again after acquiring the lock: a non-locking
+# local engine can start during the first window.
+gpu_compute_apps() {
+  nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv,noheader,nounits 2>/dev/null
 }
+require_idle_gpu() {
+  local stage="$1"
+  local gpu_apps
+  if ! gpu_apps=$(gpu_compute_apps); then
+    echo "cannot query GPU compute processes at $stage" >&2
+    exit 2
+  fi
+  if [ -n "$gpu_apps" ]; then
+    echo "GPU has active compute processes at $stage; refusing donor launch:" >&2
+    printf '%s\n' "$gpu_apps" >&2
+    exit 2
+  fi
+}
+require_idle_gpu pre-launch
 CACHE=$ROOT/cache
 RUNDIR=/srv/llm-cache/speedy/u2-logs/run-hb-${SHA:0:12}-$(date -u +%Y%m%dT%H%M%SZ)
 SCRIPT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -84,6 +95,7 @@ python3 "$SCRIPT_ROOT/tools/hb-donor-checkpoint.py" \
   --output "$RUNDIR/checkpoint-manifest.json"
 exec 8>/srv/llm-cache/speedy/gpu.lock
 flock -n 8 || { echo "GPU lock is busy" >&2; exit 2; }
+require_idle_gpu post-lock
 podman container exists "$NAME" && { echo "$NAME exists" >&2; exit 2; }
 if ss -ltnH "sport = :$PORT" | grep -q .; then
   echo "port $PORT is already listening" >&2; exit 2
@@ -183,19 +195,28 @@ if [ "$ok" = 1 ]; then
     min_kv=$(sed -n 's/.*KV Cache is allocated.*#tokens: \([0-9][0-9]*\).*/\1/p' \
       "$RUNDIR/server.log" 2>/dev/null | sort -n | head -1)
     [ -n "$min_kv" ] && break
-    [ "$(container_state)" = false ] && break
+    if [ "$(container_state)" = false ]; then
+      boot_reason="kv-gate-container-not-running"
+      break
+    fi
     sleep 2
   done
   grep -m2 'KV Cache is allocated\|max_total_num_tokens' "$RUNDIR/server.log" 2>/dev/null || true
   [ -n "$min_kv" ] && [ "$min_kv" -ge 1000000 ] || {
     echo "donor KV gate below 1000000 tokens or log marker missing: ${min_kv:-missing}" >&2
     ok=0
+    [ -n "$boot_reason" ] || boot_reason="kv-gate-failed"
   }
 fi
 if [ "$ok" = 1 ]; then
-  python3 "$SCRIPT_ROOT/tools/hb-donor-warmup.py" \
+  if ! python3 "$SCRIPT_ROOT/tools/hb-donor-warmup.py" \
     --expect-model flash-next \
-    --output "$RUNDIR/warmup.json" --timeout "${HB_WARMUP_TIMEOUT:-1800}" || ok=0
+    --output "$RUNDIR/warmup.json" --timeout "${HB_WARMUP_TIMEOUT:-1800}" \
+    >"$RUNDIR/warmup.log" 2>&1; then
+    ok=0
+    boot_reason="warmup-failed"
+    tail -80 "$RUNDIR/warmup.log" >&2 || true
+  fi
 fi
 echo "$NAME run=$RUNDIR boot=$([ $ok = 1 ] && echo ok || echo FAILED)"
 if [ "$ok" != 1 ]; then
@@ -206,6 +227,8 @@ if [ "$ok" != 1 ]; then
     printf 'container_state=%s\n' "$(cat "$RUNDIR/container.state" 2>/dev/null || printf unknown)"
     printf '\n--- container-inspect.err ---\n'
     tail -40 "$RUNDIR/container-inspect.err" 2>/dev/null || true
+    printf '\n--- warmup.log tail ---\n'
+    tail -80 "$RUNDIR/warmup.log" 2>/dev/null || true
     printf '\n--- server.log tail ---\n'
     tail -160 "$RUNDIR/server.log" 2>/dev/null || true
   } > "$RUNDIR/boot-failure.txt"

@@ -46,6 +46,16 @@ class HbDonorControlTests(unittest.TestCase):
         self.assertIn("flock -n 8", source)
         self.assertIn("--query-compute-apps", source)
         self.assertIn("GPU has active compute processes", source)
+        self.assertIn("require_idle_gpu pre-launch", source)
+        self.assertIn("require_idle_gpu post-lock", source)
+        self.assertLess(
+            source.index("require_idle_gpu pre-launch"),
+            source.index("hb-donor-checkpoint.py"),
+        )
+        self.assertLess(
+            source.index("require_idle_gpu post-lock"),
+            source.index('podman run --name "$NAME"'),
+        )
         self.assertIn("podman run --name", source)
         self.assertIn("8>&-", source)
         self.assertIn("container_state()", source)
@@ -61,6 +71,11 @@ class HbDonorControlTests(unittest.TestCase):
         self.assertIn("boot-health.log", source)
         self.assertIn("container-state-unknown", source)
         self.assertIn("boot-timeout", source)
+        self.assertIn("kv-gate-container-not-running", source)
+        self.assertIn("kv-gate-failed", source)
+        self.assertIn("warmup-failed", source)
+        self.assertIn('>"$RUNDIR/warmup.log" 2>&1', source)
+        self.assertIn("--- warmup.log tail ---", source)
         self.assertIn("boot-failure.txt", source)
         self.assertIn('podman stop -t 30 "$NAME"', source)
         self.assertIn('podman rm -f "$NAME"', source)
