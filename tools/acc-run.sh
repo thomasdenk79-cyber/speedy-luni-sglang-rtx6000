@@ -4,6 +4,8 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# U2-PROV: persist the exact wrapper argv alongside tool invocations.
+SELF_ARGV=("$0" "$@")
 URL="http://127.0.0.1:30000"
 MODEL="qwen3.8-flash-next"
 LABEL="accuracy-v2"
@@ -110,6 +112,43 @@ if [[ -z "$LABEL" || "$LABEL" == "-" ]]; then
   echo "label must contain alphanumeric characters" >&2
   exit 2
 fi
+
+# U2-PROV: persist exact tool argv + exit codes (sanitize-before-record).
+# A value is redacted when it follows a secret-named flag or is itself
+# NAME=value with a secret-named NAME. The tools take no secrets by argv
+# today; this keeps the record safe if that ever changes.
+record_invocation() {
+  local inv_file="$1" utc_start="$2" utc_end="$3" rc="$4"
+  shift 4
+  python3 - "$inv_file" "$utc_start" "$utc_end" "$rc" "$@" <<'PY'
+import json, re, sys
+inv, t0, t1, rc, *argv = sys.argv[1:]
+kw = re.compile(r"(key|token|secret|pass|credential)", re.I)
+out = []
+for i, a in enumerate(argv):
+    prev = argv[i - 1] if i else ""
+    if (prev.startswith("-") and kw.search(prev)) or (
+        "=" in a and kw.search(a.split("=", 1)[0])
+    ):
+        out.append("<redacted>")
+    else:
+        out.append(a)
+with open(inv, "a", encoding="utf-8") as fh:
+    fh.write(json.dumps({"utc_start": t0, "utc_end": t1,
+                         "exit_code": int(rc), "argv": out}) + "\n")
+PY
+}
+
+run_logged_tool() {
+  local inv_file="$1" log_file="$2"
+  shift 2
+  local start end rc
+  start="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  if "$@" 2>&1 | tee "$log_file"; then rc=0; else rc="${PIPESTATUS[0]}"; fi
+  end="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  record_invocation "$inv_file" "$start" "$end" "$rc" "$@"
+  return "$rc"
+}
 
 mkdir -p "$DATA"
 T=""
@@ -226,7 +265,8 @@ run_one() {
   fi
 
   echo "Running accuracy $arm_label: GSM $GN, MMLU $MN, thinking $THINKING"
-  python3 "$REPO_ROOT/tools/acc_eval.py" \
+  run_logged_tool "$run_root/tool-invocations.jsonl" "$run_root/acc.log" \
+    python3 "$REPO_ROOT/tools/acc_eval.py" \
     --url "$URL" --model "$MODEL" \
     --out-jsonl "$run_root/acc.jsonl" --out-json "$run_root/acc.json" \
     --gsm8k-n "$GN" --mmlu-n "$MN" --conc "$CONC" \
@@ -234,7 +274,7 @@ run_one() {
     --cache-state "$CACHE_STATE" --depths "$DEPTHS" --positions "$POSITIONS" \
     --long-thinking "$LONG_THINKING" --checkpoint "$CKPT" --engine "$ENGINE" \
     --container "$CONTAINER" --repo "$REPO_ROOT" --seed "$SEED" \
-    "${long_args[@]}" | tee "$run_root/acc.log"
+    "${long_args[@]}"
 
   echo "$run_root/acc.json"
 }
@@ -262,11 +302,22 @@ if [[ "$KV_MODE" == "both" ]]; then
   fi
   mkdir -p "$COMPARE_ROOT"
 
-  python3 "$REPO_ROOT/tools/acc_compare.py" \
+  # U2-PROV: record the wrapper's own argv for reconciliation alongside the
+  # comparator invocation record.
+  python3 - "$COMPARE_ROOT/acc-run-self.json" "$0" "${SELF_ARGV[@]:1}" <<'PY'
+import json, sys
+path, script, *argv = sys.argv[1:]
+with open(path, "w", encoding="utf-8") as fh:
+    json.dump({"script": script, "argv": argv}, fh, indent=2)
+    fh.write("\n")
+PY
+
+  run_logged_tool "$COMPARE_ROOT/tool-invocations.jsonl" "$COMPARE_ROOT/acc.compare.log" \
+    python3 "$REPO_ROOT/tools/acc_compare.py" \
     --base-label fp8 --candidate-label nvfp4 \
     --base-json "$FP8_DIR/acc.json" --candidate-json "$NVFP4_DIR/acc.json" \
     --base-jsonl "$FP8_DIR/acc.jsonl" --candidate-jsonl "$NVFP4_DIR/acc.jsonl" \
-    --out "$COMPARE_ROOT/acc.compare.json" | tee "$COMPARE_ROOT/acc.compare.log"
+    --out "$COMPARE_ROOT/acc.compare.json"
 
   echo "FP8: $FP8_DIR/acc.json"
   echo "NVFP4: $NVFP4_DIR/acc.json"
