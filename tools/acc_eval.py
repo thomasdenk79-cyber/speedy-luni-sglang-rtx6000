@@ -635,10 +635,21 @@ def main():
 
     image_id, env_entries = podman_info(args.container)
     relevant_env = []
+    container_env = {}
     for entry in env_entries or []:
-        key = entry.split("=", 1)[0]
+        key, value = entry.split("=", 1) if "=" in entry else (entry, "")
+        container_env[key] = value
         if key.startswith(("SPEEDY_", "LAB_", "SGLANG_", "MAMBA_", "DISPLAY_", "GPU_MEMORY_")):
             relevant_env.append(entry)
+    live_engine_sha = container_env.get("SGLANG_ENGINE_SHA", "").strip()
+    if live_engine_sha:
+        if len(live_engine_sha) != 40 or any(c not in "0123456789abcdef" for c in live_engine_sha.lower()):
+            raise RuntimeError("container SGLANG_ENGINE_SHA is not a full SHA-1: %r" % live_engine_sha)
+        engine_sha = live_engine_sha
+        engine_sha_source = "container:SGLANG_ENGINE_SHA"
+    else:
+        engine_sha = git_sha(args.engine)
+        engine_sha_source = "worktree:--engine"
 
     gsm_path = os.path.join(DATA, "gsm8k-test.jsonl")
     mmlu_path = os.path.join(DATA, "mmlu.csv")
@@ -671,7 +682,8 @@ def main():
                 "mmlu_csv": sha256(mmlu_path) if os.path.isfile(mmlu_path) else None,
             },
             "repo_sha": git_sha(args.repo),
-            "engine_sha": git_sha(args.engine),
+            "engine_sha": engine_sha,
+            "engine_sha_source": engine_sha_source,
             "container": args.container,
             "image_id": image_id,
             "relevant_container_env": sorted(relevant_env),

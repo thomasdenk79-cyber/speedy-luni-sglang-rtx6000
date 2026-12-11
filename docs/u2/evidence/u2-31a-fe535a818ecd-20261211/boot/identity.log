@@ -1,0 +1,20 @@
+{
+  "flags": {
+    "FLASH_NEXT_CHUNK": "4096",
+    "FLASH_NEXT_HICACHE_GB": "0",
+    "LAB_DRAFT_KV_DTYPE": "fp8_e4m3",
+    "LAB_KV_DTYPE": "nvfp4",
+    "MAX_TOTAL_TOKENS": "1000000",
+    "SGLANG_MTP_EMBED_TABLE": "0",
+    "SGLANG_SM120_LOWM_MOE": "0",
+    "SGLANG_SM120_MOE_PERSISTENT": "0",
+    "SGLANG_SM120_MOE_V3": "0",
+    "SGLANG_TRITON_PRELOAD_RECORD": "1",
+    "WA_MEM_FRACTION": "0.92"
+  },
+  "health": "ok",
+  "image": "13a05020f335f5633be2da5b59b53bf73af6f111d4444e2909019ae0e6ebffc8",
+  "mount": "/srv/community-repos/speedy-wt/U2-lowm-stream-safe",
+  "sha": "fe535a818ecd4d98d552ab65b4eee5fa32aefd15",
+  "so_sha256": "b70c7ba38405057f4ba89148b8a5d330b714d58b648f141a9654cb754823f90c"
+}

@@ -340,8 +340,9 @@ except (OSError, UnicodeDecodeError):
     pass
 native_modules_path = root / "loaded-modules.json"
 configured_lowm = sglang_env.get("SGLANG_SM120_LOWM_MOE", "0")
-configured_lowm_so = sglang_env.get("SGLANG_SM120_LOWM_MOE_SO", "")
-if configured_lowm not in ("", "0", "false", "False") and not configured_lowm_so:
+lowm_enabled = configured_lowm not in ("", "0", "false", "False")
+configured_lowm_so = sglang_env.get("SGLANG_SM120_LOWM_MOE_SO", "") if lowm_enabled else ""
+if lowm_enabled and not configured_lowm_so:
     raise SystemExit("live provenance gate: LOWM enabled without SGLANG_SM120_LOWM_MOE_SO")
 module_probe = subprocess.run(
     [
@@ -652,7 +653,9 @@ identity["loaded_modules_initial"] = live_loaded_modules
 loaded_modules_final = None
 if container != "mock" and isinstance(live_loaded_modules, dict):
     root_pid = live_loaded_modules.get("root_pid")
-    configured_lowm_so = sglang_env.get("SGLANG_SM120_LOWM_MOE_SO", "")
+    configured_lowm = sglang_env.get("SGLANG_SM120_LOWM_MOE", "0")
+    lowm_enabled = configured_lowm not in ("", "0", "false", "False")
+    configured_lowm_so = sglang_env.get("SGLANG_SM120_LOWM_MOE_SO", "") if lowm_enabled else ""
     final_modules_path = root / "loaded-modules-final.json"
     module_probe = subprocess.run(
         [

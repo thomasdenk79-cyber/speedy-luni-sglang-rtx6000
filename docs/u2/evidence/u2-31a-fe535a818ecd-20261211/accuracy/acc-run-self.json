@@ -1,0 +1,28 @@
+{
+  "script": "tools/acc-run.sh",
+  "argv": [
+    "--url",
+    "http://127.0.0.1:30000",
+    "--model",
+    "qwen3.8-flash-next",
+    "--container",
+    "speedy-prod",
+    "--out-root",
+    "/srv/llm-cache/speedy/u2/fe535a818ecd/accuracy-provenance-fixed",
+    "--label",
+    "u2-g1-lowm-safe-stock-quality-nvfp4-provfix",
+    "--conc",
+    "8",
+    "--gsm8k-n",
+    "250",
+    "--mmlu-n",
+    "250",
+    "--thinking",
+    "both",
+    "--kv-mode",
+    "auto",
+    "--cache-state",
+    "warm",
+    "--no-long-context"
+  ]
+}

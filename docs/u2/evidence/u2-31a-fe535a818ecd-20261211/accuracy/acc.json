@@ -1,0 +1,229 @@
+{
+  "utc": "2026-12-11T22:38:18.988555+00:00",
+  "scores": {
+    "on": {
+      "gsm8k": {
+        "correct": 247,
+        "n": 250,
+        "acc_pct": 98.8,
+        "ci95": {
+          "low_pct": 96.532,
+          "high_pct": 99.591,
+          "method": "Wilson 95%"
+        },
+        "errors": 0
+      },
+      "mmlu": {
+        "correct": 230,
+        "n": 250,
+        "acc_pct": 92.0,
+        "ci95": {
+          "low_pct": 87.967,
+          "high_pct": 94.762,
+          "method": "Wilson 95%"
+        },
+        "errors": 0
+      }
+    },
+    "off": {
+      "gsm8k": {
+        "correct": 243,
+        "n": 250,
+        "acc_pct": 97.2,
+        "ci95": {
+          "low_pct": 94.334,
+          "high_pct": 98.637,
+          "method": "Wilson 95%"
+        },
+        "errors": 0
+      },
+      "mmlu": {
+        "correct": 220,
+        "n": 250,
+        "acc_pct": 88.0,
+        "ci95": {
+          "low_pct": 83.386,
+          "high_pct": 91.464,
+          "method": "Wilson 95%"
+        },
+        "errors": 0
+      }
+    }
+  },
+  "long_context": null,
+  "runtime": {
+    "wall_seconds": 401.331,
+    "standard": {
+      "on": 257.544,
+      "off": 143.786
+    },
+    "long_context": {}
+  },
+  "identity": {
+    "utc": "2026-12-11T22:38:18.988577+00:00",
+    "url": "http://127.0.0.1:30000",
+    "model_served": "qwen3.8-flash-next",
+    "method": "gsm8k-full-1319/mmlu-subject-stratified/needle-ruler; greedy; chat_template_jinja",
+    "thinking_modes": [
+      "on",
+      "off"
+    ],
+    "long_thinking": null,
+    "kv_mode": "nvfp4",
+    "gsm8k_n": 250,
+    "mmlu_n": 250,
+    "mmlu_seed": 20261118,
+    "concurrency": 8,
+    "cache_state": "warm",
+    "checkpoint": "/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local",
+    "chat_template_sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041",
+    "data_sha256": {
+      "gsm8k_test_jsonl": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+      "mmlu_csv": "bb57571e8007df128db890b3a197a05695c967b6c7852afb674e7ab0ff56729b"
+    },
+    "repo_sha": "84765eb7c00b09b0d152c19c3ef07b71e57d25d0",
+    "engine_sha": "fe535a818ecd4d98d552ab65b4eee5fa32aefd15",
+    "engine_sha_source": "container:SGLANG_ENGINE_SHA",
+    "container": "speedy-prod",
+    "image_id": "13a05020f335f5633be2da5b59b53bf73af6f111d4444e2909019ae0e6ebffc8",
+    "relevant_container_env": [
+      "DISPLAY_RESERVE_GB=0",
+      "GPU_MEMORY_GB=95.6",
+      "LAB_DRAFT_KV_DTYPE=fp8_e4m3",
+      "LAB_KV_DTYPE=nvfp4",
+      "SGLANG_BOOT_GC_TRACE=0",
+      "SGLANG_CACHE_DIR=/srv/llm-cache/speedy/u2/fe535a818ecd/sglang",
+      "SGLANG_CUTE_DSL_PERSIST=1",
+      "SGLANG_DONOR_SM120_SWIGLU=0",
+      "SGLANG_ENGINE_SHA=fe535a818ecd4d98d552ab65b4eee5fa32aefd15",
+      "SGLANG_FLASHINFER_MOE_FUSED_FINALIZE=0",
+      "SGLANG_FRONT_TIMING=1",
+      "SGLANG_GDN_QKVZ_NVFP4=0",
+      "SGLANG_HC_MIX2=0",
+      "SGLANG_HC_MIX2_FP8=0",
+      "SGLANG_JIT_CACHE_DIR=/srv/llm-cache/speedy/u2/fe535a818ecd/jit",
+      "SGLANG_LMHEAD_NVFP4=0",
+      "SGLANG_MOE_PRUNE_IN_PROLOGUE=0",
+      "SGLANG_MOE_PRUNE_SINGLETON_TAU=0",
+      "SGLANG_MTP_EMBED_TABLE=0",
+      "SGLANG_NVFP4_CACHE_DIR=/srv/llm-cache/speedy/u2/fe535a818ecd/nvfp4",
+      "SGLANG_QSA_CAKE_PATH=/srv/llm-cache/speedy/u2/fe535a818ecd/cake",
+      "SGLANG_QSA_NVFP4_DECODE=cake",
+      "SGLANG_QSA_NVFP4_SCRATCH=bf16",
+      "SGLANG_RND_PLE_META=1",
+      "SGLANG_SM120_LOWM_MOE=0",
+      "SGLANG_SM120_LOWM_MOE_SO=/srv/llm-cache/speedy/u2/u2-31a-rework/jit/sm120_lowm_moe_sm120a_py312_bc2d41cc3aafa3e8.so",
+      "SGLANG_SM120_MOE_PERSISTENT=0",
+      "SGLANG_SM120_MOE_PERSISTENT_MAX_M=8",
+      "SGLANG_SM120_MOE_V3=0",
+      "SGLANG_SM120_MOE_V3_MIN_M=16",
+      "SGLANG_TRITON_PRELOAD_MANIFEST=/srv/llm-cache/speedy/u2/fe535a818ecd/triton-preload.jsonl",
+      "SGLANG_TRITON_PRELOAD_RECORD=1",
+      "SPEEDY_SKIP_EXT_CHECK=0"
+    ],
+    "server_info": {
+      "model_path": "/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local",
+      "served_model_name": "qwen3.8-flash-next",
+      "context_length": 262144,
+      "kv_cache_dtype": "nvfp4",
+      "page_size": 64,
+      "max_running_requests": 8,
+      "max_total_tokens": 1000000,
+      "mem_fraction_static": 0.92,
+      "mamba_ssm_dtype": "bfloat16",
+      "mamba_backend": "triton",
+      "attention_backend": "flashinfer",
+      "prefill_attention_backend": "flashinfer",
+      "decode_attention_backend": "trtllm_mha",
+      "enable_mixed_chunk": false,
+      "speculative_algorithm": "EAGLE",
+      "speculative_num_steps": 15,
+      "speculative_num_draft_tokens": 16,
+      "speculative_adaptive": true,
+      "cuda_graph_config": {
+        "decode": {
+          "backend": "full",
+          "max_bs": 8,
+          "bs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "tc_compiler": "eager",
+          "max_context_size": null,
+          "full_prefill_max_req": null,
+          "full_prefill_prefix_chunk_tokens": null,
+          "max_seq_len": null
+        },
+        "prefill": {
+          "backend": "disabled",
+          "max_bs": 4096,
+          "bs": [
+            4,
+            8,
+            12,
+            16,
+            20,
+            24,
+            28,
+            32,
+            48,
+            64,
+            80,
+            96,
+            112,
+            128,
+            144,
+            160,
+            176,
+            192,
+            208,
+            224,
+            240,
+            256,
+            288,
+            320,
+            352,
+            384,
+            416,
+            448,
+            480,
+            512,
+            576,
+            640,
+            704,
+            768,
+            832,
+            896,
+            960,
+            1024,
+            1280,
+            1536,
+            1792,
+            2048,
+            2304,
+            2560,
+            2816,
+            3072,
+            3328,
+            3584,
+            3840,
+            4096
+          ],
+          "tc_compiler": "eager",
+          "max_context_size": null,
+          "full_prefill_max_req": null,
+          "full_prefill_prefix_chunk_tokens": null,
+          "max_seq_len": null
+        }
+      }
+    },
+    "requested_depths": [],
+    "requested_positions": []
+  }
+}

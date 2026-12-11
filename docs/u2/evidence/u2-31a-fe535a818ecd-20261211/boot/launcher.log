@@ -1,0 +1,6 @@
+run-u2: validating pinned FlashInfer overlays
+[assemble_flashinfer] flashinfer-vt: already identical
+[assemble_flashinfer] flashinfer-vtoea: already identical
+run-u2: probing Cake QSA NVFP4 package in serving environment
+cake-probe-ok: 4 modules loaded
+speedy-prod run=/srv/llm-cache/speedy/u2-logs/run-fe535a818ecd-20261211T214755Z boot=ok

@@ -1,0 +1,2 @@
+{"requests": 20, "kinds": ["long_prefill", "ready", "repeated_decode", "slot_reuse", "verify"], "output": "/srv/llm-cache/speedy/u2/fe535a818ecd/stock-smoke/smoke.jsonl"}
+{"kinds": ["long_prefill", "ready", "repeated_decode", "slot_reuse", "verify"], "requests": 20}

@@ -1,0 +1,7 @@
+on gsm8k: 247/250 (98.80%)
+on mmlu: 230/250 (92.00%)
+off gsm8k: 243/250 (97.20%)
+off mmlu: 220/250 (88.00%)
+{"off": {"gsm8k": {"acc_pct": 97.2, "ci95": {"high_pct": 98.637, "low_pct": 94.334, "method": "Wilson 95%"}, "correct": 243, "errors": 0, "n": 250}, "mmlu": {"acc_pct": 88.0, "ci95": {"high_pct": 91.464, "low_pct": 83.386, "method": "Wilson 95%"}, "correct": 220, "errors": 0, "n": 250}}, "on": {"gsm8k": {"acc_pct": 98.8, "ci95": {"high_pct": 99.591, "low_pct": 96.532, "method": "Wilson 95%"}, "correct": 247, "errors": 0, "n": 250}, "mmlu": {"acc_pct": 92.0, "ci95": {"high_pct": 94.762, "low_pct": 87.967, "method": "Wilson 95%"}, "correct": 230, "errors": 0, "n": 250}}}
+accuracy: /srv/llm-cache/speedy/u2/fe535a818ecd/accuracy-provenance-fixed/2026-12-11-u2-g1-lowm-safe-stock-quality-nvfp4-provfix-nvfp4/acc.json
+per-item: /srv/llm-cache/speedy/u2/fe535a818ecd/accuracy-provenance-fixed/2026-12-11-u2-g1-lowm-safe-stock-quality-nvfp4-provfix-nvfp4/acc.jsonl

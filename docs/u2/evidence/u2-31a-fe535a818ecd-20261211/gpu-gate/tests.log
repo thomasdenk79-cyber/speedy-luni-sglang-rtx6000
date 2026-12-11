@@ -1,0 +1,12 @@
+nodes 4
+test_gpu_e4m3_conversion_exhaustive_bf16_bits (test_sm120_lowm_moe.TestSm120LowMMoe.test_gpu_e4m3_conversion_exhaustive_bf16_bits) ... [hb-sm120-lowm-moe] loaded /srv/llm-cache/speedy/u2/u2-31a-rework/jit/sm120_lowm_moe_sm120a_py312_bc2d41cc3aafa3e8.so | max_m=64 variant=0 out_mode=2 det=1 pdl=1 persistent=0(max_m=8) v3=0(min_m=16,max_m=64,var=0)
+ok
+test_gpu_persistent_two_stream_stress_and_occupancy_failure (test_sm120_lowm_moe.TestSm120LowMMoe.test_gpu_persistent_two_stream_stress_and_occupancy_failure) ... ok
+test_gpu_routing_accuracy_and_cudagraph (test_sm120_lowm_moe.TestSm120LowMMoe.test_gpu_routing_accuracy_and_cudagraph) ... [hb-sm120-lowm-moe] active v2_w4a16: M=1 vt=0 oea=0 tau=0.0 variant=0 out_mode=2 capturing=0
+ok
+test_persistent_matches_v2_and_is_deterministic (test_sm120_lowm_moe_v5.TestSm120LowMMoeV5.test_persistent_matches_v2_and_is_deterministic) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 36.167s
+
+OK
