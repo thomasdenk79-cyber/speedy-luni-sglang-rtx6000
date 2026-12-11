@@ -73,7 +73,18 @@ class RunU2ContractTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         printed = json.loads(result.stdout)
         env = printed["env"]
+        engine_sha = subprocess.run(
+            ["git", "-C", "/srv/community-repos/speedy-wt/U2", "rev-parse", "HEAD"],
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
         expected = {
+            "SGLANG_ENGINE_SHA": engine_sha,
+            "SGLANG_TRITON_PRELOAD_RECORD": "1",
+            "SGLANG_TRITON_PRELOAD_MANIFEST": (
+                f"/srv/llm-cache/speedy/u2/{engine_sha[:12]}/triton-preload.jsonl"
+            ),
             "FLASH_NEXT_EDITION": "normal",
             "OEA": "0",
             "SGLANG_MOE_PRUNE_SINGLETON_TAU": "0",
