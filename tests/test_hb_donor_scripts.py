@@ -1,4 +1,7 @@
+import os
 import stat
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -44,6 +47,45 @@ class HbDonorControlTests(unittest.TestCase):
         self.assertIn("-ge 1000000", source)
         self.assertIn("log marker missing", source)
         self.assertIn("deadline=", source)
+
+    def test_launcher_rejects_control_profile_overrides(self):
+        cases = (
+            ({"HB_EXPECT_SHA": "0" * 40}, "HB_EXPECT_SHA must equal"),
+            ({"HB_EXTRA_ARGS": "--foo"}, "HB_EXTRA_ARGS is not allowed"),
+            ({"HB_MODEL_REV": "0" * 40}, "HB_MODEL_REV must equal"),
+        )
+        for override, marker in cases:
+            with self.subTest(marker=marker):
+                env = os.environ.copy()
+                env.update(override)
+                result = subprocess.run(
+                    [str(RUN)], cwd=ROOT, env=env, capture_output=True, text=True,
+                    timeout=10, check=False,
+                )
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertIn(marker, result.stderr)
+
+    def test_launcher_rejects_wrong_donor_sha_without_modifying_tree(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fake = Path(tmp) / "git"
+            fake.write_text(
+                "#!/bin/sh\n"
+                "case \"$*\" in\n"
+                "  *\" rev-parse HEAD\"*) printf '%040d\\n' 0 ;;\n"
+                "  *\" status --porcelain --untracked-files=no\"*) exit 0 ;;\n"
+                "  *) exit 64 ;;\n"
+                "esac\n",
+                encoding="utf-8",
+            )
+            fake.chmod(0o700)
+            env = os.environ.copy()
+            env["PATH"] = f"{tmp}:{env['PATH']}"
+            result = subprocess.run(
+                [str(RUN)], cwd=ROOT, env=env, capture_output=True, text=True,
+                timeout=10, check=False,
+            )
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("donor SHA must equal", result.stderr)
 
     def test_scripts_are_executable(self):
         for path in (BUILD, RUN):
