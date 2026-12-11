@@ -90,8 +90,10 @@ podman run --name "$NAME" -d 8>&- -w "$SOURCE" --network host --security-opt lab
   -e MAX_TOTAL_TOKENS=1000000 -e MAX_JOBS=8 \
   "$IMAGE" bash "$SOURCE/serve-fast.sh" wa > "$RUNDIR/container.id"
 nohup podman logs --timestamps -f "$NAME" 8>&- >> "$RUNDIR/server.log" 2>&1 &
-# Keep the GPU lock for the lifetime of the container after the launcher exits.
-nohup bash -c 'while podman inspect "$1" --format "{{.State.Running}}" 2>/dev/null | grep -qx true; do sleep 10; done' _ "$NAME" 8>&8 >/dev/null 2>&1 &
+# The keepalive deliberately inherits fd 8 and therefore the advisory flock. Closing
+# fd 8 in the container is required; duplicating 8 into this process is what keeps
+# the lock alive after the launcher exits. Record the PID for post-boot diagnosis.
+nohup bash -c 'printf "%s\n" "$$" > "$2"; while podman inspect "$1" --format "{{.State.Running}}" 2>/dev/null | grep -qx true; do sleep 10; done' _ "$NAME" "$RUNDIR/lock-keeper.pid" 8>&8 >/dev/null 2>&1 &
 ok=0; t0=$(date +%s)
 while :; do
   curl -sf "http://127.0.0.1:$PORT/health" >/dev/null 2>&1 && { ok=1; break; }
@@ -100,11 +102,18 @@ while :; do
   sleep 2
 done
 podman inspect "$NAME" > "$RUNDIR/inspect.json" 2>/dev/null || true
-grep -m2 'KV Cache is allocated\|max_total_num_tokens' "$RUNDIR/server.log" || true
 if [ "$ok" = 1 ]; then
-  min_kv=$(sed -n 's/.*KV Cache is allocated.*#tokens: \([0-9][0-9]*\).*/\1/p' "$RUNDIR/server.log" | sort -n | head -1)
+  deadline=$(( $(date +%s) + 300 )); min_kv=""
+  while [ "$(date +%s)" -lt "$deadline" ]; do
+    min_kv=$(sed -n 's/.*KV Cache is allocated.*#tokens: \([0-9][0-9]*\).*/\1/p' \
+      "$RUNDIR/server.log" 2>/dev/null | sort -n | head -1)
+    [ -n "$min_kv" ] && break
+    podman inspect "$NAME" --format '{{.State.Running}}' 2>/dev/null | grep -q true || break
+    sleep 2
+  done
+  grep -m2 'KV Cache is allocated\|max_total_num_tokens' "$RUNDIR/server.log" 2>/dev/null || true
   [ -n "$min_kv" ] && [ "$min_kv" -ge 1000000 ] || {
-    echo "donor KV below 1000000 tokens: ${min_kv:-missing}" >&2
+    echo "donor KV gate below 1000000 tokens or log marker missing: ${min_kv:-missing}" >&2
     ok=0
   }
 fi
