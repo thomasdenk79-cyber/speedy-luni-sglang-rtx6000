@@ -44,6 +44,8 @@ class HbDonorControlTests(unittest.TestCase):
         self.assertIn("authoritative executability check", source)
         self.assertIn('[ -L "$VENV/bin/python" ]', source)
         self.assertIn("flock -n 8", source)
+        self.assertIn("--query-compute-apps", source)
+        self.assertIn("GPU has active compute processes", source)
         self.assertIn("podman run --name", source)
         self.assertIn("8>&-", source)
         self.assertIn("container_state()", source)

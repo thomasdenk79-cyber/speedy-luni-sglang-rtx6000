@@ -62,6 +62,17 @@ NAME=speedy-prod; PORT=30000; IMAGE=13a05020f335
 }
 [ -s "$ROOT/requirements.lock" ] || { echo "donor resolved package manifest missing" >&2; exit 2; }
 DEVICE=${SPEEDY_DEVICE:-nvidia.com/gpu=GPU-780d3589-9811-40ec-db66-93a9146697f3}
+# The advisory GPU lock only coordinates launchers that honour it. Fail closed
+# when another engine or tool already owns a compute context, so a controlled
+# donor boot cannot silently share the single RTX PRO 6000.
+if ! gpu_apps=$(nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv,noheader,nounits 2>/dev/null); then
+  echo "cannot query GPU compute processes" >&2; exit 2
+fi
+[ -z "$gpu_apps" ] || {
+  echo "GPU has active compute processes; refusing donor launch:" >&2
+  printf '%s\n' "$gpu_apps" >&2
+  exit 2
+}
 CACHE=$ROOT/cache
 RUNDIR=/srv/llm-cache/speedy/u2-logs/run-hb-${SHA:0:12}-$(date -u +%Y%m%dT%H%M%SZ)
 SCRIPT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
