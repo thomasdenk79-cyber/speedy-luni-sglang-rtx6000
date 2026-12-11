@@ -95,14 +95,18 @@ the adaptive controller builds a fresh target backend during graph init
 | 1.08M | ok (~9 min warm) | 3.48+3.48 GB | PASS (2.68 s, 31,993 prompt tokens) | pending ladder end | `bench/runs/2026-12-11-u2-arm-b-1080m-chunk4096-32k-smoke/`, `run-c883073484e8-20261211T004549Z` |
 | 1.12M | ok | 3.61+3.61 GB | PASS (2.67 s) | pending ladder end | `bench/runs/2026-12-11-u2-arm-b-1120m-chunk4096-32k-smoke/`, `run-c883073484e8-20261211T005126Z` |
 | 1.16M | ok | 3.73+3.73 GB | PASS (5.23 s) | pending ladder end | `bench/runs/2026-12-11-u2-arm-b-1160m-chunk4096-32k-smoke/`, `run-c883073484e8-20261211T005529Z` |
-| 1.18M | re-probe running (prior failure: 80 MiB @ 51.62 MiB free at qwen4_exp.py:2189) | — | — | — | `run-c883073484e8-20261211T000624Z` |
+| 1.18M | re-probe **FAIL** (deterministic: 80 MiB @ 51.62 MiB free at qwen4_exp.py:2189, byte-identical signature to the prior attempt) | 3.80+3.80 GB allocated | HTTP 500 after 7.6 s | — | `bench/runs/2026-12-11-u2-arm-b-1180m-reprobe-chunk4096-32k-smoke/`, `run-c883073484e8-20261211T005918Z` |
 
 Reading: the ladder re-qualifies the binding constraint empirically — each 40K
 step adds ~0.28 GB KV price and the 1.08M/1.12M/1.16M smokes all pass where
-1.18M previously died ~50 MiB short at the `gated_value + conv_output`
-allocation. The 1.18M re-probe decides whether the prior failure was a
-fragmentation margin or a hard ceiling; the 1.16M pass already raises the
-demonstrated cap by 120K tokens over the 1.04M qualification.
+1.18M dies with a byte-identical signature (80 MiB request, 51.62 MiB free) at
+the `gated_value + conv_output` allocation. **The 1.18M failure is a hard
+ceiling under the current allocation pattern, not fragmentation noise** (two
+independent boots, same free-MiB number). The demonstrated cap is **1.16M**
+(KV 3.73+3.73 GB NVFP4), +120K tokens over the 1.04M qualification. The
+restore boot at 1.16M runs the same fail-closed C1/C4 ×3 next; the ceiling
+breaks only through U2-37d (in-place add removes the 80 MiB allocation) or
+the other listed root fixes.
 The 1.04M full qualification is the first valid Arm B speed result and stays
 below the 300/710 bar (C1 ≈65%, C4 ≈59–69% of the Hyperboost reference), so
 the cap ladder is a KV-capacity question only; the speed gap is
