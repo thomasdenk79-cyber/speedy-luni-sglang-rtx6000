@@ -60,6 +60,17 @@ The chain is complete and lossless in Penny's own design: 4-bit range/window cod
 5. Arm D: independently test page-64/SM120 grouped QSA only after C is stable. Verify graph capture, 4-row dispatch and decode selection. Skip Penny's full kernel if `0e0db602754f`-equivalent dispatch is enough to activate the already-present implementation.
 6. Arm E: only after C/D exactness and performance, install Penny's paired loader/runner/FlashInfer compressed-scale stack behind one startup flag.
 
+## Basalt P3 re-verification (2026-12-11, independent read-only pass)
+
+A second independent analysis confirmed the STOP verdict with source-level evidence:
+
+- Basalt "combo" is load-time `--drafter auto|dflash2|mtp` preference, not a runtime hybrid (`/srv/community-repos/basalt-ada` `src/models/qwen4exp/flags.cpp:62-68`, `load/qfn_run.cpp:33-52`); the two drafters are mutually exclusive at start, and Basalt itself ships Flash-Next MTP-only (`docs/models/qwen38-flash-next.md`).
+- U2-u31c has no combo symbol: `DFLASH` and `FROZEN_KV_MTP` are exclusive algorithm enums with independent workers (`spec_info.py:45-58`, `dflash_worker_v2.py`, `frozen_kv_mtp_worker_v2.py`). The DFlash2 runtime (KV ring, tap capture, accepted-prefix commit, mamba commit) and target aux-hidden taps (`qwen4_exp.py:3123-3229`) are present and generic.
+- Binding blocker is the checkpoint: local DFlash2 drafts (`Qwen4-35B-A3B-Dflash2`, `fc [2048, 5×2048]`, taps [19,23,27,31,35]) are hard-wired to hidden-2048 Qwen4-35B-A3B; Flash-Next is hidden-2560/48L and has no DFlash2 drafter locally. Historical measurement: DFlash2 C1 0.883×, keep-off (`docs/perf-2026-11-21/08-INTEGRATION-ROADMAP.md:44`).
+- If a compatible Flash-Next DFlash2 checkpoint ever appears, a flag-gated trial is `--speculative-algorithm DFLASH --speculative-draft-model-path <ckpt>` (2–4 days); a true runtime MTP+DFlash2 combo is ~1–2 weeks of worker work with no measured payoff today.
+
+P3 remains **STOP**; no files touched, no GPU work.
+
 ## Current blocker
 
 The exclusive GPU quiet window must remain active until the stock B54 boot completes. No code patch should be switched into the mounted engine, and no benchmark should start against `/health` until the first full readiness line appears.
