@@ -76,7 +76,8 @@ the adaptive controller builds a fresh target backend during graph init
 
 ## 5. Next proofs
 
-- 1.04M/c88/4096 isolated 32K smoke (running): expect the whole PLE chain to fit.
+- 1.04M/c88/4096 isolated 32K smoke: **passed** — and the full fail-closed
+  C1/C4 ×3 qualified; see §6 for the ladder.
 - If it passes: fail-closed C1/C4 ×3 at 1.04M, then re-raise the cap in 40K
   steps (1.08M, 1.12M, 1.16M, 1.18M) with the same smoke gate to find the
   largest qualifying cap — one factor per boot.
@@ -85,3 +86,24 @@ the adaptive controller builds a fresh target backend during graph init
   preallocation before graph capture, and the post-capture VMM KV backing
   (`SGLANG_ENABLE_POST_CAPTURE_KV_SIZING`) which sizes KV from post-graph free
   memory instead of a fixed cap.
+
+## 6. Cap-ladder results (2026-12-11, code `c883073484e8`, chunk 4096, MTP embed off)
+
+| Cap | Boot | KV NVFP4 K+V | 32K smoke | C1/C4 ×3 | Evidence |
+|---:|---|---|---|---|---|
+| 1.04M | ok | 3.35+3.35 GB, 4.68 GB post-pool free | PASS (4.5 s) | **PASS qualified** 144/144 per level: C1 agg 240.5 med (239.7–241.9), C4 agg 455.7 med (417.2–488.2); decode med C1 295.1 / C4 145.8; TTFT p50 176.4/194.4 ms | `bench/runs/2026-12-11-2026-12-11-u2-arm-b-c88-1040m-chunk4096-silu-inplace-c1-c4-r3/` |
+| 1.08M | ok (~9 min warm) | 3.48+3.48 GB | PASS (2.68 s, 31,993 prompt tokens) | pending ladder end | `bench/runs/2026-12-11-u2-arm-b-1080m-chunk4096-32k-smoke/`, `run-c883073484e8-20261211T004549Z` |
+| 1.12M | ok | 3.61+3.61 GB | PASS (2.67 s) | pending ladder end | `bench/runs/2026-12-11-u2-arm-b-1120m-chunk4096-32k-smoke/`, `run-c883073484e8-20261211T005126Z` |
+| 1.16M | running | — | — | — | — |
+| 1.18M | (prior failure: 80 MiB @ 51.62 MiB free at qwen4_exp.py:2189) | — | — | — | `run-c883073484e8-20261211T000624Z` |
+
+Reading: the ladder re-qualifies the binding constraint empirically — each 40K
+step adds ~0.28 GB KV price and the 1.12M smoke passes with margin where 1.18M
+previously died ~50 MiB short at the `gated_value + conv_output` allocation.
+The 1.04M full qualification is the first valid Arm B speed result and stays
+below the 300/710 bar (C1 ≈65%, C4 ≈59–69% of the Hyperboost reference), so
+the cap ladder is a KV-capacity question only; the speed gap is
+decode/batching-side and routes through U2-37 (Arms C/D/E). At ladder end, the
+largest smoke-passing cap receives the same fail-closed C1/C4 ×3; if only
+1.04M qualifies at ×3, it remains the qualification cap per the owner's
+≈1M fallback.
