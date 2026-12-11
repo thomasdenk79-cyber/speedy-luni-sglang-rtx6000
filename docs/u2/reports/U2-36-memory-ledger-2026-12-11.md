@@ -96,6 +96,7 @@ the adaptive controller builds a fresh target backend during graph init
 | 1.12M | ok | 3.61+3.61 GB | PASS (2.67 s) | — | `bench/runs/2026-12-11-u2-arm-b-1120m-chunk4096-32k-smoke/`, `run-c883073484e8-20261211T005126Z` |
 | 1.16M | ok (restore boot) | 3.73+3.73 GB | PASS (5.21 s restore; 5.23 s probe) | **PASS qualified** 144/144 per level: **C1 agg 242.5 med (242.1–243.0), C4 agg 499.5 med (498.4–504.5)**; decode med C1 295.9 / C4 147.8; TTFT p50 173.7/193.2 ms — **Arm B qualification cap** | `bench/runs/2026-12-11-2026-12-11-u2-arm-b-c88-1160m-chunk4096-silu-inplace-c1-c4-r3/`, `run-c883073484e8-20261211T010237Z` |
 | 1.18M | re-probe **FAIL** (deterministic: 80 MiB @ 51.62 MiB free at qwen4_exp.py:2189, byte-identical signature to the prior attempt) | 3.80+3.80 GB allocated | HTTP 500 after 7.6 s | — | `bench/runs/2026-12-11-u2-arm-b-1180m-reprobe-chunk4096-32k-smoke/`, `run-c883073484e8-20261211T005918Z` |
+| 1.18M on `cef507d17cb` (U2-37d) | ok (warm retry; cold boot failed 384 MiB FlashInfer workspace) | 3.80+3.80 GiB | **FAIL**: 34 MiB @ 27.62 MiB free at `qsa/kernel.py:241` (QSA indexer prefill expand); 37d removed the PLE site, ceiling moved | — | `bench/runs/2026-12-11-u2-37d-1180m-32k-smoke/`, `run-cef507d17cbb-20261211T024123Z`. **Ladder closed per owner review: headroom (~160 MiB reserved + 130 MiB graph pool at 0.92/reserve 0) is the limit, not one site. Qualified cap stays 1.16M.** |
 
 Reading: the ladder re-qualifies the binding constraint empirically — each 40K
 step adds ~0.28 GB KV price and the 1.08M/1.12M/1.16M smokes all pass where

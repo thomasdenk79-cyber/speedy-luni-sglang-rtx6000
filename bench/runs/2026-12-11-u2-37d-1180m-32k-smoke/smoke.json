@@ -1,0 +1,18 @@
+{
+ "status": "FAIL",
+ "wall_s": 23.77,
+ "error": "HTTP Error 500: Internal Server Error",
+ "engine": "cef507d17cbbf28db67ad9749303cf7e9805ed05",
+ "cap": 1180000,
+ "chunk": 4096,
+ "run_log": "run-cef507d17cbb-20261211T024123Z",
+ "oom": {
+  "alloc": "34.00 MiB",
+  "free": "27.62 MiB",
+  "site": "qsa/kernel.py:241 triton_expand_qsa_block_indices <- qsa_indexer.select_prefill_tokens:580",
+  "pytorch_allocated_gib": 93.86,
+  "graph_private_mib": 130.3,
+  "reserved_unallocated_mib": 160.14
+ },
+ "verdict": "37d removed the 80 MiB PLE copy (prior site no longer fails); ceiling moved to QSA indexer prefill. 1.18M rejected per owner review (no repeated OOM ladder). Root cause: total transient headroom at 0.92/reserve 0, not one allocation."
+}
