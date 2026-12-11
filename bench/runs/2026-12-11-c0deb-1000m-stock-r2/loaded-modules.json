@@ -1,0 +1,302 @@
+{
+  "schema": "speedy.bench.loaded-modules.v1",
+  "root_pid": 2399990,
+  "configured_lowm_so": null,
+  "configured_lowm_so_loaded": false,
+  "processes": [
+    {
+      "pid": 2399990,
+      "comm": "python",
+      "module_count": 2
+    },
+    {
+      "pid": 2400111,
+      "comm": "python",
+      "module_count": 0
+    },
+    {
+      "pid": 2402990,
+      "comm": "python",
+      "module_count": 0
+    },
+    {
+      "pid": 2402991,
+      "comm": "sglang::schedul",
+      "module_count": 28
+    },
+    {
+      "pid": 2403097,
+      "comm": "sglang::detoken",
+      "module_count": 1
+    },
+    {
+      "pid": 2418216,
+      "comm": "python",
+      "module_count": 1
+    }
+  ],
+  "modules": [
+    {
+      "path": "/opt/speedy/venv/lib/python3.12/site-packages/triton/_C/libtriton.so",
+      "sha256": "9c02b511fbc789bf76c763544ec707209f569a9f00da28ea5033f88fe2c646a8",
+      "size": 502441448,
+      "device": 1048578,
+      "inode": 23861849,
+      "pid": 2399990,
+      "deleted": false
+    },
+    {
+      "path": "/srv/llm-cache/speedy/u2/c0deb3652754/cake/cake_qsa_nvfp4/aot/cake_qsa_nvfp4_4f13e4710a51ac27ff6f_sm_120a.so",
+      "sha256": "2f78ec8d087f6087b86ca7e98d80355ea59d56f4b3efd0ca0879adc8f63fa20a",
+      "size": 409480,
+      "device": 64513,
+      "inode": 31468750,
+      "pid": 2402991,
+      "deleted": false
+    },
+    {
+      "path": "/srv/llm-cache/speedy/u2/c0deb3652754/cake/cake_qsa_nvfp4/aot/cake_qsa_nvfp4_aa2349948b0a711974f9_sm_120a.so",
+      "sha256": "d15251a9372d41b2d1ef74cba094fd6002d3ea2d594b02d28ae297cd895d1b62",
+      "size": 116416,
+      "device": 64513,
+      "inode": 31468751,
+      "pid": 2402991,
+      "deleted": false
+    },
+    {
+      "path": "/srv/llm-cache/speedy/u2/c0deb3652754/cake/cake_qsa_nvfp4/aot/cake_qsa_nvfp4_ecb46ae2b040daa1c35d_sm_120a.so",
+      "sha256": "882075c04b5816bdf12cc1831ac25b547a7bc99ee702750824010a684cf98482",
+      "size": 397192,
+      "device": 64513,
+      "inode": 31468753,
+      "pid": 2402991,
+      "deleted": false
+    },
+    {
+      "path": "/srv/llm-cache/speedy/u2/c0deb3652754/fi/.cache/flashinfer/0.7.5.post1/120f/cached_ops/fp4_kv_quant/fp4_kv_quant.so",
+      "sha256": "fbcd0b07993ebdba3fc5d5445e9cbbbff30adaf63475aeae5597a07b00f871c2",
+      "size": 94776,
+      "device": 64513,
+      "inode": 31469345,
+      "pid": 2402991,
+      "deleted": false
+    },
+    {
+      "path": "/srv/llm-cache/speedy/u2/c0deb3652754/fi/.cache/flashinfer/0.7.5.post1/120f/cached_ops/fp4_quantization_120f/fp4_quantization_120f.so",
+      "sha256": "83c5bfba55c12fc2fd64038d4360c7e12ba1286c1395992dea21c501e5ac7856",
+      "size": 3009256,
+      "device": 64513,
+      "inode": 31468797,
+      "pid": 2402991,
+      "deleted": false
+    },
+    {
+      "path": "/srv/llm-cache/speedy/u2/c0deb3652754/fi/.cache/flashinfer/0.7.5.post1/120f/cached_ops/fused_moe_120_u2_vt/fused_moe_120_u2_vt.so",
+      "sha256": "2a60b35f60f03fb337e663a36847022d507dca5a520d48d32e6826afffa47819",
+      "size": 65365104,
+      "device": 64513,
+      "inode": 31469178,
+      "pid": 2402991,
+      "deleted": false
+    },
+    {
+      "path": "/srv/llm-cache/speedy/u2/c0deb3652754/fi/.cache/flashinfer/0.7.5.post1/120f/cached_ops/mxfp8_gemm_cutlass_sm120/mxfp8_gemm_cutlass_sm120.so",
+      "sha256": "b4badd614a5a46a526066bff4be9ffc256b3f0cb30221d9209342e42dfbca454",
+      "size": 1455760,
+      "device": 64513,
+      "inode": 31468948,
+      "pid": 2402991,
+      "deleted": false
+    },
+    {
+      "path": "/srv/llm-cache/speedy/u2/c0deb3652754/fi/.cache/flashinfer/0.7.5.post1/120f/cached_ops/trtllm_utils/trtllm_utils.so",
+      "sha256": "2ff6c2514d1915682c84bbcfecc6c05b5ba4f098c436c01c1a13b2d41637ee9d",
+      "size": 186624,
+      "device": 64513,
+      "inode": 31468954,
+      "pid": 2402991,
+      "deleted": false
+    },
+    {
+      "path": "/srv/llm-cache/speedy/u2/c0deb3652754/jit/sm120f/sgl_kernel_jit_activation_bf16_t_true_true/build-fc1d2bb51ec9948a/deps-c6423ab060d94358/sgl_kernel_jit_activation_bf16_t_true_true.so",
+      "sha256": "a3024358fd55c8e86dddd1329be3cfc38255c569ee336ee9e057eecd91113b90",
+      "size": 529800,
+      "device": 64513,
+      "inode": 31469020,
+      "pid": 2402991,
+      "deleted": false
+    },
+    {
+      "path": "/srv/llm-cache/speedy/u2/c0deb3652754/jit/sm120f/sgl_kernel_jit_fast_topk_512_true/build-9bf920abf81ea5bc/deps-cc9302c84a8507ef/sgl_kernel_jit_fast_topk_512_true.so",
+      "sha256": "1bb7a73ab31f76ee6f1a33f9916597228b02414504edbc0674e8fded7a2f2e55",
+      "size": 147928,
+      "device": 64513,
+      "inode": 31469323,
+      "pid": 2402991,
+      "deleted": false
+    },
+    {
+      "path": "/srv/llm-cache/speedy/u2/c0deb3652754/jit/sm120f/sgl_kernel_jit_grouped_gemma_rmsnorm_2560_true_bf16_t/build-0f4813ed4fafe8d5/deps-9f6b36e2b83b7042/sgl_kernel_jit_grouped_gemma_rmsnorm_2560_true_bf16_t.so",
+      "sha256": "f279fe3a02e5eb1ddb1a2b2af0ba459223cedf3c964b024492a51f7c431ecfaa",
+      "size": 123216,
+      "device": 64513,
+      "inode": 31468880,
+      "pid": 2402991,
+      "deleted": false
+    },
+    {
+      "path": "/srv/llm-cache/speedy/u2/c0deb3652754/jit/sm120f/sgl_kernel_jit_hc_combine_4_2560_true_bf16_t/build-d84896068c5a0019/deps-de180d84e7fe9663/sgl_kernel_jit_hc_combine_4_2560_true_bf16_t.so",
+      "sha256": "94fdf361ab292ec675625f9d7519446e04a930993b097fb83ae4815f00744a72",
+      "size": 332656,
+      "device": 64513,
+      "inode": 31469010,
+      "pid": 2402991,
+      "deleted": false
+    },
+    {
+      "path": "/srv/llm-cache/speedy/u2/c0deb3652754/jit/sm120f/sgl_kernel_jit_kvcache_512_512_32_true/build-8ab5f48e8df57264/deps-2ac8ac531cdb6855/sgl_kernel_jit_kvcache_512_512_32_true.so",
+      "sha256": "565ec9a8b3ffdc22824b9c3cdd6904b9e6556294db1e47307500a33108d30596",
+      "size": 145696,
+      "device": 64513,
+      "inode": 31471055,
+      "pid": 2402991,
+      "deleted": false
+    },
+    {
+      "path": "/srv/llm-cache/speedy/u2/c0deb3652754/jit/sm120f/sgl_kernel_jit_per_token_quant_fp8_precise_math_bf16_t/build-b080a5c4ddd783b8/deps-8617ae05a0d9d976/sgl_kernel_jit_per_token_quant_fp8_precise_math_bf16_t.so",
+      "sha256": "078971771c7efd63fee44ccd02e277d46c3dd39be2fcefac8e7dabc89bd14bcf",
+      "size": 199696,
+      "device": 64513,
+      "inode": 31468811,
+      "pid": 2402991,
+      "deleted": false
+    },
+    {
+      "path": "/srv/llm-cache/speedy/u2/c0deb3652754/jit/sm120f/sgl_kernel_jit_qsa_indexer_bf16_t_bf16_t_128_true_true/build-0a6f7286de72e63c/deps-93fcd968f9a0828f/sgl_kernel_jit_qsa_indexer_bf16_t_bf16_t_128_true_true.so",
+      "sha256": "ef616f39f4f5f87956d6f5b948097fe8cc4de4060db7fd0068f8deec0bc4b491",
+      "size": 228872,
+      "device": 64513,
+      "inode": 31469297,
+      "pid": 2402991,
+      "deleted": false
+    },
+    {
+      "path": "/srv/llm-cache/speedy/u2/c0deb3652754/jit/sm120f/sgl_kernel_jit_sampling_argmax_fp32_t_true/build-9254c70b2e8d5f7d/deps-99422f78b8658c17/sgl_kernel_jit_sampling_argmax_fp32_t_true.so",
+      "sha256": "249787650c950e87397d26ceccac5fe9aac03d31a12b70ad5609dda4c1e99194",
+      "size": 152448,
+      "device": 64513,
+      "inode": 31470669,
+      "pid": 2402991,
+      "deleted": false
+    },
+    {
+      "path": "/srv/llm-cache/speedy/u2/c0deb3652754/jit/sm120f/sgl_kernel_jit_speculative_tree/build-24cc13476d226f58/deps-216392b65f456476/sgl_kernel_jit_speculative_tree.so",
+      "sha256": "38e03f6d1512f57aedaf57ba9ffd9950398fb670327466fabede735123284d71",
+      "size": 264328,
+      "device": 64513,
+      "inode": 31470833,
+      "pid": 2402991,
+      "deleted": false
+    },
+    {
+      "path": "/srv/llm-cache/speedy/u2/c0deb3652754/tmp/tmp380qq32q/exported.so",
+      "sha256": null,
+      "size": null,
+      "maps_device": "fc:01",
+      "maps_inode": 31471482,
+      "address": "74d0d8038000-74d0d8039000",
+      "pid": 2402991,
+      "deleted": true
+    },
+    {
+      "path": "/srv/llm-cache/speedy/u2/c0deb3652754/tmp/tmp6nrpdwqg/exported.so",
+      "sha256": null,
+      "size": null,
+      "maps_device": "fc:01",
+      "maps_inode": 31471429,
+      "address": "74d0d8068000-74d0d8069000",
+      "pid": 2402991,
+      "deleted": true
+    },
+    {
+      "path": "/srv/llm-cache/speedy/u2/c0deb3652754/tmp/tmpcmu17ikq/exported.so",
+      "sha256": null,
+      "size": null,
+      "maps_device": "fc:01",
+      "maps_inode": 31471241,
+      "address": "74d0d8098000-74d0d8099000",
+      "pid": 2402991,
+      "deleted": true
+    },
+    {
+      "path": "/srv/llm-cache/speedy/u2/c0deb3652754/tmp/tmpfxezh8dq/exported.so",
+      "sha256": null,
+      "size": null,
+      "maps_device": "fc:01",
+      "maps_inode": 31469460,
+      "address": "74d102016000-74d102017000",
+      "pid": 2402991,
+      "deleted": true
+    },
+    {
+      "path": "/srv/llm-cache/speedy/u2/c0deb3652754/tmp/tmplrsj8qwu/exported.so",
+      "sha256": null,
+      "size": null,
+      "maps_device": "fc:01",
+      "maps_inode": 31471124,
+      "address": "74d0d80c8000-74d0d80c9000",
+      "pid": 2402991,
+      "deleted": true
+    },
+    {
+      "path": "/srv/llm-cache/speedy/u2/c0deb3652754/tmp/tmpwy9gsfjd/exported.so",
+      "sha256": null,
+      "size": null,
+      "maps_device": "fc:01",
+      "maps_inode": 31471034,
+      "address": "74d0de060000-74d0de061000",
+      "pid": 2402991,
+      "deleted": true
+    },
+    {
+      "path": "/srv/llm-cache/speedy/u2/c0deb3652754/tmp/tmpxyot33dj/exported.so",
+      "sha256": null,
+      "size": null,
+      "maps_device": "fc:01",
+      "maps_inode": 31471080,
+      "address": "74d0de010000-74d0de011000",
+      "pid": 2402991,
+      "deleted": true
+    },
+    {
+      "path": "/srv/llm-cache/speedy/u2/c0deb3652754/tmp/tmpzcjia7r8/exported.so",
+      "sha256": null,
+      "size": null,
+      "maps_device": "fc:01",
+      "maps_inode": 31470639,
+      "address": "74d0de0cd000-74d0de0ce000",
+      "pid": 2402991,
+      "deleted": true
+    },
+    {
+      "path": "/srv/llm-cache/speedy/u2/c0deb3652754/tmp/tmpzcwn7m4i/exported.so",
+      "sha256": null,
+      "size": null,
+      "maps_device": "fc:01",
+      "maps_inode": 31469320,
+      "address": "74d129336000-74d129337000",
+      "pid": 2402991,
+      "deleted": true
+    },
+    {
+      "path": "/srv/llm-cache/speedy/u2/c0deb3652754/triton/LCV6B7M4Z33N5PZRIGIZ3ZQZU75QFUJJEW7F5ANVWGRSD2WKPH7A/cuda_utils.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "64fa4a103435c6a1388223e55b51c5229029770c8be779cbcfc2a933c7f32c7b",
+      "size": 60512,
+      "device": 64513,
+      "inode": 31468772,
+      "pid": 2399990,
+      "deleted": false
+    }
+  ],
+  "errors": []
+}
