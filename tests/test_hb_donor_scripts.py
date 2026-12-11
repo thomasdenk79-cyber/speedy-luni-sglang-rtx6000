@@ -47,11 +47,15 @@ class HbDonorControlTests(unittest.TestCase):
         self.assertIn("-ge 1000000", source)
         self.assertIn("log marker missing", source)
         self.assertIn("deadline=", source)
+        self.assertIn('podman stop -t 30 "$NAME"', source)
+        self.assertIn('podman rm -f "$NAME"', source)
 
     def test_launcher_rejects_control_profile_overrides(self):
         cases = (
             ({"HB_EXPECT_SHA": "0" * 40}, "HB_EXPECT_SHA must equal"),
             ({"HB_EXTRA_ARGS": "--foo"}, "HB_EXTRA_ARGS is not allowed"),
+            ({"HB_HICACHE_GB": "16"}, "HB_HICACHE_GB must equal 32"),
+            ({"HB_MODEL": "/tmp/wrong"}, "HB_MODEL must equal"),
             ({"HB_MODEL_REV": "0" * 40}, "HB_MODEL_REV must equal"),
         )
         for override, marker in cases:

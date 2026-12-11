@@ -18,13 +18,18 @@ if [ -n "${HB_EXPECT_SHA:-}" ] && [ "$HB_EXPECT_SHA" != "$SHA" ]; then
 fi
 [ -z "$(git -C "$TREE" status --porcelain --untracked-files=no)" ] || { echo "donor tree modified" >&2; exit 2; }
 [ -z "${HB_EXTRA_ARGS:-}" ] || { echo "HB_EXTRA_ARGS is not allowed for the controlled donor profile" >&2; exit 2; }
+HICACHE_GB=${HB_HICACHE_GB:-32}
+[ "$HICACHE_GB" = 32 ] || { echo "HB_HICACHE_GB must equal 32" >&2; exit 2; }
 ROOT=/srv/llm-cache/speedy/hb-donor/${SHA:0:12}-clean
 VENV=$ROOT/venv
 SOURCE=$ROOT/source
 [ "$(cat "$ROOT/source.donor-sha" 2>/dev/null)" = "$SHA" ] || {
   echo "clean donor build missing or source SHA mismatch: run tools/hb-donor-build.sh" >&2; exit 2;
 }
-MODEL=${HB_MODEL:-/srv/llm-models/Qwen3.8-Flash-Next-NVFP4-7b719225}
+MODEL=/srv/llm-models/Qwen3.8-Flash-Next-NVFP4-7b719225
+[ -z "${HB_MODEL:-}" ] || [ "$HB_MODEL" = "$MODEL" ] || {
+  echo "HB_MODEL must equal $MODEL" >&2; exit 2;
+}
 MODEL_REV=7b719225242aacd3dbd3f9407468c2ee9a9d2594
 [ -z "${HB_MODEL_REV:-}" ] || [ "$HB_MODEL_REV" = "$MODEL_REV" ] || {
   echo "HB_MODEL_REV must equal $MODEL_REV" >&2; exit 2;
@@ -67,7 +72,7 @@ if ss -ltnH "sport = :$PORT" | grep -q .; then
   echo "port $PORT is already listening" >&2; exit 2
 fi
 printf 'launch_time=%s\ndonor_sha=%s\nmodel=%s\nmodel_revision=%s\nedition=normal\nconc=4\nhicache_gb=%s\nmax_total_tokens=1000000\nimage=%s\nimage_id=%s\nimage_digest=%s\n' \
-  "$(date -u +%FT%TZ)" "$SHA" "$MODEL" "$MODEL_REV" "${HB_HICACHE_GB:-32}" \
+  "$(date -u +%FT%TZ)" "$SHA" "$MODEL" "$MODEL_REV" "$HICACHE_GB" \
   "$IMAGE" "$IMAGE_ID" "$IMAGE_DIGEST" > "$RUNDIR/launch.env"
 cp "$ROOT/build-identity.txt" "$RUNDIR/" 2>/dev/null || true
 
@@ -76,7 +81,7 @@ podman run --rm --network none --security-opt label=disable \
   -e PATH="$VENV/bin:/usr/local/cuda/bin:/usr/bin:/bin" -e VIRTUAL_ENV="$VENV" \
   -e HOME="$CACHE/home" -e TMPDIR="$CACHE/tmp" -e XDG_CACHE_HOME="$CACHE/xdg" \
   -e TARGET_MODEL="$MODEL" -e PORT="$PORT" -e CONC=4 -e FLASH_NEXT_EDITION=normal \
-  -e DISPLAY_RESERVE_GB=0 -e FLASH_NEXT_HICACHE_GB="${HB_HICACHE_GB:-32}" \
+  -e DISPLAY_RESERVE_GB=0 -e FLASH_NEXT_HICACHE_GB="$HICACHE_GB" \
   -e MAX_TOTAL_TOKENS=1000000 "$IMAGE" \
   bash "$SOURCE/serve-fast.sh" wa --print > "$RUNDIR/resolved-print.json"
 podman run --name "$NAME" -d 8>&- -w "$SOURCE" --network host --security-opt label=disable \
@@ -86,7 +91,7 @@ podman run --name "$NAME" -d 8>&- -w "$SOURCE" --network host --security-opt lab
   -e SGLANG_JIT_CACHE_DIR="$CACHE/jit" -e FLASHINFER_WORKSPACE_BASE="$CACHE/fi" \
   -e TRITON_CACHE_DIR="$CACHE/triton" -e TORCHINDUCTOR_CACHE_DIR="$CACHE/inductor" -e CUDA_CACHE_PATH="$CACHE/cuda" \
   -e TARGET_MODEL="$MODEL" -e PORT="$PORT" -e CONC=4 -e FLASH_NEXT_EDITION=normal \
-  -e DISPLAY_RESERVE_GB=0 -e FLASH_NEXT_HICACHE_GB="${HB_HICACHE_GB:-32}" \
+  -e DISPLAY_RESERVE_GB=0 -e FLASH_NEXT_HICACHE_GB="$HICACHE_GB" \
   -e MAX_TOTAL_TOKENS=1000000 -e MAX_JOBS=8 \
   "$IMAGE" bash "$SOURCE/serve-fast.sh" wa > "$RUNDIR/container.id"
 nohup podman logs --timestamps -f "$NAME" 8>&- >> "$RUNDIR/server.log" 2>&1 &
@@ -118,4 +123,8 @@ if [ "$ok" = 1 ]; then
   }
 fi
 echo "$NAME run=$RUNDIR boot=$([ $ok = 1 ] && echo ok || echo FAILED)"
-[ $ok = 1 ]
+if [ "$ok" != 1 ]; then
+  podman stop -t 30 "$NAME" >/dev/null 2>&1 || true
+  podman rm -f "$NAME" >/dev/null 2>&1 || true
+  exit 1
+fi
