@@ -1,9 +1,13 @@
-# U2-37d proposal: in-place `gated_value + conv_output` (not landed — waiting for cap ladder)
+# U2-37d proposal: in-place `gated_value + conv_output` — LANDED as `cef507d17cb`
 
-Date: 2026-12-11. Status: **design verified read-only; landing blocked until the
-U2-36 cap ladder finishes** (the ladder keeps engine HEAD immutable at
-`c883073484e8ba2d85ace97de49c872dff2febbd` so every step reuses the warm
-per-SHA FlashInfer JIT cache).
+Date: 2026-12-11. Status: **landed and pushed** (`cef507d17cbbf28db67ad9749303cf7e9805ed05`
+on `u2/u31c`, parent `c883073484e8`, Family: QFN-R01-MEMACCT). CPU gates:
+`test_qwen4_ple_verify` 8/8 PASS including the new pointer-reuse test
+`test_ple_forward_add_reuses_gated_value_storage`; negative control (old
+out-of-place add) fails as required; `compileall` + ruff F821/E9 pass. The
+cap ladder had already confirmed the 1.18M ceiling (deterministic 80 MiB @
+51.62 MiB free, two boots) before this landed. GPU proof of the ceiling break
+(next SHA, cold JIT budget ~40 min for the first boot attempt) is pending.
 
 ## Problem
 
