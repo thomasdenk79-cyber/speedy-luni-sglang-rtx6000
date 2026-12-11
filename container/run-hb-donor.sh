@@ -84,6 +84,25 @@ podman run --rm --network none --security-opt label=disable \
   -e DISPLAY_RESERVE_GB=0 -e FLASH_NEXT_HICACHE_GB="$HICACHE_GB" \
   -e MAX_TOTAL_TOKENS=1000000 "$IMAGE" \
   bash "$SOURCE/serve-fast.sh" wa --print > "$RUNDIR/resolved-print.json"
+python3 - "$RUNDIR/resolved-print.json" <<'PY'
+import json
+import sys
+
+resolved = json.load(open(sys.argv[1], encoding="utf-8"))
+argv = resolved.get("argv") or []
+env = resolved.get("env") or {}
+expected = {
+    "--max-total-tokens": "1000000",
+    "--max-running-requests": "4",
+    "--hicache-size": "32",
+}
+for flag, value in expected.items():
+    values = [argv[index + 1] for index, item in enumerate(argv[:-1]) if item == flag]
+    if not values or any(item != value for item in values):
+        raise SystemExit(f"donor resolved profile mismatch: {flag}={values} expected {value}")
+if env.get("CONC") != "4" or env.get("FLASH_NEXT_EDITION") != "normal":
+    raise SystemExit("donor resolved edition/concurrency mismatch")
+PY
 podman run --name "$NAME" -d 8>&- -w "$SOURCE" --network host --security-opt label=disable \
   --device "$DEVICE" -v "$SOURCE:$SOURCE:ro" -v "$VENV:$VENV:ro" -v "$MODEL:$MODEL:ro" -v "$CACHE:$CACHE:rw" \
   -e PATH="$VENV/bin:/usr/local/cuda/bin:/usr/bin:/bin" -e VIRTUAL_ENV="$VENV" -e UV_PYTHON="$VENV/bin/python" \

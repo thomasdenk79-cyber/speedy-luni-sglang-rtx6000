@@ -53,6 +53,9 @@ class HbDonorControlTests(unittest.TestCase):
 
     def test_launcher_requires_warm_decode_at_c1_and_c4(self):
         source = RUN.read_text(encoding="utf-8")
+        self.assertIn("resolved profile mismatch", source)
+        self.assertIn('"--max-total-tokens": "1000000"', source)
+        self.assertIn('"--hicache-size": "32"', source)
         self.assertIn("hb-donor-warmup.py", source)
         self.assertIn('--timeout "${HB_WARMUP_TIMEOUT:-1800}"', source)
         warmup = WARMUP.read_text(encoding="utf-8")
