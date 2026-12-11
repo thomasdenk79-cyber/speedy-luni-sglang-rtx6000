@@ -1,0 +1,16 @@
+{
+ "http": 200,
+ "elapsed_s": 5.21,
+ "usage": {
+  "prompt_tokens": 31993,
+  "total_tokens": 31994,
+  "completion_tokens": 1,
+  "prompt_tokens_details": null,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "finish_reason": "stop",
+ "prompt_len": 31991
+}
