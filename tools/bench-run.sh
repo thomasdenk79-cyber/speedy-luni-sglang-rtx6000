@@ -159,6 +159,9 @@ if [[ "$CACHE_STATE" != "cold" && "$CACHE_STATE" != "warm" ]]; then
 fi
 
 DATE="$(date -u +%Y-%m-%d)"
+if [[ "$LABEL" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}- ]]; then
+  LABEL="${LABEL:11}"
+fi
 RUN_LABEL="$DATE-$LABEL"
 case "$OUT_ROOT" in
   /*) : ;;
@@ -453,6 +456,7 @@ fi
 python3 - "$RUN_ROOT" "$URL" "$MODEL" "$LEVELS" "$REQUESTS" "$CACHE_STATE" "$CONTAINER" "$PINNED_BB_COMMIT" <<'PY'
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import subprocess
@@ -670,6 +674,56 @@ for path in result_paths:
             qualification_failures.append(f"{path.name}: C{level} has no aggregate throughput")
 if not result_paths:
     qualification_failures.append("no BetterBench results.json files")
+
+metrics_path = root / "engine-metrics.jsonl"
+metrics_info = {
+    "samples": 0,
+    "invalid_samples": 0,
+    "counter_resets": [],
+    "sha256": None,
+}
+last_totals = {}
+if metrics_path.is_file():
+    metrics_info["sha256"] = hashlib.sha256(metrics_path.read_bytes()).hexdigest()
+    for line_number, line in enumerate(metrics_path.read_text(errors="replace").splitlines(), 1):
+        try:
+            sample = json.loads(line)
+            counters = sample.get("counters")
+        except (json.JSONDecodeError, AttributeError):
+            metrics_info["invalid_samples"] += 1
+            continue
+        if not isinstance(counters, dict) or not counters:
+            metrics_info["invalid_samples"] += 1
+            continue
+        metrics_info["samples"] += 1
+        for name, value in counters.items():
+            if not isinstance(value, (int, float)) or not math.isfinite(value):
+                metrics_info["invalid_samples"] += 1
+                continue
+            if not name.split("{", 1)[0].endswith("_total"):
+                continue
+            previous = last_totals.get(name)
+            if previous is not None and value < previous:
+                metrics_info["counter_resets"].append({
+                    "metric": name,
+                    "sample": metrics_info["samples"],
+                    "line": line_number,
+                    "previous": previous,
+                    "current": value,
+                })
+            last_totals[name] = value
+identity["engine_metrics"] = metrics_info
+if container != "mock":
+    if metrics_info["samples"] == 0:
+        qualification_failures.append("no in-window engine /metrics samples")
+    if metrics_info["invalid_samples"]:
+        qualification_failures.append(
+            f"{metrics_info['invalid_samples']} invalid engine /metrics samples"
+        )
+    if metrics_info["counter_resets"]:
+        qualification_failures.append(
+            f"{len(metrics_info['counter_resets'])} engine counter reset(s)"
+        )
 
 if container != "mock" and qualification_failures:
     identity["qualification"] = {

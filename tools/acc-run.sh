@@ -120,19 +120,17 @@ fi
 record_invocation() {
   local inv_file="$1" utc_start="$2" utc_end="$3" rc="$4"
   shift 4
-  python3 - "$inv_file" "$utc_start" "$utc_end" "$rc" "$@" <<'PY'
-import json, re, sys
-inv, t0, t1, rc, *argv = sys.argv[1:]
-kw = re.compile(r"(key|token|secret|pass|credential)", re.I)
-out = []
-for i, a in enumerate(argv):
-    prev = argv[i - 1] if i else ""
-    if (prev.startswith("-") and kw.search(prev)) or (
-        "=" in a and kw.search(a.split("=", 1)[0])
-    ):
-        out.append("<redacted>")
-    else:
-        out.append(a)
+  python3 - "$inv_file" "$utc_start" "$utc_end" "$rc" "$REPO_ROOT" "$@" <<'PY'
+import json, sys
+from importlib.util import module_from_spec, spec_from_file_location
+from pathlib import Path
+
+inv, t0, t1, rc, repo_root, *argv = sys.argv[1:]
+spec = spec_from_file_location("prov_redact", Path(repo_root) / "tools" / "prov_redact.py")
+module = module_from_spec(spec)
+assert spec.loader is not None
+spec.loader.exec_module(module)
+out = module.sanitize_argv(argv)
 with open(inv, "a", encoding="utf-8") as fh:
     fh.write(json.dumps({"utc_start": t0, "utc_end": t1,
                          "exit_code": int(rc), "argv": out}) + "\n")
@@ -259,6 +257,25 @@ run_one() {
   fi
   mkdir -p "$run_root"
 
+  # Persist sanitized wrapper argv for every arm, not only comparison runs.
+  python3 - "$run_root/acc-run-self.json" "$0" "$REPO_ROOT" "${SELF_ARGV[@]:1}" <<'PY'
+import json, sys
+from importlib.util import module_from_spec, spec_from_file_location
+from pathlib import Path
+
+path, script, repo_root, *argv = sys.argv[1:]
+spec = spec_from_file_location("prov_redact", Path(repo_root) / "tools" / "prov_redact.py")
+module = module_from_spec(spec)
+assert spec.loader is not None
+spec.loader.exec_module(module)
+with open(path, "w", encoding="utf-8") as fh:
+    json.dump({
+        "script": module.sanitize_argv([script])[0],
+        "argv": module.sanitize_argv(argv),
+    }, fh, indent=2)
+    fh.write("\n")
+PY
+
   local long_args=(--long-context)
   if [[ "$LONG_CONTEXT" == "0" ]]; then
     long_args=()
@@ -304,11 +321,21 @@ if [[ "$KV_MODE" == "both" ]]; then
 
   # U2-PROV: record the wrapper's own argv for reconciliation alongside the
   # comparator invocation record.
-  python3 - "$COMPARE_ROOT/acc-run-self.json" "$0" "${SELF_ARGV[@]:1}" <<'PY'
+  python3 - "$COMPARE_ROOT/acc-run-self.json" "$0" "$REPO_ROOT" "${SELF_ARGV[@]:1}" <<'PY'
 import json, sys
-path, script, *argv = sys.argv[1:]
+from importlib.util import module_from_spec, spec_from_file_location
+from pathlib import Path
+
+path, script, repo_root, *argv = sys.argv[1:]
+spec = spec_from_file_location("prov_redact", Path(repo_root) / "tools" / "prov_redact.py")
+module = module_from_spec(spec)
+assert spec.loader is not None
+spec.loader.exec_module(module)
 with open(path, "w", encoding="utf-8") as fh:
-    json.dump({"script": script, "argv": argv}, fh, indent=2)
+    json.dump({
+        "script": module.sanitize_argv([script])[0],
+        "argv": module.sanitize_argv(argv),
+    }, fh, indent=2)
     fh.write("\n")
 PY
 
