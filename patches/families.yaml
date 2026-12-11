@@ -51,7 +51,8 @@ families:
   head: 38f758db5c39
   evidence: bench/runs/2026-12-09-u2-g2-final-38f758db-b1
   refs: []
-  note: Qualified as one immutable exact-profile integration by G2 evidence at 38f758db5c39; lossy and HiCache paths remain unclaimed. Activation-reuse series descends from this head: c883073484e8 (in-place PLE SiLU, Arm B 1.04M qualified 144/144) and cef507d17cb (in-place PLE terminal add, U2-37d, 8/8 CPU + negative control; 1.16M cap ladder qualified C1 242.5 / C4 499.5 agg med, 1.18M hard ceiling at the pre-37d allocation site).
+  note: >-
+    Qualified as one immutable exact-profile integration by G2 evidence at 38f758db5c39; lossy and HiCache paths remain unclaimed. Activation-reuse series descends from this head: c883073484e8 (in-place PLE SiLU, Arm B 1.04M qualified 144/144) and cef507d17cb (in-place PLE terminal add, U2-37d, 8/8 CPU + negative control; 1.16M cap ladder qualified C1 242.5 / C4 499.5 agg med, 1.18M hard ceiling at the pre-37d allocation site).
 - id: QFN-P0-2C-NATIVE-PREFILL
   title: Native packed NVFP4 large-M dense prefill (MIN-M threshold)
   status: HOLD-REWORK
