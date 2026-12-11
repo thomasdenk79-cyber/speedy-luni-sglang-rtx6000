@@ -1,0 +1,86 @@
+{
+ "id": "t3",
+ "issue": "The `center` template filter produces a field one character too narrow: `{{ 'ab'|center(6) }}` must render as `'  ab  '` (width 6). Fix it.",
+ "issue2": "Extend the `center` filter with an optional third argument `fillchar` (default a space) so that `{{ 'ab'|center(6, '*') }}` renders `**ab**`.",
+ "files": [
+  "tmplengine/__init__.py",
+  "tmplengine/_identifier.py",
+  "tmplengine/async_utils.py",
+  "tmplengine/bccache.py",
+  "tmplengine/compiler.py",
+  "tmplengine/constants.py",
+  "tmplengine/debug.py",
+  "tmplengine/defaults.py",
+  "tmplengine/environment.py",
+  "tmplengine/exceptions.py",
+  "tmplengine/ext.py",
+  "tmplengine/filters.py",
+  "tmplengine/idtracking.py",
+  "tmplengine/lexer.py",
+  "tmplengine/loaders.py",
+  "tmplengine/meta.py",
+  "tmplengine/nativetypes.py",
+  "tmplengine/nodes.py",
+  "tmplengine/optimizer.py",
+  "tmplengine/parser.py",
+  "tmplengine/runtime.py",
+  "tmplengine/sandbox.py",
+  "tmplengine/tests.py",
+  "tmplengine/utils.py",
+  "tmplengine/visitor.py",
+  "safetext/__init__.py",
+  "safetext/_native.py",
+  "localekit/__init__.py",
+  "localekit/core.py",
+  "localekit/dates.py",
+  "localekit/languages.py",
+  "localekit/lists.py",
+  "localekit/localedata.py",
+  "localekit/localtime/__init__.py",
+  "localekit/localtime/_unix.py",
+  "localekit/localtime/_win32.py",
+  "localekit/messages/__init__.py",
+  "localekit/messages/catalog.py",
+  "localekit/messages/checkers.py",
+  "localekit/messages/jslexer.py",
+  "localekit/messages/mofile.py"
+ ],
+ "bug": {
+  "file": "tmplengine/filters.py",
+  "original": "    return soft_str(value).center(width)",
+  "injected": "    return soft_str(value).center(width - 1)"
+ },
+ "sources": [
+  {
+   "package": "jinja2",
+   "anonymized_as": "tmplengine",
+   "version": "3.1.2",
+   "license": "BSD-3-Clause",
+   "path": "/usr/lib/python3/dist-packages/jinja2"
+  },
+  {
+   "package": "markupsafe",
+   "anonymized_as": "safetext",
+   "version": "2.1.5",
+   "license": "BSD-3-Clause",
+   "path": "/usr/lib/python3/dist-packages/markupsafe"
+  },
+  {
+   "package": "babel",
+   "anonymized_as": "localekit",
+   "version": "2.10.3",
+   "license": "BSD-3-Clause",
+   "path": "/usr/lib/python3/dist-packages/babel"
+  }
+ ],
+ "oracle_selfcheck_rc": {
+  "bugged_check": 1,
+  "fixed_check": 0,
+  "fixed_check2": 1,
+  "feat_check2": 0,
+  "feat_check": 0
+ },
+ "prompt_tokens": 168519,
+ "token_method": "qwen3.8-tokenizer",
+ "prompt_chars": 679279
+}

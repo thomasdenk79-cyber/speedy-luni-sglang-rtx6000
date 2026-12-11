@@ -1,0 +1,3 @@
+tasks/*/repo/
+tasks/*/solution*.diff
+__pycache__/

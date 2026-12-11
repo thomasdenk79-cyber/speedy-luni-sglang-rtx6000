@@ -1,0 +1,98 @@
+{
+ "id": "t2",
+ "issue": "`grammarlib.lineno(loc, s)` is off by one: line numbers must start at 1 (`grammarlib.lineno(0, \"ab\\ncd\")` must be 1). Parse error messages report wrong lines. Fix it.",
+ "issue2": "Add a keyword parameter `keepends: bool = False` to `grammarlib.util.line`. When True, the returned line includes its trailing newline character if it has one. Default unchanged.",
+ "files": [
+  "grammarlib/__init__.py",
+  "grammarlib/actions.py",
+  "grammarlib/common.py",
+  "grammarlib/core.py",
+  "grammarlib/diagram/__init__.py",
+  "grammarlib/exceptions.py",
+  "grammarlib/helpers.py",
+  "grammarlib/results.py",
+  "grammarlib/testing.py",
+  "grammarlib/unicode.py",
+  "grammarlib/util.py",
+  "verlib/__init__.py",
+  "verlib/_elffile.py",
+  "verlib/_manylinux.py",
+  "verlib/_musllinux.py",
+  "verlib/_parser.py",
+  "verlib/_structures.py",
+  "verlib/_tokenizer.py",
+  "verlib/markers.py",
+  "verlib/metadata.py",
+  "verlib/requirements.py",
+  "verlib/specifiers.py",
+  "verlib/tags.py",
+  "verlib/utils.py",
+  "verlib/version.py",
+  "cfgtext/__init__.py",
+  "cfgtext/decoder.py",
+  "cfgtext/encoder.py",
+  "cfgtext/ordered.py",
+  "cfgtext/tz.py",
+  "cfgread/__init__.py",
+  "cfgread/_parser.py",
+  "cfgread/_re.py",
+  "cfgread/_types.py",
+  "dataser/__init__.py",
+  "dataser/composer.py",
+  "dataser/constructor.py",
+  "dataser/cyaml.py",
+  "dataser/dumper.py"
+ ],
+ "bug": {
+  "file": "grammarlib/util.py",
+  "original": "    return strg.count(\"\\n\", 0, loc) + 1",
+  "injected": "    return strg.count(\"\\n\", 0, loc)"
+ },
+ "sources": [
+  {
+   "package": "pyparsing",
+   "anonymized_as": "grammarlib",
+   "version": "3.1.1",
+   "license": "MIT",
+   "path": "/usr/lib/python3/dist-packages/pyparsing"
+  },
+  {
+   "package": "packaging",
+   "anonymized_as": "verlib",
+   "version": "24.0",
+   "license": "Apache-2.0 OR BSD-2-Clause",
+   "path": "/usr/lib/python3/dist-packages/packaging"
+  },
+  {
+   "package": "toml",
+   "anonymized_as": "cfgtext",
+   "version": "0.10.2",
+   "license": "MIT",
+   "path": "/usr/lib/python3/dist-packages/toml"
+  },
+  {
+   "package": "tomli",
+   "anonymized_as": "cfgread",
+   "version": "2.0.1",
+   "license": "MIT",
+   "path": "/usr/lib/python3/dist-packages/tomli"
+  },
+  {
+   "package": "yaml",
+   "anonymized_as": "dataser",
+   "version": "6.0.1",
+   "license": "MIT",
+   "path": "/usr/lib/python3/dist-packages/yaml"
+  }
+ ],
+ "oracle_selfcheck_rc": {
+  "bugged_check": 1,
+  "fixed_check": 0,
+  "fixed_check2": 1,
+  "feat_check2": 0,
+  "feat_check": 0
+ },
+ "prompt_tokens": 169804,
+ "token_method": "qwen3.8-tokenizer",
+ "prompt_chars": 674786
+}

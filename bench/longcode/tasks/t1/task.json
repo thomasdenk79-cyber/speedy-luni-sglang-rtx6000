@@ -1,0 +1,97 @@
+{
+ "id": "t1",
+ "issue": "IntRange/FloatRange with clamp=True return a wrong value when the input is above the maximum: `cmdtool.IntRange(0, 10, clamp=True).convert(15, None, None)` should return 10 but does not. Fix the bug.",
+ "issue2": "Add a keyword parameter `suffix: str = \"...\"` to `cmdtool.utils.make_default_short_help` that replaces the hard-coded \"...\" truncation marker (also in the length accounting). Default behaviour must stay unchanged.",
+ "files": [
+  "cmdtool/__init__.py",
+  "cmdtool/_compat.py",
+  "cmdtool/_termui_impl.py",
+  "cmdtool/_textwrap.py",
+  "cmdtool/_winconsole.py",
+  "cmdtool/core.py",
+  "cmdtool/decorators.py",
+  "cmdtool/exceptions.py",
+  "cmdtool/formatting.py",
+  "cmdtool/globals.py",
+  "cmdtool/parser.py",
+  "cmdtool/shell_completion.py",
+  "cmdtool/termui.py",
+  "cmdtool/testing.py",
+  "cmdtool/types.py",
+  "cmdtool/utils.py",
+  "climaker/__init__.py",
+  "climaker/_compat_utils.py",
+  "climaker/_completion_cmdtool7.py",
+  "climaker/_completion_cmdtool8.py",
+  "climaker/_completion_shared.py",
+  "climaker/_typing.py",
+  "climaker/colors.py",
+  "climaker/completion.py",
+  "climaker/core.py",
+  "climaker/main.py",
+  "climaker/models.py",
+  "climaker/params.py",
+  "climaker/rich_utils.py",
+  "climaker/testing.py",
+  "climaker/utils.py",
+  "termpaint/__init__.py",
+  "termpaint/ansi.py",
+  "termpaint/ansitowin32.py",
+  "termpaint/initialise.py",
+  "termpaint/win32.py",
+  "termpaint/winterm.py",
+  "globmatch/__init__.py",
+  "globmatch/_meta.py",
+  "globmatch/gitignore.py",
+  "globmatch/pathspec.py",
+  "globmatch/pattern.py",
+  "globmatch/patterns/__init__.py",
+  "globmatch/patterns/gitwildmatch.py",
+  "globmatch/util.py"
+ ],
+ "bug": {
+  "file": "cmdtool/types.py",
+  "original": "return self._clamp(self.max, -1, self.max_open)",
+  "injected": "return self._clamp(self.min, -1, self.max_open)"
+ },
+ "sources": [
+  {
+   "package": "click",
+   "anonymized_as": "cmdtool",
+   "version": "8.1.6",
+   "license": "BSD-3-Clause",
+   "path": "/usr/lib/python3/dist-packages/click"
+  },
+  {
+   "package": "typer",
+   "anonymized_as": "climaker",
+   "version": "0.9.0",
+   "license": "MIT",
+   "path": "/usr/lib/python3/dist-packages/typer"
+  },
+  {
+   "package": "colorama",
+   "anonymized_as": "termpaint",
+   "version": "0.4.6",
+   "license": "BSD-3-Clause",
+   "path": "/usr/lib/python3/dist-packages/colorama"
+  },
+  {
+   "package": "pathspec",
+   "anonymized_as": "globmatch",
+   "version": "0.12.1",
+   "license": "MPL-2.0",
+   "path": "/usr/lib/python3/dist-packages/pathspec"
+  }
+ ],
+ "oracle_selfcheck_rc": {
+  "bugged_check": 1,
+  "fixed_check": 0,
+  "fixed_check2": 1,
+  "feat_check2": 0,
+  "feat_check": 0
+ },
+ "prompt_tokens": 153598,
+ "token_method": "qwen3.8-tokenizer",
+ "prompt_chars": 617463
+}

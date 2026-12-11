@@ -18,6 +18,9 @@ podman run --rm --security-opt label=disable \
   "$IMAGE" bash -lc "
 set -euo pipefail
 export CUDA_HOME=/usr/local/cuda CUDACXX=/usr/local/cuda/bin/nvcc TORCH_CUDA_ARCH_LIST=12.0 MAX_JOBS=16
+export RUSTUP_HOME='$ROOT/rustup' CARGO_HOME='$ROOT/cargo'; export PATH="\$CARGO_HOME/bin:\$PATH"
+command -v rustup >/dev/null || { echo 'rustup missing in image' >&2; exit 3; }
+rustup toolchain install 1.97.1 --profile minimal >/dev/null && rustup default 1.97.1
 /root/.local/bin/uv venv --python 3.12 '$ROOT/venv'
 source '$ROOT/venv/bin/activate'
 /root/.local/bin/uv pip install --prerelease=allow --index-strategy unsafe-best-match \
@@ -33,7 +36,7 @@ python3 tools/assemble_flashinfer.py
   echo donor_tree=$TREE; echo donor_sha=$SHA; echo image=$IMAGE
   nvcc --version | tail -1; gcc --version | head -1
   python -c 'import sys,torch,flashinfer;print(\"python\",sys.version.split()[0],\"torch\",torch.__version__,\"flashinfer\",flashinfer.__version__)'
-  echo deviations: CUDA 13.0 and GCC 13 instead of BUILD.md CUDA 13.3 / GCC 15
+  cargo --version; echo deviations: CUDA 13.0 and GCC 13 instead of BUILD.md CUDA 13.3 / GCC 15
 } > '$ROOT/build-identity.txt'
 cat '$ROOT/build-identity.txt'
 "
