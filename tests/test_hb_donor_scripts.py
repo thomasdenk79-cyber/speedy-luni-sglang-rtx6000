@@ -22,9 +22,11 @@ class HbDonorControlTests(unittest.TestCase):
             self.assertIn("sha256:1568069e7575a025a8ca3f3f96510feeb82364b386d6c077530cb1f210a65a9a", source)
         self.assertIn("HB_EXTRA_ARGS is not allowed", run)
         self.assertIn("7b719225242aacd3dbd3f9407468c2ee9a9d2594", run)
-        self.assertIn("donor model download is incomplete", run)
-        self.assertIn("donor model has broken symlinks", run)
-        self.assertIn("donor model revision mismatch", run)
+        self.assertIn("MODEL_FILE_COUNT=419", run)
+        self.assertIn("MODEL_BYTES=135253622894", run)
+        self.assertIn("114a76dd33f6f5ba1f7422df0ec31c3a1b6b1e0acb577a63e8d9193030b441e8", run)
+        self.assertIn("hb-donor-checkpoint.py", run)
+        self.assertIn("checkpoint-manifest.json", run)
 
     def test_build_is_clean_frozen_and_resolved_manifest_checked(self):
         source = BUILD.read_text(encoding="utf-8")
@@ -33,6 +35,8 @@ class HbDonorControlTests(unittest.TestCase):
         self.assertIn('git -C "$TREE" archive "$SHA"', source)
         self.assertIn("resolved package mismatch", source)
         self.assertIn("requirements.lock", source)
+        self.assertIn("383b913503e90574242dfa347b66c226a75fec6e1186a6e46aed29a7ee107f96", source)
+        self.assertIn("donor dependency lock SHA mismatch", source)
         self.assertTrue(LOCK.stat().st_size > 0)
 
     def test_launcher_holds_gpu_lock_for_container_lifetime(self):
@@ -57,8 +61,11 @@ class HbDonorControlTests(unittest.TestCase):
         self.assertIn('"--max-total-tokens": "1000000"', source)
         self.assertIn('"--hicache-size": "32"', source)
         self.assertIn("hb-donor-warmup.py", source)
+        self.assertIn("--expect-model flash-next", source)
         self.assertIn('--timeout "${HB_WARMUP_TIMEOUT:-1800}"', source)
         warmup = WARMUP.read_text(encoding="utf-8")
+        self.assertIn("MAX_TOKENS = 8", warmup)
+        self.assertIn("empty text", warmup)
         self.assertIn("max_workers=4", warmup)
         self.assertIn('"c1": c1', warmup)
         self.assertIn('"c4": c4', warmup)

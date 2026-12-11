@@ -5,7 +5,11 @@ TREE="${1:-/srv/community-repos/speedy-wt/HB-31d982ca}"
 ROOT="${2:-/srv/llm-cache/speedy/hb-donor/$(git -C "$TREE" rev-parse --short=12 HEAD)-clean}"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LOCK="$HERE/hb-donor-requirements.lock"
+LOCK_SHA=383b913503e90574242dfa347b66c226a75fec6e1186a6e46aed29a7ee107f96
 [ -s "$LOCK" ] || { echo "donor dependency lock missing: $LOCK" >&2; exit 2; }
+[ "$(sha256sum "$LOCK" | cut -d' ' -f1)" = "$LOCK_SHA" ] || {
+  echo "donor dependency lock SHA mismatch" >&2; exit 2;
+}
 IMAGE=13a05020f335
 IMAGE_ID=13a05020f335f5633be2da5b59b53bf73af6f111d4444e2909019ae0e6ebffc8
 IMAGE_DIGEST=sha256:1568069e7575a025a8ca3f3f96510feeb82364b386d6c077530cb1f210a65a9a

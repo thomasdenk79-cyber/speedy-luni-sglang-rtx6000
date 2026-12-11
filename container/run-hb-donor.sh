@@ -31,21 +31,13 @@ MODEL=/srv/llm-models/Qwen3.8-Flash-Next-NVFP4-7b719225
   echo "HB_MODEL must equal $MODEL" >&2; exit 2;
 }
 MODEL_REV=7b719225242aacd3dbd3f9407468c2ee9a9d2594
+MODEL_FILE_COUNT=419
+MODEL_BYTES=135253622894
+MODEL_MANIFEST_SHA=114a76dd33f6f5ba1f7422df0ec31c3a1b6b1e0acb577a63e8d9193030b441e8
 [ -z "${HB_MODEL_REV:-}" ] || [ "$HB_MODEL_REV" = "$MODEL_REV" ] || {
   echo "HB_MODEL_REV must equal $MODEL_REV" >&2; exit 2;
 }
 [ -d "$MODEL" ] || { echo "donor model missing: $MODEL" >&2; exit 2; }
-[ -z "$(find "$MODEL/.cache/huggingface/download" -type f -name '*.incomplete' -print -quit 2>/dev/null)" ] || {
-  echo "donor model download is incomplete: $MODEL" >&2; exit 2;
-}
-[ -z "$(find "$MODEL" -xtype l -print -quit)" ] || {
-  echo "donor model has broken symlinks: $MODEL" >&2; exit 2;
-}
-mapfile -t MODEL_REVS < <(find "$MODEL/.cache/huggingface/download" -type f -name '*.metadata' -exec head -qn1 {} + 2>/dev/null | sort -u)
-[ "${#MODEL_REVS[@]}" -eq 1 ] && [ "${MODEL_REVS[0]}" = "$MODEL_REV" ] || {
-  echo "donor model revision mismatch: expected $MODEL_REV found ${MODEL_REVS[*]:-none}" >&2
-  exit 2
-}
 NAME=speedy-prod; PORT=30000; IMAGE=13a05020f335
 [ "$(podman image inspect "$IMAGE" --format '{{.Id}}')" = "$IMAGE_ID" ] || {
   echo "image ID mismatch for $IMAGE" >&2; exit 2;
@@ -64,7 +56,13 @@ NAME=speedy-prod; PORT=30000; IMAGE=13a05020f335
 DEVICE=${SPEEDY_DEVICE:-nvidia.com/gpu=GPU-780d3589-9811-40ec-db66-93a9146697f3}
 CACHE=$ROOT/cache
 RUNDIR=/srv/llm-cache/speedy/u2-logs/run-hb-${SHA:0:12}-$(date -u +%Y%m%dT%H%M%SZ)
+SCRIPT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 mkdir -p "$RUNDIR" "$CACHE"/{home,tmp,jit,fi,triton,inductor,cuda,xdg}
+python3 "$SCRIPT_ROOT/tools/hb-donor-checkpoint.py" \
+  --model "$MODEL" --revision "$MODEL_REV" \
+  --expected-count "$MODEL_FILE_COUNT" --expected-bytes "$MODEL_BYTES" \
+  --expected-manifest-sha256 "$MODEL_MANIFEST_SHA" \
+  --output "$RUNDIR/checkpoint-manifest.json"
 exec 8>/srv/llm-cache/speedy/gpu.lock
 flock -n 8 || { echo "GPU lock is busy" >&2; exit 2; }
 podman container exists "$NAME" && { echo "$NAME exists" >&2; exit 2; }
@@ -142,8 +140,8 @@ if [ "$ok" = 1 ]; then
   }
 fi
 if [ "$ok" = 1 ]; then
-  SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/.."
-  python3 "$SCRIPT_DIR/tools/hb-donor-warmup.py" \
+  python3 "$SCRIPT_ROOT/tools/hb-donor-warmup.py" \
+    --expect-model flash-next \
     --output "$RUNDIR/warmup.json" --timeout "${HB_WARMUP_TIMEOUT:-1800}" || ok=0
 fi
 echo "$NAME run=$RUNDIR boot=$([ $ok = 1 ] && echo ok || echo FAILED)"
