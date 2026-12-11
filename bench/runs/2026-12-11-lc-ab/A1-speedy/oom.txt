@@ -1,0 +1,10 @@
+rror: CUDA out of memory. Tried to allocate 48.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 51.62 MiB is free. Including non-PyTorch memory, this process has 94.86 GiB memory in use. Of the allocated memory 93.77 GiB is allocated by PyTorch, with 130.30 MiB allocated in private pools (e.g., CUDA Graphs), and 209.64 MiB is reserved by PyTorch but unallocated.
+File "/opt/speedy/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+File "/opt/speedy/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+File "/opt/sglang/python/sglang/srt/layers/radix_attention.py", line 204, in forward
+File "/opt/sglang/python/sglang/srt/layers/attention/base_attn_backend.py", line 438, in forward
+File "/opt/sglang/python/sglang/srt/layers/attention/qwen_sparse_attn_backend.py", line 2141, in forward_extend
+File "/opt/sglang/python/sglang/srt/layers/attention/qsa/sparse_attn.py", line 406, in sparse_gqa_fwd_interface_triton_ck
+5 PID151] Prefill batch, #new-seq: 1, #new-token: 4096, #cached-token: 0, full token usage: 0.07, mamba usage: 0.07, #running-req: 0, #queue-req: 3, #pending-token: 588297, cuda graph: False, input throughput (token/s): 7872.05
+8 PID151] Prefill batch, #new-seq: 1, #new-token: 4096, #cached-token: 0, full token usage: 0.07, mamba usage: 0.07, #running-req: 0, #queue-req: 3, #pending-token: 584201, cuda graph: False, input throughput (token/s): 8313.16
+9 PID151] Prefill batch, #new-seq: 1, #new-token: 4096, #cached-token: 0, full token usage: 0.07, mamba usage: 0.07, #running-req: 0, #queue-req: 3, #pending-token: 580105, cuda graph: False, input throughput (token/s): 7851.72

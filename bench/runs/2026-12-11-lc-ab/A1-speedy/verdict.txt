@@ -1,0 +1,2 @@
+verdict=FAIL: engine OOM during first 170K prefill (~80K tokens in, full token usage 0.07) at cap 1.16M; 0/4 tasks. 1.16M is not a usable long-context profile.
+engine=cef507d17cbbf28db67ad9749303cf7e9805ed05 cap=1160000 chunk=4096 mem=0.92 reserve=0
