@@ -16,11 +16,13 @@ import re
 from collections import defaultdict
 
 CATS = [
-    ("moe", r"moe|expert|fused_experts|topk_softmax|align_block|grouped_gemm|trtllm_fp4_block|cutlass_fused"),
-    ("attention_qsa", r"qsa|mqa|flashinfer|batch_decode|batch_prefill|attention|attn|paged|merge_state|page_"),
-    ("gdn_conv", r"gdn|gated_delta|delta_rule|chunk_|fla_|causal_conv|short_conv|recurrent"),
-    ("dense_gemm", r"gemm|nvjet|cutlass|cublas|matmul|sm120|sm100|fp8|w8a16|mxfp8|nvfp4|scaled_mm|splitk"),
-    ("sampling_lmhead", r"sample|sampling|argmax|top_k|topk|top_p|softmax|logits|lm_head|vocab"),
+    # order matters: first match wins; specific GEMM families before generic "flashinfer"
+    ("moe", r"GroupProblemShape|moe|expert|fused_experts|topk_softmax|align_block|grouped_gemm|trtllm_fp4_block|cutlass_fused|finalizeMoe|ExpertMaps|doActivationKernel|router"),
+    ("dense_gemm", r"Mxfp8Gemm|mxfp8_quantize|MXFP8Quantize|gemm|gemv|nvjet|cublas|matmul|w8a16|w4a16|scaled_mm|splitk"),
+    ("hc_mix", r"_hc_|hc_combine|hc_mix"),
+    ("gdn_conv", r"gdn|gated_delta|delta_rule|chunk_|fla_|causal_conv|short_conv|recurrent|qkvzba"),
+    ("attention_qsa", r"qsa|mqa|batch_decode|batch_prefill|BatchDecode|BatchPrefill|attention|attn|paged|merge_state"),
+    ("sampling_lmhead", r"sample|sampling|argmax|top_k|topk|top_p|softmax|logits|lm_head|vocab|mask_tail"),
     ("norm_elementwise", r"norm|rms|silu|gelu|act_and_mul|elementwise|vectorized|unrolled|reduce|copy_kernel|fill|cat|index|gather|scatter|add"),
     ("memcpy", r"^memcpy|^memset|Memcpy|Memset"),
 ]

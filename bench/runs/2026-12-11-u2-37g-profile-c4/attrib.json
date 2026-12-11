@@ -1,0 +1,257 @@
+{
+ "trace": "/srv/llm-cache/speedy/u2/cef507d17cbb/profile/2026-12-11-u2-37g-profile-c4/c4-1796957821.323779-TP-0.trace.json.gz",
+ "window_us": 1919628.5595703125,
+ "gpu_busy_us": 634084.224609375,
+ "gpu_idle_share": 0.6696838972059742,
+ "kernel_sum_us": 778751.4639999968,
+ "categories": {
+  "moe": {
+   "us": 354710.3919999939,
+   "share": 0.4554860034266277
+  },
+  "dense_gemm": {
+   "us": 239902.2050000017,
+   "share": 0.30806003723930425
+  },
+  "hc_mix": {
+   "us": 83318.49000000131,
+   "share": 0.1069898341789848
+  },
+  "gdn_conv": {
+   "us": 40103.49599999994,
+   "share": 0.051497169320249406
+  },
+  "norm_elementwise": {
+   "us": 31724.965000000007,
+   "share": 0.04073824123173673
+  },
+  "attention_qsa": {
+   "us": 16333.094999999952,
+   "share": 0.020973437296806185
+  },
+  "other": {
+   "us": 6887.317999999971,
+   "share": 0.008844051431536055
+  },
+  "memcpy": {
+   "us": 3718.8320000000294,
+   "share": 0.004775377218424137
+  },
+  "sampling_lmhead": {
+   "us": 2052.670999999987,
+   "share": 0.0026358486563307386
+  }
+ },
+ "top_kernels": [
+  {
+   "name": "_ZN7cutlass13device_kernelINS_4gemm6kernel13GemmUniversalINS1_17GroupProblemShapeIN4cute5tupleIJlllEEEEENS1_10collective13CollectiveMmaINS1_47MainloopSm120Array",
+   "us": 287143.6609999998,
+   "calls": 4080,
+   "share": 0.36872310907142125,
+   "cat": "moe"
+  },
+  {
+   "name": "_ZN7cutlass13device_kernelIN10flashinfer4gemm53DeviceGemmMxfp8GemmSm120___nv_bfloat16_128_32_128true9Sm12xOnlyINS_4gemm6kernel13GemmUniversalIN4cute5tupleIJiiii",
+   "us": 139708.88400000008,
+   "calls": 7680,
+   "share": 0.1794011189171911,
+   "cat": "dense_gemm"
+  },
+  {
+   "name": "_hc_mix_persistent_kernel",
+   "us": 66924.91400000044,
+   "calls": 4240,
+   "share": 0.08593873282272342,
+   "cat": "hc_mix"
+  },
+  {
+   "name": "_w8a16_gemv_kernel",
+   "us": 61588.12000000017,
+   "calls": 4280,
+   "share": 0.07908571970273744,
+   "cat": "dense_gemm"
+  },
+  {
+   "name": "void tensorrt_llm::kernels::cutlass_kernels::finalizeMoeRoutingKernel<__nv_bfloat16, __nv_bfloat16, __nv_bfloat16, (tensorrt_llm::kernels::cutlass_kernels::Scal",
+   "us": 24210.133000000034,
+   "calls": 2040,
+   "share": 0.0310883948463436,
+   "cat": "moe"
+  },
+  {
+   "name": "kernel_cutlass_gdn_wide_vec_kernel_tensorptrbf16gmemalign32o48128128786432163841281_tensorptrbf16gmemalign32o111128786432163841281_tensorptrf32gmemalign32o481_t",
+   "us": 21186.79700000003,
+   "calls": 1872,
+   "share": 0.027206108725851615,
+   "cat": "gdn_conv"
+  },
+  {
+   "name": "void tensorrt_llm::kernels::cutlass_kernels::fusedBuildExpertMapsSortFirstTokenAndStridesKernel<__nv_fp4_e2m1, __nv_fp4_e2m1, __nv_bfloat16, __nv_bfloat16, __nv",
+   "us": 16360.317000000057,
+   "calls": 2040,
+   "share": 0.02100839325035301,
+   "cat": "moe"
+  },
+  {
+   "name": "_ZN7cutlass13device_kernelIN10flashinfer4gemm54DeviceGemmMxfp8GemmSm120___nv_bfloat16_128_32_128false9Sm12xOnlyINS_4gemm6kernel13GemmUniversalIN4cute5tupleIJiii",
+   "us": 12184.049000000005,
+   "calls": 480,
+   "share": 0.015645619383387835,
+   "cat": "dense_gemm"
+  },
+  {
+   "name": "void tensorrt_llm::kernels::cutlass_kernels::doActivationKernel<__nv_fp4_e2m1, __nv_bfloat16, __nv_bfloat16, tensorrt_llm::kernels::cutlass_kernels::GLUAdaptor<",
+   "us": 9590.99699999998,
+   "calls": 2040,
+   "share": 0.012315863845361605,
+   "cat": "moe"
+  },
+  {
+   "name": "kernel_cutlass_kernel_flashinfergdn_kernelsgdn_decode_bf16_wy_output_onlyGdnDecodeKernel_object_at__tensorptrbf16gmemalign16o441612840960102401281_tensorptrbf16",
+   "us": 9059.513999999997,
+   "calls": 1440,
+   "share": 0.011633382945396344,
+   "cat": "gdn_conv"
+  },
+  {
+   "name": "kernel_cake_qsa_nvfp4_4f13e4710a51ac27ff6f",
+   "us": 8633.474000000006,
+   "calls": 480,
+   "share": 0.011086302111914928,
+   "cat": "attention_qsa"
+  },
+  {
+   "name": "kernel_cutlass_kernel_flashinferquantizationkernelsmxfp8_quantizeMXFP8QuantizeSwizzledKernel_object_at__tensorptrbf16gmemalign16o256025601_tensorptri8gmemalign1",
+   "us": 8405.99400000008,
+   "calls": 4320,
+   "share": 0.010794193511782747,
+   "cat": "dense_gemm"
+  },
+  {
+   "name": "void sglang::grouped_gemma_rmsnorm_kernel<2560l, true, __nv_bfloat16>(sglang::GroupedGemmaRMSNormParams)",
+   "us": 8187.035999999797,
+   "calls": 4360,
+   "share": 0.010513028069247818,
+   "cat": "moe"
+  },
+  {
+   "name": "void sglang::hc_combine_gate_kernel<4l, 2560l, true, __nv_bfloat16>(sglang::HcCombineSplitParams)",
+   "us": 7477.504000000246,
+   "calls": 4080,
+   "share": 0.009601913249180456,
+   "cat": "hc_mix"
+  },
+  {
+   "name": "_causal_conv1d_update_chain_kernel",
+   "us": 5632.228000000018,
+   "calls": 1440,
+   "share": 0.0072323819092044,
+   "cat": "gdn_conv"
+  },
+  {
+   "name": "_w4a16_nvfp4_gemv_kernel",
+   "us": 5328.784000000001,
+   "calls": 120,
+   "share": 0.006842727425036369,
+   "cat": "dense_gemm"
+  },
+  {
+   "name": "_router_softmax_fast32_kernel",
+   "us": 5183.511999999979,
+   "calls": 2040,
+   "share": 0.006656182671394632,
+   "cat": "moe"
+  },
+  {
+   "name": "void sglang::hc_combine_apply2_kernel<4l, 2560l, true, __nv_bfloat16, false, 8>(sglang::HcCombineApplyParams)",
+   "us": 4644.8429999999935,
+   "calls": 2040,
+   "share": 0.005964474180429936,
+   "cat": "hc_mix"
+  },
+  {
+   "name": "void sglang::hc_combine_apply2_kernel<4l, 2560l, true, __nv_bfloat16, true, 8>(sglang::HcCombineApplyParams)",
+   "us": 4271.229000000032,
+   "calls": 2040,
+   "share": 0.005484713926650223,
+   "cat": "hc_mix"
+  },
+  {
+   "name": "void sglang::act_and_mul_kernel<__nv_bfloat16, (sglang::ActivationKind)0, true, true, false, false, false, false, false>(sglang::ActivationParams)",
+   "us": 4267.650999999996,
+   "calls": 2040,
+   "share": 0.00548011939275149,
+   "cat": "norm_elementwise"
+  },
+  {
+   "name": "fused_qkvzba_split_reshape_cat_contiguous_kernel",
+   "us": 4224.956999999997,
+   "calls": 1440,
+   "share": 0.005425295739797177,
+   "cat": "gdn_conv"
+  },
+  {
+   "name": "kernel_cutlass_kernel_flashinferquantizationkernelsmxfp8_quantizeMXFP8QuantizeSwizzledKernel_object_at__tensorptrbf16gmemalign16o6406401_tensorptri8gmemalign16o",
+   "us": 4069.95100000001,
+   "calls": 1920,
+   "share": 0.0052262514911946625,
+   "cat": "dense_gemm"
+  },
+  {
+   "name": "_shared_expert_gate_kernel",
+   "us": 4034.736000000041,
+   "calls": 2040,
+   "share": 0.005181031672513244,
+   "cat": "moe"
+  },
+  {
+   "name": "_gather_ple_nvfp4_embedding_kernel",
+   "us": 3841.8540000000016,
+   "calls": 40,
+   "share": 0.004933350597206733,
+   "cat": "norm_elementwise"
+  },
+  {
+   "name": "kernel_cutlass_kernel_flashinferquantizationkernelsmxfp8_quantizeMXFP8QuantizeSwizzledKernel_object_at__tensorptrbf16gmemalign16o614461441_tensorptri8gmemalign1",
+   "us": 3762.451000000035,
+   "calls": 1920,
+   "share": 0.004831388670108555,
+   "cat": "dense_gemm"
+  },
+  {
+   "name": "_layer_norm_fwd_1pass_kernel",
+   "us": 3122.844999999983,
+   "calls": 1440,
+   "share": 0.004010066297608907,
+   "cat": "norm_elementwise"
+  },
+  {
+   "name": "memcpy32_post",
+   "us": 3117.55000000002,
+   "calls": 2200,
+   "share": 0.004003266952445862,
+   "cat": "memcpy"
+  },
+  {
+   "name": "void sglang::qsa_index_q_prep_kernel<__nv_bfloat16, __nv_bfloat16, 128, true, true>(sglang::QsaIndexQPrepParams)",
+   "us": 2631.345000000001,
+   "calls": 520,
+   "share": 0.0033789278372387266,
+   "cat": "attention_qsa"
+  },
+  {
+   "name": "void sglang::qsa_index_k_compress_kernel<__nv_bfloat16, __nv_bfloat16, 128, true, true>(sglang::QsaIndexKCompressParams)",
+   "us": 2342.4170000000036,
+   "calls": 520,
+   "share": 0.0030079134464394575,
+   "cat": "attention_qsa"
+  },
+  {
+   "name": "_gemv_kernel",
+   "us": 2309.5150000000003,
+   "calls": 80,
+   "share": 0.0029656637666366044,
+   "cat": "dense_gemm"
+  }
+ ]
+}

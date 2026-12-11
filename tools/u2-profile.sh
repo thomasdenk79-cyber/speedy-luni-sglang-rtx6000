@@ -30,7 +30,12 @@ fi
 PROF_DIR="/srv/llm-cache/speedy/u2/$SHA12/profile/$(basename "$OUT")"
 mkdir -p "$PROF_DIR"
 AUTH=()
-[ -n "${SGLANG_ADMIN_API_KEY:-}" ] && AUTH=(-H @<(printf 'Authorization: Bearer %s\n' "$SGLANG_ADMIN_API_KEY"))
+if [ -n "${SGLANG_ADMIN_API_KEY:-}" ]; then
+  HDR="$(umask 077 && mktemp /tmp/opencode/u2-profile-hdr.XXXXXX)"
+  trap 'rm -f "$HDR"' EXIT
+  printf 'Authorization: Bearer %s\n' "$SGLANG_ADMIN_API_KEY" > "$HDR"
+  AUTH=(-H "@$HDR")
+fi
 MODEL="$(curl -fsS -m5 "$URL/v1/models" | python3 -c 'import json,sys;print(json.load(sys.stdin)["data"][0]["id"])')"
 curl -fsS -m5 "$URL/metrics" > "$OUT/metrics-before.prom"
 

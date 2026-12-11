@@ -1,0 +1,41 @@
+window 526.7 ms  gpu busy 472.7 ms  idle 10.3 %
+  dense_gemm             243.9 ms   39.8 %
+  moe                    196.4 ms   32.1 %
+  hc_mix                  83.5 ms   13.6 %
+  gdn_conv                31.9 ms    5.2 %
+  norm_elementwise        27.6 ms    4.5 %
+  attention_qsa           13.5 ms    2.2 %
+  other                    7.8 ms    1.3 %
+  sampling_lmhead          4.5 ms    0.7 %
+  memcpy                   3.0 ms    0.5 %
+top kernels:
+   24.1 %    8160x  [dense_gemm] _ZN7cutlass13device_kernelIN10flashinfer4gemm53DeviceGemmMxfp8GemmSm120___nv_bfloat16_128_32_128true9Sm12xOnly
+   20.8 %    3920x  [moe] _ZN7cutlass13device_kernelINS_4gemm6kernel13GemmUniversalINS1_17GroupProblemShapeIN4cute5tupleIJlllEEEEENS1_10
+   11.4 %    4489x  [hc_mix] _hc_mix_persistent_kernel
+   11.0 %    4944x  [dense_gemm] _w8a16_gemv_kernel
+    3.3 %    1960x  [moe] void tensorrt_llm::kernels::cutlass_kernels::finalizeMoeRoutingKernel<__nv_bfloat16, __nv_bfloat16, __nv_bfloa
+    2.8 %    1980x  [gdn_conv] kernel_cutlass_gdn_decode_bf16state_mtp_ilp4_kernel_tensorptrbf16gmemalign32o48128128786432163841281_tensorptr
+    2.6 %    1960x  [moe] void tensorrt_llm::kernels::cutlass_kernels::fusedBuildExpertMapsSortFirstTokenAndStridesKernel<__nv_fp4_e2m1,
+    1.5 %    4320x  [dense_gemm] kernel_cutlass_kernel_flashinferquantizationkernelsmxfp8_quantizeMXFP8QuantizeSwizzledKernel_object_at__tensor
+    1.3 %     203x  [dense_gemm] _w4a16_nvfp4_gemv_kernel
+    1.3 %    1960x  [moe] void tensorrt_llm::kernels::cutlass_kernels::doActivationKernel<__nv_fp4_e2m1, __nv_bfloat16, __nv_bfloat16, t
+    1.3 %    4609x  [moe] void sglang::grouped_gemma_rmsnorm_kernel<2560l, true, __nv_bfloat16>(sglang::GroupedGemmaRMSNormParams)
+    1.2 %    4246x  [hc_mix] void sglang::hc_combine_gate_kernel<4l, 2560l, true, __nv_bfloat16>(sglang::HcCombineSplitParams)
+    1.1 %    1440x  [gdn_conv] kernel_cutlass_kernel_flashinfergdn_kernelsgdn_decode_bf16_wy_output_onlyGdnDecodeKernel_object_at__tensorptrb
+    1.1 %    2123x  [moe] _shared_expert_gate_kernel
+    1.0 %    2123x  [moe] _router_softmax_fast32_kernel
+    0.9 %     480x  [attention_qsa] kernel_cake_qsa_nvfp4_4f13e4710a51ac27ff6f
+    0.7 %    1440x  [gdn_conv] fused_qkvzba_split_reshape_cat_contiguous_kernel
+    0.6 %    1440x  [gdn_conv] _causal_conv1d_update_chain_kernel
+    0.6 %    1920x  [dense_gemm] kernel_cutlass_kernel_flashinferquantizationkernelsmxfp8_quantizeMXFP8QuantizeSwizzledKernel_object_at__tensor
+    0.6 %    2123x  [norm_elementwise] void sglang::act_and_mul_kernel<__nv_bfloat16, (sglang::ActivationKind)0, true, true, false, false, false, fal
+    0.6 %    1920x  [dense_gemm] kernel_cutlass_kernel_flashinferquantizationkernelsmxfp8_quantizeMXFP8QuantizeSwizzledKernel_object_at__tensor
+    0.5 %    2123x  [hc_mix] void sglang::hc_combine_apply2_kernel<4l, 2560l, true, __nv_bfloat16, true, 8>(sglang::HcCombineApplyParams)
+    0.5 %    1440x  [norm_elementwise] _layer_norm_fwd_1pass_kernel
+    0.5 %     163x  [moe] _draft_moe_up_gate_kernel
+    0.5 %    2123x  [hc_mix] void sglang::hc_combine_apply2_kernel<4l, 2560l, true, __nv_bfloat16, false, 8>(sglang::HcCombineApplyParams)
+    0.4 %    1920x  [sampling_lmhead] _mask_tail_kernel
+    0.4 %     520x  [norm_elementwise] void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::(anonymous namespac
+    0.4 %    2323x  [memcpy] memcpy32_post
+    0.4 %     520x  [attention_qsa] void sglang::qsa_index_q_prep_kernel<__nv_bfloat16, __nv_bfloat16, 128, true, true>(sglang::QsaIndexQPrepParam
+    0.4 %     520x  [attention_qsa] void sglang::qsa_index_k_compress_kernel<__nv_bfloat16, __nv_bfloat16, 128, true, true>(sglang::QsaIndexKCompr
