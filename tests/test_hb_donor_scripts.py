@@ -41,10 +41,14 @@ class HbDonorControlTests(unittest.TestCase):
 
     def test_launcher_holds_gpu_lock_for_container_lifetime(self):
         source = RUN.read_text(encoding="utf-8")
+        self.assertIn("authoritative executability check", source)
+        self.assertIn('[ -L "$VENV/bin/python" ]', source)
         self.assertIn("flock -n 8", source)
         self.assertIn("podman run --name", source)
         self.assertIn("8>&-", source)
-        self.assertIn("while podman inspect", source)
+        self.assertIn("container_state()", source)
+        self.assertIn('state=$(podman inspect', source)
+        self.assertIn('[ "$state" = false ] && break', source)
         self.assertIn("8>&8", source)
         self.assertIn("lock-keeper.pid", source)
         self.assertIn("MAX_TOTAL_TOKENS=1000000", source)
@@ -52,6 +56,10 @@ class HbDonorControlTests(unittest.TestCase):
         self.assertIn("-ge 1000000", source)
         self.assertIn("log marker missing", source)
         self.assertIn("deadline=", source)
+        self.assertIn("boot-health.log", source)
+        self.assertIn("container-state-unknown", source)
+        self.assertIn("boot-timeout", source)
+        self.assertIn("boot-failure.txt", source)
         self.assertIn('podman stop -t 30 "$NAME"', source)
         self.assertIn('podman rm -f "$NAME"', source)
 
@@ -60,6 +68,9 @@ class HbDonorControlTests(unittest.TestCase):
         self.assertIn("resolved profile mismatch", source)
         self.assertIn('"--max-total-tokens": "1000000"', source)
         self.assertIn('"--hicache-size": "32"', source)
+        self.assertIn('"--mem-fraction-static": "0.99"', source)
+        self.assertEqual(source.count("-e WA_MEM_FRACTION=0.99"), 2)
+        self.assertEqual(source.count("-e MEM_FRACTION=0.99"), 2)
         self.assertIn("hb-donor-warmup.py", source)
         self.assertIn("--expect-model flash-next", source)
         self.assertIn('--timeout "${HB_WARMUP_TIMEOUT:-1800}"', source)
@@ -75,6 +86,7 @@ class HbDonorControlTests(unittest.TestCase):
             ({"HB_EXPECT_SHA": "0" * 40}, "HB_EXPECT_SHA must equal"),
             ({"HB_EXTRA_ARGS": "--foo"}, "HB_EXTRA_ARGS is not allowed"),
             ({"HB_HICACHE_GB": "16"}, "HB_HICACHE_GB must equal 32"),
+            ({"HB_WA_MEM_FRACTION": "0.98"}, "HB_WA_MEM_FRACTION must equal 0.99"),
             ({"HB_MODEL": "/tmp/wrong"}, "HB_MODEL must equal"),
             ({"HB_MODEL_REV": "0" * 40}, "HB_MODEL_REV must equal"),
         )
