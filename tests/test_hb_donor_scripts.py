@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / "tools/hb-donor-build.sh"
 RUN = ROOT / "container/run-hb-donor.sh"
 LOCK = ROOT / "tools/hb-donor-requirements.lock"
+WARMUP = ROOT / "tools/hb-donor-warmup.py"
 
 
 class HbDonorControlTests(unittest.TestCase):
@@ -49,6 +50,15 @@ class HbDonorControlTests(unittest.TestCase):
         self.assertIn("deadline=", source)
         self.assertIn('podman stop -t 30 "$NAME"', source)
         self.assertIn('podman rm -f "$NAME"', source)
+
+    def test_launcher_requires_warm_decode_at_c1_and_c4(self):
+        source = RUN.read_text(encoding="utf-8")
+        self.assertIn("hb-donor-warmup.py", source)
+        self.assertIn('--timeout "${HB_WARMUP_TIMEOUT:-1800}"', source)
+        warmup = WARMUP.read_text(encoding="utf-8")
+        self.assertIn("max_workers=4", warmup)
+        self.assertIn('"c1": c1', warmup)
+        self.assertIn('"c4": c4', warmup)
 
     def test_launcher_rejects_control_profile_overrides(self):
         cases = (
@@ -92,7 +102,7 @@ class HbDonorControlTests(unittest.TestCase):
         self.assertIn("donor SHA must equal", result.stderr)
 
     def test_scripts_are_executable(self):
-        for path in (BUILD, RUN):
+        for path in (BUILD, RUN, WARMUP):
             self.assertTrue(path.stat().st_mode & stat.S_IXUSR, path)
 
 

@@ -122,6 +122,11 @@ if [ "$ok" = 1 ]; then
     ok=0
   }
 fi
+if [ "$ok" = 1 ]; then
+  SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/.."
+  python3 "$SCRIPT_DIR/tools/hb-donor-warmup.py" \
+    --output "$RUNDIR/warmup.json" --timeout "${HB_WARMUP_TIMEOUT:-1800}" || ok=0
+fi
 echo "$NAME run=$RUNDIR boot=$([ $ok = 1 ] && echo ok || echo FAILED)"
 if [ "$ok" != 1 ]; then
   podman stop -t 30 "$NAME" >/dev/null 2>&1 || true
