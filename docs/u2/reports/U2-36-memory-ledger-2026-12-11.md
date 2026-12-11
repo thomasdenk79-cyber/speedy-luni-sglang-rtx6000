@@ -1,0 +1,87 @@
+# U2-36 Byte ledger: KV capacity vs runtime headroom (Arm B, 2026-12-11)
+
+Status: living ledger from retained OOM/smoke evidence. Family: `QFN-U2-MEMACCT`.
+One GPU, one engine at a time; every row is a boot or an isolated 32K probe on
+`speedy-prod` (port 30000), profile: TP1, page 64, `mem_fraction_static=0.92`,
+display/runtime reserve 0, NVFP4 target KV, FP8 draft KV, stock FlashInfer MoE
+(`SGLANG_SM120_LOWM_MOE=0`), `SGLANG_MTP_EMBED_TABLE=0`.
+
+## 1. Fixed per-boot ledger (measured, 1.18M probe)
+
+| Item | Bytes | Source |
+|---|---|---|
+| Target NVFP4 KV K | 3.80 GB | server.log "KV Cache is allocated ... K size: 3.80 GB" |
+| Target NVFP4 KV V | 3.80 GB | same line, "V size: 3.80 GB" |
+| Draft FP8 KV K | 0.56 GB | server.log draft KV line |
+| Draft FP8 KV V | 0.56 GB | same |
+| Weights (direct read) | 95.13 GiB checkpoint read; ~27 GiB resident after FP4 pack | "Weight direct read: read 95.1259 GiB" |
+| PLE pinned host table | 23.84 GiB host (mlock failed, mmap fallback) | "mlock of a 23.84 GiB pinned host buffer ... failed" |
+| Post-pool device free | 3.54 GB | "Memory pool end. avail mem=3.54 GB" |
+| CUDA graph private pools | 128.30 MiB | OOM messages "allocated in private pools" |
+
+KV byte price (from config, matches sizes): 12 layers × 2 (K,V) × 2 heads ×
+(256/2 + 256/16) B = **6,912 B/token** target; 1.18M tokens → 7.60 GB ≈ 3.80+3.80.
+Draft FP8: 1.18M × (128+16)/16 × 2 ≈ 1.12 GB ≈ 0.56+0.56. Consistent.
+
+## 2. Runtime activation demand (32K, chunked)
+
+Per-chunk activations scale with `FLASH_NEXT_CHUNK`. Measured at 32K prompt:
+
+| Chunk | Largest single alloc | Site |
+|---|---|---|
+| 8192 | 160 MiB | PLE `F.silu(conv_output)` (qwen4_exp.py) |
+| 4096 | 80 MiB | same site; then `gated_value + conv_output` (qwen4_exp.py:2189) |
+| 4096 + in-place SiLU (`c883073484e8`) | 80 MiB | moved past SiLU to the add at :2189 |
+
+The chain per PLE layer (non-fused verify path) holds `gated_value`,
+`gated_value_normed`, `conv_output`, `output` (~80 MiB each at chunk 4096,
+32K tokens) with overlapping lifetimes; the fused verify path avoids some.
+A boot-time 384 MiB `FlashInferAttnBackend.workspace_buffer` also appears when
+the adaptive controller builds a fresh target backend during graph init
+(`attention_backend_setup.py`), on top of cold-cache JIT module loads.
+
+## 3. Failure ladder (one factor per row)
+
+| Cap | Chunk | Code | Failure | Free | Reserved-unallocated |
+|---|---|---|---|---|---|
+| 1.20M | 8192 | b54 | causal_conv1d 118 MiB | 105.69 MiB | — |
+| 1.19M | 8192 | b54 | GDN v_out 72 MiB | 25.69 MiB | — |
+| 1.18M | 8192 | b54 | initial_state new_empty 280 MiB | 27.69 MiB | — |
+| 1.14M | 8192 | b54 | DeltaRule workspace 36 MiB | 5.69 MiB | 145.36 MiB |
+| 1.09M | 8192 | b54 | PLE F.silu 160 MiB | 63.69 MiB | 161.54 MiB |
+| 1.20M | 4096 | b54 | PLE F.silu 80 MiB | 67.69 MiB | 145.39 MiB |
+| 1.18M | 4096 | b54 | PLE F.silu 80 MiB | 49.69 MiB | 173.55 MiB |
+| 1.18M | 4096 | c88 (in-place SiLU), cold JIT | graph-init workspace 384 MiB | 25.62 MiB | — |
+| 1.18M | 4096 | c88, warm JIT | gated_value+conv_output 80 MiB | 51.62 MiB | 173.55 MiB |
+| 1.04M | 4096 | c88 | pending | | |
+
+## 4. Reading
+
+1. **KV capacity is not the only term.** Every failure has 128–174 MiB
+   reserved-but-unallocated plus 3.5–4.8 GB post-pool free at boot; the fatal
+   requests are 36–384 MiB *contiguous* allocations late in JIT/graph/first-prefill
+   lifetimes. `empty_cache()` returned only 24 MiB once, proving fragmentation
+   slack, not reclaimable capacity.
+2. **Chunk size is a real lever:** 8192→4096 halved the PLE activation exactly
+   (160→80 MiB) and moved failures later.
+3. **In-place activation reuse works:** `c883073484e8` removed the SiLU copy;
+   the next chain alloc moved to the following add.
+4. **Cold JIT cache costs boot headroom:** the first `c88` boot died at graph
+   init (384 MiB workspace) because lazy nvcc module loads consumed slack; the
+   warm-cache retry passed graph init. Boot order matters at the margin.
+5. **Binding constraint for 32K qualification:** contiguous free memory at the
+   first long prefill must cover max(single late alloc) + fragmentation slack.
+   At 1.18M/chunk4096/c88 that is ~80 MiB + ~170 MiB slack > ~50 MiB observed.
+   1.04M frees ~0.9 GB (140K × 6,912 B) and is the current probe.
+
+## 5. Next proofs
+
+- 1.04M/c88/4096 isolated 32K smoke (running): expect the whole PLE chain to fit.
+- If it passes: fail-closed C1/C4 ×3 at 1.04M, then re-raise the cap in 40K
+  steps (1.08M, 1.12M, 1.16M, 1.18M) with the same smoke gate to find the
+  largest qualifying cap — one factor per boot.
+- Candidate root fixes (separate families, not mixed into qualification):
+  in-place `gated_value + conv_output` (same class as c88), workspace
+  preallocation before graph capture, and the post-capture VMM KV backing
+  (`SGLANG_ENABLE_POST_CAPTURE_KV_SIZING`) which sizes KV from post-graph free
+  memory instead of a fixed cap.
