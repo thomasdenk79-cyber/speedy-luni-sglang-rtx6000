@@ -36,7 +36,7 @@ class TestProvModules(unittest.TestCase):
             result = MODULE.snapshot(123, "")
             self.assertIsNone(result["configured_lowm_so"])
             self.assertFalse(result["configured_lowm_so_loaded"])
-            self.assertEqual(result["errors"], [])
+            self.assertIn("no live process tree found for root PID 123", result["errors"])
         finally:
             MODULE.descendants = original_descendants
 
@@ -46,9 +46,8 @@ class TestProvModules(unittest.TestCase):
             MODULE.descendants = lambda _pid: []
             result = MODULE.snapshot(123, "/cache/lowm.so")
             self.assertFalse(result["configured_lowm_so_loaded"])
-            self.assertIn(
-                "configured LOWM module is not loaded: /cache/lowm.so",
-                result["errors"],
+            self.assertTrue(
+                any("configured LOWM module cannot be resolved" in error for error in result["errors"])
             )
         finally:
             MODULE.descendants = original_descendants

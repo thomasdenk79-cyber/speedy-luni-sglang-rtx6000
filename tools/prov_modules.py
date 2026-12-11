@@ -35,22 +35,33 @@ def parse_mapped_files(text: str) -> list[str]:
 
 
 def descendants(root_pid: int) -> list[int]:
-    """Return live PIDs rooted at root_pid without relying on ps formatting."""
-    found: list[int] = []
-    pending = [root_pid]
-    seen: set[int] = set()
+    """Return live PIDs rooted at root_pid using the process table, not ps formatting."""
+    if not Path(f"/proc/{root_pid}").exists():
+        return []
+    parents: dict[int, int] = {}
+    for entry in Path("/proc").iterdir():
+        if not entry.name.isdigit():
+            continue
+        try:
+            stat = (entry / "stat").read_text(encoding="utf-8")
+            suffix = stat.rsplit(")", 1)[1].strip().split()
+            parents[int(entry.name)] = int(suffix[1])
+        except (OSError, UnicodeError, IndexError, ValueError):
+            continue
+
+    children: dict[int, list[int]] = {}
+    for pid, parent in parents.items():
+        children.setdefault(parent, []).append(pid)
+    found = [root_pid]
+    pending = list(children.get(root_pid, ()))
+    seen = {root_pid}
     while pending:
         pid = pending.pop(0)
         if pid in seen:
             continue
         seen.add(pid)
-        try:
-            raw = Path(f"/proc/{pid}/task/{pid}/children").read_text().split()
-        except (OSError, UnicodeError):
-            continue
-        children = [int(value) for value in raw]
         found.append(pid)
-        pending.extend(children)
+        pending.extend(children.get(pid, ()))
     return found
 
 
@@ -91,19 +102,36 @@ def snapshot(root_pid: int, configured_lowm_so: str = "") -> dict:
                 continue
             resolved = process_root_path(pid, mapped_path)
             try:
+                stat = resolved.stat()
                 modules[mapped_path] = {
                     "path": mapped_path,
                     "sha256": sha256_file(resolved),
-                    "size": resolved.stat().st_size,
+                    "size": stat.st_size,
+                    "device": stat.st_dev,
+                    "inode": stat.st_ino,
                     "pid": pid,
                 }
             except OSError as exc:
                 errors.append(f"{mapped_path}: {exc}")
 
     loaded_paths = sorted(modules)
-    configured_loaded = bool(configured and configured in loaded_paths)
-    if configured and not configured_loaded:
+    configured_loaded = False
+    configured_identity = None
+    if configured:
+        configured_path = process_root_path(root_pid, configured)
+        try:
+            configured_stat = configured_path.stat()
+            configured_identity = (configured_stat.st_dev, configured_stat.st_ino)
+            configured_loaded = any(
+                (item.get("device"), item.get("inode")) == configured_identity
+                for item in modules.values()
+            )
+        except OSError as exc:
+            errors.append(f"configured LOWM module cannot be resolved: {configured}: {exc}")
+    if configured and not configured_loaded and configured_identity is not None:
         errors.append(f"configured LOWM module is not loaded: {configured}")
+    if not processes:
+        errors.append(f"no live process tree found for root PID {root_pid}")
     return {
         "schema": "speedy.bench.loaded-modules.v1",
         "root_pid": root_pid,
