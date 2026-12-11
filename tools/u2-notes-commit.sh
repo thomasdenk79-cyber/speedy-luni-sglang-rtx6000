@@ -12,9 +12,14 @@ for p in "$@"; do [ -e "$p" ] || { echo "missing: $p" >&2; exit 2; }; done
 # Fail-closed: a possible match blocks the commit; a human inspects and either
 # sanitizes the content or documents the false positive in the commit message.
 secret_re='(api[_-]?key|secret|password|token|credential)["'"'"']?[[:space:]]*[:=][[:space:]]*["'"'"']?[A-Za-z0-9_+/.=-]{16,}'
-if grep -rIilE "$secret_re" -- "$@" >/dev/null 2>&1; then
-  echo "possible secret in staged paths - refusing (inspect: grep -niIE '$secret_re' <paths>)" >&2; exit 3
-fi
+# U2-PROV-c: bearer/authorization headers, well-known token prefixes and
+# URL-embedded credentials (user:pass@host) are matched independently.
+token_re='((bearer|basic)[[:space:]]+[A-Za-z0-9_+/.=~-]{12,}|(^|[^A-Za-z0-9_])(sk-[A-Za-z0-9_-]{16,}|(hf|ghp|gho|ghs)_[A-Za-z0-9]{20,}|glpat-[A-Za-z0-9_-]{16,}|xox[bp]-[A-Za-z0-9-]{12,})|://[^/[:space:]:@]+:[^/[:space:]@]{4,}@)'
+for re_ in "$secret_re" "$token_re"; do
+  if grep -rIilE "$re_" -- "$@" >/dev/null 2>&1; then
+    echo "possible secret in staged paths - refusing (inspect: grep -niIE '$re_' <paths>)" >&2; exit 3
+  fi
+done
 for try in 1 2 3; do
   env -u GIT_INDEX_FILE git fetch -q origin main
   idx=$(mktemp /tmp/opencode/notes-idx.XXXXXX)

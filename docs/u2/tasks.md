@@ -206,7 +206,7 @@ Precondition met: Arm B valid fail-closed C1/C4 ×3 (2026-12-11, 1.04M cap, `c88
 | U2-36b (P1) | deep review | Family label: engine commits `c883073484e`/`cef507d17cb` carry `QFN-R01-MEMACCT` (ACCEPT, head `38f758db5c39`) while status/ledger use `QFN-U2-MEMACCT` (HOLD-REWORK). Decide one family; advance head only after GPU proof; then ladder 1.20→1.30M | family_gate OK with matching identity |
 | U2-36c (P2) | ledger rows GDN/causal_conv1d/DeltaRule | boot-sized workspace pool instead of on-demand `new_empty` (280/118 MiB) so fragmentation slack stops setting the cap | ledger shows reduced transient peak |
 | U2-PROV-b (P1) | tools review | bench-run sampler: shared EXIT trap (done 2026-12-11), zero-sample warning (done); TODO: `engine-metrics.jsonl` hash in manifest, counter-reset detection | mock + live run |
-| U2-PROV-c (P1) | tools review | redaction/commit gate: add `bearer|authorization|auth`, token prefixes (`sk-`,`hf_`,`ghp_`,`glpat-`), URL credentials, <16-char values; fixture tests | fixture suite passes |
+| U2-PROV-c (P1) | tools review | **commit gate done 2026-12-11** (bearer/basic, sk-/hf_/ghp_/glpat-/xox prefixes, URL creds; 6 fixtures, 0 repo false positives); TODO acc-run.sh redaction: add `bearer|authorization|auth`, token prefixes (`sk-`,`hf_`,`ghp_`,`glpat-`), URL credentials, <16-char values; fixture tests | fixture suite passes |
 | U2-PROV-d (P2) | tools review | strip leading date from bench labels (double-date run dirs `2026-12-11-2026-12-11-…`); fix doc references | new runs single-date |
 
 ## 4. GPU cards (orchestrator)
