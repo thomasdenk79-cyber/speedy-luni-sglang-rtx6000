@@ -1,0 +1,6 @@
+```diff
+diff --git a/grammarlib/util.py b/grammarlib/util.py
+--- a/grammarlib/util.py
++++ b/grammarlib/util.py
+@@ -73,13 +73,16 @@
+     return strg.count("\n", 0, loc) + 1

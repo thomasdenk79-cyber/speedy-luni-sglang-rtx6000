@@ -1,0 +1,7 @@
+{
+ "prompt_tokens_total": 1495212.0,
+ "generation_tokens_total": 1434.0,
+ "cached_tokens_total": 832128.0,
+ "cache_ratio": 0.5565284387765749,
+ "source": "final /metrics of freshly booted idle engine after run (includes 13-token boot probe)"
+}

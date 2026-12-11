@@ -1,0 +1,13 @@
+```diff
+a/tmplengine/filters.py
+b/tmplengine/filters.py
+@@ -636,9 +636,9 @@
+     return sync_do_join(eval_ctx, await auto_to_list(value), d, attribute)
+ 
+ 
+-def do_center(value: str, width: int = 80) -> str:
++def do_center(value: str, width: int = 80, fillchar: str = " ") -> str:
+     """Centers the value in a field of a given width."""
+-    return soft_str(value).center(width)
++    return soft_str(value).center(width, fillchar)
+```

@@ -1,2 +1,1 @@
-verdict=FAIL: engine OOM during first 170K prefill (~80K tokens in, full token usage 0.07) at cap 1.16M; 0/4 tasks. 1.16M is not a usable long-context profile.
-engine=cef507d17cbbf28db67ad9749303cf7e9805ed05 cap=1160000 chunk=4096 mem=0.92 reserve=0
+status=DECISION ARM A1 (fresh boot). engine cef507d17cb @1.0M chunk4096 mem0.92; harness v2. 3/4 tasks, 7/8 stages; t2 stage2 failed twice. batch wall 55.91 s; device cache 832128/1495212 = 55.7%. Note: all stage-1 patches complete ~52.8 s although t1 TTFT 13.4 s (decode stalls behind other long prefills). metrics.jsonl trimmed to this run (dir reused from failed 1.16M run).

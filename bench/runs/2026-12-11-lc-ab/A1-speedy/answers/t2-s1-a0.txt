@@ -1,0 +1,12 @@
+```diff
+diff --git a/grammarlib/util.py b/grammarlib/util.py
+--- a/grammarlib/util.py
++++ b/grammarlib/util.py
+@@ -68,7 +68,7 @@
+     before starting the parsing process.  See :class:`ParserElement.parse_string`
+     for more information on parsing strings containing ``<TAB>`` s, and
+     suggested methods to maintain a consistent view of the parsed string, the
+     parse location, and line and column positions within the parsed string.
+     """
+-    return strg.count("\n", 0, loc)
++    return strg.count("\n", 0, loc) + 1

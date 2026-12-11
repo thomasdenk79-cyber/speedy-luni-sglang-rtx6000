@@ -1,0 +1,37 @@
+```diff
+--- a/cmdtool/utils.py
++++ b/cmdtool/utils.py
+@@ -50,7 +50,7 @@
+     return str(value)
+ 
+ 
+-def make_default_short_help(help: str, max_length: int = 45) -> str:
++def make_default_short_help(help: str, max_length: int = 45, suffix: str = "...") -> str:
+     """Returns a condensed version of help string."""
+     # Consider only the first paragraph.
+     paragraph_end = help.find("\n\n")
+@@ -80,10 +80,10 @@
+         if word[-1] == ".":  # sentence end, truncate without "..."
+             return " ".join(words[: i + 1])
+ 
+-        if total_length == max_length and i != last_index:
+-            break  # not at sentence end, truncate with "..."
++        if total_length == max_length and i != last_index:
++            break  # not at sentence end, truncate with suffix
+     else:
+         return " ".join(words)  # no truncation needed
+ 
+-    # Account for the length of the suffix.
+-    total_length += len("...")
++    # Account for the length of the suffix.
++    total_length += len(suffix)
+ 
+     # remove words until the length is short enough
+     while i > 0:
+@@ -93,4 +93,4 @@
+ 
+         i -= 1
+ 
+-    return " ".join(words[:i]) + "..."
++    return " ".join(words[:i]) + suffix
+```

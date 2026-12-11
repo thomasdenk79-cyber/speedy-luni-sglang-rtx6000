@@ -1,0 +1,9 @@
+```diff
+a/tmplengine/filters.py
+b/tmplengine/filters.py
+@@ -639,7 +639,7 @@
+ def do_center(value: str, width: int = 80) -> str:
+     """Centers the value in a field of a given width."""
+-    return soft_str(value).center(width - 1)
++    return soft_str(value).center(width)
+```

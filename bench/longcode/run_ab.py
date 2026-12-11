@@ -224,6 +224,26 @@ def sample_metrics(url, path, stop, key):
                 break
 
 
+def engine_metrics_delta(path):
+    """Engine-side token counters over the run (first vs last /metrics sample);
+    covers engines whose usage lacks prompt_tokens_details.cached_tokens."""
+    try:
+        rows = [json.loads(l) for l in open(path) if l.strip()]
+    except OSError:
+        return {}
+    rows = [r.get("metrics") or r.get("counters") or {} for r in rows]
+    rows = [r for r in rows if r]
+    if len(rows) < 2:
+        return {"engine_metric_samples": len(rows)}
+    def tot(r, prefix):
+        return sum(v for k, v in r.items() if k.startswith(prefix + "{") or k == prefix)
+    d = {k: tot(rows[-1], "sglang:" + k) - tot(rows[0], "sglang:" + k)
+         for k in ("prompt_tokens_total", "cached_tokens_total", "generation_tokens_total")}
+    return {"engine_metric_samples": len(rows), "engine_prompt_tokens": d["prompt_tokens_total"],
+            "engine_cached_tokens": d["cached_tokens_total"], "engine_generation_tokens": d["generation_tokens_total"],
+            "engine_cache_ratio": d["cached_tokens_total"] / d["prompt_tokens_total"] if d["prompt_tokens_total"] else None}
+
+
 def summarize(results, wall, args):
     turns = [t for r in results for t in r["turns"]]
     sp = sum(t["prompt_tokens"] or 0 for t in turns)
@@ -234,6 +254,7 @@ def summarize(results, wall, args):
            "prompt_tokens": sp, "cached_tokens": sc, "cache_ratio": sc / sp if sp else None,
            "errors": sum(1 for t in turns if t["error"]), "tasks_ok": sum(r["success"] for r in results),
            "tasks": len(results)}
+    agg.update(engine_metrics_delta(Path(args.out) / "metrics.jsonl"))
     f = lambda v: "-" if v is None else (f"{v:.2f}" if isinstance(v, float) else str(v))
     md = [f"# longcode A/B — {args.label}", "", f"model `{args.model}`, conc {args.conc}, url {args.url}", "",
           "| task | ok1 | ttp1 s | ok2 | ttp2 s | turns | TTFT s (per turn) | prompt | cached | out | errors |",
@@ -319,7 +340,9 @@ def main():
     key = os.environ.get("LONGCODE_API_KEY")
     client = Client(args.url, args.model, args.max_tokens, key)
     stop = threading.Event()
+    (out / "metrics.jsonl").unlink(missing_ok=True)
     threading.Thread(target=sample_metrics, args=(args.url, out / "metrics.jsonl", stop, key), daemon=True).start()
+    time.sleep(1.0)  # baseline sample before the first request
     results, sem = [], threading.Semaphore(args.conc)
 
     def worker(t):
