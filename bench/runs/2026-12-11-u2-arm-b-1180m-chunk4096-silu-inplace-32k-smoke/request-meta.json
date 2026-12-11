@@ -1,0 +1,8 @@
+{
+  "text_chars": 63991,
+  "repetitions": 31990,
+  "max_tokens": 16,
+  "chunk": 4096,
+  "silu_inplace": "c883073484e8",
+  "warm_jit_cache": true
+}

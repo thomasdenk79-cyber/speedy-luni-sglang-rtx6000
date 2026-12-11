@@ -1,0 +1,8 @@
+23:43:56 START url=http://127.0.0.1:30000 model=qwen3.8-flash-next modes=bb label=2026-12-10-u2-arm-b-b54-stock-104m-c1-c4-32k-r3
+23:43:56 DETECT pid=663697 hicache_gb=0 hicache_metrics=0  hicache_on=0 max_running=4 max_total_tokens=1.04e+06
+23:43:56 CAP: HiCache off -> default sessions=4
+23:43:56 RAMP levels=1,2,3,4 duration=180s each
+23:43:56 MODE START bb -> bb-234356
+23:43:56 BB levels=1,4 config=/home/z000g9hu/srv/community-repos/speedy-wt/notes-merge-20261210/bench/runs/2026-12-10-u2-arm-b-b54-stock-104m-c1-c4-32k-r3/bb-234356/bb-levels.json (greedy via CLI overrides template)
+23:43:56 BB repeat 1/3
+23:45:39 BB repeat 2/3
