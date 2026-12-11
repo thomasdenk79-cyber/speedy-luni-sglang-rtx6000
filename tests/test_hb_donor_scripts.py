@@ -1,4 +1,5 @@
 import os
+import re
 import stat
 import subprocess
 import tempfile
@@ -63,6 +64,11 @@ class HbDonorControlTests(unittest.TestCase):
         self.assertIn('[ "$state" = false ] && break', source)
         self.assertIn("8>&8", source)
         self.assertIn("lock-keeper.pid", source)
+        self.assertIn("cleanup_donor_background()", source)
+        self.assertIn("trap cleanup_donor_background EXIT", source)
+        self.assertIn("LOG_FID=$!", source)
+        self.assertIn("KEEPER_PID=$!", source)
+        self.assertIn("BOOT_COMPLETE=1", source)
         self.assertIn("MAX_TOTAL_TOKENS=1000000", source)
         self.assertIn("min_kv", source)
         self.assertIn("-ge 1000000", source)
@@ -79,6 +85,69 @@ class HbDonorControlTests(unittest.TestCase):
         self.assertIn("boot-failure.txt", source)
         self.assertIn('podman stop -t 30 "$NAME"', source)
         self.assertIn('podman rm -f "$NAME"', source)
+
+    def test_failed_boot_cleans_background_helpers_but_success_keeps_lock_holder(self):
+        source = RUN.read_text(encoding="utf-8")
+        match = re.search(
+            r"cleanup_donor_background\(\) \{.*?\n\}\n", source, re.DOTALL
+        )
+        self.assertIsNotNone(match)
+        function = match.group(0)
+        harness = f"""
+kill() {{
+  if [ "$1" = "-0" ]; then return 0; fi
+  printf '%s\\n' "$1" >> "$KILL_LOG"
+}}
+podman() {{
+  printf '%s\\n' "$*" >> "$PODMAN_LOG"
+  return 0
+}}
+cleanup_donor_background() {{
+{function.removeprefix("cleanup_donor_background() {\n").removesuffix("}\n")}
+}}
+NAME=test-donor
+BOOT_COMPLETE=$1
+KEEPER_PID=101
+LOG_FID=102
+KILL_LOG=$2
+PODMAN_LOG=$3
+cleanup_donor_background
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            failure_log = Path(directory) / "failure.log"
+            success_log = Path(directory) / "success.log"
+            failure_podman = Path(directory) / "failure-podman.log"
+            success_podman = Path(directory) / "success-podman.log"
+            success_log.touch()
+            success_podman.touch()
+            subprocess.run(
+                [
+                    "bash", "-c", harness, "test", "0", str(failure_log),
+                    str(failure_podman),
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            subprocess.run(
+                [
+                    "bash", "-c", harness, "test", "1", str(success_log),
+                    str(success_podman),
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(
+                failure_log.read_text().split(), ["102", "101"]
+            )
+            self.assertEqual(
+                failure_podman.read_text().splitlines(),
+                ["stop -t 30 test-donor", "rm -f test-donor"],
+            )
+            self.assertTrue(success_log.exists())
+            self.assertEqual(success_log.read_text(), "")
+            self.assertEqual(success_podman.read_text(), "")
 
     def test_launcher_requires_warm_decode_at_c1_and_c4(self):
         source = RUN.read_text(encoding="utf-8")

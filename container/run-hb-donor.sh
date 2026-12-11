@@ -88,6 +88,29 @@ CACHE=$ROOT/cache
 RUNDIR=/srv/llm-cache/speedy/u2-logs/run-hb-${SHA:0:12}-$(date -u +%Y%m%dT%H%M%SZ)
 SCRIPT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 mkdir -p "$RUNDIR" "$CACHE"/{home,tmp,jit,fi,triton,inductor,cuda,xdg}
+LOG_FID=""
+KEEPER_PID=""
+BOOT_COMPLETE=0
+cleanup_donor_background() {
+  local status=$?
+  # A successful launch intentionally leaves the lock holder and log follower
+  # alive for the container lifetime. On any early or failed exit, remove the
+  # container first; release the lock only after it is gone, so another launcher
+  # cannot start on the same GPU while this donor still owns a compute context.
+  if [ "$BOOT_COMPLETE" != 1 ]; then
+    if [ -n "$LOG_FID" ] && kill -0 "$LOG_FID" 2>/dev/null; then
+      kill "$LOG_FID" 2>/dev/null || true
+    fi
+    podman stop -t 30 "$NAME" >/dev/null 2>&1 || true
+    if podman rm -f "$NAME" >/dev/null 2>&1; then
+      if [ -n "$KEEPER_PID" ] && kill -0 "$KEEPER_PID" 2>/dev/null; then
+        kill "$KEEPER_PID" 2>/dev/null || true
+      fi
+    fi
+  fi
+  return "$status"
+}
+trap cleanup_donor_background EXIT
 python3 "$SCRIPT_ROOT/tools/hb-donor-checkpoint.py" \
   --model "$MODEL" --revision "$MODEL_REV" \
   --expected-count "$MODEL_FILE_COUNT" --expected-bytes "$MODEL_BYTES" \
@@ -146,6 +169,7 @@ podman run --name "$NAME" -d 8>&- -w "$SOURCE" --network host --security-opt lab
   -e MAX_TOTAL_TOKENS=1000000 -e MAX_JOBS=8 \
   "$IMAGE" bash "$SOURCE/serve-fast.sh" wa > "$RUNDIR/container.id"
 nohup podman logs --timestamps -f "$NAME" 8>&- >> "$RUNDIR/server.log" 2>&1 &
+LOG_FID=$!
 container_state() {
   local state
   if state=$(podman inspect "$NAME" --format '{{.State.Running}}' 2>"$RUNDIR/container-inspect.err"); then
@@ -167,6 +191,7 @@ nohup bash -c '
     sleep 10
   done
 ' _ "$NAME" "$RUNDIR/lock-keeper.pid" 8>&8 >/dev/null 2>&1 &
+KEEPER_PID=$!
 ok=0; t0=$(date +%s); boot_reason=""; last_state=""
 while :; do
   if curl -sf "http://127.0.0.1:$PORT/health" >/dev/null 2>&1; then
@@ -219,6 +244,9 @@ if [ "$ok" = 1 ]; then
   fi
 fi
 echo "$NAME run=$RUNDIR boot=$([ $ok = 1 ] && echo ok || echo FAILED)"
+if [ "$ok" = 1 ]; then
+  BOOT_COMPLETE=1
+fi
 if [ "$ok" != 1 ]; then
   {
     printf 'boot_reason=%s\n' "${boot_reason:-unknown}"
