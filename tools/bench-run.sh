@@ -589,13 +589,7 @@ if container == "mock":
     }
 
 result_paths = sorted(root.rglob("results.json"), key=lambda p: p.stat().st_mtime)
-result = None
-if result_paths:
-    try:
-        result = json.loads(result_paths[-1].read_text())
-    except Exception:
-        result = None
-
+parsed_results = []
 qualification_failures = []
 expected_levels = [int(x) for x in levels_text.split(",") if x]
 for path in result_paths:
@@ -604,6 +598,7 @@ for path in result_paths:
     except Exception as exc:
         qualification_failures.append(f"{path.name}: invalid JSON: {exc}")
         continue
+    parsed_results.append((path, candidate))
     by_level = {
         int(item.get("level")): item
         for item in (candidate.get("concurrency") or [])
@@ -655,33 +650,61 @@ lines = [
     "",
 ]
 
-if result:
-    concurrencies = result.get("concurrency", [])
-    prefill = result.get("prefill", [])
-    if concurrencies:
-        lines += ["## Concurrency results", "", "| Level | OK | Aggregate tok/s | Decode med tok/s | TTFT p50 ms |", "|---:|---:|---:|---:|---:|"]
-        import statistics
-        for item in concurrencies:
+if parsed_results:
+    import statistics
+    # Aggregate across ALL repeats; never report a single repeat as the result.
+    level_rows = {}
+    for _path, candidate in parsed_results:
+        for item in (candidate.get("concurrency") or []):
             level = item.get("level")
-            ok = item.get("ok")
-            requested = item.get("requests")
-            aggregate = item.get("aggregate_tps")
-            decode = item.get("decode_tps", [])
-            ttft = item.get("ttft_ms", [])
-            decode_med = statistics.median([x for x in decode if isinstance(x, (int, float))]) if decode else None
-            ttft_med = statistics.median([x for x in ttft if isinstance(x, (int, float))]) if ttft else None
-            ok_text = f"{ok}/{requested}" if ok is not None and requested is not None else "unknown"
-            agg_text = f"{aggregate:.1f}" if isinstance(aggregate, (int, float)) else "unknown"
-            dec_text = f"{decode_med:.1f}" if decode_med is not None else "unknown"
+            if level is None:
+                continue
+            row = level_rows.setdefault(level, {
+                "ok": 0, "requests": 0, "repeats": 0,
+                "agg": [], "decode": [], "ttft": [],
+            })
+            row["repeats"] += 1
+            if isinstance(item.get("ok"), int) and isinstance(item.get("requests"), int):
+                row["ok"] += item["ok"]
+                row["requests"] += item["requests"]
+            if isinstance(item.get("aggregate_tps"), (int, float)):
+                row["agg"].append(item["aggregate_tps"])
+            row["decode"] += [x for x in (item.get("decode_tps") or []) if isinstance(x, (int, float))]
+            row["ttft"] += [x for x in (item.get("ttft_ms") or []) if isinstance(x, (int, float))]
+    if level_rows:
+        lines += [
+            "## Concurrency results (all repeats pooled)",
+            "",
+            "| Level | OK (sum) | Repeats | Aggregate tok/s min/med/max | Decode med tok/s | TTFT p50 ms |",
+            "|---:|---:|---:|---|---:|---:|",
+        ]
+        for level in sorted(level_rows):
+            row = level_rows[level]
+            ok_text = f"{row['ok']}/{row['requests']}" if row["requests"] else "unknown"
+            if row["agg"]:
+                lo, hi = min(row["agg"]), max(row["agg"])
+                agg_text = (f"{lo:.1f}" if lo == hi
+                            else f"{lo:.1f}/{statistics.median(row['agg']):.1f}/{hi:.1f}")
+            else:
+                agg_text = "unknown"
+            dec_med = statistics.median(row["decode"]) if row["decode"] else None
+            ttft_med = statistics.median(row["ttft"]) if row["ttft"] else None
+            dec_text = f"{dec_med:.1f}" if dec_med is not None else "unknown"
             ttft_text = f"{ttft_med:.1f}" if ttft_med is not None else "unknown"
-            lines.append(f"| C{level} | {ok_text} | {agg_text} | {dec_text} | {ttft_text} |")
+            lines.append(f"| C{level} | {ok_text} | {row['repeats']} | {agg_text} | {dec_text} | {ttft_text} |")
         lines.append("")
-    if prefill:
-        lines += ["## Prefill results", "", "| Target depth | Samples | pp tok/s min/med/max |", "|---:|---:|---:|"]
-        import statistics
-        for item in prefill:
+    prefill_rows = {}
+    for _path, candidate in parsed_results:
+        for item in (candidate.get("prefill") or []):
             depth = item.get("target_depth")
-            values = [x for x in item.get("pp_tps", []) if isinstance(x, (int, float))]
+            if depth is None:
+                continue
+            prefill_rows.setdefault(depth, []).extend(
+                x for x in (item.get("pp_tps") or []) if isinstance(x, (int, float)))
+    if prefill_rows:
+        lines += ["## Prefill results (all repeats pooled)", "", "| Target depth | Samples | pp tok/s min/med/max |", "|---:|---:|---:|"]
+        for depth in sorted(prefill_rows):
+            values = prefill_rows[depth]
             if values:
                 stats = f"{min(values):.0f}/{statistics.median(values):.0f}/{max(values):.0f}"
             else:
