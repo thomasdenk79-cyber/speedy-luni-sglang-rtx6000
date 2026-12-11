@@ -1,0 +1,71 @@
+01:17:26 START url=http://127.0.0.1:30000 model=qwen3.8-flash-next modes=bb label=2026-12-11-2026-12-11-u2-arm-b-c88-1040m-chunk4096-silu-inplace-c1-c4-r3
+01:17:26 DETECT pid=1751563 hicache_gb=0 hicache_metrics=0  hicache_on=0 max_running=4 max_total_tokens=1.04e+06
+01:17:26 CAP: HiCache off -> default sessions=4
+01:17:26 RAMP levels=1,2,3,4 duration=180s each
+01:17:26 MODE START bb -> bb-011726
+01:17:26 BB levels=1,4 config=/home/z000g9hu/srv/community-repos/speedy-wt/notes-merge-20261210/bench/runs/2026-12-11-2026-12-11-u2-arm-b-c88-1040m-chunk4096-silu-inplace-c1-c4-r3/bb-011726/bb-levels.json (greedy via CLI overrides template)
+01:17:26 BB repeat 1/3
+## Concurrency sweep
+
+| level | ok/req | aggregate t/s | TTFT p50 | TTFT p99 | per-req decode t/s (med) |
+|--:|--:|--:|--:|--:|--:|
+| 1 | 48/48 | 240.5 | 181.2 | 285.9† | 298.0 |
+| 4 | 48/48 | 417.2 | 198.4 | 5339.7† | 141.0 |
+
+## Prompt processing (prefill) sweep
+BB run=1 c=1 ok=48/48 aggregate_tps=240.5 decode_tps_med=298.0 ttft_p50_ms=181.2
+BB run=1 c=4 ok=48/48 aggregate_tps=417.2 decode_tps_med=141.0 ttft_p50_ms=198.4
+BB run=1 PREFILL depth=2000 n=8 pp_tps min/med/max=4774/5109/7428
+BB run=1 PREFILL depth=8000 n=8 pp_tps min/med/max=10253/10411/12929
+BB run=1 PREFILL depth=16000 n=8 pp_tps min/med/max=11952/12252/13725
+BB run=1 PREFILL depth=32000 n=8 pp_tps min/med/max=12877/12910/13032
+BB run=1 PREFILL depth=64000 n=8 pp_tps min/med/max=13032/13164/13247
+01:26:22 BB repeat 2/3
+## Concurrency sweep
+
+| level | ok/req | aggregate t/s | TTFT p50 | TTFT p99 | per-req decode t/s (med) |
+|--:|--:|--:|--:|--:|--:|
+| 1 | 48/48 | 239.7 | 178.0 | 215.4† | 292.8 |
+| 4 | 48/48 | 455.7 | 202.0 | 3559.7† | 148.5 |
+
+## Prompt processing (prefill) sweep
+BB run=2 c=1 ok=48/48 aggregate_tps=239.7 decode_tps_med=292.8 ttft_p50_ms=178.0
+BB run=2 c=4 ok=48/48 aggregate_tps=455.7 decode_tps_med=148.5 ttft_p50_ms=202.0
+BB run=2 PREFILL depth=2000 n=8 pp_tps min/med/max=8098/8436/8759
+BB run=2 PREFILL depth=8000 n=8 pp_tps min/med/max=12531/12761/12972
+BB run=2 PREFILL depth=16000 n=8 pp_tps min/med/max=13657/13721/13759
+BB run=2 PREFILL depth=32000 n=8 pp_tps min/med/max=13548/13726/13816
+BB run=2 PREFILL depth=64000 n=8 pp_tps min/med/max=13539/13581/13664
+01:34:44 BB repeat 3/3
+## Concurrency sweep
+
+| level | ok/req | aggregate t/s | TTFT p50 | TTFT p99 | per-req decode t/s (med) |
+|--:|--:|--:|--:|--:|--:|
+| 1 | 48/48 | 241.9 | 176.4 | 196.1† | 295.1 |
+| 4 | 48/48 | 488.2 | 194.4 | 1346.3† | 145.8 |
+
+## Prompt processing (prefill) sweep
+BB run=3 c=1 ok=48/48 aggregate_tps=241.9 decode_tps_med=295.1 ttft_p50_ms=176.4
+BB run=3 c=4 ok=48/48 aggregate_tps=488.2 decode_tps_med=145.8 ttft_p50_ms=194.4
+BB run=3 PREFILL depth=2000 n=8 pp_tps min/med/max=4214/5746/7970
+BB run=3 PREFILL depth=8000 n=8 pp_tps min/med/max=8684/12092/12797
+BB run=3 PREFILL depth=16000 n=8 pp_tps min/med/max=13348/13647/13683
+BB run=3 PREFILL depth=32000 n=8 pp_tps min/med/max=13492/13665/13714
+BB run=3 PREFILL depth=64000 n=8 pp_tps min/med/max=13280/13545/13621
+BB-AGG runs=3 levels=[1, 4]
+BB-AGG c=1 runs=3 aggregate_tps min/med/max=239.7/240.5/241.9
+BB-AGG c=4 runs=3 aggregate_tps min/med/max=417.2/455.7/488.2
+BB-AGG PREFILL depth=2000 n=24 pp_tps min/med/max=4214/6428/8759
+BB-AGG PREFILL depth=8000 n=24 pp_tps min/med/max=8684/12326/12972
+BB-AGG PREFILL depth=16000 n=24 pp_tps min/med/max=11952/13656/13759
+BB-AGG PREFILL depth=32000 n=24 pp_tps min/med/max=12877/13660/13816
+BB-AGG PREFILL depth=64000 n=24 pp_tps min/med/max=13032/13533/13664
+01:43:08 MODE END bb rc=0 dir=/home/z000g9hu/srv/community-repos/speedy-wt/notes-merge-20261210/bench/runs/2026-12-11-2026-12-11-u2-arm-b-c88-1040m-chunk4096-silu-inplace-c1-c4-r3/bb-011726
+{
+  "identity": "/home/z000g9hu/srv/community-repos/speedy-wt/notes-merge-20261210/bench/runs/2026-12-11-2026-12-11-u2-arm-b-c88-1040m-chunk4096-silu-inplace-c1-c4-r3/benchmark-identity.json",
+  "status": "qualified",
+  "tool_sha": "04a0121c34322014eedce444e491b6df432d801b",
+  "engine_sha": "unknown",
+  "artifacts": 11
+}
+01:43:08 DONE fail=0 root=/home/z000g9hu/srv/community-repos/speedy-wt/notes-merge-20261210/bench/runs/2026-12-11-2026-12-11-u2-arm-b-c88-1040m-chunk4096-silu-inplace-c1-c4-r3
