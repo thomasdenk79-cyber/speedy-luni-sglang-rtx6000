@@ -1,6 +1,6 @@
 # U2 card status
 
-> **REDIRECTED 2026-12-12 (owner order, replan):** the U2 card stream is closed; the engine is not discarded. `u2/next` `fe535a818ecd` (exact, 1.0M NVFP4 KV, C1 233.7 / C4 487.1) is the first `serve-lkg` engine for local agents, the exact quality baseline and the fallback base (path B). New direction: hybrid with a measured base switch — see [`docs/plan-2026-12-12.md`](../plan-2026-12-12.md); active cards and state: [`docs/tasks-2026-12-12.md`](../tasks-2026-12-12.md); close-out: `reports/U2-closeout-2026-12-12.md`. The table below is frozen history; do not edit it and do not execute its cards.
+> **CONTINUED UNDER A NEW PLAN 2026-12-12 (owner decision: stay on U2):** U2 on upstream SGLang/Triton/FlashInfer with our FP4-Local NVFP4 checkpoint and NVFP4 KV remains the only engine line. Current head and `serve-lkg`: `fe535a818ecd` (exact, 1.0M NVFP4 KV, C1 233.7 / C4 487.1). Only the old card stream below is closed. Plan: [`docs/plan-2026-12-12.md`](../plan-2026-12-12.md) (config levers, ranked imports from upstream/HyperBurst/Penny/Quasar, expert tiering, HiCache); active cards and state: [`docs/tasks-2026-12-12.md`](../tasks-2026-12-12.md); close-out of the old stream: `reports/U2-closeout-2026-12-12.md`. The table below is frozen history; do not edit it and do not execute its cards.
 
 Was the single source of truth for U2 card state until 2026-12-12. Only the orchestrator edited this file (via `tools/u2-notes-commit.sh`).
 States: `todo` → `running` → `review` → `ACCEPT` | `REWORK` | `ESCALATED` | `HOLD-REWORK`.

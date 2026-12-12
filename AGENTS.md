@@ -10,13 +10,20 @@ navigation. Then return to this file for shared-tree rules.
 This fork is worked on by several concurrent agent runs in ONE shared
 worktree on ONE branch (`main`). Two consequences are binding for every run.
 
-## Current work (owner order 2026-12-12, binding)
+## Current work (owner orders 2026-12-12, binding)
 
-- **Plan of record:** `docs/plan-2026-12-12.md` (direction, milestones M0–M4, patch families, test depth,
-  operating rules, dispatch loop). **Cards and state:** `docs/tasks-2026-12-12.md`. Reasons:
-  `docs/reports/audit-2026-12-12.md`. Where the 2026-12-05 section below conflicts, the 2026-12-12 plan wins.
-- **Direction:** hybrid with a measured base switch. M0 bake-off decides between a new line `h1/*` on
-  HyperBurst v6 `31d982ca5e52` (strict `normal`) and staying on `u2/next`. Speed first, HiCache second.
+- **Plan of record:** `docs/plan-2026-12-12.md` (direction, milestones M0–M4, donor import ranking, patch
+  families, test depth, operating rules, dispatch loop). **Cards and state:** `docs/tasks-2026-12-12.md`.
+  Reasons: `docs/reports/audit-2026-12-12.md`. Where the 2026-12-05 section below conflicts, the 2026-12-12
+  plan wins.
+- **Base: stay on U2.** Upstream SGLang + upstream Triton + upstream FlashInfer, our FP4-Local NVFP4
+  checkpoint, our NVFP4 KV. No base switch. Current head `fe535a818ecd`; integration branch `u2/int`.
+- **Donors:** upstream itself (SGLang PRs, FlashInfer/Triton releases, vLLM techniques; weekly intake) and
+  the forks HyperBurst, Pennyroyal, Quasar/Lesilva. Features come in as `QFN-U2-*` patch families with a
+  flag and a stock fallback, ranked by C1/C4 gain per effort. Donor engines are booted only as optional
+  reference measurements.
+- **Order:** speed first (config levers, then ranked imports; `exact` and `fast` profiles), then capacity
+  (NVFP4 KV, MoE expert tiering after measurement) and HiCache.
 - **GPU always busy:** an engine is always serving on port 30000 (`serve-lkg`, first U2 `fe535a818ecd`);
   an idle engine for more than 5 minutes outside a timed bench window is a defect. `local/qwen3.8`
   implements, `hp/qwen4-35b` reviews/tests (one request, `tools/hp-basalt-gate.py` first), paid cloud only

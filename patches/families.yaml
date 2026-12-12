@@ -168,57 +168,45 @@ families:
   refs: [u2/next]
   hypothesis: Versioned packed-state HiCache/NIXL transfers can extend QSA capacity, but mixed-state encoding, ordering, corruption and durable completion remain unqualified.
   next_proof: Pass fault-injection and eviction-boundary tests after the late port; verify durable restart equivalence, quota and transfer latency.
-# H1 line (docs/plan-2026-12-12.md). Description of record is the plan's family table; this register holds status only.
-- id: QFN-H1-BASE
-  title: HyperBurst v6 strict normal as speed base (31d982ca5e52)
-  status: WIP
-  refs: [h1/wip]
-  note: Base decision pending M0 bake-off (card P0-5); thresholds in docs/plan-2026-12-12.md.
-- id: QFN-H1-FP4LOCAL
-  title: FP4-Local checkpoint loader, CSF scales, mixed MXFP8+NVFP4, packed NVFP4 PLE (A05 7fc255d6592..071fe46a3c5)
-  status: WIP
-  refs: [h1/wip]
-- id: QFN-H1-SPEC
-  title: Per-concurrency speculation width/steps, H4 MTP head, MTP embed table, accepted tokens/step in benches
-  status: WIP
-  refs: [h1/wip]
-- id: QFN-H1-DENSE
+# Import families of the 2026-12-12 plan (docs/plan-2026-12-12.md: U2 stays on upstream; other forks and
+# upstream are donors). Description of record is the plan's family table; this register holds status only.
+- id: QFN-U2-DENSE
   title: MXFP8 small-M GEMM and quantize fusion (t1/f-mxfp8-smallm, t1/f-qfuse)
   status: WIP
-  refs: [h1/wip]
-- id: QFN-H1-WIDEVERIFY
-  title: Wide-verify MoE path for 16-64 rows (t1/f-wide-verify)
+  refs: [u2/int]
+- id: QFN-U2-LOWM
+  title: HyperBurst v6 low-M MoE (M <= 64, deterministic) on FlashInfer 0.7.5
   status: WIP
-  refs: [h1/wip]
-- id: QFN-H1-KVFP4
-  title: NVFP4 KV for QSA with FP8 draft/scratch KV and U2 memory fixes
+  refs: [u2/int]
+  note: Earlier port (U2-31/31a) ran 0.73x stock; root cause first, per-shape microbench against stock.
+- id: QFN-U2-PENNY-QSA
+  title: Pennyroyal 3.2.2 QSA grouped MQA and sync delta
   status: WIP
-  refs: [h1/wip]
-- id: QFN-H1-KVPACK
-  title: Packed KV scales (Pennyroyal 916224dea76 series)
+  refs: [u2/int]
+- id: QFN-U2-KVPACK
+  title: Packed KV scales (Pennyroyal 916224dea76 series) for NVFP4 KV
   status: WIP
-  refs: [h1/wip]
-- id: QFN-H1-LOSSY
-  title: fast profile - labelled output-changing opt-ins (prune tau, GDN QKVZ NVFP4, hyperpro features)
+  refs: [u2/int]
+- id: QFN-U2-UPSTREAM
+  title: Upstream intake - cherry-picked SGLang PRs, FlashInfer and Triton release bumps
   status: WIP
-  refs: [h1/wip]
-- id: QFN-H1-HICACHE-L2
-  title: Host-RAM HiCache tier for KV and Mamba prefix state, NVFP4-packed pages
+  refs: [u2/int]
+- id: QFN-U2-EXPERT-TIER
+  title: MoE expert tiering - hot experts in VRAM, cold in host RAM or NVMe, adaptive swaps, exact
   status: WIP
-  refs: [h1/wip]
-- id: QFN-H1-HICACHE-L3
-  title: NVMe HiCache tier with quota, checksum and restart restore
-  status: WIP
-  refs: [h1/wip]
-- id: QFN-H1-ADMIT
+  refs: [u2/int]
+  note: Measure hotness (ET-1) and model misses on the USB4 link (ET-2) before any prototype.
+- id: QFN-U2-ADMIT
   title: Cache-aware admission (device, host, storage, uncached)
   status: WIP
-  refs: [h1/wip]
-- id: QFN-H1-MEM
-  title: Boot-time host RAM and VRAM ledger
+  refs: [u2/int]
+- id: QFN-U2-DRAFTER
+  title: DFlash2-style drafter evaluation (Quasar/Lesilva)
   status: WIP
-  refs: [h1/wip]
-- id: QFN-H1-BOOT
-  title: H1 launcher, serve-lkg pointer, kernel-hash JIT cache, relaxed donor launcher
-  status: WIP
-  refs: [h1/wip]
+  refs: [u2/int]
+- id: QFN-U2-WIDEVERIFY
+  title: Wide-verify MoE path (ba68ba71bbb)
+  status: HOLD-REWORK
+  refs: [wip/u2-wide-verify-20261211]
+  hypothesis: Wide J/I dispatch for verify rows 16-64 should cut MoE time, but the 2026-12-11 qualification measured 0.983x C1 and 0.979x C4 against the c0deb control.
+  next_proof: Explain the loss from a C1 trace (per-shape MoE time wide vs stock) before spending GPU time; revisit only if post-LOWM attribution shows MoE at M 16-64 dominant.
