@@ -1,5 +1,7 @@
 # U2 card status
 
+> **CLOSED 2026-12-12 (owner decision):** U2 stopped, targets not reached. See `reports/U2-closeout-2026-12-12.md`. Table below is frozen history.
+
 Single source of truth for card state. Only the orchestrator edits this file (via `tools/u2-notes-commit.sh`).
 States: `todo` → `running` → `review` → `ACCEPT` | `REWORK` | `ESCALATED` | `HOLD-REWORK`.
 Refs: `u2/wip` = original A-card stack; parity work continues linearly on the latest RC. `u2/next` = measured integration only after G2 and family-hook proof; G4 = owner LKG tag. A-card ACCEPT below means CPU/card review, not family ACCEPT.
