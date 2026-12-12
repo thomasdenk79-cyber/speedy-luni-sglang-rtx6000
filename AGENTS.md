@@ -10,7 +10,23 @@ navigation. Then return to this file for shared-tree rules.
 This fork is worked on by several concurrent agent runs in ONE shared
 worktree on ONE branch (`main`). Two consequences are binding for every run.
 
-## Current work (owner decision 2026-12-05, binding)
+## Current work (owner order 2026-12-12, binding)
+
+- **Plan of record:** `docs/plan-2026-12-12.md` (direction, milestones M0–M4, patch families, test depth,
+  operating rules, dispatch loop). **Cards and state:** `docs/tasks-2026-12-12.md`. Reasons:
+  `docs/reports/audit-2026-12-12.md`. Where the 2026-12-05 section below conflicts, the 2026-12-12 plan wins.
+- **Direction:** hybrid with a measured base switch. M0 bake-off decides between a new line `h1/*` on
+  HyperBurst v6 `31d982ca5e52` (strict `normal`) and staying on `u2/next`. Speed first, HiCache second.
+- **GPU always busy:** an engine is always serving on port 30000 (`serve-lkg`, first U2 `fe535a818ecd`);
+  an idle engine for more than 5 minutes outside a timed bench window is a defect. `local/qwen3.8`
+  implements, `hp/qwen4-35b` reviews/tests (one request, `tools/hp-basalt-gate.py` first), paid cloud only
+  under the plan's rule 7.
+- **No longer in force:** dual PASS/PASS review before every boot, quiet rule outside timed benches,
+  "no restore of old engines", ABBA for routine bundles, a report per card.
+- **Still in force:** port 30000 only, one engine, GPU lock, exact default, one feature per commit, push the
+  same day, `tools/u2-notes-commit.sh`, the four engine quality gates below.
+
+## Previous cycle (owner decision 2026-12-05; superseded by the 2026-12-12 plan where they conflict)
 
 - **Only engine dev stream:** `u2/next` in `/srv/community-repos/speedy-sglang`
   (worktree `/srv/community-repos/speedy-wt/U2`): a clean family stack on upstream/main

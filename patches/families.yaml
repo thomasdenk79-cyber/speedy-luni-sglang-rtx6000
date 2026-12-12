@@ -168,3 +168,57 @@ families:
   refs: [u2/next]
   hypothesis: Versioned packed-state HiCache/NIXL transfers can extend QSA capacity, but mixed-state encoding, ordering, corruption and durable completion remain unqualified.
   next_proof: Pass fault-injection and eviction-boundary tests after the late port; verify durable restart equivalence, quota and transfer latency.
+# H1 line (docs/plan-2026-12-12.md). Description of record is the plan's family table; this register holds status only.
+- id: QFN-H1-BASE
+  title: HyperBurst v6 strict normal as speed base (31d982ca5e52)
+  status: WIP
+  refs: [h1/wip]
+  note: Base decision pending M0 bake-off (card P0-5); thresholds in docs/plan-2026-12-12.md.
+- id: QFN-H1-FP4LOCAL
+  title: FP4-Local checkpoint loader, CSF scales, mixed MXFP8+NVFP4, packed NVFP4 PLE (A05 7fc255d6592..071fe46a3c5)
+  status: WIP
+  refs: [h1/wip]
+- id: QFN-H1-SPEC
+  title: Per-concurrency speculation width/steps, H4 MTP head, MTP embed table, accepted tokens/step in benches
+  status: WIP
+  refs: [h1/wip]
+- id: QFN-H1-DENSE
+  title: MXFP8 small-M GEMM and quantize fusion (t1/f-mxfp8-smallm, t1/f-qfuse)
+  status: WIP
+  refs: [h1/wip]
+- id: QFN-H1-WIDEVERIFY
+  title: Wide-verify MoE path for 16-64 rows (t1/f-wide-verify)
+  status: WIP
+  refs: [h1/wip]
+- id: QFN-H1-KVFP4
+  title: NVFP4 KV for QSA with FP8 draft/scratch KV and U2 memory fixes
+  status: WIP
+  refs: [h1/wip]
+- id: QFN-H1-KVPACK
+  title: Packed KV scales (Pennyroyal 916224dea76 series)
+  status: WIP
+  refs: [h1/wip]
+- id: QFN-H1-LOSSY
+  title: fast profile - labelled output-changing opt-ins (prune tau, GDN QKVZ NVFP4, hyperpro features)
+  status: WIP
+  refs: [h1/wip]
+- id: QFN-H1-HICACHE-L2
+  title: Host-RAM HiCache tier for KV and Mamba prefix state, NVFP4-packed pages
+  status: WIP
+  refs: [h1/wip]
+- id: QFN-H1-HICACHE-L3
+  title: NVMe HiCache tier with quota, checksum and restart restore
+  status: WIP
+  refs: [h1/wip]
+- id: QFN-H1-ADMIT
+  title: Cache-aware admission (device, host, storage, uncached)
+  status: WIP
+  refs: [h1/wip]
+- id: QFN-H1-MEM
+  title: Boot-time host RAM and VRAM ledger
+  status: WIP
+  refs: [h1/wip]
+- id: QFN-H1-BOOT
+  title: H1 launcher, serve-lkg pointer, kernel-hash JIT cache, relaxed donor launcher
+  status: WIP
+  refs: [h1/wip]

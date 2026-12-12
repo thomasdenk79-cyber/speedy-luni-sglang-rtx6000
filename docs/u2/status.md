@@ -1,8 +1,8 @@
 # U2 card status
 
-> **CLOSED 2026-12-12 (owner decision):** U2 stopped, targets not reached. See `reports/U2-closeout-2026-12-12.md`. Table below is frozen history.
+> **REDIRECTED 2026-12-12 (owner order, replan):** the U2 card stream is closed; the engine is not discarded. `u2/next` `fe535a818ecd` (exact, 1.0M NVFP4 KV, C1 233.7 / C4 487.1) is the first `serve-lkg` engine for local agents, the exact quality baseline and the fallback base (path B). New direction: hybrid with a measured base switch — see [`docs/plan-2026-12-12.md`](../plan-2026-12-12.md); active cards and state: [`docs/tasks-2026-12-12.md`](../tasks-2026-12-12.md); close-out: `reports/U2-closeout-2026-12-12.md`. The table below is frozen history; do not edit it and do not execute its cards.
 
-Single source of truth for card state. Only the orchestrator edits this file (via `tools/u2-notes-commit.sh`).
+Was the single source of truth for U2 card state until 2026-12-12. Only the orchestrator edited this file (via `tools/u2-notes-commit.sh`).
 States: `todo` → `running` → `review` → `ACCEPT` | `REWORK` | `ESCALATED` | `HOLD-REWORK`.
 Refs: `u2/wip` = original A-card stack; parity work continues linearly on the latest RC. `u2/next` = measured integration only after G2 and family-hook proof; G4 = owner LKG tag. A-card ACCEPT below means CPU/card review, not family ACCEPT.
 

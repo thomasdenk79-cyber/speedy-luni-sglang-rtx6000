@@ -1,5 +1,7 @@
 # U2 task cards — executor-proof plan (v2, after Astra review)
 
+> **Superseded 2026-12-12.** Frozen history of the U2 cards. Active cards: [`docs/tasks-2026-12-12.md`](../tasks-2026-12-12.md); plan: [`docs/plan-2026-12-12.md`](../plan-2026-12-12.md). Do not execute cards from this file.
+
 Architect: Opus. Orchestrator: main OpenCode session on **`mai-code-2#medium`** by default (use `#high` only after a failed card/boot or for a specific integration ambiguity; it owns decisions, status, GPU and integration) (see `runbook-orchestrator.md` §0 cycle). Executors: **`local/qwen3.8`** while an engine is up; otherwise `mai-code-2-flash` for mechanical work and `mai-code-2` for semantic work. Rationale: `plan.md`. Review basis: `reviews-2026-12-05/astra-u2-review.md` (GO-WITH-CHANGES, all required changes folded in here; this file wins over older text in `master-plan-review.md` and `u2-merge.md`).
 
 ## Contents

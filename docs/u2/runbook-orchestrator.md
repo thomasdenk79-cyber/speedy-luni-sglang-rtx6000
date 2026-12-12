@@ -1,5 +1,7 @@
 # U2 orchestrator runbook (main session on mai-code-2)
 
+> **Superseded 2026-12-12.** The operating rules and dispatch loop are in [`docs/plan-2026-12-12.md`](../plan-2026-12-12.md) (sections "Operating rules: GPU always busy" and "Dispatch loop"). The dual PASS/PASS pre-boot review, the quiet rule outside timed benches and "no restore of old engines" no longer apply. GPU lock, port 30000 and launcher details below remain valid as reference.
+
 ## 0. Operating cycle (owner rule, binding)
 The orchestrator is the main OpenCode session on **MAI Code 2 (`mai-code-2#medium`)**. It owns decisions, status, GPU, and integration. Use `#high` only after a failed card/boot or a specific ABI/scope ambiguity; do not use `xhigh/max` routinely. The actual implementation work, when the engine is up, is delegated to **`local/qwen3.8`** agents on the candidate (free). A separate RTX PRO 4000 / Qwen4-35B orchestrator is optional future work, not a dependency and not needed for the U2 plan.
 ```
