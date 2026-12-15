@@ -29,7 +29,7 @@ worktree on ONE branch (`main`). Two consequences are binding for every run.
 - **Cost:** HP Qwen4 implements first, configured low-cost MAI Code 2 / Flash as fallback. One independent
   inexpensive diff check before landing. Consolidate architecture decisions into one review at most every
   12 hours per repo, including milestones. See [operating rules](docs/plan-2026-12-12.md#operating-rules).
-- **Parallel:** follow DL-1 through DL-3 for downloads only. No competing inference service on the 6000.
+- **HP recovery:** apply [R2 build and transfer order](docs/reports/speedy-hp-review-2026-12-15.md) before acting. Preserve host evidence. Keep Hy4 and DeepSeek NVFP4 paused. Speedy first, then ERNIE STQ, then DeepSeek STQ. No competing inference service on the 6000.
   These owner instructions supersede all earlier staffing, idle-fill and review triggers below.
 - **No longer in force:** dual PASS/PASS review before every boot, quiet rule outside timed benches,
   "no restore of old engines", ABBA for routine bundles, a report per card.
