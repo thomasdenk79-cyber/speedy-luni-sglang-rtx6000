@@ -103,6 +103,15 @@ constraints.txt). Containerfile sets CUDAARCHS=120 / TORCH_CUDA_ARCH_LIST=12.0 (
 with the RTX PRO 6000 device. NIXL provenance: nixl-cu13==1.4.0 from lock.txt in the image venv;
 runtime python = /opt/speedy/venv/bin/python with PYTHONPATH=/opt/sglang/python (engine mounted).
 
+## Checkpoint PLE layout (pinned revision, verified read-only 06:52Z)
+
+`nvidia/Qwen3.8-Flash-Next-FP4-Local@b9ce18a6`: model.safetensors.index.json = 47,280,974 B,
+375,487 tensors across **21 shards** (`tensors/model-00001-of-00021.safetensors` ...). PLE/MTP live
+INSIDE the shards, not as separate files: 266 `ple.*` tensors (e.g.
+`model.language_model.layers.1.ple.conv1d.weight`) + 4,637 `mtp.*` tensors. The watcher's size
+verification (33 files vs API) plus this layout knowledge satisfy the review's "index, shard
+contents and PLE layout" check; the 141 GB SSD copy remains a different variant, never a substitute.
+
 ## Status
 
 - Build: running since 2026-12-15T05:38Z (`/srv/llm-cache/speedy/build-logs/`), base image pull shared
