@@ -10,7 +10,7 @@ navigation. Then return to this file for shared-tree rules.
 This fork is worked on by several concurrent agent runs in ONE shared
 worktree on ONE branch (`main`). Two consequences are binding for every run.
 
-## Current work (owner orders 2026-12-12, binding)
+## Current work (owner update 2026-12-15, binding)
 
 - **Plan of record:** `docs/plan-2026-12-12.md` (direction, milestones M0–M4, donor import ranking, patch
   families, test depth, operating rules, dispatch loop). **Cards and state:** `docs/tasks-2026-12-12.md`.
@@ -22,12 +22,15 @@ worktree on ONE branch (`main`). Two consequences are binding for every run.
   the forks HyperBurst, Pennyroyal, Quasar/Lesilva. Features come in as `QFN-U2-*` patch families with a
   flag and a stock fallback, ranked by C1/C4 gain per effort. Donor engines are booted only as optional
   reference measurements.
-- **Order:** speed first (config levers, then ranked imports; `exact` and `fast` profiles), then capacity
-  (NVFP4 KV, MoE expert tiering after measurement) and HiCache.
-- **GPU always busy:** an engine is always serving on port 30000 (`serve-lkg`, first U2 `fe535a818ecd`);
-  an idle engine for more than 5 minutes outside a timed bench window is a defect. `local/qwen3.8`
-  implements, `hp/qwen4-35b` reviews/tests (one request, `tools/hp-basalt-gate.py` first), paid cloud only
-  under the plan's rule 7.
+- **First priority on every restart:** [Speedy recovery](docs/tasks-2026-12-12.md#restore-speedy-first).
+  Restore Qwen3.8 Flash-Next on the RTX PRO 6000, validate the route and keep it available for users.
+  Read the current tasks from origin/main before dispatch. Preserve active sessions and the HP Swift service.
+  Use the last verified exact manifest. Check the actual host state before assuming an engine or rollback file exists.
+- **Cost:** HP Qwen4 implements first, configured low-cost MAI Code 2 / Flash as fallback. One independent
+  inexpensive diff check before landing. Consolidate architecture decisions into one review at most every
+  12 hours per repo, including milestones. See [operating rules](docs/plan-2026-12-12.md#operating-rules).
+- **Parallel:** follow DL-1 through DL-3 for downloads only. No competing inference service on the 6000.
+  These owner instructions supersede all earlier staffing, idle-fill and review triggers below.
 - **No longer in force:** dual PASS/PASS review before every boot, quiet rule outside timed benches,
   "no restore of old engines", ABBA for routine bundles, a report per card.
 - **Still in force:** port 30000 only, one engine, GPU lock, exact default, one feature per commit, push the
