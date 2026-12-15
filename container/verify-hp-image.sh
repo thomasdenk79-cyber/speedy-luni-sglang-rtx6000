@@ -23,7 +23,11 @@ set -uo pipefail
 fail=0
 echo "--- cuda ---";      nvcc --version | tail -1 | tee -a /dev/stderr
 echo "--- python stack ---"
-/opt/speedy/venv/bin/python - <<PY || fail=1
+# NOTE: no single-quote chars anywhere inside this bash -c single-quoted wrapper -
+# apostrophes close the outer quote and mangle the python source (false NameError
+# "_error" seen 2026-12-15). @triton.jit needs a real file (inspect.getsource),
+# so the block is written to /tmp and executed, not piped via stdin heredoc.
+cat > /tmp/verify_stack.py <<PYEOF
 import json, torch, triton
 res = {"torch": torch.__version__, "torch_cuda": torch.version.cuda,
        "triton": triton.__version__}
@@ -31,14 +35,22 @@ try:
     import flashinfer; res["flashinfer"] = flashinfer.__version__
 except Exception as e: res["flashinfer_error"] = str(e)
 try:
-    import nixl; res["nixl"] = getattr(nixl, "__version__", "imported")
+    # Lock pins nixl-cu13==1.4.0 whose top-level module is nixl_cu13 (dist-info proof);
+    # its _api exposes nixl_agent/nixl_agent_config/nixlBind - the exact symbols
+    # sglang lazy-imports from nixl._api in PD-disagg/hicache paths (unused on R2 TP1).
+    import nixl_cu13._api as _nixl_api
+    for _s in ("nixl_agent", "nixl_agent_config", "nixlBind"):
+        assert hasattr(_nixl_api, _s), "nixl_cu13._api missing " + _s
+    res["nixl"] = "nixl-cu13 1.4.0 (module nixl_cu13)"
 except Exception as e: res["nixl_error"] = str(e)
 try:
     import sgl_kernel; res["sgl_kernel"] = "imported"
 except Exception as e: res["sgl_kernel_error"] = str(e)
 # Owner rule 5: CUDA, Torch, Triton, FlashInfer, NIXL, SM120 + kernel smoke must ALL verify.
 for need in ("torch", "triton", "flashinfer", "nixl", "sgl_kernel"):
-    assert need in res, f"{need} import failed: {res.get(need + '_error')}"
+    if need not in res:
+        err = res.get(need + "_error", "unknown")
+        raise AssertionError(need + " import failed: " + err)
 assert torch.cuda.is_available(), "no CUDA device"
 cap = torch.cuda.get_device_capability(0)
 res["sm"] = list(cap)
@@ -60,7 +72,8 @@ _k[(1,)](t, 1024)
 assert torch.equal(t.cpu(), torch.arange(1024, dtype=torch.float32) * 2), "triton kernel smoke failed"
 res["triton_kernel_ok"] = True
 print("VERIFY_JSON " + json.dumps(res, sort_keys=True))
-PY
+PYEOF
+/opt/speedy/venv/bin/python /tmp/verify_stack.py || fail=1
 echo "--- kernel smoke (sgl_kernel AOT, if pytest present) ---"
 if /opt/speedy/venv/bin/python -c "import pytest" 2>/dev/null; then
   /opt/speedy/venv/bin/python -m pytest -x -q python/sglang/kernels/aot/tests/test_copy.py 2>&1 | tail -3 || fail=1
