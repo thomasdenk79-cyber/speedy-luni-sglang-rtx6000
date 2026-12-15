@@ -4,14 +4,14 @@
  "created": "2026-12-15",
  "owner_approval": "Decision B 2026-12-15: rebuild the Speedy image on hp and centralize the image identity. Goal: a fully git-reproducible Speedy. The original p16 image identity is preserved unmodified under historical_original as a reference. No security check is disabled; no fallback identity exists.",
  "current": {
-  "image_tag": "localhost/speedy-sglang-base:a1c4f58d",
-  "image_id_full": "6e8ba177047f2119e12f43e060d10f17923e94dbb0c1b5c9b4b7af1ce71cf5fd",
-  "lock_sha256_8": "a1c4f58d",
+  "image_tag": "localhost/speedy-sglang-base:1546815a",
+  "image_id_full": null,
+  "lock_sha256_8": "1546815a",
   "base_image_ref": "docker.io/nvidia/cuda:13.0.2-devel-ubuntu24.04",
   "base_digest": "sha256:0eee3094c71518ad31d011a594ae6ed6de72959ee07e318cb31cffe71690e90c",
   "containerfile_sha256": "cac376be0eab763c1382aca4262e364c1749818bcb77418edd6653f79b95f8bc",
   "engine_deps_sha256": "359ceb38dd901ffd1351bf3ab87d9d512b0e51a80c6efd126c1462811d3d1029",
-  "lock_sha256_full": "d207c4a95f322d549390434a2827de5d63cee8e0faf104631643cda567d15cf4",
+  "lock_sha256_full": "96195a6df8a7a653ab15d8ed483dc6b8d6527bd14afd30512a6a8014c4b6f247",
   "toolchain": {
    "rust": "1.92.0",
    "python": "3.12.3"
@@ -24,17 +24,9 @@
   "checkpoint": "nvidia/Qwen3.8-Flash-Next-FP4-Local@b9ce18a6887e18c089fdea8509a33e63429a3300",
   "flashinfer_rev": "77039051b0be921788dc2784ec41423b558878ec",
   "verification": {
-   "status": "PASS",
-   "date": "2026-12-15T13:29:34Z",
-   "checks": [
-    "cuda: 13.0 (nvcc compiler.36424714)",
-    "torch 2.13.0+cu130 / triton 3.7.1 import + sm120 matmul + triton kernel smoke",
-    "flashinfer 0.6.17 import",
-    "nixl-cu13 1.4.0 (module nixl_cu13; _api symbols nixl_agent/nixl_agent_config/nixlBind)",
-    "sgl_kernel 0.4.6.post1+cu130 import",
-    "SM120 (12,0) NVIDIA RTX PRO 6000 Blackwell Workstation Edition"
-   ],
-   "log": "/srv/llm-cache/speedy/build-logs/verify-20261215T132934Z.log",
+   "status": "PENDING",
+   "checks": [],
+   "date": null,
    "report": "docs/u2/reports/U2-hp-image-rebuild-2026-12-15.md"
   }
  },
