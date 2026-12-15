@@ -79,6 +79,19 @@ Idempotency (06:22Z): `engine-deps.py <U2>/pyproject.toml` regenerates the commi
 pre-verified reachable: astral.sh uv 0.13.12 (200 after redirect), pypi.org (200),
 static.rust-lang.org rust 1.92.0 channel (200).
 
+## HP review alignment (a8871d3, integrated as merge 6356e3d)
+
+Deploy manifest extended per review ("record the resolved base registry digest, Containerfile,
+dependency and lock hashes, toolchain and final full Podman image ID separately. Never use a
+mutable tag as the identity"): `current.base_image_ref/base_digest/containerfile_sha256/
+engine_deps_sha256/lock_sha256_full/toolchain{rust,python}` added (filled at verification; the
+image identity stays `image_id_full`, the tag is convenience only). Deviations kept and documented:
+build ran from the main notes checkout (review suggests a separate build worktree) - engine-deps.txt
+regeneration was committed and tag reproducibility proven; `build.sh` retags `latest` (line 13) but
+no `speedy-sglang-base:latest` existed on hp before this build, so no live alias was changed
+(previous tag target: none on this host). DL-4 prerequisites researched read-only
+(364.9 GiB = ~392 GB, parts+index+assemble script present; open items in host dl dir).
+
 ## Status
 
 - Build: running since 2026-12-15T05:38Z (`/srv/llm-cache/speedy/build-logs/`), base image pull shared
