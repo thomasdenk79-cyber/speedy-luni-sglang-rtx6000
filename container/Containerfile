@@ -18,7 +18,11 @@ RUN uv python install 3.12.3 && uv venv --python 3.12.3 /opt/speedy/venv
 ENV VIRTUAL_ENV=/opt/speedy/venv PATH=/opt/speedy/venv/bin:$PATH UV_PYTHON=/opt/speedy/venv/bin/python
 COPY lock.txt engine-deps.txt /opt/speedy/
 # Pins first (torch from its own index), then every SGLang runtime dependency constrained by the pins.
-RUN grep -E '^[a-z].*==' /opt/speedy/lock.txt > /opt/speedy/constraints.txt \
+# uv cache mount: the NVIDIA/pytorch CDN links throttle intermittently (observed
+# 1.8 MB/s -> 376 B/s shifts within an hour, 2026-12-15); a mid-step failure would
+# otherwise redo all downloads. Cache makes retries cheap.
+RUN --mount=type=cache,target=/root/.cache/uv \
+    grep -E '^[a-z].*==' /opt/speedy/lock.txt > /opt/speedy/constraints.txt \
     && uv pip install --index-url https://download.pytorch.org/whl/cu130 "torch==2.13.0+cu130" \
     && uv pip install --extra-index-url https://docs.sglang.ai/whl/cu130/ \
          --index-strategy unsafe-best-match -c /opt/speedy/constraints.txt \
