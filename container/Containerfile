@@ -23,7 +23,7 @@ COPY lock.txt engine-deps.txt /opt/speedy/
 # otherwise redo all downloads. Cache makes retries cheap.
 RUN --mount=type=cache,target=/root/.cache/uv \
     grep -E '^[a-z].*==' /opt/speedy/lock.txt > /opt/speedy/constraints.txt \
-    && uv pip install --index-url https://download.pytorch.org/whl/cu130 "torch==2.13.0+cu130" \
+    && uv pip install --index-url https://download.pytorch.org/whl/cu130 "$(grep '^torch==' /opt/speedy/constraints.txt)" \
     && uv pip install --extra-index-url https://docs.sglang.ai/whl/cu130/ \
          --index-strategy unsafe-best-match -c /opt/speedy/constraints.txt \
          $(grep -v torch== /opt/speedy/constraints.txt) \
