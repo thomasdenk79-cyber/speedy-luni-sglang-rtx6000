@@ -20,7 +20,7 @@ DEPLOY_MANIFEST=${SPEEDY_DEPLOY_MANIFEST:-$ROOT/container/deploy/u2-image-manife
 # The override exists for hermetic tests only. This host is a single-operator box; the
 # script already trusts env-supplied engine/model paths by design. The override cannot
 # bypass validation, and every use is logged for launch provenance (review 2026-12-15).
-if [ "${SPEEDY_DEPLOY_MANIFEST:-}" != "$ROOT/container/deploy/u2-image-manifest.json" ]; then
+if [ -n "${SPEEDY_DEPLOY_MANIFEST:-}" ] && [ "$SPEEDY_DEPLOY_MANIFEST" != "$ROOT/container/deploy/u2-image-manifest.json" ]; then
   echo "run-u2: deploy manifest overridden via SPEEDY_DEPLOY_MANIFEST: $DEPLOY_MANIFEST" >&2
 fi
 
