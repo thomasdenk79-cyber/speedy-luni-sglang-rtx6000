@@ -129,3 +129,21 @@ Build and checkpoint download run in parallel as mandated; the checkpoint keeps 
 connections healthy, not stalled). Once the checkpoint completes (~2 h ETA), the build gets
 full bandwidth. No pause, no throttle, no mirror substitution - the pinned docker.io base is
 kept. Evidence: build PID 1884966, 2 registry conns to CloudFront, blob tmp 715 MiB at 07:15Z.
+
+## Build deviations round 2 (2026-12-15, resolver conflicts at STEP pip)
+
+1. **cutlass-dsl 4.6.2 -> 4.7.1** (46cdcf6): quack-kernels 0.6.5 (engine pyproject,
+   SM120 gemm imports) requires cutlass-dsl[cu13]>=4.7; flashinfer 0.6.17 uncapped >=4.5.
+   Minimal bump to lowest compatible stable patch.
+2. **UV_HTTP_TIMEOUT=600** (ba20d8f): uv default 30s too short for 40-100MB nvidia wheels
+   on the ~1.8 MB/s pypi.nvidia.com path ("operation timed out" x2 builds; container
+   probe HEAD 200 + 1.8 MB/s proves link fine, timeout short).
+3. **sgl-fa3 / sgl-flash-mla / sgl-deep-ep removed from engine-deps.txt** (this commit):
+   NO version of sgl-fa3 (all torch==2.14.1/2.15.0) or sgl-flash-mla (all torch>=2.14.1)
+   is torch-2.13-compatible; sgl-deep-ep only 0.1.2 matches (torch==2.13.0) but is 2
+   feature-levels behind the pyproject pin. Removal beats downgrade/downgrade-because-
+   original image (e0688a2 lock-only recipe) never contained them and U2 ran verified on it.
+   Runtime evidence: sgl_fa3 import is SM90-only + try/except-guarded (SM120 host returns
+   None before import); flash_mla imports live in SAIL/NPU/DeepSeek-v4-mega backends
+   (model = qwen4_exp, backend CUDA SM120); deep_ep imports only in DeepEP token
+   dispatchers (R2 = single GPU TP1, no EP). lock.txt itself untouched (owner rule).
