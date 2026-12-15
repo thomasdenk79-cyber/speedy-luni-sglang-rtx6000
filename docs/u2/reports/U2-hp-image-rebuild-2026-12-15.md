@@ -59,3 +59,12 @@ recorded here and in the manifest `current.verification`.
 - Build: running since 2026-12-15T05:38Z (`/srv/llm-cache/speedy/build-logs/`), base image pull shared
   bandwidth with the pinned checkpoint download (owner rule: parallel).
 - New image id: PENDING. Engine branch commit: PENDING. Manifest `current.*`: PENDING until verification.
+
+## Bandwidth note (owner rules 1+7 honoured)
+
+Build and checkpoint download run in parallel as mandated; the checkpoint keeps top priority
+(aria2 ~10 MiB/s, 76 conns). The base-image pull therefore initially gets a small share
+(~0.14 MiB/s measured 06:13-07:15Z via /var/tmp/container_images_storage growth; registry
+connections healthy, not stalled). Once the checkpoint completes (~2 h ETA), the build gets
+full bandwidth. No pause, no throttle, no mirror substitution - the pinned docker.io base is
+kept. Evidence: build PID 1884966, 2 registry conns to CloudFront, blob tmp 715 MiB at 07:15Z.
