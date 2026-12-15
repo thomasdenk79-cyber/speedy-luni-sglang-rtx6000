@@ -54,6 +54,16 @@ Required checks in the built image before `current.*` is filled: CUDA (nvcc/sm12
 flashinfer (version + overlay assemble), nixl, SM120 kernel smoke. Deviations from the original build are
 recorded here and in the manifest `current.verification`.
 
+## R3 route-fix plan (prepared 06:20Z)
+
+Finding: `llm-vllm-forwarder.service` is inactive on hp and nothing listens on 30000/30001;
+`~/.config/llm-infra/litellm.env` line 13 still points `FLASH_NEXT_API_BASE` at the stale
+`http://192.168.0.203:30001/v1` (old p16 host; hp is 192.168.0.196). The litellm container runs
+`--network host`, so after the R2 launch the fix is: set `FLASH_NEXT_API_BASE=http://127.0.0.1:30000/v1`
+(engine port pinned by run-u2.sh), restart `litellm.service` once, verify `qwen3.8-flash-next` route
+with a real completion call (no fallback to bonsai: the fallback target stays unreachable by design).
+Persist the corrected default in the llm-infra-setup install script in the same step.
+
 ## Status
 
 - Build: running since 2026-12-15T05:38Z (`/srv/llm-cache/speedy/build-logs/`), base image pull shared
