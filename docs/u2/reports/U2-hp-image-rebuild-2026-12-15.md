@@ -1,0 +1,61 @@
+# U2 hp image rebuild and identity centralization (2026-12-15)
+
+Owner decision **B** (2026-12-15): rebuild the Speedy image on hp and adjust the
+image identity. Goal: a fully git-reproducible Speedy. The original image
+`13a05020f335f5633be2da5b59b53bf73af6f111d4444e2909019ae0e6ebffc8`
+(`localhost/speedy-nightly-base:47c790c8`, p16) is not recoverable on hp; it is
+preserved unmodified as `historical_original` in
+`container/deploy/u2-image-manifest.json`.
+
+## Build inputs (versions preserved, owner rule 2)
+
+- `container/lock.txt` unchanged: python 3.12.3, base `docker.io/nvidia/cuda:13.0.2-devel-ubuntu24.04`,
+  rust 1.92.0, torch 2.13.0+cu130, flashinfer-python 0.6.17, sglang-kernel 0.4.6.post1+cu130,
+  triton 3.7.1, nvidia-cutlass-dsl[cu13] 4.6.2, apache-tvm-ffi 0.1.11, **nixl-cu13 1.4.0**.
+- `container/build.sh /srv/community-repos/speedy-wt/U2` (explicit U2 engine worktree, not the default
+  `next` tree). Engine worktree: `fe535a818ecd4d98d552ab65b4eee5fa32aefd15`, clean.
+- **Documented deviation:** `container/engine-deps.txt` is regenerated from the U2 worktree
+  `python/pyproject.toml` (adds blake3, pins compressed-tensors==0.18.0, cuda-toolkit[nvcc] replaces
+  cuda-tile==1.6.0rc5, ...). This matches the engine that is mounted at runtime; the previous file was
+  generated from a different tree.
+
+## Identity centralization (owner rules 3+4)
+
+Single source of truth: `container/deploy/u2-image-manifest.json` (versioned, schema
+`speedy-deploy-image-manifest/1`).
+
+- `container/run-u2.sh`: no hardcoded image id anymore; reads `current.image_tag`/`current.image_id_full`
+  strictly (64-hex enforced), requires the local image to equal `sha256:<image_id_full>` exactly, passes
+  `SPEEDY_DEPLOY_IMAGE_ID` to the overlay assembly. Missing/unverified manifest = hard abort, no fallback.
+- Engine repo (phase 2, branch `u2/hp-image-identity-2026-12-15` on top of the U2 control):
+  `tools/assemble_flashinfer.py` requires `SPEEDY_DEPLOY_IMAGE_ID` (no default) and
+  `flashinfer-overlays/MANIFEST.json` `image_id` is updated to the verified short id. Content hashes in
+  that manifest are wheel-derived (validated against the wheel RECORD at runtime) and stay untouched.
+- **Unchanged by decision (documented):** `tools/u2_make_g1_manifest.py` and `tools/u2_bundle_check.py`
+  pin the historical G1 bundle identity (a past test-release record, not the live launcher);
+  `tools/hb-donor-build.sh` + `tests/test_hb_donor_scripts.py` pin the HyperBurst donor image
+  (donor engines are optional reference measurements, out of scope for this recovery).
+  `docs/u2/evidence/**` and `docs/u2/tasks.md` are historical records, immutable.
+- `tests/test_run_u2.py`: hermetic fixtures (test-only image id, temp deploy manifest, temp model dir with
+  `.source`); asserts the script contains no hardcoded production image id and refuses an unverified
+  manifest, a wrong schema and hostile tags. Baseline before this change: 7/9 failing on hp (missing
+  `.source`, missing image); 12/12 hermetic tests pass now.
+- **Review record (HP Qwen4 via port 8088, cheap independent diff check, owner cost rule):** round 1 found
+  the `read`-guard and manifest-parsing weaknesses (fixed: producer status captured via command substitution,
+  safe JSON load, shell-side revalidation of tag and id). Round 2 found tag validation and schema-pin gaps
+  (fixed). Round 3 flagged that `SPEEDY_DEPLOY_MANIFEST` is an origin redirect, not a validation bypass;
+  decision: keep the override (hermetic tests), log every override to stderr for launch provenance. The
+  script already trusts env-supplied engine/model paths by design on this single-operator host; the engine
+  tree's own git-committed `flashinfer-overlays/MANIFEST.json` is a second identity anchor.
+
+## Verification (owner rule 5) - PENDING build completion
+
+Required checks in the built image before `current.*` is filled: CUDA (nvcc/sm120), torch, triton,
+flashinfer (version + overlay assemble), nixl, SM120 kernel smoke. Deviations from the original build are
+recorded here and in the manifest `current.verification`.
+
+## Status
+
+- Build: running since 2026-12-15T05:38Z (`/srv/llm-cache/speedy/build-logs/`), base image pull shared
+  bandwidth with the pinned checkpoint download (owner rule: parallel).
+- New image id: PENDING. Engine branch commit: PENDING. Manifest `current.*`: PENDING until verification.

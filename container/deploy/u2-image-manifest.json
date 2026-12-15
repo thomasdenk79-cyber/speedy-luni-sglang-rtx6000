@@ -1,0 +1,32 @@
+{
+ "schema": "speedy-deploy-image-manifest/1",
+ "host": "hp-t15",
+ "created": "2026-12-15",
+ "owner_approval": "Decision B 2026-12-15: rebuild the Speedy image on hp and centralize the image identity. Goal: a fully git-reproducible Speedy. The original p16 image identity is preserved unmodified under historical_original as a reference. No security check is disabled; no fallback identity exists.",
+ "current": {
+  "image_tag": null,
+  "image_id_full": null,
+  "lock_sha256_8": null,
+  "engine_repo": "/srv/community-repos/speedy-sglang",
+  "engine_worktree": "/srv/community-repos/speedy-wt/U2",
+  "engine_branch": "u2/hp-image-identity-2026-12-15",
+  "engine_sha": null,
+  "u2_control_sha": "fe535a818ecd4d98d552ab65b4eee5fa32aefd15",
+  "checkpoint": "nvidia/Qwen3.8-Flash-Next-FP4-Local@b9ce18a6887e18c089fdea8509a33e63429a3300",
+  "flashinfer_rev": "77039051b0be921788dc2784ec41423b558878ec",
+  "verification": {
+   "status": "PENDING",
+   "checks": [],
+   "date": null,
+   "report": "docs/u2/reports/U2-hp-image-rebuild-2026-12-15.md"
+  }
+ },
+ "historical_original": {
+  "image_id_full": "13a05020f335f5633be2da5b59b53bf73af6f111d4444e2909019ae0e6ebffc8",
+  "image_id_short": "13a05020f335",
+  "image_tag": "localhost/speedy-nightly-base:47c790c8",
+  "image_digest": "sha255:1568069e7575a025a8ca3f3f96510feeb82364b386d6c077530cb1f210a65a9a",
+  "host": "p16",
+  "note": "Historical reference: last verified deployment (U2-closeout-2026-12-12, engine fe535a818ecd, C1 233.7 / C4 487.1). Preserved unmodified; not a launch fallback."
+ }
+}

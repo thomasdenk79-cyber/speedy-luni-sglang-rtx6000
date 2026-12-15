@@ -9,13 +9,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "container/run-u2.sh"
 
+# Test-only image identity. Production identity is never hardcoded in the script:
+# run-u2.sh reads it from the versioned deploy manifest
+# (container/deploy/u2-image-manifest.json, owner decision B 2026-12-15).
+TEST_IMAGE_ID = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+TEST_IMAGE_TAG = "localhost/speedy-sglang-base:test00000"
+TEST_MODEL_SOURCE = "nvidia/Qwen3.8-Flash-Next-FP4-Local@b9ce18a6887e18c089fdea8509a33e63429a3300"
+
 FAKE_PODMAN = """#!/usr/bin/env python3
 import json
 import os
 import sys
 args = sys.argv[1:]
 if args[:2] == ["image", "inspect"]:
-    print("sha256:13a05020f3350000000000000000000000000000000000000000000000000000")
+    print("sha256:" + os.environ["SPEEDY_TEST_IMAGE_ID"])
     raise SystemExit(0)
 if not args or args[0] != "run":
     raise SystemExit(0)
@@ -28,11 +35,45 @@ print(json.dumps({"argv": args, "env": env}))
 """
 
 
+def write_fixtures(tmp: Path):
+    """Hermetic deploy manifest (test identity) + model dir with provenance .source."""
+    manifest = tmp / "deploy-manifest.json"
+    manifest.write_text(json.dumps({
+        "schema": "speedy-deploy-image-manifest/1",
+        "current": {"image_tag": TEST_IMAGE_TAG, "image_id_full": TEST_IMAGE_ID},
+        "historical_original": {"image_id_full": "1" * 64},
+    }), encoding="utf-8")
+    model = tmp / "model"
+    model.mkdir()
+    (model / ".source").write_text(TEST_MODEL_SOURCE, encoding="utf-8")
+    return manifest, model
+
+
 class RunU2ContractTests(unittest.TestCase):
+    def _base_env(self, tmp: str, engine: str = "/srv/community-repos/speedy-wt/U2"):
+        manifest, model = write_fixtures(Path(tmp))
+        env = os.environ.copy()
+        for key in [k for k in env if k.startswith("SPEEDY_")]:
+            env.pop(key)
+        env.pop("FLASH_NEXT_ADMIN_API_KEY", None)
+        env.update(
+            PATH=f"{tmp}:{os.environ['PATH']}",
+            SPEEDY_ENGINE=engine,
+            SPEEDY_MODEL=str(model),
+            SPEEDY_EXPECT_MODEL=str(model),
+            SPEEDY_DEPLOY_MANIFEST=str(manifest),
+            SPEEDY_TEST_IMAGE_ID=TEST_IMAGE_ID,
+        )
+        return env
+
     def test_script_has_pinned_runtime_identity_and_no_duplicate_launch_flags(self):
         source = SCRIPT.read_text(encoding="utf-8")
-        self.assertIn('IMAGE=13a05020f335', source)
-        self.assertIn('PORT=30000', source)
+        # Identity is centralized in the deploy manifest; no hardcoded image id.
+        self.assertNotIn("13a05020f335", source)
+        self.assertIn("DEPLOY_MANIFEST", source)
+        self.assertIn("container/deploy/u2-image-manifest.json", source)
+        self.assertIn("SPEEDY_DEPLOY_IMAGE_ID", source)
+        self.assertIn("PORT=30000", source)
         self.assertIn('NAME=${SPEEDY_NAME:-speedy-prod}', source)
         self.assertIn('/srv/llm-cache/speedy/u2/$SHA', source)
         self.assertNotIn('SGLANG_DONOR_SM120_SWIGLU=1', source)
@@ -55,12 +96,7 @@ class RunU2ContractTests(unittest.TestCase):
             fake = Path(tmp) / "podman"
             fake.write_text(FAKE_PODMAN, encoding="utf-8")
             fake.chmod(0o700)
-            env = os.environ.copy()
-            env.update(
-                PATH=f"{tmp}:{os.environ['PATH']}",
-                SPEEDY_ENGINE="/srv/community-repos/speedy-wt/U2",
-                SPEEDY_MODEL="/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local",
-            )
+            env = self._base_env(tmp)
             result = subprocess.run(
                 [str(SCRIPT), "--print"],
                 cwd=ROOT,
@@ -117,11 +153,8 @@ class RunU2ContractTests(unittest.TestCase):
             fake = Path(tmp) / "podman"
             fake.write_text(FAKE_PODMAN, encoding="utf-8")
             fake.chmod(0o700)
-            env = os.environ.copy()
+            env = self._base_env(tmp)
             env.update(
-                PATH=f"{tmp}:{os.environ['PATH']}",
-                SPEEDY_ENGINE="/srv/community-repos/speedy-wt/U2",
-                SPEEDY_MODEL="/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local",
                 SPEEDY_WA_MEM_FRACTION="0.92",
                 SPEEDY_DISPLAY_RESERVE_GB="0",
                 SPEEDY_MAX_TOTAL_TOKENS="1400000",
@@ -147,11 +180,8 @@ class RunU2ContractTests(unittest.TestCase):
             fake.chmod(0o700)
             extension = Path(tmp) / "sm120_lowm_moe.so"
             extension.write_bytes(b"test")
-            env = os.environ.copy()
+            env = self._base_env(tmp)
             env.update(
-                PATH=f"{tmp}:{os.environ['PATH']}",
-                SPEEDY_ENGINE="/srv/community-repos/speedy-wt/U2",
-                SPEEDY_MODEL="/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local",
                 SPEEDY_SM120_LOWM_MOE="1",
                 SPEEDY_SM120_LOWM_MOE_SO=str(extension),
                 SPEEDY_SM120_MOE_PERSISTENT="1",
@@ -177,14 +207,8 @@ class RunU2ContractTests(unittest.TestCase):
             fake = Path(tmp) / "podman"
             fake.write_text(FAKE_PODMAN, encoding="utf-8")
             fake.chmod(0o700)
-            env = os.environ.copy()
-            env.pop("FLASH_NEXT_ADMIN_API_KEY", None)
-            env.update(
-                PATH=f"{tmp}:{os.environ['PATH']}",
-                SPEEDY_ENGINE="/srv/community-repos/speedy-wt/U2",
-                SPEEDY_MODEL="/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local",
-                SGLANG_ADMIN_API_KEY="test-admin-key",
-            )
+            env = self._base_env(tmp)
+            env["SGLANG_ADMIN_API_KEY"] = "test-admin-key"
             result = subprocess.run(
                 [str(SCRIPT), "--print"],
                 cwd=ROOT,
@@ -204,14 +228,8 @@ class RunU2ContractTests(unittest.TestCase):
             fake = Path(tmp) / "podman"
             fake.write_text(FAKE_PODMAN, encoding="utf-8")
             fake.chmod(0o700)
-            env = os.environ.copy()
-            env.pop("SGLANG_ADMIN_API_KEY", None)
-            env.update(
-                PATH=f"{tmp}:{os.environ['PATH']}",
-                SPEEDY_ENGINE="/srv/community-repos/speedy-wt/U2",
-                SPEEDY_MODEL="/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local",
-                FLASH_NEXT_ADMIN_API_KEY="test-admin-key",
-            )
+            env = self._base_env(tmp)
+            env["FLASH_NEXT_ADMIN_API_KEY"] = "test-admin-key"
             result = subprocess.run(
                 [str(SCRIPT), "--print"],
                 cwd=ROOT,
@@ -241,9 +259,7 @@ class RunU2ContractTests(unittest.TestCase):
                 encoding="utf-8",
             )
             fake.chmod(0o700)
-            env = os.environ.copy()
-            env.pop("SPEEDY_EXPECT_SHA", None)
-            env.update(PATH=f"{tmp}:{os.environ['PATH']}", SPEEDY_ENGINE=str(ROOT))
+            env = self._base_env(tmp, engine=str(ROOT))
             if expect is not None:
                 env["SPEEDY_EXPECT_SHA"] = expect
             result = subprocess.run(
@@ -261,10 +277,48 @@ class RunU2ContractTests(unittest.TestCase):
     def test_boot_refuses_short_or_wrong_sha(self):
         head = subprocess.run(
             ["git", "-C", str(ROOT), "rev-parse", "HEAD"],
-            capture_output=True, text=True, check=True,
+            capture_output=True,
+            text=True,
+            check=True,
         ).stdout.strip()
         self._boot_without_matching_sha(head[:12])
         self._boot_without_matching_sha("0" * 40)
+
+    def _boot_with_manifest_mutated(self, mutate):
+        with tempfile.TemporaryDirectory() as tmp:
+            fake = Path(tmp) / "podman"
+            fake.write_text(FAKE_PODMAN, encoding="utf-8")
+            fake.chmod(0o700)
+            env = self._base_env(tmp, engine=str(ROOT))
+            manifest = Path(env["SPEEDY_DEPLOY_MANIFEST"])
+            data = json.loads(manifest.read_text(encoding="utf-8"))
+            mutate(data)
+            manifest.write_text(json.dumps(data), encoding="utf-8")
+            result = subprocess.run(
+                [str(SCRIPT)], cwd=ROOT, env=env, capture_output=True,
+                text=True, timeout=15, check=False,
+            )
+        return result
+
+    def test_boot_refuses_unverified_deploy_manifest(self):
+        # current.image_id_full=null -> unverified -> hard abort, no fallback
+        result = self._boot_with_manifest_mutated(
+            lambda d: d["current"].__setitem__("image_id_full", None))
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("no verified image identity", result.stderr)
+
+    def test_boot_refuses_wrong_schema(self):
+        result = self._boot_with_manifest_mutated(
+            lambda d: d.__setitem__("schema", "other/1"))
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("schema mismatch", result.stderr)
+
+    def test_boot_refuses_hostile_image_tag(self):
+        # Leading dash must never reach podman as the image argument.
+        result = self._boot_with_manifest_mutated(
+            lambda d: d["current"].__setitem__("image_tag", "--rm=evil"))
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("invalid after read", result.stderr)
 
 
 if __name__ == "__main__":

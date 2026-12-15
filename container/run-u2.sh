@@ -9,11 +9,20 @@ EXPECT_MODEL=${SPEEDY_EXPECT_MODEL:-/srv/llm-models/Qwen3.8-Flash-Next-FP4-Local
 EXPECT_MODEL_SOURCE=${SPEEDY_EXPECT_MODEL_SOURCE:-nvidia/Qwen3.8-Flash-Next-FP4-Local@b9ce18a6887e18c089fdea8509a33e63429a3300}
 NAME=${SPEEDY_NAME:-speedy-prod}
 PORT=30000
-IMAGE=13a05020f335
 DEVICE=${SPEEDY_DEVICE:-nvidia.com/gpu=GPU-780d3589-9811-40ec-db66-93a9146697f3}
 CAKE_FI_REPO=${SPEEDY_CAKE_FLASHINFER_REPO:-/srv/community-repos/flashinfer}
 CAKE_FI_REV=${SPEEDY_CAKE_FLASHINFER_REV:-77039051b0be921788dc2784ec41423b558878ec}
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
+# Image identity is centralized in the versioned deploy manifest (owner decision B
+# 2026-12-15, hp rebuild). No hardcoded image id, no fallback: missing or unverified
+# manifest identity aborts the launch.
+DEPLOY_MANIFEST=${SPEEDY_DEPLOY_MANIFEST:-$ROOT/container/deploy/u2-image-manifest.json}
+# The override exists for hermetic tests only. This host is a single-operator box; the
+# script already trusts env-supplied engine/model paths by design. The override cannot
+# bypass validation, and every use is logged for launch provenance (review 2026-12-15).
+if [ "${SPEEDY_DEPLOY_MANIFEST:-}" != "$ROOT/container/deploy/u2-image-manifest.json" ]; then
+  echo "run-u2: deploy manifest overridden via SPEEDY_DEPLOY_MANIFEST: $DEPLOY_MANIFEST" >&2
+fi
 
 [ "${SPEEDY_PORT:-30000}" = "$PORT" ] || {
   echo "run-u2: port is pinned to 30000" >&2
@@ -32,12 +41,47 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
   exit 2
 }
 
+[ -f "$DEPLOY_MANIFEST" ] || {
+  echo "run-u2: deploy manifest missing: $DEPLOY_MANIFEST; build and verify the image first; no fallback is allowed" >&2
+  exit 2
+}
+MANIFEST_IDS=$(python3 - "$DEPLOY_MANIFEST" <<'PY'
+import json, re, sys
+try:
+    with open(sys.argv[1], encoding="utf-8") as handle:
+        data = json.load(handle)
+except Exception:
+    raise SystemExit("deploy manifest unreadable")
+if not isinstance(data, dict) or data.get("schema") != "speedy-deploy-image-manifest/1":
+    raise SystemExit("deploy manifest schema mismatch")
+current = data.get("current")
+current = current if isinstance(current, dict) else {}
+tag = current.get("image_tag")
+full = current.get("image_id_full")
+if not isinstance(tag, str) or not tag or not isinstance(full, str) or not re.fullmatch(r"[0-9a-f]{64}", full):
+    raise SystemExit("deploy manifest current.image_tag/image_id_full missing or unverified")
+print(tag, full)
+PY
+) || {
+  echo "run-u2: deploy manifest carries no verified image identity; no fallback is allowed" >&2
+  exit 2
+}
+# Independent shell-side revalidation of the producer output (defense in depth):
+# producer exit status is captured above; the parsed values are re-checked here.
+read -r IMAGE IMAGE_ID_FULL <<< "$MANIFEST_IDS" || {
+  echo "run-u2: deploy manifest identity invalid after read; no fallback is allowed" >&2
+  exit 2
+}
+[[ "$IMAGE" != -* && "$IMAGE" != *[[:space:]]* && "$IMAGE_ID_FULL" =~ ^[0-9a-f]{64}$ ]] || {
+  echo "run-u2: deploy manifest identity invalid after read; no fallback is allowed" >&2
+  exit 2
+}
 IMAGE_ID=$(podman image inspect --format '{{.Id}}' "$IMAGE" 2>/dev/null) || {
   echo "run-u2: required image $IMAGE is missing; no fallback is allowed" >&2
   exit 2
 }
-[[ "${IMAGE_ID#sha256:}" == 13a05020f335* ]] || {
-  echo "run-u2: image $IMAGE has unexpected identity $IMAGE_ID" >&2
+[ "$IMAGE_ID" = "sha256:$IMAGE_ID_FULL" ] || {
+  echo "run-u2: image $IMAGE has unexpected identity $IMAGE_ID != sha256:$IMAGE_ID_FULL" >&2
   exit 2
 }
 
@@ -139,6 +183,7 @@ fi
 
 echo "run-u2: validating pinned FlashInfer overlays" >&2
 podman run --rm --network none --security-opt label=disable \
+  -e SPEEDY_DEPLOY_IMAGE_ID="$IMAGE_ID_FULL" \
   -v "$ENGINE:/opt/sglang:rw" -w /opt/sglang "$IMAGE" \
   /opt/speedy/venv/bin/python /opt/sglang/tools/assemble_flashinfer.py
 if [ ! -d "$ENGINE/flashinfer-vt/flashinfer" ] || [ ! -d "$ENGINE/flashinfer-vtoea/flashinfer" ]; then
