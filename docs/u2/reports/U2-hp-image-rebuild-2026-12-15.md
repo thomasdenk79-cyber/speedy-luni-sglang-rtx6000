@@ -147,3 +147,35 @@ kept. Evidence: build PID 1884966, 2 registry conns to CloudFront, blob tmp 715 
    None before import); flash_mla imports live in SAIL/NPU/DeepSeek-v4-mega backends
    (model = qwen4_exp, backend CUDA SM120); deep_ep imports only in DeepEP token
    dispatchers (R2 = single GPU TP1, no EP). lock.txt itself untouched (owner rule).
+
+## Build round 3 - SUCCESS + verification (2026-12-15 12:27-13:29Z)
+
+- **Build 5 passed** (commit c95f49b: uv cache mount on the pip step). Failure 4 was
+  nvidia-curand extraction timeout at pypi.nvidia.com (speed probe: 1.85 MB/s vs
+  download.pytorch.org 376 B/s - throttling shifts between hosts; mid-step failure
+  redid ALL downloads ~40 min). `--mount=type=cache,target=/root/.cache/uv` verified
+  on podman 6.2.1/buildah 1.46 makes retries cheap; build a1c4f58d ran STEP 14-18
+  clean, `Successfully tagged`, 0 real errors.
+- **Image**: `localhost/speedy-sglang-base:a1c4f58d`, id
+  `6e8ba177047f2119e12f43e060d10f17923e94dbb0c1b5c9b4b7af1ce71cf5fd`.
+- **Watcher fix** (speedy-watch.sh): BUILD-DONE anchored on `Successfully tagged`
+  (step count varies, 17->18), failure grep excludes `warning:` lines - buildah
+  "Failed to hardlink files" fallback is benign noise, not an error (false
+  BUILD-FAILED on the successful build, 2026-12-15).
+- **verify-hp-image.sh fixes**: (a) single-quote chars inside the `bash -c '...'`
+  wrapper mangled the heredoc python (`'_error'` closed the outer quote -> false
+  NameError); (b) `@triton.jit` needs a real file (inspect.getsource) -> python block
+  written to /tmp/verify_stack.py; (c) nixl: lock pins nixl-cu13==1.4.0 whose
+  top-level module is `nixl_cu13` (dist-info + site-packages proof); `_api` exposes
+  exactly the symbols sglang lazy-imports (PD-disagg/hicache paths, unused on R2 TP1)
+  -> verify imports nixl_cu13._api + symbol check instead of bare `import nixl`.
+- **VERIFY: PASS** (verify-20261215T132934Z.log): CUDA 13.0, torch 2.13.0+cu130,
+  triton 3.7.1 (+ matmul + kernel smoke), flashinfer 0.6.17, nixl-cu13 1.4.0,
+  sgl_kernel 0.4.6.post1+cu130, SM (12,0) RTX PRO 6000 Blackwell.
+- **Manifest current.\* filled**: image_id_full, base_digest
+  (sha256:0eee3094...), verification PASS+checks, engine_sha.
+- **Engine phase 2** (worktree U2, branch u2/hp-image-identity-2026-12-15, commit
+  2a91c79f25 on origin/github fork): assemble_flashinfer.py requires
+  SPEEDY_DEPLOY_IMAGE_ID (64-hex regex, hard SystemExit, no default); overlay
+  MANIFEST.json image_id = verified full id. Behavior: unset/short rejected, valid
+  loads, line-111 comparison matches. run-u2.sh already wires manifest -> env (line 186).
