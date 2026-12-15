@@ -36,6 +36,9 @@ except Exception as e: res["nixl_error"] = str(e)
 try:
     import sgl_kernel; res["sgl_kernel"] = "imported"
 except Exception as e: res["sgl_kernel_error"] = str(e)
+# Owner rule 5: CUDA, Torch, Triton, FlashInfer, NIXL, SM120 + kernel smoke must ALL verify.
+for need in ("torch", "triton", "flashinfer", "nixl", "sgl_kernel"):
+    assert need in res, f"{need} import failed: {res.get(need + '_error')}"
 assert torch.cuda.is_available(), "no CUDA device"
 cap = torch.cuda.get_device_capability(0)
 res["sm"] = list(cap)
