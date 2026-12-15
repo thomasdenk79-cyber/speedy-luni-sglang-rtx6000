@@ -10,5 +10,7 @@ mkdir -p "$cache/cargo-target"
 podman run --rm --security-opt label=disable \
   -e SPEEDY_SKIP_EXT_CHECK=1 -e CARGO_TARGET_DIR=/cache/cargo-target -e SETUPTOOLS_SCM_PRETEND_VERSION=0.0.0+speedy.$sha \
   -v "$tree:/opt/sglang:rw" -v "$cache:/cache:rw" "$image" \
-  bash -c 'cd /opt/sglang/python && python setup.py build_rust --inplace --release'
+  bash -c 'apt-get update -qq && apt-get install -y -qq cmake nasm >/dev/null && cd /opt/sglang/python && python setup.py build_rust --inplace --release'
+# cmake+nasm are build-time-only deps (turbojpeg-sys needs cmake; nasm keeps SIMD on);
+# they go into the ephemeral container, NOT the verified image - identity untouched.
 ls "$tree"/python/sglang/srt/rust_extensions/_*.so
