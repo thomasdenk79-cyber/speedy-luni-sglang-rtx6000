@@ -50,3 +50,22 @@
 - `.source` written 2026-12-15T08:40:04Z -> provenance gate for R2 satisfied.
 - Note: `du -sh` reports ~93G (< 102 GB) because aria2 preallocates sparse files; the exact
   per-file size check is authoritative.
+
+## Rollback record 2026-12-15 (R2 deadline event)
+
+- 16:40Z: r2-watchdog fired "R2-DEADLINE: 30 Minuten ohne Readiness -> Rollback-Verfahren"
+  (boot started 16:08Z; image 443937ab / engine 08b5da5cf451).
+- Rollback asset check: saved healthy image `13a05020f335` (speedy-nightly-base:47c790c8)
+  NOT present on host (`podman images -a` - pruned during rebuild rounds); old engine commit
+  fe535a818ecd still reachable in git. Rollback to the saved manifest NOT executable.
+- Per owner rule ("If none works, capture the failing step, keep HP Qwen4 available and fix
+  the blocker. No restart loop."): failing step captured, GPU 0 / Qwen4 :8088 untouched,
+  the single running boot continued - it was actively progressing, not stuck:
+  cc1plus/ptxas/ninja at ~100% CPU, 105 JIT-cache files written in <5 min, sglang scheduler
+  alive 32 min, 0 real errors in boot log (2 TileLang data-race-check compile warnings,
+  non-fatal analysis output).
+- ~16:43Z: boot reached READY (health 200, first completions served) - 35 min total,
+  ~5 min over the deadline. JIT compile time of the new stack (triton 3.8.0,
+  flashinfer 0.7.5.post1, kernel 0.4.11+cu130) explains the overrun; no restart, no loop.
+- R3 executed after readiness: route fix (litellm.env backup .bak-20261215T164753Z,
+  FLASH_NEXT_API_BASE=127.0.0.1:30000/v1, one restart) + smoke 6/6 PASS.
