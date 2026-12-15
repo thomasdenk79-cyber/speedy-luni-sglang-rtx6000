@@ -5,7 +5,7 @@
  "owner_approval": "Decision B 2026-12-15: rebuild the Speedy image on hp and centralize the image identity. Goal: a fully git-reproducible Speedy. The original p16 image identity is preserved unmodified under historical_original as a reference. No security check is disabled; no fallback identity exists.",
  "current": {
   "image_tag": "localhost/speedy-sglang-base:443937ab",
-  "image_id_full": null,
+  "image_id_full": "b45f97c6cca05c3aef27986b7d5a8c9d869badc2f99b3c205a54b3e6d54fac6c",
   "lock_sha256_8": "443937ab",
   "base_image_ref": "docker.io/nvidia/cuda:13.0.2-devel-ubuntu24.04",
   "base_digest": "sha256:0eee3094c71518ad31d011a594ae6ed6de72959ee07e318cb31cffe71690e90c",
@@ -19,14 +19,22 @@
   "engine_repo": "/srv/community-repos/speedy-sglang",
   "engine_worktree": "/srv/community-repos/speedy-wt/U2",
   "engine_branch": "u2/hp-image-identity-2026-12-15",
-  "engine_sha": "698f9f8fadbd",
+  "engine_sha": "08b5da5cf451",
   "u2_control_sha": "fe535a818ecd4d98d552ab65b4eee5fa32aefd15",
   "checkpoint": "nvidia/Qwen3.8-Flash-Next-FP4-Local@b9ce18a6887e18c089fdea8509a33e63429a3300",
   "flashinfer_rev": "77039051b0be921788dc2784ec41423b558878ec",
   "verification": {
-   "status": "PENDING",
-   "checks": [],
-   "date": null,
+   "status": "PASS",
+   "date": "2026-12-15T15:56:48Z",
+   "checks": [
+    "cuda: 13.0 (nvcc compiler.36424714)",
+    "torch 2.14.1+cu130 / triton 3.8.0 import + sm120 matmul + triton kernel smoke",
+    "flashinfer 0.7.5.post1 import (qualified overlay base per A08 preflight)",
+    "nixl-cu13 1.4.0 (module nixl_cu13; _api symbols nixl_agent/nixl_agent_config/nixlBind)",
+    "sgl_kernel 0.4.11+cu130 import",
+    "SM120 (12,0) NVIDIA RTX PRO 6000 Blackwell Workstation Edition"
+   ],
+   "log": "/srv/llm-cache/speedy/build-logs/verify-20261215T155648Z.log",
    "report": "docs/u2/reports/U2-hp-image-rebuild-2026-12-15.md"
   }
  },

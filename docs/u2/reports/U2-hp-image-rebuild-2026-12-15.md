@@ -209,3 +209,34 @@ kept. Evidence: build PID 1884966, 2 registry conns to CloudFront, blob tmp 715 
 - **run-u2.sh --print**: EXIT 0, tree clean, argv plan per owner checklist
   (1M tokens, chunk 4096, LOWM/Persistent/V3 off, TP1, port 30000).
 - Manifest: image_id_full/base_digest/verification PASS filled, engine_sha 698f9f8fadbd.
+
+## Round 5 - lock convergence to the qualified nightly stack + rebuild SUCCESS (15:10-15:56Z)
+
+- **R2 boot attempt 2 failed**: engine `assert_pkg_version(sglang-kernel, 0.4.11)`
+  with U2 comment "The pinned U2 image carries 0.4.11+cu130". Lock had
+  0.4.6.post1+cu130 (e0688a2-era). Kernel 0.4.11+cu130 metadata pins
+  `torch==2.14.1` -> lock torch 2.13.0+cu130 unsatisfiable (build 14:53Z).
+- **A07/A08 preflight decoded the real target**: qualified original image
+  `13a05020f335` (= OLD overlay IMAGE_ID in assemble tool/MANIFEST) was
+  `speedy-nightly-base:47c790c8` from `lock-nightly.txt`: flashinfer 0.7.5.post1,
+  torch 2.14.1, triton 3.8.0, base cuda 13.0.x. The e0688a2 lock.txt was the
+  OLD-base era (A08: "old base ... has FlashInfer 0.6.17 - the era the pinned
+  tooling targets"; A05/T1 control boots there). lock-nightly.txt itself is not
+  in any git - pins reconstructed from the preflight docs + metadata proofs.
+- **Converged lock** (17a33da): torch==2.14.1+cu130 (cp312 wheel on cu130 index;
+  nightly doc), triton==3.8.0 (torch 2.14.1+cu130 PEP-658 metadata `triton~=3.8.0`;
+  nightly doc), sglang-kernel==0.4.11+cu130 (index: cp311-abi3, engine comment),
+  flashinfer 0.7.5.post1 + cutlass-dsl 4.8.1 + tvm-ffi 0.1.11 + nixl 1.4.0 kept
+  (all floors checked: quack-kernels torch-unpinned/cutlass>=4.7/tvm>=0.1.6<0.2).
+  Base stays public pinned cuda:13.0.2-devel-ubuntu24.04 (cuda 13.0.x == nightly);
+  nightly base ref "base-20261203" not recoverable from git - documented deviation.
+- **Build 15:10Z failed again**: Containerfile call-1 hardcoded torch==2.13.0+cu130
+  while constraints said 2.14.1+cu130 (no +cu130 wheels on PyPI/sglang index).
+  Fix 919ee69: call-1 derives `$(grep '^torch==' constraints.txt)` - lock.txt is
+  the single source. **Build 9 SUCCESS**: tag 443937ab, id
+  `b45f97c6cca05c3aef27986b7d5a8c9d869badc2f99b3c205a54b3e6d54fac6c`.
+- **VERIFY PASS** (verify-20261215T155648Z.log): torch 2.14.1+cu130, triton 3.8.0
+  (+ kernel smoke), flashinfer 0.7.5.post1, nixl-cu13 1.4.0, sgl_kernel, SM120
+  RTX PRO 6000, matmul ok.
+- **Engine**: MANIFEST image_id -> b45f97c6 (08b5da5cf4 pushed); prebuild rerun
+  (new SHA); manifest engine_sha 08b5da5cf451.
