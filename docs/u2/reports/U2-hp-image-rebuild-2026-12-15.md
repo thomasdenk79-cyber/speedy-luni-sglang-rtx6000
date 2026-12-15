@@ -92,6 +92,17 @@ no `speedy-sglang-base:latest` existed on hp before this build, so no live alias
 (previous tag target: none on this host). DL-4 prerequisites researched read-only
 (364.9 GiB = ~392 GB, parts+index+assemble script present; open items in host dl dir).
 
+## Build steps 2-17 pre-verification (06:45Z)
+
+All network endpoints of the post-pull steps verified reachable from the host: sh.rustup.rs (200),
+download.pytorch.org/whl/cu130 (200), docs.sglang.ai/whl/cu130 (301->index), pypi.org (200),
+astral.sh uv 0.13.12 (200). Critical wheels exist in the exact locked versions:
+`torch-2.13.0+cu130-cp312-cp312-manylinux_2_28_x86_64.whl` and
+`sglang_kernel-0.4.6.post1+cu130-cp310-abi3-manylinux2014_x86_64.whl` (lock.txt pins enforced via
+constraints.txt). Containerfile sets CUDAARCHS=120 / TORCH_CUDA_ARCH_LIST=12.0 (SM120) consistent
+with the RTX PRO 6000 device. NIXL provenance: nixl-cu13==1.4.0 from lock.txt in the image venv;
+runtime python = /opt/speedy/venv/bin/python with PYTHONPATH=/opt/sglang/python (engine mounted).
+
 ## Status
 
 - Build: running since 2026-12-15T05:38Z (`/srv/llm-cache/speedy/build-logs/`), base image pull shared
