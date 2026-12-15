@@ -73,6 +73,10 @@ Containerfile)[:8]`. Check against the running build: computed `d9cf54f0` == obs
 owner goal "fully git-reproducible Speedy" holds at build-identity level. Version enforcement inside
 the image: `constraints.txt` is grepped from `lock.txt` (Containerfile line 18) and passed to pip, so
 lock.txt versions cannot drift ("no unnecessary upgrades" rule, owner rule 2).
+Idempotency (06:22Z): `engine-deps.py <U2>/pyproject.toml` regenerates the committed
+`engine-deps.txt` byte-identically, so the tag stays `d9cf54f0` across rebuilds. Build endpoints
+pre-verified reachable: astral.sh uv 0.13.12 (200 after redirect), pypi.org (200),
+static.rust-lang.org rust 1.92.0 channel (200).
 
 ## Status
 
