@@ -64,6 +64,16 @@ Finding: `llm-vllm-forwarder.service` is inactive on hp and nothing listens on 3
 with a real completion call (no fallback to bonsai: the fallback target stays unreachable by design).
 Persist the corrected default in the llm-infra-setup install script in the same step.
 
+## Reproducibility proof (build identity, 06:20Z)
+
+`build.sh` regenerates `engine-deps.txt` from the engine `pyproject.toml` on every build and tags the
+image `localhost/speedy-sglang-base:<lock8>` where `lock8 = sha256(lock.txt + engine-deps.txt +
+Containerfile)[:8]`. Check against the running build: computed `d9cf54f0` == observed tag `d9cf54f0`
+(`podman build --tag`, build log). The committed tree therefore reproduces the exact build identity -
+owner goal "fully git-reproducible Speedy" holds at build-identity level. Version enforcement inside
+the image: `constraints.txt` is grepped from `lock.txt` (Containerfile line 18) and passed to pip, so
+lock.txt versions cannot drift ("no unnecessary upgrades" rule, owner rule 2).
+
 ## Status
 
 - Build: running since 2026-12-15T05:38Z (`/srv/llm-cache/speedy/build-logs/`), base image pull shared
