@@ -40,3 +40,13 @@
 - DL-3 running: ERNIE-5.5-Flash-Preview-STQ-2.500bpw-FullLDLQ.basalt (108.1 GB) @82a4a99a to
   /srv/llm-models/ERNIE-5.5-Flash-Preview-STQ-Basalt, public .sha256 sidecar for verification.
 - State file: /srv/llm-cache/dl-2026-12-15/state.json, state-ckpt.json.
+
+## Checkpoint verification (2026-12-15T08:40Z, watcher speedy-watch.sh)
+
+- Target: `nvidia/Qwen3.8-Flash-Next-FP4-Local@b9ce18a6887e18c089fdea8509a33e63429a3300`
+- Size check: **SIZES-OK 33** (all 33 API siblings exact, int-size comparison after string-size fix)
+- Content check: **HASHES-OK 23** LFS files via `sha256sum -c` against tree-API `lfs.oid` map
+  (`ckpt-lfs.json`); marker `.hashes-verified` set, no re-hash on later runs.
+- `.source` written 2026-12-15T08:40:04Z -> provenance gate for R2 satisfied.
+- Note: `du -sh` reports ~93G (< 102 GB) because aria2 preallocates sparse files; the exact
+  per-file size check is authoritative.
