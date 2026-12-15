@@ -55,10 +55,13 @@ completion (verify -> manifest -> engine commit -> R2 -> R3) on 2026-12-15.
   needed max_tokens 512 - the model is a reasoning model, 32 tokens were fully consumed by
   `reasoning_content` (content empty, finish_reason=length; engine correct); (b) 4-concurrent
   HTTP codes concatenated without newline separators (false negative). Both fixed, then 6/6.
-- Caddy :443 -> litellm route 502 since 05:58Z (litellm `--network host`, caddy proxies to
-  container name on bridge network) - owner decision A (clients direct :4000, route dead) vs
-  B (litellm into llm-inference network, breaks R3 127.0.0.1:30000) pending; non-blocking for
-  the restore chain (gateway :4000 verified directly).
+- Caddy :443 -> litellm 502 (since 05:58Z): RESOLVED outside this chain by the llm-proxy
+  owner session - root cause was Caddy auto_https trying to bind :80 for redirects; fix
+  `auto_https disable_redirects` in global options (llm-proxy container, host network,
+  healthy). Verified 16:58-17:01Z: `https://littlem.hp` 200 in 5 ms, `homepage.hp` 200
+  (initial 400 was a transient post-restart artifact), R3 gateway->engine route still 200.
+  Warm-up: `llm-backend-warmup.timer` (30 s) extended with Speedy `:30000/health`
+  (was 8088 + 30032); OpenCode-config switch to littlem.hp = owner decision, pending.
 - Download chain: NVIDIA ckpt verified; ERNIE (DL-3) downloaded + sha256 verified 16:4xZ;
   DL-4 DeepSeek-V4.1-Flash-1214-STQ-2.5-Basalt downloading (139 parts / 364.9 GiB,
   revision b7fee108 pinned, --continue).
