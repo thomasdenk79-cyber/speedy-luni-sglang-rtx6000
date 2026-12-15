@@ -179,3 +179,33 @@ kept. Evidence: build PID 1884966, 2 registry conns to CloudFront, blob tmp 715 
   SPEEDY_DEPLOY_IMAGE_ID (64-hex regex, hard SystemExit, no default); overlay
   MANIFEST.json image_id = verified full id. Behavior: unset/short rejected, valid
   loads, line-111 comparison matches. run-u2.sh already wires manifest -> env (line 186).
+
+## Round 4 - flashinfer overlay-base lock correction + rebuild SUCCESS (14:00-14:46Z)
+
+- **R2 launch attempt 1 failed** at overlay validation: `assemble_flashinfer.py`
+  requires flashinfer-python==0.7.5.post1 (engine U2-A08 pin), lock had 0.6.17.
+  Lock line stale: recipe e0688a2 predates the A08 overlay pinning and was never
+  updated; task doc P2-7 assumes the lock sits at 0.7.5.post1.
+- **Hash proof the overlay base is 0.7.5.post1**: MANIFEST.json
+  trees.*.files[fused_moe/core.py].wheel_sha256 `c1170d4734cd1474...` == sha256
+  of core.py in the PyPI 0.7.5.post1 wheel (0.6.17 wheel hashes `1fc7f2b9...`).
+  Downloaded both wheels from PyPI, compared - decisive.
+- **Lock bump 1** (7bb0f83): flashinfer-python 0.6.17 -> 0.7.5.post1. Build 14:00Z
+  failed: resolver proof "flashinfer-python==0.7.5.post1 depends on
+  nvidia-cutlass-dsl>=4.8.0" vs lock ==4.7.1 unsatisfiable.
+- **Lock bump 2** (061a735): nvidia-cutlass-dsl[cu13] 4.7.1 -> 4.8.1 (latest patch
+  of lowest compatible minor, precedent 4.6.2->4.7.1). Base deps clean (libs-base
+  + libs-cu12 ==4.8.1, [cu13] adds libs-cu13; no tvm/torch conflicts; quack-kernels
+  >=4.7 satisfied).
+- **Build 7 SUCCESS**: tag b857c1b5, id `e20e71d331c6288cba823c54c64a89cfa73632c863003e8336103c56f03a120b`,
+  0 real errors. **VERIFY PASS** (verify-20261215T143152Z.log): flashinfer 0.7.5.post1
+  confirmed in-image; CUDA 13.0/torch 2.13.0+cu130/triton 3.7.1+smoke/nixl-cu13 1.4.0/
+  sgl_kernel/SM120 RTX PRO 6000.
+- **Engine**: MANIFEST.json image_id -> e20e71d3... (commit 698f9f8fad on
+  u2/hp-image-identity-2026-12-15, pushed); tree/file hashes untouched (version
+  unchanged at 0.7.5.post1 - the wheels the hashes describe ARE 0.7.5.post1).
+- **Prebuild** (new SHA 698f9f8fadbd, image b857c1b5): Finished release 4m38s,
+  0 errors, 3 .so fresh.
+- **run-u2.sh --print**: EXIT 0, tree clean, argv plan per owner checklist
+  (1M tokens, chunk 4096, LOWM/Persistent/V3 off, TP1, port 30000).
+- Manifest: image_id_full/base_digest/verification PASS filled, engine_sha 698f9f8fadbd.
