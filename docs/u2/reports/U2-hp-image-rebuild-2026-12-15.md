@@ -58,7 +58,8 @@ recorded here and in the manifest `current.verification`.
 
 Finding: `llm-vllm-forwarder.service` is inactive on hp and nothing listens on 30000/30001;
 `~/.config/llm-infra/litellm.env` line 13 still points `FLASH_NEXT_API_BASE` at the stale
-`http://192.168.0.203:30001/v1` (old p16 host; hp is 192.168.0.196). The litellm container runs
+`http://<old-p16-lan-ip>:30001/v1` (old p16 host; hp has its own LAN address - internal IPs
+redacted per owner pre-push scan 2026-12-15). The litellm container runs
 `--network host`, so after the R2 launch the fix is: set `FLASH_NEXT_API_BASE=http://127.0.0.1:30000/v1`
 (engine port pinned by run-u2.sh), restart `litellm.service` once, verify `qwen3.8-flash-next` route
 with a real completion call (no fallback to bonsai: the fallback target stays unreachable by design).
