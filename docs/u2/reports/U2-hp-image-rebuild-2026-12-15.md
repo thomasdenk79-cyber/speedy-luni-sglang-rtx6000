@@ -97,6 +97,9 @@ no `speedy-sglang-base:latest` existed on hp before this build, so no live alias
 - Build: running since 2026-12-15T05:38Z (`/srv/llm-cache/speedy/build-logs/`), base image pull shared
   bandwidth with the pinned checkpoint download (owner rule: parallel).
 - New image id: PENDING. Engine branch commit: PENDING. Manifest `current.*`: PENDING until verification.
+- ETA (06:41Z): amd64 base = 3.70 GB compressed (Hub API); tmp 1000 MB (~27%). Shared rate ~230 KiB/s
+  until checkpoint completes (~08:30Z, 39/102 GB @ 9.3 MiB/s), then full line for pull + steps 2-17
+  (pip ~6-10 GB). BUILD-DONE realistic ~08:45-09:30Z; R2 launch after. No intervention per owner rules.
 
 ## Bandwidth note (owner rules 1+7 honoured)
 
