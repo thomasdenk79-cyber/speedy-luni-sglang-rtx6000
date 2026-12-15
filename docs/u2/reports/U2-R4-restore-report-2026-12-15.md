@@ -61,7 +61,8 @@ completion (verify -> manifest -> engine commit -> R2 -> R3) on 2026-12-15.
   healthy). Verified 16:58-17:01Z: `https://littlem.hp` 200 in 5 ms, `homepage.hp` 200
   (initial 400 was a transient post-restart artifact), R3 gateway->engine route still 200.
   Warm-up: `llm-backend-warmup.timer` (30 s) extended with Speedy `:30000/health`
-  (was 8088 + 30032); OpenCode-config switch to littlem.hp = owner decision, pending.
+  (was 8088 + 30032); OpenCode-config switch to littlem.hp: owner decision 2026-12-15 =
+  KEEP AZURE (littlem.hp stays local-client-only, Windows hosts).
 - Download chain: NVIDIA ckpt verified; ERNIE (DL-3) downloaded + sha256 verified 16:4xZ;
   DL-4 DeepSeek-V4.1-Flash-1214-STQ-2.5-Basalt downloading (139 parts / 364.9 GiB,
   revision b7fee108 pinned, --continue).
