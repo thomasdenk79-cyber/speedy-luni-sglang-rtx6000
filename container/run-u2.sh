@@ -80,8 +80,11 @@ IMAGE_ID=$(podman image inspect --format '{{.Id}}' "$IMAGE" 2>/dev/null) || {
   echo "run-u2: required image $IMAGE is missing; no fallback is allowed" >&2
   exit 2
 }
-[ "$IMAGE_ID" = "sha256:$IMAGE_ID_FULL" ] || {
-  echo "run-u2: image $IMAGE has unexpected identity $IMAGE_ID != sha256:$IMAGE_ID_FULL" >&2
+# podman 6.x prints .Id as bare 64-hex (older builds prefixed sha256:); normalize,
+# the exact 64-hex equality against the verified manifest id stays strict.
+IMAGE_ID=${IMAGE_ID#sha256:}
+[ "$IMAGE_ID" = "$IMAGE_ID_FULL" ] || {
+  echo "run-u2: image $IMAGE has unexpected identity $IMAGE_ID != $IMAGE_ID_FULL" >&2
   exit 2
 }
 
