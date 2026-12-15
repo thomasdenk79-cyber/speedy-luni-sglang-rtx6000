@@ -5,6 +5,9 @@ ENV DEBIAN_FRONTEND=noninteractive
 ENV CUDA_HOME=/usr/local/cuda CUDAARCHS=120 TORCH_CUDA_ARCH_LIST=12.0
 ENV CUDACXX=/usr/local/cuda/bin/nvcc CC=gcc CXX=g++ CUDAHOSTCXX=g++
 ENV MAX_JOBS=8 CMAKE_BUILD_PARALLEL_LEVEL=8 FLASHINFER_NINJA_JOBS=8
+# uv default HTTP timeout 30s is too short for large nvidia wheels on the ~1.8 MB/s
+# pypi.nvidia.com path observed 2026-12-15 (STEP 13 "operation timed out" x2 builds).
+ENV UV_HTTP_TIMEOUT=600
 RUN apt-get update && apt-get install -y --no-install-recommends \
       ca-certificates curl git build-essential ninja-build pkg-config libssl-dev protobuf-compiler \
     && rm -rf /var/lib/apt/lists/*

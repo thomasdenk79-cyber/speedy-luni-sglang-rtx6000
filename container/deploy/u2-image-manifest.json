@@ -4,12 +4,12 @@
  "created": "2026-12-15",
  "owner_approval": "Decision B 2026-12-15: rebuild the Speedy image on hp and centralize the image identity. Goal: a fully git-reproducible Speedy. The original p16 image identity is preserved unmodified under historical_original as a reference. No security check is disabled; no fallback identity exists.",
  "current": {
-  "image_tag": "localhost/speedy-sglang-base:53e31504",
+  "image_tag": "localhost/speedy-sglang-base:468eda36",
   "image_id_full": null,
-  "lock_sha256_8": "53e31504",
+  "lock_sha256_8": "468eda36",
   "base_image_ref": "docker.io/nvidia/cuda:13.0.2-devel-ubuntu24.04",
   "base_digest": null,
-  "containerfile_sha256": "74346e40d24154e6c531eec25f7e24dc553ae078e27268dfcd9571f92d3a70fa",
+  "containerfile_sha256": "304296f92a71b27ba1391be72c18d62347e08347d42c427d8cf900d5ba3f56e9",
   "engine_deps_sha256": "f557c784b73a919291e083a1500b38b30bf29f07364959c3ea2b9f5334a5dfe4",
   "lock_sha256_full": "d207c4a95f322d549390434a2827de5d63cee8e0faf104631643cda567d15cf4",
   "toolchain": {
